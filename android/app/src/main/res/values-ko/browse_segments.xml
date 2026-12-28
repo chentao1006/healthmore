@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="browse_all">전체</string>
+  <string name="browse_system">시스템 건강</string>
+  <string name="browse_extra">추가 지표</string>
+  <string name="search_has_data">데이터 있음</string>
+  <string name="search_no_data">데이터 없음</string>
+  <string name="duplicate_native_metric">시스템 건강 데이터에서 제공하는 지표입니다. 헬스 커넥트에 연결하여 확인하세요.</string>
+  <string name="browse_filter">지표 필터</string>
+  <string name="browse_custom">맞춤 지표</string>
+  <string name="browse_no_custom">맞춤 지표가 없습니다.</string>
+  <string name="hc_category_activity">활동</string>
+  <string name="hc_category_body">신체 측정</string>
+  <string name="hc_category_cycle">주기 추적</string>
+  <string name="hc_category_nutrition">영양</string>
+  <string name="hc_category_sleep">수면</string>
+  <string name="hc_category_vitals">활력 징후</string>
+  <string name="hc_category_wellness">웰니스</string>
+</resources>

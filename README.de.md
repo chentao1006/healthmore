@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# HealthSet / HealthSet
+# HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -19,7 +19,7 @@ Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.
 
 ## Entwicklung und Build
 
-- iOS 17+: `ios/HealthSet.xcodeproj` in Xcode öffnen, HealthSet und einen iPhone-Simulator auswählen.
+- iOS 17+: `ios/HealthMore.xcodeproj` in Xcode öffnen, HealthMore und einen iPhone-Simulator auswählen.
 - Android 10+: `android/` in Android Studio öffnen; JDK 17 und Android SDK 36 werden benötigt.
 
 ```sh
@@ -35,10 +35,16 @@ Messungen behalten Originalwert und Einheit; der Standardwert entspricht dem Ori
 swift scripts/generate.swift
 python3 scripts/test_catalog.py
 python3 scripts/test_localizations.py
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 ```
 
 - [Verschlüsselte Sicherung und Austauschformat (chinesische Dokumentation)](docs/transfer.md)
 - [Anforderungen und UI-Prüfung (chinesische Dokumentation)](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
 - [Website](de/index.html) · [Anleitung](de/guide/index.html) · [Datenschutz](de/privacy/index.html) · [Support](de/support/index.html)
+
+## Widgets und Kurzbefehle
+
+Aktiviere die Anzeige auf dem Startbildschirm. Jedes Widget zeigt eine Messgröße. Halte unter iOS das Widget gedrückt und bearbeite es. Unter Android wählst du die Messgröße beim Hinzufügen. Füge für jede weitere Messgröße ein Widget hinzu. Tippe für Details auf den Wert und zur Eingabe auf +. Halte unter Android das App-Symbol gedrückt. Suche unter iOS in Kurzbefehle nach HealthMore, um lokale Werte zu speichern oder abzufragen. Unter iOS speichert der Schnelleintrag Messgröße und Wert zur aktuellen Uhrzeit, ohne die App zu öffnen. Standardmäßig gilt die bevorzugte Einheit. Beim Speichern einer Messung lässt sich auch die Uhrzeit angeben.
+
+Die Anzeige ist standardmäßig aus. Bei Aktivierung können andere Namen, lokale Messwerte und Zeiten sehen. Systemgesundheitsdaten bleiben ausgeblendet. Die App-Sperre deaktiviert die Anzeige und sperrt Lese- und Schreibzugriffe über Kurzbefehle. Prüfe, wie Folgeaktionen die Ergebnisse nutzen.

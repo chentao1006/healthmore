@@ -1,5 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<uses-permission android:name="android.permission.INTERNET"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+<!-- Keep the app offline even if a future transitive library declares network permissions. -->
+<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+<uses-permission android:name="android.permission.USE_BIOMETRIC"/>
 <queries><package android:name="com.google.android.apps.healthdata"/></queries>
 <uses-permission android:name="android.permission.health.READ_HEIGHT"/>
 <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
@@ -18,7 +21,23 @@
 <uses-permission android:name="android.permission.health.READ_STEPS"/>
 <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED"/>
 <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY"/>
-<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:localeConfig="@xml/locales_config" android:label="@string/app_name" android:allowBackup="false" android:theme="@style/HealthSet">
+<uses-permission android:name="android.permission.health.READ_BASAL_BODY_TEMPERATURE"/>
+<uses-permission android:name="android.permission.health.READ_BASAL_METABOLIC_RATE"/>
+<uses-permission android:name="android.permission.health.READ_BODY_WATER_MASS"/>
+<uses-permission android:name="android.permission.health.READ_BONE_MASS"/>
+<uses-permission android:name="android.permission.health.READ_ELEVATION_GAINED"/>
+<uses-permission android:name="android.permission.health.READ_FLOORS_CLIMBED"/>
+<uses-permission android:name="android.permission.health.READ_HEART_RATE_VARIABILITY"/>
+<uses-permission android:name="android.permission.health.READ_HYDRATION"/>
+<uses-permission android:name="android.permission.health.READ_MINDFULNESS"/>
+<uses-permission android:name="android.permission.health.READ_NUTRITION"/>
+<uses-permission android:name="android.permission.health.READ_POWER"/>
+<uses-permission android:name="android.permission.health.READ_SKIN_TEMPERATURE"/>
+<uses-permission android:name="android.permission.health.READ_SPEED"/>
+<uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
+<uses-permission android:name="android.permission.health.READ_VO2_MAX"/>
+<uses-permission android:name="android.permission.health.READ_WHEELCHAIR_PUSHES"/>
+<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:localeConfig="@xml/locales_config" android:label="@string/app_name" android:allowBackup="false" android:theme="@style/HealthMore">
 <activity android:name=".MainActivity" android:exported="true">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity>
@@ -28,4 +47,11 @@
 <activity-alias android:name=".ViewHealthPermissionUsageActivity" android:targetActivity=".HealthPrivacyActivity" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
 <intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/><category android:name="android.intent.category.HEALTH_PERMISSIONS"/></intent-filter>
 </activity-alias>
-</application></manifest>
+    <activity android:name=".WidgetConfigurationActivity" android:exported="true" android:excludeFromRecents="true">
+        <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+    </activity>
+    <receiver android:name=".HealthWidgetReceiver" android:exported="false" android:label="@string/app_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/health_widget"/>
+        </receiver>
+    </application></manifest>

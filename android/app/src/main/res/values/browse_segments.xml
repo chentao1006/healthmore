@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="browse_all">All</string>
+  <string name="browse_system">System health</string>
+  <string name="browse_extra">Additional</string>
+  <string name="search_has_data">Data</string>
+  <string name="search_no_data">No data</string>
+  <string name="duplicate_native_metric">This metric is already provided by system health. Connect Health Connect to view it.</string>
+  <string name="browse_filter">Filter metrics</string>
+  <string name="browse_custom">Custom metrics</string>
+  <string name="browse_no_custom">No custom metrics yet.</string>
+  <string name="hc_category_activity">Activity</string>
+  <string name="hc_category_body">Body Measurement</string>
+  <string name="hc_category_cycle">Cycle Tracking</string>
+  <string name="hc_category_nutrition">Nutrition</string>
+  <string name="hc_category_sleep">Sleep</string>
+  <string name="hc_category_vitals">Vitals</string>
+  <string name="hc_category_wellness">Wellness</string>
+</resources>

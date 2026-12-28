@@ -9,7 +9,7 @@ metrics = json.loads((root / "shared/metrics/v1.json").read_text())
 assert set(translations) == {"ja", "ko", "de"}
 keys = {row[field][2] for row in metrics for field in ("name", "group")}
 pattern = r'\b(?:tr|t)\s*\(\s*"([^"\\]*(?:\\.[^"\\]*)*)"\s*,\s*"([^"\\]*(?:\\.[^"\\]*)*)"\s*,\s*"([^"\\]*(?:\\.[^"\\]*)*)"'
-for source in [*(root / "ios/HealthSet").rglob("*.swift"), *(root / "android/app/src/main").rglob("*.kt")]:
+for source in [*(root / "ios/HealthMore").rglob("*.swift"), *(root / "android/app/src/main").rglob("*.kt")]:
     keys.update(c for _, _, c in re.findall(pattern, source.read_text(), re.S))
 for lang, table in translations.items():
     missing = keys - table.keys()

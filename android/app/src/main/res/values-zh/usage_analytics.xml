@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-  <string name="usage_stats">匿名使用统计</string>
-  <string name="usage_stats_desc">仅上报应用启动、每日活跃、应用版本和平台，以及临时随机会话标识。不上报健康数据、账号、设备标识或健康权限状态。可随时关闭。</string>
-</resources>

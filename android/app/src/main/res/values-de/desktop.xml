@@ -1,0 +1,11 @@
+<resources>
+    <string name="desktop_title">Widgets und Kurzbefehle</string>
+    <string name="desktop_enable">Auf dem Startbildschirm anzeigen</string>
+    <string name="widget_metrics">Messgröße wählen</string>
+    <string name="desktop_info">Wähle pro Widget eine Messgröße. Andere können Werte sehen. Die App-Sperre blendet sie aus.</string>
+    <string name="desktop_log">Schnelleintrag</string>
+    <string name="desktop_open">Messgröße öffnen</string>
+    <string name="desktop_empty">Keine lokalen Messwerte</string>
+    <string name="desktop_setup">Widget in HealthMore einrichten</string>
+    <string name="desktop_description">Schnelleintrag und lokale Messwerte</string>
+</resources>

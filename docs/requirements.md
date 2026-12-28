@@ -1,24 +1,24 @@
 
-# 健康集 HealthSet
+# 健康+ HealthMore
 
 ## 一、项目基本信息
 
-- 中文名称：健康集
-- 英文名称：HealthSet
+- 中文名称：健康+
+- 英文名称：HealthMore
 - 中文副标题：自定义健康指标记录
 - 英文副标题：Custom Health Metrics
 - 中文宣传语：让健康记录更完整。
 - 英文宣传语：Complete your health picture.
-- 项目名称：HealthSet
-- Bundle ID / Application ID：`cc.ct106.healthset`
-- GitHub：`chentao1006/healthset`
-- 官网：`https://healthset.ct106.com`
+- 项目名称：HealthMore
+- Bundle ID / Application ID：`com.ct106.healthmore`
+- GitHub：`chentao1006/healthmore`
+- 官网：`https://healthmore.ct106.com`
 - 支持平台：iOS、Android
 - 支持语言：简体中文、繁体中文、英文
 
 ## 二、产品定位
 
-健康集是一款轻量、原生、隐私优先的个人健康指标记录工具，是 Apple 健康和 Android 系统健康平台的补充。
+健康+是一款轻量、原生、隐私优先的个人健康指标记录工具，是 Apple 健康和 Android 系统健康平台的补充。
 
 解决系统健康平台无法覆盖全部健康指标、无法自由创建指标，以及部分健康数据记录和管理不够方便的问题。
 
@@ -84,7 +84,7 @@
 采用 Monorepo 管理两个独立原生工程：
 
 ```text
-healthset/
+healthmore/
 ├── ios/
 ├── android/
 ├── shared/
@@ -575,7 +575,7 @@ healthset/
 
 - 按指标请求读取和写入权限。
 - 导入已有系统健康记录。
-- 将健康集产生的兼容数据写入 HealthKit。
+- 将健康+产生的兼容数据写入 HealthKit。
 - 获取增量变化。
 - 处理系统数据删除。
 - 显示真实数据来源。
@@ -602,16 +602,16 @@ healthset/
 - 删除及修改处理。
 - 后台同步能力检测。
 
-在 Health Connect 不可用的设备上，健康集仍然可以完整使用本地功能。
+在 Health Connect 不可用的设备上，健康+仍然可以完整使用本地功能。
 
 ### 统一规则
 
-- 自定义指标保存在健康集本地数据库。
+- 自定义指标保存在健康+本地数据库。
 - 仅将语义完全匹配的指标写入系统健康平台。
 - 通过外部记录 ID、来源和同步状态避免重复记录。
 - 区分用户录入、系统导入及文件导入。
 - 本地记录与系统平台记录建立明确关联。
-- 修改及删除健康集自身写入的数据时，同步处理对应外部记录。
+- 修改及删除健康+自身写入的数据时，同步处理对应外部记录。
 - 系统授权变化时保留本地用户数据。
 - 同步失败时保留记录，并提供明确状态和重试机制。
 
@@ -717,7 +717,7 @@ iOS 使用 SwiftData，Android 使用 Room。
 - 参考范围。
 - 必要的版本及格式信息。
 
-采用双平台统一的版本化备份格式，例如 `.healthset`。
+采用双平台统一的版本化备份格式，使用 `.healthmore`（兼容旧 `.healthset` 导入，内部 HSET1 不变）。
 
 支持密码加密备份，采用成熟的认证加密算法及密钥派生方案。
 
@@ -745,7 +745,7 @@ iOS 采用 CloudKit Private Database 作为目标同步架构。
 同步功能包括：
 
 - 使用用户现有 Apple ID。
-- 无需健康集账号。
+- 无需健康+账号。
 - 用户自主开启或关闭。
 - 多设备增量同步。
 - 冲突处理。
@@ -777,7 +777,7 @@ iOS 采用 CloudKit Private Database 作为目标同步架构。
 
 - CSV：通用表格及数值分析。
 - JSON：完整结构化数据。
-- HealthSet Backup：完整备份及恢复。
+- HealthMore Backup：完整备份及恢复。
 - Markdown：便于阅读、分享及提供给 AI 工具分析。
 
 支持导出：
@@ -792,7 +792,7 @@ iOS 采用 CloudKit Private Database 作为目标同步架构。
 
 ### 导入
 
-支持 CSV、JSON 及 HealthSet 备份文件。
+支持 CSV、JSON 及 HealthMore 备份文件。
 
 导入流程：
 
@@ -868,7 +868,7 @@ iOS 采用 CloudKit Private Database 作为目标同步架构。
 
 - 单指标最新值。
 - 单指标历史趋势。
-- 多指标概览。
+- 每个小组件只显示一个指标，同一桌面的多个小组件可分别选择不同指标。
 - 快速记录入口。
 - 用户自定义展示指标。
 - 单位及时间显示。
@@ -1208,4 +1208,4 @@ P0 完成后，用户应能够：
 
 P1 完成后，用户能够进一步使用小组件、快捷操作、联合分析、计算指标、健康快照、自定义仪表盘、本地 OCR 和远程备份。
 
-最终交付的健康集应当具有接近系统自带健康应用的原生质感，同时提供更加自由、便捷、完整的健康指标记录能力。
+最终交付的健康+应当具有接近系统自带健康应用的原生质感，同时提供更加自由、便捷、完整的健康指标记录能力。

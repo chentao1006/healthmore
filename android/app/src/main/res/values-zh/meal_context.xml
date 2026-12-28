@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="meal_context">测量情境</string>
+  <string name="meal_unspecified">未标记</string>
+  <string name="meal_fasting">空腹</string>
+  <string name="meal_before">餐前</string>
+  <string name="meal_after">餐后</string>
+</resources>

@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# HealthSet / HealthSet
+# HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -19,7 +19,7 @@
 
 ## 開発・ビルド
 
-- iOS 17 以降：Xcode で `ios/HealthSet.xcodeproj` を開き、HealthSet と iPhone シミュレーターを選択。
+- iOS 17 以降：Xcode で `ios/HealthMore.xcodeproj` を開き、HealthMore と iPhone シミュレーターを選択。
 - Android 10 以降：Android Studio で `android/` を開きます。JDK 17 と Android SDK 36 が必要。
 
 ```sh
@@ -35,10 +35,16 @@ cd android
 swift scripts/generate.swift
 python3 scripts/test_catalog.py
 python3 scripts/test_localizations.py
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 ```
 
 - [暗号化バックアップと交換形式（中国語）](docs/transfer.md)
 - [要件と UI 検証（中国語）](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
 - [Website](ja/index.html) · [使い方](ja/guide/index.html) · [プライバシー](ja/privacy/index.html) · [サポート](ja/support/index.html)
+
+## ウィジェットとショートカット
+
+設定でホーム画面への表示をオンにします。ウィジェットごとに1項目を表示します。iOSでは長押ししてウィジェットを編集し、Androidでは追加時に項目を選びます。複数の項目にはウィジェットを追加します。数値で詳細、＋で入力を開きます。Androidはアイコンを長押し、iOSはショートカットでHealthMoreを検索すると端末内の記録を保存・検索できます。iOSのクイック記録では項目と値を指定すると、アプリを開かずに現在時刻で記録を追加できます。単位は既定で選択済みの単位を使います。測定時刻を指定して保存することもできます。
+
+初期設定では非表示です。表示すると他の人に項目名、端末内の測定値と時刻が見える場合があります。システムの健康データは表示しません。アプリロックで表示とショートカットの読み書きが無効になります。後続のアクションによる結果の利用にご注意ください。

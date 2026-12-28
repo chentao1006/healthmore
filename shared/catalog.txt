@@ -24,95 +24,226 @@ sleep 睡眠时长 Sleep_duration h
 deep 深睡时间 Deep_sleep min
 REM 快速眼动睡眠 REM_sleep min
 #血常规 CBC
-WBC 白细胞 White_blood_cells 10⁹/L
-RBC 红细胞 Red_blood_cells 10¹²/L
-HGB 血红蛋白 Hemoglobin g/L
-PLT 血小板 Platelets 10⁹/L
-NEUT 中性粒细胞 Neutrophils 10⁹/L
-LYMPH 淋巴细胞 Lymphocytes 10⁹/L
-MONO 单核细胞 Monocytes 10⁹/L
-EOS 嗜酸性粒细胞 Eosinophils 10⁹/L
-BASO 嗜碱性粒细胞 Basophils 10⁹/L
-HCT 红细胞压积 Hematocrit %
-MCV 平均红细胞体积 Mean_cell_volume fL
-MCH 平均红细胞血红蛋白量 Mean_cell_hemoglobin pg
-MCHC 平均红细胞血红蛋白浓度 Mean_cell_hemoglobin_concentration g/L
-RDW 红细胞分布宽度变异系数 RDW-CV %
-MPV 平均血小板体积 Mean_platelet_volume fL
+WBC 白细胞计数 White_blood_cell_count 10⁹/L supplemental
+RBC 红细胞计数 Red_blood_cell_count 10¹²/L supplemental
+HGB 血红蛋白 Hemoglobin g/L supplemental
+PLT 血小板计数 Platelet_count 10⁹/L supplemental
+NEUT 中性粒细胞计数 Absolute_neutrophil_count 10⁹/L supplemental
+LYMPH 淋巴细胞计数 Absolute_lymphocyte_count 10⁹/L supplemental
+MONO 单核细胞计数 Absolute_monocyte_count 10⁹/L supplemental
+EOS 嗜酸性粒细胞计数 Absolute_eosinophil_count 10⁹/L supplemental
+BASO 嗜碱性粒细胞计数 Absolute_basophil_count 10⁹/L supplemental
+HCT 红细胞压积 Hematocrit % supplemental
+MCV 平均红细胞体积 Mean_cell_volume fL supplemental
+MCH 平均红细胞血红蛋白量 Mean_cell_hemoglobin pg supplemental
+MCHC 平均红细胞血红蛋白浓度 Mean_cell_hemoglobin_concentration g/L supplemental
+RDW 红细胞分布宽度变异系数 RDW-CV % supplemental
+MPV 平均血小板体积 Mean_platelet_volume fL supplemental
 #血糖 Glucose
 FPG 空腹血糖 Fasting_glucose mmol/L
 PPG 餐后血糖 Postprandial_glucose mmol/L
-HbA1c 糖化血红蛋白 Glycated_hemoglobin %
-GLU 随机血糖 Random_glucose mmol/L
+HbA1c 糖化血红蛋白 Glycated_hemoglobin % supplemental
+GLU 血糖 Blood_glucose mmol/L
+INS 胰岛素 Insulin μIU/mL supplemental
 #血脂 Lipids
-TC 总胆固醇 Total_cholesterol mmol/L
-TG 甘油三酯 Triglycerides mmol/L
-HDL-C 高密度脂蛋白胆固醇 HDL_cholesterol mmol/L
-LDL-C 低密度脂蛋白胆固醇 LDL_cholesterol mmol/L
-ApoA1 载脂蛋白A1 Apolipoprotein_A1 g/L
-ApoB 载脂蛋白B Apolipoprotein_B g/L
-Lp(a) 脂蛋白(a) Lipoprotein(a) mg/dL
+TC 总胆固醇 Total_cholesterol mmol/L supplemental
+TG 甘油三酯 Triglycerides mmol/L supplemental
+HDL-C 高密度脂蛋白胆固醇 HDL_cholesterol mmol/L supplemental
+LDL-C 低密度脂蛋白胆固醇 LDL_cholesterol mmol/L supplemental
+ApoA1 载脂蛋白A1 Apolipoprotein_A1 g/L supplemental
+ApoB 载脂蛋白B Apolipoprotein_B g/L supplemental
+Lp(a) 脂蛋白(a) Lipoprotein(a) mg/dL supplemental
 #肝功能 Liver
-ALT 丙氨酸氨基转移酶 Alanine_aminotransferase U/L
-AST 天门冬氨酸氨基转移酶 Aspartate_aminotransferase U/L
-GGT γ-谷氨酰转移酶 Gamma-glutamyl_transferase U/L
-ALP 碱性磷酸酶 Alkaline_phosphatase U/L
-TBIL 总胆红素 Total_bilirubin μmol/L
-DBIL 直接胆红素 Direct_bilirubin μmol/L
-IBIL 间接胆红素 Indirect_bilirubin μmol/L
-ALB 白蛋白 Albumin g/L
-TP 总蛋白 Total_protein g/L
-GLOB 球蛋白 Globulin g/L
-#肾功能 Kidney
-UA 尿酸 Uric_acid μmol/L
-Cr 肌酐 Creatinine μmol/L
-urea 尿素 Urea mmol/L
-BUN 尿素氮 Blood_urea_nitrogen mg/dL
-eGFR 估算肾小球滤过率 Estimated_GFR mL/min/1.73m²
-CysC 胱抑素C Cystatin_C mg/L
+ALT 丙氨酸氨基转移酶 Alanine_aminotransferase U/L supplemental
+AST 天门冬氨酸氨基转移酶 Aspartate_aminotransferase U/L supplemental
+GGT γ-谷氨酰转移酶 Gamma-glutamyl_transferase U/L supplemental
+ALP 碱性磷酸酶 Alkaline_phosphatase U/L supplemental
+TBIL 总胆红素 Total_bilirubin μmol/L supplemental
+DBIL 直接胆红素 Direct_bilirubin μmol/L supplemental
+IBIL 间接胆红素 Indirect_bilirubin μmol/L supplemental
+ALB 白蛋白 Albumin g/L supplemental
+TP 总蛋白 Total_protein g/L supplemental
+GLOB 球蛋白 Globulin g/L supplemental
+#肾功能与尿酸 Kidney_and_uric_acid Kidney
+UA 尿酸 Uric_acid μmol/L supplemental
+Cr 肌酐 Creatinine μmol/L supplemental
+urea 血尿素 Blood_urea mmol/L supplemental
+BUN 血尿素氮 Blood_urea_nitrogen mg/dL supplemental
+eGFR 估算肾小球滤过率 Estimated_GFR mL/min/1.73m² supplemental
+CysC 胱抑素C Cystatin_C mg/L supplemental
 #尿液检测 Urinalysis
-PRO 尿蛋白 Urine_protein mg/L
-UGLU 尿糖 Urine_glucose mmol/L
-pH 尿酸碱度 Urine_pH -
-SG 尿比重 Specific_gravity -
-UACR 尿白蛋白肌酐比 Urine_albumin_creatinine_ratio mg/g
-#电解质 Electrolytes
-K 钾 Potassium mmol/L
-Na 钠 Sodium mmol/L
-Cl 氯 Chloride mmol/L
-Ca 钙 Calcium mmol/L
-Mg 镁 Magnesium mmol/L
-P 磷 Phosphorus mmol/L
+PRO 尿蛋白浓度 Urine_protein_concentration mg/L supplemental
+UGLU 尿糖浓度 Urine_glucose_concentration mmol/L supplemental
+pH 尿酸碱度 Urine_pH - supplemental
+SG 尿比重 Specific_gravity - supplemental
+UACR 尿白蛋白肌酐比 Urine_albumin_creatinine_ratio mg/g supplemental
+#电解质与矿物质 Electrolytes_and_minerals Electrolytes
+K 钾 Potassium mmol/L supplemental
+Na 钠 Sodium mmol/L supplemental
+Cl 氯 Chloride mmol/L supplemental
+Ca 钙 Calcium mmol/L supplemental
+Mg 镁 Magnesium mmol/L supplemental
+P 磷 Phosphorus mmol/L supplemental
 #甲状腺功能 Thyroid
-TSH 促甲状腺激素 Thyroid_stimulating_hormone mIU/L
-FT3 游离三碘甲状腺原氨酸 Free_T3 pmol/L
-FT4 游离甲状腺素 Free_T4 pmol/L
-T3 总三碘甲状腺原氨酸 Total_T3 nmol/L
-T4 总甲状腺素 Total_T4 nmol/L
-#激素 Hormones
-INS 胰岛素 Insulin μIU/mL
-E2 雌二醇 Estradiol pg/mL
-T 睾酮 Testosterone nmol/L
-PRL 泌乳素 Prolactin ng/mL
-FSH 促卵泡激素 Follicle_stimulating_hormone IU/L
-LH 黄体生成素 Luteinizing_hormone IU/L
-#营养与维生素 Nutrition
-25OHD 25羟维生素D 25-hydroxyvitamin_D ng/mL
-B12 维生素B12 Vitamin_B12 pg/mL
-B9 叶酸 Folate ng/mL
-FER 铁蛋白 Ferritin ng/mL
-Fe 血清铁 Serum_iron μmol/L
-Zn 锌 Zinc μmol/L
-#心血管 Cardiovascular
-Hcy 同型半胱氨酸 Homocysteine μmol/L
-CK 肌酸激酶 Creatine_kinase U/L
-CK-MB 肌酸激酶同工酶 CK-MB_activity U/L
-LDH 乳酸脱氢酶 Lactate_dehydrogenase U/L
-BNP B型利钠肽 B-type_natriuretic_peptide pg/mL
+TSH 促甲状腺激素 Thyroid_stimulating_hormone mIU/L supplemental
+FT3 游离三碘甲状腺原氨酸 Free_T3 pmol/L supplemental
+FT4 游离甲状腺素 Free_T4 pmol/L supplemental
+T3 总三碘甲状腺原氨酸 Total_T3 nmol/L supplemental
+T4 总甲状腺素 Total_T4 nmol/L supplemental
+#生殖激素 Reproductive_hormones Hormones
+E2 雌二醇 Estradiol pg/mL supplemental
+T 睾酮 Testosterone nmol/L supplemental
+PRL 泌乳素 Prolactin ng/mL supplemental
+FSH 促卵泡激素 Follicle_stimulating_hormone IU/L supplemental
+LH 黄体生成素 Luteinizing_hormone IU/L supplemental
+#维生素与微量元素检验 Lab_nutrients Nutrition
+25OHD 25羟维生素D 25-hydroxyvitamin_D ng/mL supplemental
+B12 维生素B12 Vitamin_B12 pg/mL supplemental
+B9 叶酸 Folate ng/mL supplemental
+FER 铁蛋白 Ferritin ng/mL supplemental
+Fe 血清铁 Serum_iron μmol/L supplemental
+Zn 锌 Zinc μmol/L supplemental
+#心血管相关生物标志物 Cardiovascular_biomarkers Cardiovascular
+Hcy 同型半胱氨酸 Homocysteine μmol/L supplemental
+CK 肌酸激酶 Creatine_kinase U/L supplemental
+CK-MB 肌酸激酶MB同工酶活性 CK-MB_activity U/L supplemental
+LDH 乳酸脱氢酶 Lactate_dehydrogenase U/L supplemental
+BNP B型利钠肽 B-type_natriuretic_peptide pg/mL supplemental
 #呼吸 Respiratory
 FVC 用力肺活量 Forced_vital_capacity L
-FEV1 第一秒用力呼气量 Forced_expiratory_volume L
+FEV1 第一秒用力呼气量 Forced_expiratory_volume_in_1_second L
 PEF 呼气流量峰值 Peak_expiratory_flow L/min
-#其他 Other
-CRP C反应蛋白 C-reactive_protein mg/L
-ESR 红细胞沉降率 Erythrocyte_sedimentation_rate mm/h
+#炎症指标 Inflammation Inflammation
+CRP C反应蛋白 C-reactive_protein mg/L supplemental
+ESR 红细胞沉降率 Erythrocyte_sedimentation_rate mm/h supplemental
+#身体测量 Body
+wristTemp 睡眠手腕温度 Sleeping_wrist_temperature °C
+basalTemp 基础体温 Basal_body_temperature °C
+bodyWaterMass 体内水分重量 Body_water_mass kg
+boneMass 骨量 Bone_mass kg
+skinTempDelta 皮肤温度变化 Skin_temperature_change °C
+EDA 皮肤电活动 Electrodermal_activity μS
+#生命体征 Vitals
+HRV_SDNN 心率变异性SDNN Heart_rate_variability_SDNN ms
+HRV_RMSSD 心率变异性RMSSD Heart_rate_variability_RMSSD ms
+HRRecovery 一分钟心率恢复 One-minute_heart_rate_recovery bpm
+walkingHR 步行平均心率 Average_walking_heart_rate bpm
+VO2max 最大摄氧量 VO2_max mL/kg/min
+AFibBurden 房颤负荷 AFib_burden %
+peripheralPerfusion 外周灌注指数 Peripheral_perfusion_index %
+#活动与运动 Activity
+basalEnergy 基础消耗能量 Basal_energy_burned kcal
+basalMetabolicRate 基础代谢率 Basal_metabolic_rate kcal/day
+totalEnergy 总消耗能量 Total_energy_burned kcal
+standTime 站立时间 Standing_time min
+standHours 站立达标小时数 Stand_goal_hours h
+moveTime 活动时间 Move_time min
+floors 爬楼层数 Flights_climbed floors
+cyclingDistance 骑行距离 Cycling_distance km
+swimmingDistance 游泳距离 Swimming_distance km
+wheelchairDistance 轮椅距离 Wheelchair_distance km
+rowingDistance 划船距离 Rowing_distance km
+skiingDistance 越野滑雪距离 Cross-country_skiing_distance km
+downhillDistance 高山雪上运动距离 Downhill_snow_sports_distance km
+skatingDistance 滑冰运动距离 Skating_sports_distance km
+paddleDistance 划桨运动距离 Paddling_distance km
+cyclingSpeed 骑行速度 Cycling_speed m/s
+cyclingCadence 骑行踏频 Cycling_cadence rpm
+cyclingPower 骑行功率 Cycling_power W
+cyclingFTP 骑行功能阈值功率 Cycling_functional_threshold_power W
+runningSpeed 跑步速度 Running_speed m/s
+runningPower 跑步功率 Running_power W
+rowingSpeed 划船速度 Rowing_speed m/s
+crossCountrySkiingSpeed 越野滑雪速度 Cross-country_skiing_speed m/s
+paddleSpeed 划桨运动速度 Paddling_speed m/s
+activitySpeed 活动速度 Activity_speed m/s
+activityPower 活动功率 Activity_power W
+stepsCadence 步频 Step_cadence steps/min
+elevationGain 累计爬升高度 Elevation_gain m
+swimmingStrokes 游泳划水次数 Swimming_strokes strokes
+wheelchairPushes 轮椅推动次数 Wheelchair_pushes pushes
+workoutDuration 训练时长 Workout_duration min
+workoutEffort 训练强度评分 Workout_effort_score score
+estimatedWorkoutEffort 估算训练强度评分 Estimated_workout_effort_score score
+physicalEffort 身体活动强度 Physical_effort kcal/kg/h
+nikeFuel NikeFuel分数 NikeFuel_score score
+#行动能力 Mobility
+walkingSpeed 步行速度 Walking_speed m/s
+walkingStepLength 步长 Walking_step_length cm
+walkingAsymmetry 步行不对称率 Walking_asymmetry %
+walkingDoubleSupport 双脚支撑时间比例 Walking_double_support %
+walkingSteadiness 步行稳定性 Walking_steadiness %
+stairAscentSpeed 上楼速度 Stair_ascent_speed m/s
+stairDescentSpeed 下楼速度 Stair_descent_speed m/s
+runningStrideLength 跑步步幅 Running_stride_length cm
+groundContactTime 跑步触地时间 Running_ground_contact_time ms
+verticalOscillation 跑步垂直振幅 Running_vertical_oscillation cm
+sixMinuteWalkDistance 六分钟步行距离 Six-minute_walk_distance m
+fallenCount 跌倒次数 Falls count
+#睡眠 Sleep
+inBed 卧床时间 Time_in_bed min
+coreSleep 核心睡眠时间 Core_sleep_duration min
+awakeSleep 睡眠期间清醒时间 Awake_during_sleep min
+sleepBreathingDisturbances 睡眠呼吸紊乱 Sleeping_breathing_disturbances count
+#血糖 Glucose
+insulinDelivery 注射或输注胰岛素量 Insulin_delivered IU
+#环境暴露 Environment
+daylight 日照时间 Time_in_daylight min
+uvIndex 紫外线指数 UV_index index
+environmentAudio 环境声音暴露 Environmental_audio_exposure dBASPL
+headphoneAudio 耳机音频暴露 Headphone_audio_exposure dBASPL
+soundReduction 环境声音降低量 Environmental_sound_reduction dBASPL
+waterTemp 水温 Water_temperature °C
+underwaterDepth 水下深度 Underwater_depth m
+#呼吸 Respiratory
+inhalerUsage 吸入器使用次数 Inhaler_usage count
+#日常健康 Wellbeing
+mindfulness 正念时间 Mindfulness_duration min
+handwashingDuration 洗手时长 Handwashing_duration min
+toothbrushingDuration 刷牙时长 Toothbrushing_duration min
+alcoholBeverages 酒精饮品数量 Alcoholic_beverages drinks
+bloodAlcohol 血液酒精浓度 Blood_alcohol_content %
+#膳食摄入 Dietary_intake
+dietaryWater 饮水量 Water_intake mL
+dietaryEnergy 能量摄入 Energy_intake kcal
+dietaryEnergyFromFat 脂肪来源能量摄入 Energy_from_fat_intake kcal
+dietaryCarbs 碳水化合物摄入 Carbohydrate_intake g
+dietaryProtein 蛋白质摄入 Protein_intake g
+dietaryFat 总脂肪摄入 Total_fat_intake g
+dietaryFiber 膳食纤维摄入 Fiber_intake g
+dietarySugar 糖摄入 Sugar_intake g
+dietarySaturatedFat 饱和脂肪摄入 Saturated_fat_intake g
+dietaryMonoFat 单不饱和脂肪摄入 Monounsaturated_fat_intake g
+dietaryPolyFat 多不饱和脂肪摄入 Polyunsaturated_fat_intake g
+dietaryUnsaturatedFat 不饱和脂肪摄入 Unsaturated_fat_intake g
+dietaryTransFat 反式脂肪摄入 Trans_fat_intake g
+dietaryCholesterol 胆固醇摄入 Cholesterol_intake mg
+dietaryCaffeine 咖啡因摄入 Caffeine_intake mg
+dietaryCalcium 钙摄入 Calcium_intake mg
+dietaryChloride 氯摄入 Chloride_intake mg
+dietaryCopper 铜摄入 Copper_intake mg
+dietaryIron 铁摄入 Iron_intake mg
+dietaryMagnesium 镁摄入 Magnesium_intake mg
+dietaryManganese 锰摄入 Manganese_intake mg
+dietaryPhosphorus 磷摄入 Phosphorus_intake mg
+dietaryPotassium 钾摄入 Potassium_intake mg
+dietarySodium 钠摄入 Sodium_intake mg
+dietaryZinc 锌摄入 Zinc_intake mg
+dietaryBiotin 生物素摄入 Biotin_intake μg
+dietaryChromium 铬摄入 Chromium_intake μg
+dietaryFolate 膳食叶酸摄入 Folate_intake μg
+dietaryFolicAcid 合成叶酸摄入 Folic_acid_intake μg
+dietaryIodine 碘摄入 Iodine_intake μg
+dietaryMolybdenum 钼摄入 Molybdenum_intake μg
+dietarySelenium 硒摄入 Selenium_intake μg
+dietaryVitaminA 维生素A摄入 Vitamin_A_intake μg
+dietaryVitaminB12 维生素B12摄入 Vitamin_B12_intake μg
+dietaryVitaminD 维生素D摄入 Vitamin_D_intake μg
+dietaryVitaminK 维生素K摄入 Vitamin_K_intake μg
+dietaryNiacin 烟酸摄入 Niacin_intake mg
+dietaryPantothenicAcid 泛酸摄入 Pantothenic_acid_intake mg
+dietaryRiboflavin 核黄素摄入 Riboflavin_intake mg
+dietaryThiamin 硫胺素摄入 Thiamin_intake mg
+dietaryVitaminB6 维生素B6摄入 Vitamin_B6_intake mg
+dietaryVitaminC 维生素C摄入 Vitamin_C_intake mg
+dietaryVitaminE 维生素E摄入 Vitamin_E_intake mg

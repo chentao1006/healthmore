@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_title">Security</string>
+    <string name="security_require">Require authentication</string>
+    <string name="security_desc">Verify your identity with system biometrics or the device screen lock when opening or returning to the app.</string>
+    <string name="security_verify">Verify identity</string>
+    <string name="security_prompt">Verify your identity to protect your health data.</string>
+    <string name="security_locked">HealthMore is locked</string>
+    <string name="security_failed">Authentication was not completed. Try again.</string>
+    <string name="security_unavailable">Authentication is unavailable. Set a device screen lock in Settings and try again.</string>
+    <string name="security_privacy">When enabled, screenshots and app-switcher previews are blocked to protect health data.</string>
+</resources>

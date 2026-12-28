@@ -1,19 +1,19 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# 健康集 HealthSet
+# 健康+ HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
 
 补充系统健康未覆盖或不便录入的化验指标 · Lab & Health Metrics
 
-提供 74 项补充化验指标，涵盖血常规、肝肾功能、血脂、炎症等 12 类报告项目，集中查看长期趋势，也可创建自定义指标。健康集是系统健康应用的补充，不替代医学诊断。系统健康数据显示默认关闭，首次启动可选择开启，随后可选连接 Apple 健康（iOS）或 Health Connect（Android），经授权只读支持的既有记录，与手动记录一起查看。关闭后仅显示补充及自定义指标，不查询系统健康、不提示连接；本机记录、置顶和系统权限均保留，设置中可重新开启。平台数据仅在设备内存显示，不写入源平台、不上传、不进入本地数据库及导出/备份。当前版本完全离线，不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。用户选择的文件存储服务及系统备份由相应服务独立管理。
+提供 74 项补充化验指标，涵盖血常规、肝肾功能、血脂、炎症等 12 类报告项目，集中查看长期趋势，也可创建自定义指标。健康+是系统健康应用的补充，不替代医学诊断。系统健康数据显示默认关闭，首次启动可选择开启，随后可选连接 Apple 健康（iOS）或 Health Connect（Android），经授权只读支持的既有记录，与手动记录一起查看。关闭后仅显示补充及自定义指标，不查询系统健康、不提示连接；本机记录、置顶和系统权限均保留，设置中可重新开启。平台数据仅在设备内存显示，不写入源平台、不上传、不进入本地数据库及导出/备份。当前版本完全离线，不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。用户选择的文件存储服务及系统备份由相应服务独立管理。
 
 目前是开发版本，尚未在商店发布。支持简体中文、繁体中文、英文、日语、韩语、德语，随系统/应用语言切换；所有内置指标及界面均已提供对应译文。支持按分类浏览、搜索、快速记录、置顶、创建数值指标、记录数值与备注、查看历史和趋势、编辑记录、确认删除、设置摘要显示内容。手动记录保存在本地数据库；已授权的系统健康数据仅在设备内存中展示。支持手动记录的离线加密备份和双端合并导入，不提供跨平台自动同步。详见[手动备份与换机](docs/transfer.md)。
 
 ## 本地开发
 
-- iOS 17+ · 用 Xcode 打开 `ios/HealthSet.xcodeproj`，选择 HealthSet 和 iPhone 模拟器。
+- iOS 17+ · 用 Xcode 打开 `ios/HealthMore.xcodeproj`，选择 HealthMore 和 iPhone 模拟器。
 - Android 10+ · 用 Android Studio 打开 `android/`，或在该目录执行 `./gradlew assembleDebug`。使用 JDK 17 和 Android SDK 36。
 - 共享指标 · 修改 `shared/catalog.txt` 后在仓库根目录执行 `swift scripts/generate.swift`，再运行 `python3 scripts/test_catalog.py` 和 `python3 scripts/test_localizations.py`。发布后保留既有 ID 和标准单位。其他语言的界面、指标和分类译文放在共享的 `shared/metrics/translations.json`，不改变指标 ID 或数据格式。繁体术语由转换生成，仍须校对。
 
@@ -28,15 +28,21 @@
 ## 界面与回归测试
 
 - [双端截图图册](docs/screenshots/index.html) 直接用浏览器打开。原始 PNG 在同目录的 ios 和 android 子目录。更换截图后在仓库根目录运行 `python3 scripts/gallery.py`。
-- iOS 在 Xcode 中选择 HealthSet 和 iPhone 模拟器，按 ⌘U。测试通过内存数据库和独立偏好设置运行，截图保存在测试附件中。
+- iOS 在 Xcode 中选择 HealthMore 和 iPhone 模拟器，按 ⌘U。测试通过内存数据库和独立偏好设置运行，截图保存在测试附件中。
 - Android 在一次性模拟器上运行 `cd android && ./gradlew connectedDebugAndroidTest`。数据库回归测试使用内存库。截图用例需显式指定 instrumentation 参数 `fixtures=yes`，仅在空记录的模拟器中使用，会写入 27 条演示记录并设置置顶项。
 
 ## 官网与声明
 
-[官网预览](zh-Hans/index.html) · [使用指南](zh-Hans/guide/index.html) · [隐私声明](zh-Hans/privacy/index.html) · [帮助与支持](zh-Hans/support/index.html)。官网地址：[healthset.ct106.com](https://healthset.ct106.com/)。应用尚未在商店发布。
+[官网预览](zh-Hans/index.html) · [使用指南](zh-Hans/guide/index.html) · [隐私声明](zh-Hans/privacy/index.html) · [帮助与支持](zh-Hans/support/index.html)。官网地址：[healthmore.ct106.com](https://healthmore.ct106.com/)。应用尚未在商店发布。
 
 ```sh
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
+
+## 小组件与快捷指令
+
+先在设置开启「在桌面显示」。每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康+，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。
+
+桌面显示默认关闭。开启后他人可能看到指标名称、本地读数和时间。小组件不显示系统健康读数。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。

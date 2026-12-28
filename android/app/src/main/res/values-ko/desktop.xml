@@ -1,0 +1,11 @@
+<resources>
+    <string name="desktop_title">위젯 및 단축어</string>
+    <string name="desktop_enable">홈 화면에 표시</string>
+    <string name="widget_metrics">항목 선택</string>
+    <string name="desktop_info">위젯마다 항목 하나를 선택하세요. 다른 사람에게 보일 수 있으며 앱 잠금 시 숨겨집니다.</string>
+    <string name="desktop_log">빠른 기록</string>
+    <string name="desktop_open">지표 열기</string>
+    <string name="desktop_empty">로컬 기록 없음</string>
+    <string name="desktop_setup">HealthMore에서 위젯 설정</string>
+    <string name="desktop_description">빠른 기록과 최근 기기 측정값</string>
+</resources>

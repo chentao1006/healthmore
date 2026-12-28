@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-  <string name="usage_stats">匿名の利用統計</string>
-  <string name="usage_stats_desc">アプリの起動と毎日の利用、アプリのバージョンとプラットフォーム、一時的なランダムセッション識別子のみを送信します。健康データ、アカウント、端末識別子、健康データの権限は送信しません。いつでもオフにできます。</string>
-</resources>

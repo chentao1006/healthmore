@@ -1,5 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-  <string name="usage_stats">Anonyme Nutzungsstatistik</string>
-  <string name="usage_stats_desc">Übermittelt nur App-Starts, tägliche Aktivität, App-Version, Plattform und eine vorübergehende zufällige Sitzungskennung. Keine Gesundheitsdaten, Konten, Gerätekennungen oder Gesundheitsberechtigungen. Jederzeit deaktivierbar.</string>
-</resources>

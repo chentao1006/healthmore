@@ -14,6 +14,9 @@ class Parser(HTMLParser):
   for k in ('href','src','srcset'):
    if k in a:self.refs.append(a[k])
 locales=['zh-Hans','zh-Hant','en','ja','ko','de']; total=0
+BASE='https://healthmore.ct106.com'
+assert (SITE/'CNAME').read_text().strip()=='healthmore.ct106.com'
+assert f'Sitemap: {BASE}/sitemap.xml' in (SITE/'robots.txt').read_text()
 pages=[SITE/'index.html',SITE/'privacy.html']+[SITE/l/p/'index.html' for l in locales for p in ['','guide','privacy','support']]
 for f in pages:
  p=Parser(); s=f.read_text();p.feed(s);assert p.h1==1 and p.lang in locales,f
@@ -21,6 +24,13 @@ for f in pages:
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
  assert len([l for l in p.links if l.get('rel')=='alternate'])==7,f
  assert len([l for l in p.links if l.get('rel')=='canonical'])==1,f
+ canon=[l['href'] for l in p.links if l.get('rel')=='canonical'][0]
+ assert canon.startswith(BASE+'/'),(f,canon)
+ assert all(l['href'].startswith(BASE+'/') for l in p.links if l.get('rel')=='alternate'),f
+ assert 'property="og:site_name" content="HealthMore"' in s and 'https://healthset.ct106.com' not in s,f
+ assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s,f
+ if f.name=='privacy.html' or f.parent.name=='privacy':assert 'com.ct106.healthmore' in s,f
+ if f.parent.name=='guide':assert '.healthmore' in s and '.healthset' in s,f
  assert 'location.replace' not in s or f==SITE/'index.html',f
  # Every OG image and homepage screenshot must point to this page's own language, not Chinese fallback.
  assert f'/assets/screenshots/{p.lang}/ios-08-summary.png' in s,f
@@ -39,6 +49,7 @@ for name in ('ios-08-summary','ios-11-detail','android-13-browse','android-34-ba
  hashes={hashlib.sha256((SITE/f'assets/screenshots/{l}/{name}.png').read_bytes()).hexdigest() for l in locales}
  assert len(hashes)==len(locales),(name,'localized screenshots were reused')
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}; urls=ET.parse(SITE/'sitemap.xml').findall('s:url',ns); assert len(urls)==25
+assert all(u.find('s:loc',ns).text.startswith(BASE+'/') for u in urls)
 for k in locales:
  f=ROOT/('README.md' if k=='zh-Hans' else f'README.{k}.md');assert f.exists(),f
  assert 'docs/branding/icon-light.png' in f.read_text() and 'docs/branding/icon-dark.png' in f.read_text(),f

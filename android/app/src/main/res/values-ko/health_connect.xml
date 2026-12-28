@@ -7,13 +7,22 @@
   <string name="hc_unavailable">이 기기에서는 헬스 커넥트를 사용할 수 없습니다. 직접 기록할 수 있습니다.</string>
   <string name="hc_loading">건강 데이터 새로 고침 중…</string>
   <string name="hc_available">사용 가능한 건강 데이터</string>
-  <string name="hc_empty">읽을 수 있는 건강 데이터가 없습니다. 데이터가 없거나 권한이 부여되지 않았을 수 있습니다.</string>
-  <string name="hc_failed">일부 건강 데이터를 새로 고칠 수 없습니다.</string>
+  <string name="hc_empty">헬스 커넥트에 연결하여 기존 건강 데이터를 확인하세요.</string>
+  <string name="hc_failed">헬스 커넥트에 연결하여 기존 건강 데이터를 확인하세요.</string>
   <string name="hc_manage">건강 데이터 접근 관리</string>
   <string name="hc_refresh">건강 데이터 새로 고침</string>
   <string name="hc_source">헬스 커넥트 · 읽기 전용</string>
   <string name="hc_summary_empty">기록이 없습니다. 헬스 커넥트에 연결하거나 탐색에서 측정값을 추가하세요.</string>
-  <string name="hc_privacy_title">HealthSet 개인정보 처리방침</string>
-  <string name="hc_privacy">HealthSet은 계정이 필요하지 않습니다. 수동 기록은 기기에 저장됩니다. 헬스 커넥트 연결은 선택 사항이며 지원되는 측정값과 지원 기기에서의 기록 내역 읽기 권한만 요청합니다. 건강 데이터는 이 기기에서만 표시하며 수동 기록 데이터베이스에 복사하거나 HealthSet 내보내기 또는 백업에 포함하지 않습니다. 헬스 커넥트 데이터를 쓰거나 삭제하지 않습니다. HealthSet은 건강 기록을 서버에 전송하지 않으며 광고를 사용하거나 데이터를 판매하지 않습니다. 선택 가능한 익명 사용 통계는 앱 시작, 일일 활동, 앱 버전·빌드·플랫폼, 임시 무작위 세션 식별자만 자체 운영 통계 서비스에 보냅니다. 서비스는 일일 익명 사용자 수를 추정하기 위해 IP 주소를 처리하며 원본 IP 주소는 저장하지 않습니다. 설정에서 끌 수 있습니다. 헬스 커넥트 설정에서 언제든 접근을 취소할 수 있습니다. 수동 기록은 수정·삭제·내보내기할 수 있습니다. HealthSet을 제거하면 로컬 기록이 삭제됩니다. 기록 내역 권한이 있으면 최대 1년, 그렇지 않으면 최근 29일을 표시합니다.</string>
+  <string name="hc_privacy_title">HealthMore 개인정보 처리방침</string>
+  <string name="hc_privacy">HealthMore는 계정이나 네트워크 연결이 필요하지 않습니다. 수동 기록은 기기에 저장됩니다. 헬스 커넥트 연결은 선택 사항이며 지원되는 측정값과 지원 기기에서의 기록 내역 읽기 권한만 요청합니다. 건강 데이터는 이 기기에서만 표시하며 수동 기록 데이터베이스에 복사하거나 HealthMore 내보내기 또는 백업에 포함하지 않습니다. 헬스 커넥트 데이터를 쓰거나 삭제하지 않습니다. 사용 통계, 광고, 데이터 판매 또는 네트워크 서비스를 사용하지 않습니다. 헬스 커넥트 설정에서 언제든 권한을 철회할 수 있습니다. 수동 기록은 편집, 삭제, 내보내기가 가능합니다. HealthMore를 제거하면 기기에 저장된 기록이 삭제됩니다. 처음에는 읽을 수 있는 건강 기록을 최대 1년까지 표시합니다. 권한이 있으면 더 이전의 차트 기간을 선택할 때 필요한 기록을 읽습니다. 기록 내역 권한이 없으면 처음 확인된 권한 부여일을 기준으로 시스템에서 허용하는 범위만 읽습니다.</string>
   <string name="hc_daily_total">일일 합계</string>
+  <string name="hc_connect_hint">헬스 커넥트에 연결하여 기존 건강 데이터를 확인하세요.</string>
+  <string name="hc_expanded_title">더 많은 건강 측정 항목</string>
+  <string name="hc_expanded_intro">HealthMore이 운동, 영양, 수면 등 더 많은 헬스 커넥트 측정 항목을 지원합니다. 필요한 경우 추가 읽기 전용 권한을 허용하세요.</string>
+  <string name="hc_pin_hint">고정된 지표가 없습니다. 탐색에서 지표를 선택하고 상세 화면에서 고정하세요.</string>
+  <string name="hc_show_system">시스템 건강 데이터 표시</string>
+  <string name="hc_show_system_desc">끄면 추가 지표와 맞춤 지표만 표시합니다. 기존 기록과 권한은 유지됩니다.</string>
+  <string name="hc_mode_prompt_title">시스템 건강 데이터를 표시할까요?</string>
+  <string name="hc_mode_prompt_desc">켜면 헬스 커넥트에 연결하여 시스템 건강 지표를 볼 수 있습니다. 설정에서 언제든 변경할 수 있습니다.</string>
+  <string name="hc_mode_enable">켜기</string>
 </resources>

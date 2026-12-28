@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "健康+";
+"NSHealthShareUsageDescription" = "读取你选择的健康测量数据，并在健康+中显示。";
+"NSFaceIDUsageDescription" = "验证身份以保护你的健康数据。";

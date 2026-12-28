@@ -14,7 +14,7 @@ groups = [
 ]
 page = """<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>健康集 · 界面图册</title>
+<title>健康+ · 历史界面图册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1f2229;background:#f5f5f7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 header,main,nav div{width:min(1160px,94%);margin:auto}header{padding:36px 0 20px}h1{font-size:clamp(26px,4vw,40px);margin:0;letter-spacing:-.04em}
@@ -31,8 +31,8 @@ dialog::backdrop{background:#121319de}dialog img{height:81dvh;width:100%;object-
 dialog footer{display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;flex-wrap:wrap;font-size:14px}
 dialog button{background:#303138;color:white}dialog img.big{height:auto;width:auto;max-width:none;cursor:zoom-out}dialog img{cursor:zoom-in}
 @media(max-width:550px){nav div{gap:18px}article{border-radius:14px}figure img{border-radius:7px}h3{font-size:16px}}
-</style><header><small>HEALTHSET　/　iOS + Android</small><h1>健康集 · 界面图册</h1>
-<p>38 组界面与状态，共 76 张模拟器截图。点击图片放大，按左右键切换。</p>
+</style><header><small>HEALTHMORE　/　iOS + Android</small><h1>健康+ · 历史界面图册</h1>
+<p>38 组历史界面与状态，共 76 张模拟器截图。点击图片放大，按左右键切换。</p>
 <small>iPhone 17e · iOS 27.2　 /　Android 15 · 1080 × 2340 竖屏模拟器<br>全部使用测试数据。部分日期、时间和键盘由系统显示。</small></header><nav><div>"""
 page += ''.join(f'<a href="#g{i}">{title}</a>' for i,(title,_) in enumerate(groups))+'</div></nav><main>'
 seen=set()

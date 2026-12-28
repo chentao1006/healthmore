@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="meal_context">食事との関係</string>
+  <string name="meal_unspecified">未設定</string>
+  <string name="meal_fasting">空腹時</string>
+  <string name="meal_before">食前</string>
+  <string name="meal_after">食後</string>
+</resources>

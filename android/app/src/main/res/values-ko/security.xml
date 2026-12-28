@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_title">보안</string>
+    <string name="security_require">본인 인증 필요</string>
+    <string name="security_desc">앱을 열거나 백그라운드에서 돌아올 때 시스템 생체 인증 또는 화면 잠금으로 본인 인증을 합니다.</string>
+    <string name="security_verify">본인 인증</string>
+    <string name="security_prompt">건강 데이터를 보호하기 위해 본인 인증을 진행하세요.</string>
+    <string name="security_locked">HealthMore이 잠겨 있습니다</string>
+    <string name="security_failed">인증이 완료되지 않았습니다. 다시 시도하세요.</string>
+    <string name="security_unavailable">인증을 사용할 수 없습니다. 설정에서 화면 잠금을 설정한 후 다시 시도하세요.</string>
+    <string name="security_privacy">활성화하면 건강 데이터를 보호하기 위해 스크린샷과 앱 전환 미리보기가 차단됩니다.</string>
+</resources>

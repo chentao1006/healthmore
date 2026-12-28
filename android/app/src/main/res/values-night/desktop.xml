@@ -1,0 +1,6 @@
+<resources>
+    <color name="desktop_foreground">#FFFFFF</color>
+    <color name="desktop_secondary">#BDBDC3</color>
+    <color name="desktop_accent">#FFA134</color>
+    <color name="desktop_surface">#202024</color>
+</resources>

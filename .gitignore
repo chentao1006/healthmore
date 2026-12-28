@@ -24,6 +24,7 @@ local.properties
 *.ipa
 *.apk
 *.aab
+*.healthmore
 *.healthset
 *.sqlite
 *.sqlite-*

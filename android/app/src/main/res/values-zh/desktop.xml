@@ -1,0 +1,11 @@
+<resources>
+    <string name="desktop_title">小组件与快捷指令</string>
+    <string name="desktop_enable">在桌面显示</string>
+    <string name="widget_metrics">选择一个指标</string>
+    <string name="desktop_info">每个小组件单独选择一个指标。桌面读数可能被他人看到，开启应用锁后隐藏。</string>
+    <string name="desktop_log">快速记录</string>
+    <string name="desktop_open">打开指标详情</string>
+    <string name="desktop_empty">暂无本地记录</string>
+    <string name="desktop_setup">打开健康+设置小组件</string>
+    <string name="desktop_description">快速记录和近期本地测量值</string>
+</resources>

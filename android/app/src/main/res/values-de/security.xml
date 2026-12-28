@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_title">Sicherheit</string>
+    <string name="security_require">Authentifizierung erforderlich</string>
+    <string name="security_desc">Beim Öffnen der App und bei der Rückkehr aus dem Hintergrund ist eine Anmeldung per Systembiometrie oder Geräte-Bildschirmsperre erforderlich.</string>
+    <string name="security_verify">Authentifizieren</string>
+    <string name="security_prompt">Authentifizieren Sie sich, um Ihre Gesundheitsdaten zu schützen.</string>
+    <string name="security_locked">HealthMore ist gesperrt</string>
+    <string name="security_failed">Authentifizierung nicht abgeschlossen. Erneut versuchen.</string>
+    <string name="security_unavailable">Authentifizierung nicht verfügbar. Richten Sie in den Einstellungen eine Bildschirmsperre ein und versuchen Sie es erneut.</string>
+    <string name="security_privacy">Bei Aktivierung werden Bildschirmfotos und Vorschauen in der App-Übersicht zum Schutz Ihrer Gesundheitsdaten blockiert.</string>
+</resources>

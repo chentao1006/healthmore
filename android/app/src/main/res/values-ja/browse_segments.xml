@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="browse_all">すべて</string>
+  <string name="browse_system">健康データ</string>
+  <string name="browse_extra">追加指標</string>
+  <string name="search_has_data">データあり</string>
+  <string name="search_no_data">データなし</string>
+  <string name="duplicate_native_metric">この項目はシステムの健康データにあります。ヘルスコネクトに接続して確認してください。</string>
+  <string name="browse_filter">項目を絞り込む</string>
+  <string name="browse_custom">カスタム項目</string>
+  <string name="browse_no_custom">カスタム項目がありません。</string>
+  <string name="hc_category_activity">アクティビティ</string>
+  <string name="hc_category_body">身体測定</string>
+  <string name="hc_category_cycle">周期記録</string>
+  <string name="hc_category_nutrition">栄養</string>
+  <string name="hc_category_sleep">睡眠</string>
+  <string name="hc_category_vitals">バイタル</string>
+  <string name="hc_category_wellness">ウェルネス</string>
+</resources>

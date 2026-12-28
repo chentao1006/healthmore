@@ -1,0 +1,11 @@
+<resources>
+    <string name="desktop_title">ウィジェットとショートカット</string>
+    <string name="desktop_enable">ホーム画面に表示</string>
+    <string name="widget_metrics">項目を選択</string>
+    <string name="desktop_info">ウィジェットごとに1項目を選択します。他の人に見える可能性があります。アプリロックで非表示になります。</string>
+    <string name="desktop_log">クイック記録</string>
+    <string name="desktop_open">指標を開く</string>
+    <string name="desktop_empty">ローカル記録なし</string>
+    <string name="desktop_setup">HealthMoreでウィジェットを設定</string>
+    <string name="desktop_description">クイック記録と最近の測定値</string>
+</resources>

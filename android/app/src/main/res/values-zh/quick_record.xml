@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="quick_title">快速记录</string>
+  <string name="quick_edit">编辑快速记录</string>
+  <string name="pin_title">置顶指标</string>
+  <string name="pin_edit">编辑置顶指标</string>
+  <string name="quick_edit_action">编辑</string>
+  <string name="quick_empty">暂无快速记录。添加常用指标即可快速录入。</string>
+  <string name="quick_selected">已选指标</string>
+  <string name="quick_none_selected">暂无已选指标。</string>
+  <string name="quick_available">可选指标</string>
+  <string name="quick_move_up">上移</string>
+  <string name="quick_move_down">下移</string>
+  <string name="quick_remove">移除</string>
+  <string name="quick_add">添加</string>
+  <string name="quick_done">完成</string>
+</resources>

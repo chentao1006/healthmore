@@ -7,13 +7,22 @@
   <string name="hc_unavailable">Health Connect ist auf diesem Gerät nicht verfügbar. Eigene Messwerte können weiterhin erfasst werden.</string>
   <string name="hc_loading">Gesundheitsdaten werden aktualisiert…</string>
   <string name="hc_available">Verfügbare Gesundheitsdaten</string>
-  <string name="hc_empty">Noch keine lesbaren Gesundheitsdaten. Möglicherweise liegen keine Daten vor oder der Zugriff wurde nicht erlaubt.</string>
-  <string name="hc_failed">Einige Gesundheitsdaten konnten nicht aktualisiert werden.</string>
+  <string name="hc_empty">Verbinde Health Connect, um vorhandene Gesundheitsdaten zu sehen.</string>
+  <string name="hc_failed">Verbinde Health Connect, um vorhandene Gesundheitsdaten zu sehen.</string>
   <string name="hc_manage">Gesundheitszugriff verwalten</string>
   <string name="hc_refresh">Gesundheitsdaten aktualisieren</string>
   <string name="hc_source">Health Connect · Nur lesen</string>
   <string name="hc_summary_empty">Noch keine Einträge. Verbinde Health Connect oder füge unter Durchsuchen eigene Messwerte hinzu.</string>
-  <string name="hc_privacy_title">HealthSet Datenschutzerklärung</string>
-  <string name="hc_privacy">HealthSet benötigt kein Konto. Eigene Einträge werden lokal gespeichert. Die optionale Verbindung mit Health Connect fordert nur Lesezugriff auf unterstützte Messwerte und, sofern verfügbar, historische Daten an. Lesbare Gesundheitsdaten werden nur auf dem Gerät angezeigt, nicht in die Datenbank eigener Einträge kopiert und nicht in HealthSet-Exporte oder Sicherungen aufgenommen. HealthSet schreibt oder löscht keine Health-Connect-Daten. HealthSet sendet keine Gesundheitsdaten an Server, verwendet keine Werbung und verkauft keine Daten. Die deaktivierbare anonyme Nutzungsstatistik sendet ausschließlich App-Starts, tägliche Aktivität, App-Version, Build, Plattform und eine temporäre zufällige Sitzungskennung an einen selbst betriebenen Statistikdienst. Der Dienst verarbeitet IP-Adressen zur Schätzung täglicher anonymer Nutzer, speichert jedoch keine rohen IP-Adressen. In den Einstellungen kann die Statistik deaktiviert werden. Der Zugriff kann jederzeit in den Health-Connect-Einstellungen widerrufen werden. Eigene Einträge können bearbeitet, gelöscht und exportiert werden. Bei Deinstallation werden lokale Einträge gelöscht. Mit Verlaufsberechtigung werden bis zu einem Jahr, andernfalls die letzten 29 Tage angezeigt.</string>
+  <string name="hc_privacy_title">HealthMore Datenschutzerklärung</string>
+  <string name="hc_privacy">HealthMore benötigt kein Konto und keinen Netzwerkzugriff. Eigene Einträge werden lokal gespeichert. Die optionale Verbindung mit Health Connect fordert nur Lesezugriff auf unterstützte Messwerte und, sofern verfügbar, historische Daten an. Lesbare Gesundheitsdaten werden nur auf dem Gerät angezeigt, nicht in die Datenbank eigener Einträge kopiert und nicht in HealthMore-Exporte oder Sicherungen aufgenommen. HealthMore schreibt oder löscht keine Health-Connect-Daten. Die App verwendet keine Nutzungsstatistik, Werbung, Datenverkäufe oder Netzwerkdienste. Der Zugriff kann jederzeit in den Health-Connect-Einstellungen widerrufen werden. Eigene Einträge können bearbeitet, gelöscht und exportiert werden. Bei Deinstallation werden lokale Einträge gelöscht. Zunächst werden bis zu einem Jahr lesbare Gesundheitsdaten angezeigt. Frühere ausgewählte Diagrammzeiträume werden bei vorhandener Berechtigung nach Bedarf gelesen. Ohne Verlaufsberechtigung wird ein vorsichtig gewählter Startpunkt anhand des erstmals erkannten Zugriffs verwendet, begrenzt auf den vom System erlaubten Verlauf.</string>
   <string name="hc_daily_total">Tagessumme</string>
+  <string name="hc_connect_hint">Verbinde Health Connect, um vorhandene Gesundheitsdaten zu sehen.</string>
+  <string name="hc_expanded_title">Weitere Gesundheitsmesswerte</string>
+  <string name="hc_expanded_intro">HealthMore unterstützt weitere Messwerte aus Health Connect, darunter Bewegung, Ernährung und Schlaf. Erlaube bei Bedarf zusätzlichen Lesezugriff.</string>
+  <string name="hc_pin_hint">Keine angehefteten Messwerte. Wähle unter Durchsuchen einen Messwert aus und hefte ihn in der Detailansicht an.</string>
+  <string name="hc_show_system">Systemgesundheitsdaten anzeigen</string>
+  <string name="hc_show_system_desc">Ausgeschaltet werden nur ergänzende und eigene Messwerte angezeigt. Einträge und Berechtigungen bleiben erhalten.</string>
+  <string name="hc_mode_prompt_title">Systemgesundheitsdaten anzeigen?</string>
+  <string name="hc_mode_prompt_desc">Aktiviere die Funktion, um Health Connect zu verbinden und Systemgesundheitsdaten anzuzeigen. Die Auswahl kann in den Einstellungen jederzeit geändert werden.</string>
+  <string name="hc_mode_enable">Aktivieren</string>
 </resources>

@@ -7,13 +7,22 @@
   <string name="hc_unavailable">此设备无法使用 Health Connect。你仍可手动记录。</string>
   <string name="hc_loading">正在刷新健康数据…</string>
   <string name="hc_available">可读取的健康数据</string>
-  <string name="hc_empty">暂无可读取的健康数据。可能没有数据或尚未授权。</string>
-  <string name="hc_failed">部分健康数据刷新失败。</string>
+  <string name="hc_empty">连接 Health Connect，查看已有健康数据。</string>
+  <string name="hc_failed">连接 Health Connect，查看已有健康数据。</string>
   <string name="hc_manage">管理健康权限</string>
   <string name="hc_refresh">刷新健康数据</string>
   <string name="hc_source">Health Connect · 只读</string>
   <string name="hc_summary_empty">暂无记录。连接 Health Connect，或在浏览中添加测量记录。</string>
-  <string name="hc_privacy_title">健康集隐私政策</string>
-  <string name="hc_privacy">健康集无需账号。手动记录仅存储在本机。连接 Health Connect 为可选项，仅请求读取支持的测量数据及设备支持时的历史数据权限。可读取的健康数据仅在本机显示，不复制到手动记录数据库，也不包含在健康集的导出或备份中。健康集不会写入或删除 Health Connect 数据。 健康集不会将健康记录发送到服务器，不使用广告，也不出售数据。可关闭的匿名使用统计仅向自托管统计服务发送应用启动、每日活跃、应用版本、构建版本、平台和临时随机会话标识。统计服务处理 IP 地址来估算每日匿名用户，不保存原始 IP 地址。你可在设置中关闭统计。你可以随时通过 Health Connect 设置撤销权限。手动记录可由你编辑、删除或导出。卸载健康集会删除本机记录。有历史权限时最多显示一年系统健康记录，否则显示最近 29 天。</string>
+  <string name="hc_privacy_title">健康+隐私政策</string>
+  <string name="hc_privacy">健康+无需账号或联网。手动记录仅储存在本机。连接 Health Connect 为选用项，仅请求读取支持的指标及设备支持时的历史数据权限。可读取的健康数据仅在本机显示，不复制到手动记录数据库，也不包含在健康+的导出或备份中。健康+不会写入或删除 Health Connect 数据，不包含使用统计、广告、数据销售或任何网络服务。你可随时通过 Health Connect 设置撤销权限。手动记录可由你编辑、删除或导出。卸载健康+会删除本机记录。健康+初始显示最多一年可读取的系统健康记录；权限允许时，选择更早的图表日期会按需读取。未授予历史权限时，根据首次检测到授权的时间确定保守的起始日期，仅查询系统允许访问的历史。</string>
   <string name="hc_daily_total">每日合计</string>
+  <string name="hc_connect_hint">连接 Health Connect，查看已有健康数据。</string>
+  <string name="hc_expanded_title">更多健康指标</string>
+  <string name="hc_expanded_intro">健康+现已支持读取更多 Health Connect 指标，包括运动、营养和睡眠。你可以按需开放新增的只读权限。</string>
+  <string name="hc_pin_hint">暂无置顶指标。请前往浏览，选择指标并在详情页置顶。</string>
+  <string name="hc_show_system">显示系统健康数据</string>
+  <string name="hc_show_system_desc">关闭后仅显示补充指标和自定义指标。原有记录及权限保留。</string>
+  <string name="hc_mode_prompt_title">显示系统健康数据？</string>
+  <string name="hc_mode_prompt_desc">开启后可连接 Health Connect，查看系统健康指标。你可以随时在设置中更改。</string>
+  <string name="hc_mode_enable">开启</string>
 </resources>

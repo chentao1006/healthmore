@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# 健康集 / HealthSet
+# 健康+ / HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -19,7 +19,7 @@
 
 ## 開發與建置
 
-- iOS 17+：在 Xcode 開啟 `ios/HealthSet.xcodeproj`，選擇 HealthSet 與 iPhone 模擬器。
+- iOS 17+：在 Xcode 開啟 `ios/HealthMore.xcodeproj`，選擇 HealthMore 與 iPhone 模擬器。
 - Android 10+：在 Android Studio 開啟 `android/`，使用 JDK 17 / API 36。
 
 ```sh
@@ -35,10 +35,16 @@ cd android
 swift scripts/generate.swift
 python3 scripts/test_catalog.py
 python3 scripts/test_localizations.py
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 ```
 
 - [加密備份與交換規格](docs/transfer.md)
 - [需求與界面驗收（中文）](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
 - [Website](zh-Hant/index.html) · [使用指南](zh-Hant/guide/index.html) · [隱私聲明](zh-Hant/privacy/index.html) · [幫助與支援](zh-Hant/support/index.html)
+
+## 小工具與捷徑
+
+先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康+，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。
+
+主畫面顯示預設關閉。開啟後他人可能看到指標名稱、本機讀數與時間。小工具不顯示系統健康讀數。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。

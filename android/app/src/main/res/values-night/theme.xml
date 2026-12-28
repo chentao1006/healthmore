@@ -1,5 +1,5 @@
 <resources>
-    <style name="HealthSet" parent="android:style/Theme.Material.NoActionBar">
+    <style name="HealthMore" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:colorAccent">#FF9F0A</item>
         <item name="android:colorPrimary">#FF9F0A</item>
     </style>

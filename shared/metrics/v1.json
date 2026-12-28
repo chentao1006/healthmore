@@ -1,5 +1,6 @@
 [
   {
+    "aggregation" : "mean",
     "factors" : {
       "cm" : 1,
       "ft" : 30.48,
@@ -11,15 +12,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "height",
     "name" : [
       "身高",
       "身高",
       "Height"
     ],
+    "supplemental" : false,
     "unit" : "cm"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "kg" : 1,
       "lb" : 0.45359237000000002
@@ -29,15 +33,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "weight",
     "name" : [
       "体重",
       "體重",
       "Weight"
     ],
+    "supplemental" : false,
     "unit" : "kg"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "kg/m²" : 1
     },
@@ -46,15 +53,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "BMI",
     "name" : [
       "身体质量指数",
       "身體質量指數",
       "Body mass index"
     ],
+    "supplemental" : false,
     "unit" : "kg/m²"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "%" : 1
     },
@@ -63,15 +73,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "fat",
     "name" : [
       "体脂率",
       "體脂率",
       "Body fat"
     ],
+    "supplemental" : false,
     "unit" : "%"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "cm" : 1,
       "ft" : 30.48,
@@ -83,15 +96,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "waist",
     "name" : [
       "腰围",
       "腰圍",
       "Waist"
     ],
+    "supplemental" : false,
     "unit" : "cm"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "cm" : 1,
       "ft" : 30.48,
@@ -103,15 +119,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "hip",
     "name" : [
       "臀围",
       "臀圍",
       "Hip"
     ],
+    "supplemental" : false,
     "unit" : "cm"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "kg" : 1,
       "lb" : 0.45359237000000002
@@ -121,15 +140,18 @@
       "身體測量",
       "Body"
     ],
+    "groupKey" : "Body",
     "id" : "lean",
     "name" : [
       "瘦体重",
       "瘦體重",
       "Lean mass"
     ],
+    "supplemental" : false,
     "unit" : "kg"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "bpm" : 1
     },
@@ -138,15 +160,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "HR",
     "name" : [
       "心率",
       "心率",
       "Heart rate"
     ],
+    "supplemental" : false,
     "unit" : "bpm"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "bpm" : 1
     },
@@ -155,15 +180,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "RHR",
     "name" : [
       "静息心率",
       "靜息心率",
       "Resting heart rate"
     ],
+    "supplemental" : false,
     "unit" : "bpm"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "mmHg" : 1
     },
@@ -172,15 +200,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "SBP",
     "name" : [
       "收缩压",
       "收縮壓",
       "Systolic pressure"
     ],
+    "supplemental" : false,
     "unit" : "mmHg"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "mmHg" : 1
     },
@@ -189,15 +220,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "DBP",
     "name" : [
       "舒张压",
       "舒張壓",
       "Diastolic pressure"
     ],
+    "supplemental" : false,
     "unit" : "mmHg"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "°C" : 1
     },
@@ -206,15 +240,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "temp",
     "name" : [
       "体温",
       "體溫",
       "Temperature"
     ],
+    "supplemental" : false,
     "unit" : "°C"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "%" : 1
     },
@@ -223,15 +260,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "SpO2",
     "name" : [
       "血氧饱和度",
       "血氧飽和度",
       "Oxygen saturation"
     ],
+    "supplemental" : false,
     "unit" : "%"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "/min" : 1
     },
@@ -240,15 +280,18 @@
       "生命體徵",
       "Vitals"
     ],
+    "groupKey" : "Vitals",
     "id" : "RR",
     "name" : [
       "呼吸频率",
       "呼吸頻率",
       "Respiratory rate"
     ],
+    "supplemental" : false,
     "unit" : "/min"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "steps" : 1
     },
@@ -257,15 +300,18 @@
       "活動與運動",
       "Activity"
     ],
+    "groupKey" : "Activity",
     "id" : "steps",
     "name" : [
       "步数",
       "步數",
       "Steps"
     ],
+    "supplemental" : false,
     "unit" : "steps"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "km" : 1
     },
@@ -274,15 +320,18 @@
       "活動與運動",
       "Activity"
     ],
+    "groupKey" : "Activity",
     "id" : "distance",
     "name" : [
       "距离",
       "距離",
       "Distance"
     ],
+    "supplemental" : false,
     "unit" : "km"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "kcal" : 1
     },
@@ -291,15 +340,18 @@
       "活動與運動",
       "Activity"
     ],
+    "groupKey" : "Activity",
     "id" : "energy",
     "name" : [
       "活动能量",
       "活動能量",
       "Active energy"
     ],
+    "supplemental" : false,
     "unit" : "kcal"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "min" : 1
     },
@@ -308,15 +360,18 @@
       "活動與運動",
       "Activity"
     ],
+    "groupKey" : "Activity",
     "id" : "exercise",
     "name" : [
       "运动时间",
       "運動時間",
       "Exercise"
     ],
+    "supplemental" : false,
     "unit" : "min"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "h" : 1
     },
@@ -325,15 +380,18 @@
       "睡眠",
       "Sleep"
     ],
+    "groupKey" : "Sleep",
     "id" : "sleep",
     "name" : [
       "睡眠时长",
       "睡眠時長",
       "Sleep duration"
     ],
+    "supplemental" : false,
     "unit" : "h"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "min" : 1
     },
@@ -342,15 +400,18 @@
       "睡眠",
       "Sleep"
     ],
+    "groupKey" : "Sleep",
     "id" : "deep",
     "name" : [
       "深睡时间",
       "深睡時間",
       "Deep sleep"
     ],
+    "supplemental" : false,
     "unit" : "min"
   },
   {
+    "aggregation" : "sum",
     "factors" : {
       "min" : 1
     },
@@ -359,15 +420,26 @@
       "睡眠",
       "Sleep"
     ],
+    "groupKey" : "Sleep",
     "id" : "REM",
     "name" : [
       "快速眼动睡眠",
       "快速眼動睡眠",
       "REM sleep"
     ],
+    "supplemental" : false,
     "unit" : "min"
   },
   {
+    "about" : {
+      "de" : "Zahl aller weißen Blutkörperchen pro Blutvolumen; sie dienen der Immunabwehr.",
+      "en" : "Counts all white blood cells per volume of blood; they help defend the body.",
+      "ja" : "一定量の全血に含まれる白血球の総数。白血球は免疫防御を担います。",
+      "ko" : "일정량의 전혈 속 전체 백혈구 수로, 백혈구는 면역 방어에 관여합니다.",
+      "zh-Hans" : "测量单位体积全血中的白细胞总数；这些细胞参与免疫防御。",
+      "zh-Hant" : "測量單位體積全血中的白細胞總數；這些細胞參與免疫防禦。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -376,15 +448,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "WBC",
     "name" : [
-      "白细胞",
-      "白細胞",
-      "White blood cells"
+      "白细胞计数",
+      "白細胞計數",
+      "White blood cell count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Zahl der roten Blutkörperchen pro Blutvolumen; sie transportieren Sauerstoff.",
+      "en" : "Counts red blood cells per volume of blood; these cells transport oxygen.",
+      "ja" : "一定量の全血に含まれる赤血球数。赤血球は酸素を運びます。",
+      "ko" : "일정량의 전혈 속 적혈구 수로, 적혈구는 산소를 운반합니다.",
+      "zh-Hans" : "测量单位体积全血中的红细胞数量；红细胞负责运输氧气。",
+      "zh-Hant" : "測量單位體積全血中的紅細胞數量；紅細胞負責運輸氧氣。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10¹²/L" : 1
     },
@@ -393,15 +476,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "RBC",
     "name" : [
-      "红细胞",
-      "紅細胞",
-      "Red blood cells"
+      "红细胞计数",
+      "紅細胞計數",
+      "Red blood cell count"
     ],
+    "supplemental" : true,
     "unit" : "10¹²/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des Hämoglobins im Blut, des sauerstofftransportierenden Proteins der roten Blutkörperchen.",
+      "en" : "Measures the concentration of hemoglobin, the oxygen-carrying protein in red blood cells.",
+      "ja" : "血中のヘモグロビン濃度。赤血球内で酸素と結合し運ぶタンパク質です。",
+      "ko" : "혈액 내 헤모글로빈 농도입니다. 적혈구에서 산소와 결합하여 운반하는 단백질입니다.",
+      "zh-Hans" : "测量血液中血红蛋白的浓度；这种蛋白在红细胞内结合并运输氧气。",
+      "zh-Hant" : "測量血液中血紅素的濃度；這種蛋白在紅細胞內結合併運輸氧氣。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -411,15 +505,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "HGB",
     "name" : [
       "血红蛋白",
       "血紅蛋白",
       "Hemoglobin"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Zahl der Blutplättchen pro Blutvolumen; sie sind an Blutstillung und Gerinnselbildung beteiligt.",
+      "en" : "Counts platelets per blood volume; platelets help stop bleeding and form clots.",
+      "ja" : "一定量の全血に含まれる血小板数。血小板は止血と血栓形成に関わります。",
+      "ko" : "일정량의 전혈 속 혈소판 수로, 지혈과 혈전 형성에 관여합니다.",
+      "zh-Hans" : "测量单位体积全血中的血小板数量；血小板参与止血和血凝块形成。",
+      "zh-Hant" : "測量單位體積全血中的血小板數量；血小板參與止血和血凝塊形成。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -428,15 +533,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "PLT",
     "name" : [
-      "血小板",
-      "血小板",
-      "Platelets"
+      "血小板计数",
+      "血小板計數",
+      "Platelet count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Absolute Neutrophilenzahl im Blut, nicht ihr Prozentanteil; sie bekämpfen Mikroorganismen.",
+      "en" : "Counts neutrophils per blood volume, not their percentage; they help combat microbes.",
+      "ja" : "血中好中球の絶対数で、割合ではありません。微生物に対する防御に関わります。",
+      "ko" : "혈중 호중구의 절대 수이며 백혈구 비율이 아닙니다. 미생물 방어에 관여합니다.",
+      "zh-Hans" : "测量血液中中性粒细胞的绝对数量，而非占白细胞的百分比；它们参与抵御微生物。",
+      "zh-Hant" : "測量血液中中性粒細胞的絕對數量，而非佔白細胞的百分比；它們參與抵御微生物。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -445,15 +561,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "NEUT",
     "name" : [
-      "中性粒细胞",
-      "中性粒細胞",
-      "Neutrophils"
+      "中性粒细胞计数",
+      "中性粒細胞計數",
+      "Absolute neutrophil count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Absolute Lymphozytenzahl im Blut; diese Zellen wirken an Erkennung und Immunantwort mit.",
+      "en" : "Counts lymphocytes per blood volume; they participate in immune recognition and responses.",
+      "ja" : "血中リンパ球の絶対数。免疫の認識と応答に関わります。",
+      "ko" : "혈중 림프구의 절대 수로, 면역 인식과 면역 반응에 관여합니다.",
+      "zh-Hans" : "测量血液中淋巴细胞的绝对数量；它们参与免疫识别和免疫应答。",
+      "zh-Hant" : "測量血液中淋巴細胞的絕對數量；它們參與免疫識別和免疫應答。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -462,15 +589,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "LYMPH",
     "name" : [
-      "淋巴细胞",
-      "淋巴細胞",
-      "Lymphocytes"
+      "淋巴细胞计数",
+      "淋巴細胞計數",
+      "Absolute lymphocyte count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Absolute Monozytenzahl im Blut; Monozyten helfen beim Abbau von Zellresten und bei der Immunabwehr.",
+      "en" : "Counts monocytes per blood volume; they help clear cellular debris and support immune defense.",
+      "ja" : "血中単球の絶対数。細胞の残骸の除去や免疫防御に関わります。",
+      "ko" : "혈중 단핵구의 절대 수로, 세포 잔해 제거와 면역 방어에 관여합니다.",
+      "zh-Hans" : "测量血液中单核细胞的绝对数量；它们参与清除细胞碎片和免疫防御。",
+      "zh-Hant" : "測量血液中單核細胞的絕對數量；它們參與清除細胞碎片和免疫防禦。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -479,15 +617,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "MONO",
     "name" : [
-      "单核细胞",
-      "單核細胞",
-      "Monocytes"
+      "单核细胞计数",
+      "單核細胞計數",
+      "Absolute monocyte count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Absolute Eosinophilenzahl im Blut; sie wirken an allergischen Reaktionen und Parasitenabwehr mit.",
+      "en" : "Counts eosinophils per blood volume; they participate in allergic responses and defense against parasites.",
+      "ja" : "血中好酸球の絶対数。アレルギー反応や寄生虫に対する防御に関わります。",
+      "ko" : "혈중 호산구의 절대 수로, 알레르기 반응과 기생충 방어에 관여합니다.",
+      "zh-Hans" : "测量血液中嗜酸性粒细胞的绝对数量；它们参与过敏反应和寄生虫防御。",
+      "zh-Hant" : "測量血液中嗜酸性粒細胞的絕對數量；它們參與過敏反應和寄生蟲防禦。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -496,15 +645,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "EOS",
     "name" : [
-      "嗜酸性粒细胞",
-      "嗜酸性粒細胞",
-      "Eosinophils"
+      "嗜酸性粒细胞计数",
+      "嗜酸性粒細胞計數",
+      "Absolute eosinophil count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Absolute Basophilenzahl im Blut; diese Zellen setzen unter anderem Histamin frei.",
+      "en" : "Counts basophils per blood volume; these cells release immune signals such as histamine.",
+      "ja" : "血中好塩基球の絶対数。ヒスタミンなどの免疫シグナルを放出します。",
+      "ko" : "혈중 호염기구의 절대 수로, 히스타민 등 면역 신호 물질을 방출합니다.",
+      "zh-Hans" : "测量血液中嗜碱性粒细胞的绝对数量；它们参与释放组胺等免疫信号。",
+      "zh-Hant" : "測量血液中嗜鹼性粒細胞的絕對數量；它們參與釋放組胺等免疫信號。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "10⁹/L" : 1
     },
@@ -513,15 +673,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "BASO",
     "name" : [
-      "嗜碱性粒细胞",
-      "嗜鹼性粒細胞",
-      "Basophils"
+      "嗜碱性粒细胞计数",
+      "嗜鹼性粒細胞計數",
+      "Absolute basophil count"
     ],
+    "supplemental" : true,
     "unit" : "10⁹/L"
   },
   {
+    "about" : {
+      "de" : "Prozentualer Volumenanteil der roten Blutkörperchen am Vollblut.",
+      "en" : "The percentage of whole-blood volume occupied by red blood cells.",
+      "ja" : "全血の体積に占める赤血球の割合を百分率で示します。",
+      "ko" : "전혈 부피 중 적혈구가 차지하는 비율을 백분율로 나타냅니다.",
+      "zh-Hans" : "表示红细胞占全血总体积的比例，通常以百分比表示。",
+      "zh-Hant" : "表示紅細胞佔全血總體積的比例，通常以百分比表示。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "%" : 1
     },
@@ -530,15 +701,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "HCT",
     "name" : [
       "红细胞压积",
       "紅細胞壓積",
       "Hematocrit"
     ],
+    "supplemental" : true,
     "unit" : "%"
   },
   {
+    "about" : {
+      "de" : "Mittleres Volumen eines roten Blutkörperchens, gemessen in Femtolitern (fL).",
+      "en" : "The average volume of a red blood cell, measured in femtoliters (fL).",
+      "ja" : "赤血球1個の平均体積。フェムトリットル（fL）で表します。",
+      "ko" : "적혈구 한 개의 평균 부피로, 펨토리터(fL)로 표시합니다.",
+      "zh-Hans" : "表示单个红细胞的平均体积，以飞升（fL）计量。",
+      "zh-Hant" : "表示單個紅細胞的平均體積，以飛升（fL）計量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "fL" : 1
     },
@@ -547,15 +729,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "MCV",
     "name" : [
       "平均红细胞体积",
       "平均紅細胞體積",
       "Mean cell volume"
     ],
+    "supplemental" : true,
     "unit" : "fL"
   },
   {
+    "about" : {
+      "de" : "Mittlere Hämoglobinmasse pro rotem Blutkörperchen, in Pikogramm (pg).",
+      "en" : "The average mass of hemoglobin in one red blood cell, in picograms (pg).",
+      "ja" : "赤血球1個に含まれるヘモグロビンの平均質量。単位はpgです。",
+      "ko" : "적혈구 한 개에 들어 있는 헤모글로빈의 평균 질량으로, pg로 표시합니다.",
+      "zh-Hans" : "表示单个红细胞所含血红蛋白的平均质量，以皮克（pg）表示。",
+      "zh-Hant" : "表示單個紅細胞所含血紅素的平均質量，以皮克（pg）表示。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "pg" : 1
     },
@@ -564,15 +757,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "MCH",
     "name" : [
       "平均红细胞血红蛋白量",
       "平均紅細胞血紅蛋白量",
       "Mean cell hemoglobin"
     ],
+    "supplemental" : true,
     "unit" : "pg"
   },
   {
+    "about" : {
+      "de" : "Mittlere Hämoglobinkonzentration im Erythrozytenvolumen, nicht die Masse pro Zelle.",
+      "en" : "The average hemoglobin concentration within red blood cells, distinct from the amount per cell.",
+      "ja" : "赤血球内の平均ヘモグロビン濃度。1細胞あたりの質量とは異なります。",
+      "ko" : "적혈구 내부의 평균 헤모글로빈 농도로, 세포당 질량과 다릅니다.",
+      "zh-Hans" : "表示红细胞总体积内血红蛋白的平均浓度，不同于每个细胞的含量。",
+      "zh-Hant" : "表示紅細胞總體積內血紅素的平均濃度，不同於每個細胞的含量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -582,15 +786,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "MCHC",
     "name" : [
       "平均红细胞血红蛋白浓度",
       "平均紅細胞血紅蛋白濃度",
       "Mean cell hemoglobin concentration"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Relative Streuung der Erythrozytenvolumina als RDW-CV (%), nicht RDW-SD.",
+      "en" : "Measures variation in red blood cell volume as RDW-CV (%), not RDW-SD.",
+      "ja" : "赤血球体積の相対的なばらつきを示すRDW-CV（%）です。RDW-SDとは異なります。",
+      "ko" : "적혈구 부피의 상대적 변동을 나타내는 RDW-CV(%)이며 RDW-SD와 다릅니다.",
+      "zh-Hans" : "表示红细胞体积的相对离散程度；本项记录变异系数 RDW-CV（%），不是 RDW-SD。",
+      "zh-Hant" : "表示紅細胞體積的相對離散程度；本項記錄變異系數 RDW-CV（%），不是 RDW-SD。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "%" : 1
     },
@@ -599,15 +814,26 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "RDW",
     "name" : [
       "红细胞分布宽度变异系数",
       "紅細胞分布寬度變異系數",
       "RDW-CV"
     ],
+    "supplemental" : true,
     "unit" : "%"
   },
   {
+    "about" : {
+      "de" : "Mittleres Volumen eines Blutplättchens, gemessen in Femtolitern (fL).",
+      "en" : "The average volume of a platelet in blood, measured in femtoliters (fL).",
+      "ja" : "血中血小板1個の平均体積。フェムトリットル（fL）で表します。",
+      "ko" : "혈액 속 혈소판 한 개의 평균 부피로, 펨토리터(fL)로 표시합니다.",
+      "zh-Hans" : "表示血液中单个血小板的平均体积，以飞升（fL）计量。",
+      "zh-Hant" : "表示血液中單個血小板的平均體積，以飛升（fL）計量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "fL" : 1
     },
@@ -616,15 +842,18 @@
       "血常規",
       "CBC"
     ],
+    "groupKey" : "CBC",
     "id" : "MPV",
     "name" : [
       "平均血小板体积",
       "平均血小板體積",
       "Mean platelet volume"
     ],
+    "supplemental" : true,
     "unit" : "fL"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.055500055500055497,
       "mmol/L" : 1
@@ -634,15 +863,18 @@
       "血糖",
       "Glucose"
     ],
+    "groupKey" : "Glucose",
     "id" : "FPG",
     "name" : [
       "空腹血糖",
       "空腹血糖",
       "Fasting glucose"
     ],
+    "supplemental" : false,
     "unit" : "mmol/L"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.055500055500055497,
       "mmol/L" : 1
@@ -652,15 +884,26 @@
       "血糖",
       "Glucose"
     ],
+    "groupKey" : "Glucose",
     "id" : "PPG",
     "name" : [
       "餐后血糖",
       "餐後血糖",
       "Postprandial glucose"
     ],
+    "supplemental" : false,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Anteil des Hämoglobins mit gebundener Glukose; spiegelt den mittleren Blutzucker der letzten zwei bis drei Monate wider.",
+      "en" : "The proportion of hemoglobin with attached glucose, reflecting average blood glucose over roughly two to three months.",
+      "ja" : "ブドウ糖が結合したヘモグロビンの割合。およそ過去2〜3か月の平均血糖を反映します。",
+      "ko" : "포도당과 결합한 헤모글로빈 비율로, 약 2~3개월간의 평균 혈당을 반영합니다.",
+      "zh-Hans" : "表示血红蛋白中与葡萄糖结合的比例，反映近两到三个月的平均血糖水平。",
+      "zh-Hant" : "表示血紅素中與葡萄糖結合的比例，反映近兩到三個月的平均血糖水平。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "%" : 1
     },
@@ -669,15 +912,18 @@
       "血糖",
       "Glucose"
     ],
+    "groupKey" : "Glucose",
     "id" : "HbA1c",
     "name" : [
       "糖化血红蛋白",
       "糖化血紅蛋白",
       "Glycated hemoglobin"
     ],
+    "supplemental" : true,
     "unit" : "%"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.055500055500055497,
       "mmol/L" : 1
@@ -687,15 +933,54 @@
       "血糖",
       "Glucose"
     ],
+    "groupKey" : "Glucose",
     "id" : "GLU",
     "name" : [
-      "随机血糖",
-      "隨機血糖",
-      "Random glucose"
+      "血糖",
+      "血糖",
+      "Blood glucose"
     ],
+    "supplemental" : false,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Insulinkonzentration im Blut; das Bauchspeicheldrüsenhormon reguliert den Blutzucker, nicht die verabreichte Dosis.",
+      "en" : "Blood insulin concentration; this pancreatic hormone regulates glucose, distinct from injected dose.",
+      "ja" : "血中インスリン濃度。膵臓由来の血糖調節ホルモンで、注射量とは異なります。",
+      "ko" : "혈중 인슐린 농도입니다. 췌장에서 혈당 조절을 위해 만드는 호르몬으로, 주사량과 다릅니다.",
+      "zh-Hans" : "测量血液中的胰岛素浓度；这种胰腺激素帮助调节血糖，不表示注射剂量。",
+      "zh-Hant" : "測量血液中的胰島素濃度；這種胰腺激素幫助調節血糖，不表示注射劑量。"
+    },
+    "aggregation" : "mean",
+    "factors" : {
+      "μIU/mL" : 1
+    },
+    "group" : [
+      "血糖",
+      "血糖",
+      "Glucose"
+    ],
+    "groupKey" : "Glucose",
+    "id" : "INS",
+    "name" : [
+      "胰岛素",
+      "胰島素",
+      "Insulin"
+    ],
+    "supplemental" : true,
+    "unit" : "μIU/mL"
+  },
+  {
+    "about" : {
+      "de" : "Gesamtkonzentration des von allen Lipoproteinen im Blut transportierten Cholesterins.",
+      "en" : "Measures the total concentration of cholesterol carried by all lipoproteins in blood.",
+      "ja" : "血中の各種リポタンパク質が運ぶコレステロールの総濃度です。",
+      "ko" : "혈중 모든 지단백이 운반하는 콜레스테롤의 총농도를 측정합니다.",
+      "zh-Hans" : "测量血液中各类脂蛋白所携带胆固醇的总浓度。",
+      "zh-Hant" : "測量血液中各類脂蛋白所攜帶膽固醇的總濃度。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.02585983966899405,
       "mmol/L" : 1
@@ -705,15 +990,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "TC",
     "name" : [
       "总胆固醇",
       "總膽固醇",
       "Total cholesterol"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration der Triglyzeride im Blut, einer Fettform für Energietransport und -speicherung.",
+      "en" : "Measures blood triglycerides, a type of lipid used to transport and store energy.",
+      "ja" : "血中中性脂肪の濃度。エネルギーの運搬・貯蔵に関わる脂質です。",
+      "ko" : "혈중 중성지방 농도입니다. 에너지 운반과 저장에 관여하는 지질입니다.",
+      "zh-Hans" : "测量血液中甘油三酯的浓度；甘油三酯是运输和储存能量的一种脂质。",
+      "zh-Hant" : "測量血液中甘油三酯的濃度；甘油三酯是運輸和儲存能量的一種脂質。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.011290504685559446,
       "mmol/L" : 1
@@ -723,15 +1019,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "TG",
     "name" : [
       "甘油三酯",
       "甘油三酯",
       "Triglycerides"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Cholesterinkonzentration in HDL-Partikeln des Blutes, nicht deren Anzahl.",
+      "en" : "Cholesterol concentration carried in high-density lipoproteins, not the number of HDL particles.",
+      "ja" : "高密度リポタンパク質が運ぶ血中コレステロール濃度で、粒子数ではありません。",
+      "ko" : "고밀도 지단백이 운반하는 혈중 콜레스테롤 농도로, HDL 입자 수는 아닙니다.",
+      "zh-Hans" : "测量血液中高密度脂蛋白所携带的胆固醇浓度，不是 HDL 颗粒数量。",
+      "zh-Hant" : "測量血液中高密度脂蛋白所攜帶的膽固醇濃度，不是 HDL 顆粒數量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.02585983966899405,
       "mmol/L" : 1
@@ -741,15 +1048,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "HDL-C",
     "name" : [
       "高密度脂蛋白胆固醇",
       "高密度脂蛋白膽固醇",
       "HDL cholesterol"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Cholesterinkonzentration in LDL-Partikeln des Blutes, nicht deren Anzahl.",
+      "en" : "Cholesterol concentration carried in low-density lipoproteins, not the number of LDL particles.",
+      "ja" : "低密度リポタンパク質が運ぶ血中コレステロール濃度で、粒子数ではありません。",
+      "ko" : "저밀도 지단백이 운반하는 혈중 콜레스테롤 농도로, LDL 입자 수는 아닙니다.",
+      "zh-Hans" : "测量血液中低密度脂蛋白所携带的胆固醇浓度，不是 LDL 颗粒数量。",
+      "zh-Hant" : "測量血液中低密度脂蛋白所攜帶的膽固醇濃度，不是 LDL 顆粒數量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 0.02585983966899405,
       "mmol/L" : 1
@@ -759,15 +1077,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "LDL-C",
     "name" : [
       "低密度脂蛋白胆固醇",
       "低密度脂蛋白膽固醇",
       "LDL cholesterol"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Serumkonzentration von Apolipoprotein A1, dem wichtigsten Proteinbestandteil von HDL.",
+      "en" : "Serum apolipoprotein A1 concentration, the main protein component of HDL.",
+      "ja" : "血清アポリポタンパク質A1の濃度。HDLの主要なタンパク質成分です。",
+      "ko" : "혈청 아포지단백 A1 농도입니다. HDL의 주요 단백질 성분입니다.",
+      "zh-Hans" : "测量血清中载脂蛋白 A1 的浓度；它是 HDL 的主要蛋白成分。",
+      "zh-Hant" : "測量血清中載脂蛋白 A1 的濃度；它是 HDL 的主要蛋白成分。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -777,15 +1106,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "ApoA1",
     "name" : [
       "载脂蛋白A1",
       "載脂蛋白A1",
       "Apolipoprotein A1"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Serumkonzentration von Apolipoprotein B, einem Strukturprotein von LDL und verwandten Lipoproteinen.",
+      "en" : "Serum apolipoprotein B concentration, a structural protein in LDL and related lipoproteins.",
+      "ja" : "血清アポリポタンパク質Bの濃度。LDLなどの構造タンパク質です。",
+      "ko" : "혈청 아포지단백 B 농도입니다. LDL 등 지단백의 구조 단백질입니다.",
+      "zh-Hans" : "测量血清中载脂蛋白 B 的浓度；它是 LDL 等脂蛋白的结构蛋白。",
+      "zh-Hant" : "測量血清中載脂蛋白 B 的濃度；它是 LDL 等脂蛋白的結構蛋白。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -795,15 +1135,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "ApoB",
     "name" : [
       "载脂蛋白B",
       "載脂蛋白B",
       "Apolipoprotein B"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Massenkonzentration von Lipoprotein(a) im Serum (mg/dL); es enthält zusätzlich Apolipoprotein(a).",
+      "en" : "Serum lipoprotein(a) mass concentration (mg/dL); it contains an additional apolipoprotein(a).",
+      "ja" : "血清リポタンパク質(a)の質量濃度（mg/dL）。追加のアポリポタンパク質(a)を含みます。",
+      "ko" : "혈청 지단백(a)의 질량 농도(mg/dL)입니다. 추가 단백질인 아포지단백(a)을 포함합니다.",
+      "zh-Hans" : "测量血清脂蛋白(a)的质量浓度（mg/dL）；它含有额外的载脂蛋白(a)，与普通 LDL 不同。",
+      "zh-Hant" : "測量血清脂蛋白(a)的質量濃度（mg/dL）；它含有額外的載脂蛋白(a)，與普通 LDL 不同。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 1
     },
@@ -812,15 +1163,26 @@
       "血脂",
       "Lipids"
     ],
+    "groupKey" : "Lipids",
     "id" : "Lp(a)",
     "name" : [
       "脂蛋白(a)",
       "脂蛋白(a)",
       "Lipoprotein(a)"
     ],
+    "supplemental" : true,
     "unit" : "mg/dL"
   },
   {
+    "about" : {
+      "de" : "Aktivität der Alanin-Aminotransferase im Blut, einem Enzym vor allem in Leberzellen.",
+      "en" : "Blood activity of alanine aminotransferase, an enzyme found mainly in liver cells.",
+      "ja" : "血中ALTの酵素活性。主に肝細胞に含まれる酵素です。",
+      "ko" : "혈중 ALT 효소 활성입니다. 주로 간세포에 존재하는 효소입니다.",
+      "zh-Hans" : "测量血液中丙氨酸氨基转移酶的活性；这种酶主要存在于肝细胞内。",
+      "zh-Hant" : "測量血液中丙氨酸氨基轉移酶的活性；這種酶主要存在於肝細胞內。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
@@ -829,15 +1191,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "ALT",
     "name" : [
       "丙氨酸氨基转移酶",
       "丙氨酸氨基轉移酶",
       "Alanine aminotransferase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Aktivität der Aspartat-Aminotransferase im Blut; das Enzym kommt auch in Muskel- und Herzgewebe vor.",
+      "en" : "Blood activity of aspartate aminotransferase, an enzyme also present in muscle and heart tissue.",
+      "ja" : "血中ASTの酵素活性。肝臓のほか筋肉や心臓などにも存在します。",
+      "ko" : "혈중 AST 효소 활성입니다. 간 외에 근육과 심장 등에도 존재합니다.",
+      "zh-Hans" : "测量血液中天门冬氨酸氨基转移酶的活性；它也存在于肌肉、心脏等组织。",
+      "zh-Hant" : "測量血液中天門冬氨酸氨基轉移酶的活性；它也存在於肌肉、心臟等組織。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
@@ -846,15 +1219,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "AST",
     "name" : [
       "天门冬氨酸氨基转移酶",
       "天門冬氨酸氨基轉移酶",
       "Aspartate aminotransferase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Aktivität der Gamma-Glutamyltransferase im Blut; das Enzym ist unter anderem mit Leber und Gallenwegen verbunden.",
+      "en" : "Blood activity of gamma-glutamyl transferase, an enzyme associated with liver and biliary tissues.",
+      "ja" : "血中γ-GTの酵素活性。肝臓や胆道などの組織に関わる酵素です。",
+      "ko" : "혈중 감마글루타밀전이효소 활성으로, 간과 담도 등 조직에 관련된 효소입니다.",
+      "zh-Hans" : "测量血液中 γ-谷氨酰转移酶的活性；该酶与肝脏、胆道等组织有关。",
+      "zh-Hant" : "測量血液中 γ-谷氨酰轉移酶的活性；該酶與肝臟、膽道等組織有關。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
@@ -863,15 +1247,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "GGT",
     "name" : [
       "γ-谷氨酰转移酶",
       "γ-谷氨酰轉移酶",
       "Gamma-glutamyl transferase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Aktivität der alkalischen Phosphatase im Blut; wichtige Quellen sind Leber, Gallenwege und Knochen.",
+      "en" : "Blood alkaline phosphatase activity; liver, biliary and bone tissues are important sources.",
+      "ja" : "血中アルカリホスファターゼの活性。肝胆道組織や骨が主な供給源です。",
+      "ko" : "혈중 알칼리성 인산분해효소 활성으로, 간·담도와 뼈가 주요 공급원입니다.",
+      "zh-Hans" : "测量血液中碱性磷酸酶的活性；肝胆组织和骨组织是其重要来源。",
+      "zh-Hant" : "測量血液中鹼性磷酸酶的活性；肝膽組織和骨組織是其重要來源。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
@@ -880,15 +1275,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "ALP",
     "name" : [
       "碱性磷酸酶",
       "鹼性磷酸酶",
       "Alkaline phosphatase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtkonzentration des direkten und indirekten Bilirubins im Blut; Bilirubin entsteht beim Hämabbau.",
+      "en" : "Total blood bilirubin concentration, including direct and indirect fractions; bilirubin arises from heme breakdown.",
+      "ja" : "血中の直接・間接ビリルビンの総濃度。ビリルビンはヘムの分解で生じます。",
+      "ko" : "혈중 직접 및 간접 빌리루빈의 총농도입니다. 빌리루빈은 헴 분해 과정에서 생성됩니다.",
+      "zh-Hans" : "测量血液中直接和间接胆红素的总浓度；胆红素来自血红素分解。",
+      "zh-Hant" : "測量血液中直接和間接膽紅素的總濃度；膽紅素來自血紅素分解。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
@@ -897,15 +1303,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "TBIL",
     "name" : [
       "总胆红素",
       "總膽紅素",
       "Total bilirubin"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Direkt reagierende Bilirubinfraktion im Blut, vorwiegend in der Leber konjugiertes Bilirubin.",
+      "en" : "Measures the directly reacting bilirubin fraction in blood, mainly conjugated after liver processing.",
+      "ja" : "血中で直接反応するビリルビン画分。主に肝臓で抱合されたビリルビンです。",
+      "ko" : "혈중 직접 반응 빌리루빈 분획으로, 주로 간에서 포합된 빌리루빈입니다.",
+      "zh-Hans" : "测量血液中直接反应的胆红素组分，主要是经肝脏结合处理后的胆红素。",
+      "zh-Hant" : "測量血液中直接反應的膽紅素組分，主要是經肝臟結合處理後的膽紅素。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
@@ -914,15 +1331,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "DBIL",
     "name" : [
       "直接胆红素",
       "直接膽紅素",
       "Direct bilirubin"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Indirekte, überwiegend unkonjugierte Bilirubinkonzentration; oft als Gesamt- minus direkter Wert berechnet.",
+      "en" : "Indirect bilirubin concentration, mainly unconjugated; often calculated as total minus direct bilirubin.",
+      "ja" : "主に非抱合型を表す間接ビリルビン濃度。通常、総量から直接型を差し引き算出します。",
+      "ko" : "주로 비포합 빌리루빈을 나타내는 간접 농도로, 흔히 총량에서 직접량을 빼 계산합니다.",
+      "zh-Hans" : "表示间接胆红素浓度，主要为未结合的胆红素；通常由总量减去直接量计算。",
+      "zh-Hant" : "表示間接膽紅素濃度，主要為未結合的膽紅素；通常由總量減去直接量計算。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
@@ -931,15 +1359,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "IBIL",
     "name" : [
       "间接胆红素",
       "間接膽紅素",
       "Indirect bilirubin"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Serumalbuminkonzentration; dieses Leberprotein transportiert Stoffe und trägt zum Flüssigkeitshaushalt bei.",
+      "en" : "Serum albumin concentration; this liver-produced protein transports substances and helps maintain fluid balance.",
+      "ja" : "血清アルブミン濃度。肝臓で作られ、物質の運搬や体液バランス維持に関わります。",
+      "ko" : "혈청 알부민 농도입니다. 간에서 만들어져 물질 운반과 체액 균형 유지에 관여합니다.",
+      "zh-Hans" : "测量血清中白蛋白的浓度；它由肝脏合成，参与物质运输和维持血管内液体平衡。",
+      "zh-Hant" : "測量血清中白蛋白的濃度；它由肝臟合成，參與物質運輸和維持血管內液體平衡。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -949,15 +1388,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "ALB",
     "name" : [
       "白蛋白",
       "白蛋白",
       "Albumin"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtkonzentration der Serumproteine, einschließlich Albumin und Globulinen.",
+      "en" : "Total concentration of serum proteins, including albumin and globulins.",
+      "ja" : "アルブミンやグロブリンなど、血清に含まれるタンパク質の総濃度です。",
+      "ko" : "알부민과 글로불린 등 혈청 단백질의 총농도입니다.",
+      "zh-Hans" : "测量血清中白蛋白和球蛋白等各类蛋白质的总浓度。",
+      "zh-Hant" : "測量血清中白蛋白和球蛋白等各類蛋白質的總濃度。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -967,15 +1417,26 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "TP",
     "name" : [
       "总蛋白",
       "總蛋白",
       "Total protein"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtkonzentration der Serumglobuline, darunter Transport- und Immunproteine.",
+      "en" : "Total serum globulin concentration, including transport and immune-related proteins.",
+      "ja" : "血清グロブリンの総濃度。運搬や免疫に関わるさまざまなタンパク質を含みます。",
+      "ko" : "혈청 글로불린 총농도로, 운반 및 면역 관련 여러 단백질을 포함합니다.",
+      "zh-Hans" : "表示血清球蛋白的总浓度，包括多种运输蛋白和免疫相关蛋白。",
+      "zh-Hant" : "表示血清球蛋白的總濃度，包括多種運輸蛋白和免疫相關蛋白。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "g/dL" : 10,
       "g/L" : 1
@@ -985,118 +1446,195 @@
       "肝功能",
       "Liver"
     ],
+    "groupKey" : "Liver",
     "id" : "GLOB",
     "name" : [
       "球蛋白",
       "球蛋白",
       "Globulin"
     ],
+    "supplemental" : true,
     "unit" : "g/L"
   },
   {
+    "about" : {
+      "de" : "Harnsäurekonzentration im Blut; Harnsäure entsteht beim Purinabbau und wird überwiegend über die Nieren ausgeschieden.",
+      "en" : "Blood uric acid concentration; uric acid forms during purine breakdown and is mainly cleared by the kidneys.",
+      "ja" : "血中尿酸濃度。プリン体の分解で生じ、主に腎臓から排泄されます。",
+      "ko" : "혈중 요산 농도입니다. 퓨린 분해로 생성되며 주로 신장을 통해 배출됩니다.",
+      "zh-Hans" : "测量血液中尿酸的浓度；尿酸是嘌呤分解产生的物质，主要经肾脏排出。",
+      "zh-Hant" : "測量血液中尿酸的濃度；尿酸是嘌呤分解產生的物質，主要經腎臟排出。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 59.479999999999997,
       "μmol/L" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "UA",
     "name" : [
       "尿酸",
       "尿酸",
       "Uric acid"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Kreatininkonzentration im Blut; Kreatinin entsteht im Muskelstoffwechsel und wird durch die Nieren filtriert.",
+      "en" : "Blood creatinine concentration; creatinine is a waste product of muscle metabolism filtered by the kidneys.",
+      "ja" : "血中クレアチニン濃度。筋肉の代謝で生じ、腎臓でろ過される老廃物です。",
+      "ko" : "혈중 크레아티닌 농도입니다. 근육 대사에서 생겨 신장으로 여과되는 노폐물입니다.",
+      "zh-Hans" : "测量血液中肌酐的浓度；肌酐是肌肉代谢的产物，经肾脏滤过排出。",
+      "zh-Hant" : "測量血液中肌酐的濃度；肌酐是肌肉代謝的產物，經腎臟濾過排出。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "Cr",
     "name" : [
       "肌酐",
       "肌酐",
       "Creatinine"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Harnstoffkonzentration im Blut (mmol/L); Harnstoff entsteht beim Stickstoffstoffwechsel in der Leber und wird renal ausgeschieden.",
+      "en" : "Blood urea concentration in mmol/L; the liver produces urea during nitrogen metabolism, and kidneys excrete it.",
+      "ja" : "血中尿素濃度（mmol/L）。窒素代謝に伴い肝臓で作られ、腎臓から排泄されます。",
+      "ko" : "혈중 요소 농도(mmol/L)입니다. 질소 대사 과정에서 간에서 생성되어 신장으로 배출됩니다.",
+      "zh-Hans" : "测量血液中尿素的物质的量浓度；尿素由肝脏处理含氮代谢物产生，经肾脏排出。",
+      "zh-Hant" : "測量血液中尿素的物質的量濃度；尿素由肝臟處理含氮代謝物產生，經腎臟排出。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "urea",
     "name" : [
-      "尿素",
-      "尿素",
-      "Urea"
+      "血尿素",
+      "血尿素",
+      "Blood urea"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Massenkonzentration des Harnstoffstickstoffs im Blut (mg/dL), eine andere Messangabe als Harnstoffkonzentration.",
+      "en" : "Mass concentration of nitrogen in blood urea (mg/dL), a different reporting convention from urea concentration.",
+      "ja" : "尿素に含まれる窒素の血中質量濃度（mg/dL）。尿素濃度とは表示方法が異なります。",
+      "ko" : "혈중 요소에 포함된 질소의 질량 농도(mg/dL)로, 요소 농도와 보고 방식이 다릅니다.",
+      "zh-Hans" : "测量血液中尿素所含氮的质量浓度（mg/dL）；与血尿素采用不同报告口径。",
+      "zh-Hant" : "測量血液中尿素所含氮的質量濃度（mg/dL）；與血尿素採用不同報告口徑。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/dL" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "BUN",
     "name" : [
-      "尿素氮",
-      "尿素氮",
+      "血尿素氮",
+      "血尿素氮",
       "Blood urea nitrogen"
     ],
+    "supplemental" : true,
     "unit" : "mg/dL"
   },
   {
+    "about" : {
+      "de" : "Schätzt die Nierenfiltration anhand etwa von Kreatinin oder Cystatin C, normiert auf 1,73 m² Körperoberfläche.",
+      "en" : "Estimates kidney filtration from markers such as creatinine or cystatin C, standardized to 1.73 m² body surface area.",
+      "ja" : "クレアチニンやシスタチンCなどから腎臓のろ過能力を推算し、体表面積1.73 m²あたりで示します。",
+      "ko" : "크레아티닌이나 시스타틴 C 등을 바탕으로 신장 여과 능력을 추정해 체표면적 1.73 m²당 표시합니다.",
+      "zh-Hans" : "根据血肌酐或胱抑素C等信息估算肾小球滤过能力，按每 1.73 平方米体表面积报告。",
+      "zh-Hant" : "根據血肌酐或胱抑素C等信息估算腎小球濾過能力，按每 1.73 平方米體表面積報告。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mL/min/1.73m²" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "eGFR",
     "name" : [
       "估算肾小球滤过率",
       "估算腎小球濾過率",
       "Estimated GFR"
     ],
+    "supplemental" : true,
     "unit" : "mL/min/1.73m²"
   },
   {
+    "about" : {
+      "de" : "Serumkonzentration von Cystatin C, einem kleinen Protein kernhaltiger Zellen zur Schätzung der Nierenfiltration.",
+      "en" : "Serum cystatin C concentration; this small protein produced by nucleated cells can help estimate kidney filtration.",
+      "ja" : "血清シスタチンC濃度。有核細胞が作る小さなタンパク質で、腎臓のろ過能力の推算に使われます。",
+      "ko" : "혈청 시스타틴 C 농도입니다. 유핵세포가 만드는 작은 단백질로 신장 여과 능력 추정에 이용됩니다.",
+      "zh-Hans" : "测量血清中胱抑素C的浓度；这种小分子蛋白由有核细胞产生，可用于估算肾脏滤过能力。",
+      "zh-Hant" : "測量血清中胱抑素C的濃度；這種小分子蛋白由有核細胞產生，可用於估算腎臟濾過能力。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/L" : 1
     },
     "group" : [
-      "肾功能",
-      "腎功能",
-      "Kidney"
+      "肾功能与尿酸",
+      "腎功能與尿酸",
+      "Kidney and uric acid"
     ],
+    "groupKey" : "Kidney",
     "id" : "CysC",
     "name" : [
       "胱抑素C",
       "胱抑素C",
       "Cystatin C"
     ],
+    "supplemental" : true,
     "unit" : "mg/L"
   },
   {
+    "about" : {
+      "de" : "Proteinkonzentration in einer Urinprobe (mg/L), nicht die 24-Stunden-Ausscheidung oder Teststreifenstufe.",
+      "en" : "Protein concentration in a urine sample (mg/L), not 24-hour excretion or a dipstick grade.",
+      "ja" : "尿試料中のタンパク質濃度（mg/L）。24時間排泄量や試験紙の段階評価とは異なります。",
+      "ko" : "소변 검체의 단백질 농도(mg/L)로, 24시간 배설량이나 시험지 등급과 다릅니다.",
+      "zh-Hans" : "测量尿样中蛋白质的浓度（mg/L），不是24小时尿蛋白排出总量，也不是试纸分级。",
+      "zh-Hant" : "測量尿樣中蛋白質的濃度（mg/L），不是24小時尿蛋白排出總量，也不是試紙分級。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/L" : 1
     },
@@ -1105,15 +1643,26 @@
       "尿液檢測",
       "Urinalysis"
     ],
+    "groupKey" : "Urinalysis",
     "id" : "PRO",
     "name" : [
-      "尿蛋白",
-      "尿蛋白",
-      "Urine protein"
+      "尿蛋白浓度",
+      "尿蛋白濃度",
+      "Urine protein concentration"
     ],
+    "supplemental" : true,
     "unit" : "mg/L"
   },
   {
+    "about" : {
+      "de" : "Glukosekonzentration in einer Urinprobe (mmol/L), nicht der Blutzucker.",
+      "en" : "Glucose concentration in a urine sample (mmol/L), distinct from blood glucose.",
+      "ja" : "尿試料中のブドウ糖濃度（mmol/L）。血糖値とは異なります。",
+      "ko" : "소변 검체의 포도당 농도(mmol/L)로, 혈당 농도와 다릅니다.",
+      "zh-Hans" : "测量尿样中的葡萄糖浓度（mmol/L），不同于血糖浓度。",
+      "zh-Hant" : "測量尿樣中的葡萄糖濃度（mmol/L），不同於血糖濃度。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
@@ -1122,15 +1671,26 @@
       "尿液檢測",
       "Urinalysis"
     ],
+    "groupKey" : "Urinalysis",
     "id" : "UGLU",
     "name" : [
-      "尿糖",
-      "尿糖",
-      "Urine glucose"
+      "尿糖浓度",
+      "尿糖濃度",
+      "Urine glucose concentration"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Säure- oder Basengrad einer Urinprobe; pH ist einheitenlos und keine Harnsäurekonzentration.",
+      "en" : "Describes how acidic or alkaline a urine sample is; pH has no unit and is not uric acid concentration.",
+      "ja" : "尿試料の酸性・アルカリ性の程度。pHは無単位で、尿酸濃度ではありません。",
+      "ko" : "소변 검체의 산성 또는 알칼리성 정도입니다. pH는 단위가 없으며 요산 농도가 아닙니다.",
+      "zh-Hans" : "表示尿样的酸碱程度；pH 是无量纲数值，不表示尿酸浓度。",
+      "zh-Hant" : "表示尿樣的酸鹼程度；pH 是無量綱數值，不表示尿酸濃度。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "" : 1
     },
@@ -1139,15 +1699,26 @@
       "尿液檢測",
       "Urinalysis"
     ],
+    "groupKey" : "Urinalysis",
     "id" : "pH",
     "name" : [
       "尿酸碱度",
       "尿酸鹼度",
       "Urine pH"
     ],
+    "supplemental" : true,
     "unit" : ""
   },
   {
+    "about" : {
+      "de" : "Dichte des Urins im Verhältnis zu Wasser; ein einheitenloses Maß für die Urinkonzentration.",
+      "en" : "Urine density relative to water, a unitless measure of urine concentration.",
+      "ja" : "水に対する尿の密度比。尿の濃縮の程度を表す無単位の値です。",
+      "ko" : "물에 대한 소변의 밀도 비율로, 소변의 농축 정도를 나타내는 무단위 값입니다.",
+      "zh-Hans" : "表示尿液相对于水的密度比，用来描述尿液的浓缩程度，无单位。",
+      "zh-Hant" : "表示尿液相對於水的密度比，用來描述尿液的濃縮程度，無單位。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "" : 1
     },
@@ -1156,15 +1727,26 @@
       "尿液檢測",
       "Urinalysis"
     ],
+    "groupKey" : "Urinalysis",
     "id" : "SG",
     "name" : [
       "尿比重",
       "尿比重",
       "Specific gravity"
     ],
+    "supplemental" : true,
     "unit" : ""
   },
   {
+    "about" : {
+      "de" : "Massenverhältnis von Albumin zu Kreatinin im Urin (mg/g), das den Einfluss der Urinverdünnung reduziert.",
+      "en" : "Urinary albumin-to-creatinine mass ratio (mg/g), which reduces the effect of urine dilution.",
+      "ja" : "尿中アルブミンとクレアチニンの質量比（mg/g）。尿の希釈による影響を小さくします。",
+      "ko" : "소변 알부민과 크레아티닌의 질량비(mg/g)로, 소변 희석의 영향을 줄입니다.",
+      "zh-Hans" : "测量尿白蛋白与尿肌酐的质量比（mg/g），以减小尿液稀释程度对结果的影响。",
+      "zh-Hant" : "測量尿白蛋白與尿肌酐的質量比（mg/g），以減小尿液稀釋程度對結果的影響。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/g" : 1
     },
@@ -1173,117 +1755,194 @@
       "尿液檢測",
       "Urinalysis"
     ],
+    "groupKey" : "Urinalysis",
     "id" : "UACR",
     "name" : [
       "尿白蛋白肌酐比",
       "尿白蛋白肌酐比",
       "Urine albumin creatinine ratio"
     ],
+    "supplemental" : true,
     "unit" : "mg/g"
   },
   {
+    "about" : {
+      "de" : "Kaliumkonzentration im Blut; Kalium unterstützt Nervensignale und die elektrische Aktivität von Muskeln und Herz.",
+      "en" : "Blood potassium concentration; potassium supports nerve signaling and electrical activity in muscles and the heart.",
+      "ja" : "血中カリウム濃度。神経信号や筋肉・心臓の電気活動に関わります。",
+      "ko" : "혈중 칼륨 농도입니다. 신경 신호와 근육 및 심장의 전기 활동에 관여합니다.",
+      "zh-Hans" : "测量血液中钾离子的浓度；钾参与神经信号和肌肉、心脏的电活动。",
+      "zh-Hant" : "測量血液中鉀離子的濃度；鉀參與神經信號和肌肉、心臟的電活動。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "K",
     "name" : [
       "钾",
       "鉀",
       "Potassium"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Natriumkonzentration im Blut; Natrium trägt zum Flüssigkeitshaushalt und zur elektrischen Zellaktivität bei.",
+      "en" : "Blood sodium concentration; sodium helps regulate fluid balance and cellular electrical activity.",
+      "ja" : "血中ナトリウム濃度。体液バランスや細胞の電気活動に関わります。",
+      "ko" : "혈중 나트륨 농도입니다. 체액 균형과 세포의 전기 활동에 관여합니다.",
+      "zh-Hans" : "测量血液中钠离子的浓度；钠参与体液平衡和细胞电活动。",
+      "zh-Hant" : "測量血液中鈉離子的濃度；鈉參與體液平衡和細胞電活動。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "Na",
     "name" : [
       "钠",
       "鈉",
       "Sodium"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Chloridkonzentration im Blut; Chlorid trägt zum Flüssigkeits- und Säure-Basen-Haushalt bei.",
+      "en" : "Blood chloride concentration; chloride contributes to fluid and acid-base balance.",
+      "ja" : "血中クロール濃度。体液および酸塩基平衡に関わります。",
+      "ko" : "혈중 염화물 농도입니다. 체액 및 산·염기 균형에 관여합니다.",
+      "zh-Hans" : "测量血液中氯离子的浓度；氯离子参与体液和酸碱平衡。",
+      "zh-Hant" : "測量血液中氯離子的濃度；氯離子參與體液和酸鹼平衡。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "Cl",
     "name" : [
       "氯",
       "氯",
       "Chloride"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Kalziumkonzentration im Blut für Laborbefunde, nicht die Kalziumaufnahme oder der gesamte Knochenkalziumgehalt.",
+      "en" : "Blood calcium concentration for laboratory reports, not dietary calcium intake or total bone calcium.",
+      "ja" : "検査報告の血中カルシウム濃度。カルシウム摂取量や骨の総カルシウム量ではありません。",
+      "ko" : "검사 결과의 혈중 칼슘 농도이며, 칼슘 섭취량이나 뼈의 전체 칼슘량이 아닙니다.",
+      "zh-Hans" : "测量血液中的钙浓度；本项用于血钙报告，不是膳食钙摄入量或骨钙总量。",
+      "zh-Hant" : "測量血液中的鈣濃度；本項用於血鈣報告，不是膳食鈣攝入量或骨鈣總量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "Ca",
     "name" : [
       "钙",
       "鈣",
       "Calcium"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Magnesiumkonzentration im Blut; Magnesium ist an Enzymreaktionen sowie Nerven- und Muskelfunktion beteiligt.",
+      "en" : "Blood magnesium concentration; magnesium participates in enzyme reactions and nerve and muscle function.",
+      "ja" : "血中マグネシウム濃度。酵素反応や神経・筋肉の働きに関わります。",
+      "ko" : "혈중 마그네슘 농도입니다. 효소 반응과 신경 및 근육 기능에 관여합니다.",
+      "zh-Hans" : "测量血液中的镁浓度；镁参与多种酶反应及神经、肌肉功能。",
+      "zh-Hant" : "測量血液中的鎂濃度；鎂參與多種酶反應及神經、肌肉功能。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "Mg",
     "name" : [
       "镁",
       "鎂",
       "Magnesium"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des anorganischen Phosphats im Blut, als Phosphor angegeben; wichtig für Knochen- und Energiestoffwechsel.",
+      "en" : "Blood inorganic phosphate concentration, reported as phosphorus; phosphorus contributes to bone and energy metabolism.",
+      "ja" : "血中無機リン酸のリン濃度。骨組織やエネルギー代謝に関わります。",
+      "ko" : "혈중 무기 인산염에 포함된 인의 농도입니다. 뼈 조직과 에너지 대사에 관여합니다.",
+      "zh-Hans" : "测量血液中无机磷酸盐所含磷的浓度；磷参与骨组织与能量代谢。",
+      "zh-Hant" : "測量血液中無機磷酸鹽所含磷的濃度；磷參與骨組織與能量代謝。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mmol/L" : 1
     },
     "group" : [
-      "电解质",
-      "電解質",
-      "Electrolytes"
+      "电解质与矿物质",
+      "電解質與礦物質",
+      "Electrolytes and minerals"
     ],
+    "groupKey" : "Electrolytes",
     "id" : "P",
     "name" : [
       "磷",
       "磷",
       "Phosphorus"
     ],
+    "supplemental" : true,
     "unit" : "mmol/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des Thyreoidea-stimulierenden Hormons im Blut; dieses Hypophysenhormon steuert die Schilddrüsenhormonbildung.",
+      "en" : "Blood thyroid-stimulating hormone concentration; this pituitary hormone regulates thyroid hormone production.",
+      "ja" : "血中甲状腺刺激ホルモン濃度。下垂体で作られ、甲状腺ホルモンの産生を調節します。",
+      "ko" : "혈중 갑상선자극호르몬 농도입니다. 뇌하수체에서 생성되어 갑상선호르몬 생성을 조절합니다.",
+      "zh-Hans" : "测量血液中促甲状腺激素的浓度；该激素由垂体产生，调节甲状腺激素分泌。",
+      "zh-Hant" : "測量血液中促甲狀腺激素的濃度；該激素由垂體產生，調節甲狀腺激素分泌。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mIU/L" : 1
     },
@@ -1292,15 +1951,26 @@
       "甲狀腺功能",
       "Thyroid"
     ],
+    "groupKey" : "Thyroid",
     "id" : "TSH",
     "name" : [
       "促甲状腺激素",
       "促甲狀腺激素",
       "Thyroid stimulating hormone"
     ],
+    "supplemental" : true,
     "unit" : "mIU/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des nicht an Transportproteine gebundenen Schilddrüsenhormons T3 im Blut.",
+      "en" : "Blood concentration of free T3, the thyroid hormone fraction unbound to transport proteins.",
+      "ja" : "運搬タンパク質と結合していない血中の遊離T3濃度です。",
+      "ko" : "운반 단백질에 결합하지 않은 유리 T3 갑상선호르몬의 혈중 농도입니다.",
+      "zh-Hans" : "测量血液中未与运输蛋白结合的游离 T3 浓度，属于甲状腺激素检测。",
+      "zh-Hant" : "測量血液中未與運輸蛋白結合的游離 T3 濃度，屬於甲狀腺激素檢測。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "pmol/L" : 1
     },
@@ -1309,15 +1979,26 @@
       "甲狀腺功能",
       "Thyroid"
     ],
+    "groupKey" : "Thyroid",
     "id" : "FT3",
     "name" : [
       "游离三碘甲状腺原氨酸",
       "游離三碘甲狀腺原氨酸",
       "Free T3"
     ],
+    "supplemental" : true,
     "unit" : "pmol/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des nicht an Transportproteine gebundenen Schilddrüsenhormons T4 im Blut.",
+      "en" : "Blood concentration of free T4, the thyroxine fraction unbound to transport proteins.",
+      "ja" : "運搬タンパク質と結合していない血中の遊離T4濃度です。",
+      "ko" : "운반 단백질에 결합하지 않은 유리 T4 갑상선호르몬의 혈중 농도입니다.",
+      "zh-Hans" : "测量血液中未与运输蛋白结合的游离 T4 浓度，属于甲状腺激素检测。",
+      "zh-Hant" : "測量血液中未與運輸蛋白結合的游離 T4 濃度，屬於甲狀腺激素檢測。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "pmol/L" : 1
     },
@@ -1326,15 +2007,26 @@
       "甲狀腺功能",
       "Thyroid"
     ],
+    "groupKey" : "Thyroid",
     "id" : "FT4",
     "name" : [
       "游离甲状腺素",
       "游離甲狀腺素",
       "Free T4"
     ],
+    "supplemental" : true,
     "unit" : "pmol/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtkonzentration von T3 im Blut, einschließlich proteingebundener und freier Anteile.",
+      "en" : "Total T3 concentration in blood, including both protein-bound and free forms.",
+      "ja" : "タンパク結合型と遊離型を含む血中T3の総濃度です。",
+      "ko" : "단백질 결합형과 유리형을 포함한 혈중 T3 총농도입니다.",
+      "zh-Hans" : "测量血液中三碘甲状腺原氨酸（T3）的总浓度，包括结合型与游离型。",
+      "zh-Hant" : "測量血液中三碘甲狀腺原氨酸（T3）的總濃度，包括結合型與游離型。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "nmol/L" : 1
     },
@@ -1343,15 +2035,26 @@
       "甲狀腺功能",
       "Thyroid"
     ],
+    "groupKey" : "Thyroid",
     "id" : "T3",
     "name" : [
       "总三碘甲状腺原氨酸",
       "總三碘甲狀腺原氨酸",
       "Total T3"
     ],
+    "supplemental" : true,
     "unit" : "nmol/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtkonzentration von Thyroxin (T4) im Blut, einschließlich gebundener und freier Anteile.",
+      "en" : "Total thyroxine (T4) concentration in blood, including protein-bound and free forms.",
+      "ja" : "タンパク結合型と遊離型を含む血中T4（チロキシン）の総濃度です。",
+      "ko" : "단백질 결합형과 유리형을 포함한 혈중 티록신(T4) 총농도입니다.",
+      "zh-Hans" : "测量血液中甲状腺素（T4）的总浓度，包括结合型与游离型。",
+      "zh-Hant" : "測量血液中甲狀腺素（T4）的總濃度，包括結合型與游離型。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "nmol/L" : 1
     },
@@ -1360,304 +2063,466 @@
       "甲狀腺功能",
       "Thyroid"
     ],
+    "groupKey" : "Thyroid",
     "id" : "T4",
     "name" : [
       "总甲状腺素",
       "總甲狀腺素",
       "Total T4"
     ],
+    "supplemental" : true,
     "unit" : "nmol/L"
   },
   {
-    "factors" : {
-      "μIU/mL" : 1
+    "about" : {
+      "de" : "Estradiolkonzentration im Blut; dieses Östrogen wirkt bei Fortpflanzungsfunktion und Knochenstoffwechsel mit.",
+      "en" : "Blood estradiol concentration; this estrogen participates in reproductive function and bone metabolism.",
+      "ja" : "血中エストラジオール濃度。生殖機能や骨代謝に関わるエストロゲンです。",
+      "ko" : "혈중 에스트라디올 농도입니다. 생식 기능과 뼈 대사에 관여하는 에스트로겐입니다.",
+      "zh-Hans" : "测量血液中的雌二醇浓度；它是一种参与生殖功能和骨代谢的雌激素。",
+      "zh-Hant" : "測量血液中的雌二醇濃度；它是一種參與生殖功能和骨代謝的雌激素。"
     },
-    "group" : [
-      "激素",
-      "激素",
-      "Hormones"
-    ],
-    "id" : "INS",
-    "name" : [
-      "胰岛素",
-      "胰島素",
-      "Insulin"
-    ],
-    "unit" : "μIU/mL"
-  },
-  {
+    "aggregation" : "mean",
     "factors" : {
       "pg/mL" : 1
     },
     "group" : [
-      "激素",
-      "激素",
-      "Hormones"
+      "生殖激素",
+      "生殖激素",
+      "Reproductive hormones"
     ],
+    "groupKey" : "Hormones",
     "id" : "E2",
     "name" : [
       "雌二醇",
       "雌二醇",
       "Estradiol"
     ],
+    "supplemental" : true,
     "unit" : "pg/mL"
   },
   {
+    "about" : {
+      "de" : "Testosteronkonzentration im Blut; das Hormon kommt bei allen Geschlechtern vor und wirkt bei Fortpflanzung und Gewebeentwicklung mit.",
+      "en" : "Blood testosterone concentration; this hormone occurs across sexes and participates in reproduction and tissue development.",
+      "ja" : "血中テストステロン濃度。性別を問わず体内に存在し、生殖や組織の発達に関わります。",
+      "ko" : "혈중 테스토스테론 농도입니다. 성별에 관계없이 존재하며 생식과 조직 발달에 관여합니다.",
+      "zh-Hans" : "测量血液中的睾酮浓度；这种激素存在于不同性别的人体内，参与生殖和组织发育。",
+      "zh-Hant" : "測量血液中的睪酮濃度；這種激素存在於不同性別的人體內，參與生殖和組織發育。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "nmol/L" : 1
     },
     "group" : [
-      "激素",
-      "激素",
-      "Hormones"
+      "生殖激素",
+      "生殖激素",
+      "Reproductive hormones"
     ],
+    "groupKey" : "Hormones",
     "id" : "T",
     "name" : [
       "睾酮",
       "睪酮",
       "Testosterone"
     ],
+    "supplemental" : true,
     "unit" : "nmol/L"
   },
   {
+    "about" : {
+      "de" : "Prolaktinkonzentration im Blut; dieses Hypophysenhormon wirkt bei Milchbildung und Fortpflanzungsregulation mit.",
+      "en" : "Blood prolactin concentration; this pituitary hormone participates in lactation and reproductive regulation.",
+      "ja" : "血中プロラクチン濃度。主に下垂体から分泌され、乳汁産生や生殖の調節に関わります。",
+      "ko" : "혈중 프로락틴 농도입니다. 주로 뇌하수체에서 분비되며 수유 및 생식 조절에 관여합니다.",
+      "zh-Hans" : "测量血液中泌乳素的浓度；该激素主要由垂体分泌，参与泌乳和生殖调节。",
+      "zh-Hant" : "測量血液中泌乳素的濃度；該激素主要由垂體分泌，參與泌乳和生殖調節。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "ng/mL" : 1
     },
     "group" : [
-      "激素",
-      "激素",
-      "Hormones"
+      "生殖激素",
+      "生殖激素",
+      "Reproductive hormones"
     ],
+    "groupKey" : "Hormones",
     "id" : "PRL",
     "name" : [
       "泌乳素",
       "泌乳素",
       "Prolactin"
     ],
+    "supplemental" : true,
     "unit" : "ng/mL"
   },
   {
+    "about" : {
+      "de" : "Konzentration des follikelstimulierenden Hormons im Blut; es fördert Follikelreifung und Spermienbildung.",
+      "en" : "Blood follicle-stimulating hormone concentration; it supports follicle development and sperm production.",
+      "ja" : "血中卵胞刺激ホルモン濃度。卵胞の発育や精子形成を促します。",
+      "ko" : "혈중 난포자극호르몬 농도입니다. 난포 발달과 정자 생성을 돕습니다.",
+      "zh-Hans" : "测量血液中促卵泡激素的浓度；它由垂体产生，促进卵泡发育和精子生成。",
+      "zh-Hant" : "測量血液中促卵泡激素的濃度；它由垂體產生，促進卵泡發育和精子生成。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "IU/L" : 1
     },
     "group" : [
-      "激素",
-      "激素",
-      "Hormones"
+      "生殖激素",
+      "生殖激素",
+      "Reproductive hormones"
     ],
+    "groupKey" : "Hormones",
     "id" : "FSH",
     "name" : [
       "促卵泡激素",
       "促卵泡激素",
       "Follicle stimulating hormone"
     ],
+    "supplemental" : true,
     "unit" : "IU/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des luteinisierenden Hormons im Blut; es reguliert unter anderem Eisprung und Sexualhormonbildung.",
+      "en" : "Blood luteinizing hormone concentration; this pituitary hormone helps regulate ovulation and sex hormone production.",
+      "ja" : "血中黄体形成ホルモン濃度。下垂体ホルモンで、排卵や性ホルモン産生の調節に関わります。",
+      "ko" : "혈중 황체형성호르몬 농도입니다. 배란과 성호르몬 생성 조절에 관여하는 뇌하수체 호르몬입니다.",
+      "zh-Hans" : "测量血液中黄体生成素的浓度；这种垂体激素参与排卵及性激素分泌调节。",
+      "zh-Hant" : "測量血液中黃體生成素的濃度；這種垂體激素參與排卵及性激素分泌調節。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "IU/L" : 1
     },
     "group" : [
-      "激素",
-      "激素",
-      "Hormones"
+      "生殖激素",
+      "生殖激素",
+      "Reproductive hormones"
     ],
+    "groupKey" : "Hormones",
     "id" : "LH",
     "name" : [
       "黄体生成素",
       "黃體生成素",
       "Luteinizing hormone"
     ],
+    "supplemental" : true,
     "unit" : "IU/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration von 25-Hydroxyvitamin D im Blut, einem Marker des Vitamin-D-Status, nicht der Aufnahme.",
+      "en" : "Blood 25-hydroxyvitamin D concentration, a common marker of vitamin D status, not intake.",
+      "ja" : "血中25-ヒドロキシビタミンD濃度。摂取量ではなく、体内のビタミンD状態を評価する指標です。",
+      "ko" : "혈중 25-하이드록시비타민 D 농도로, 섭취량이 아니라 체내 비타민 D 상태를 평가하는 지표입니다.",
+      "zh-Hans" : "测量血液中25-羟维生素D的浓度，是评估体内维生素D状态的常用指标，不是摄入量。",
+      "zh-Hant" : "測量血液中25-羥維生素D的濃度，是評估體內維生素D狀態的常用指標，不是攝入量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "ng/mL" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "25OHD",
     "name" : [
       "25羟维生素D",
       "25羥維生素D",
       "25-hydroxyvitamin D"
     ],
+    "supplemental" : true,
     "unit" : "ng/mL"
   },
   {
+    "about" : {
+      "de" : "Vitamin-B12-Konzentration im Blut; B12 unterstützt Blutbildung und Nervenfunktion, nicht die Aufnahmemenge.",
+      "en" : "Blood vitamin B12 concentration; B12 supports red blood cell formation and nerve function, distinct from intake.",
+      "ja" : "血中ビタミンB12濃度。赤血球形成や神経機能に関わり、摂取量とは異なります。",
+      "ko" : "혈중 비타민 B12 농도입니다. 적혈구 형성과 신경 기능에 관여하며 섭취량과 다릅니다.",
+      "zh-Hans" : "测量血液中维生素B12的浓度；B12参与红细胞形成和神经功能，不表示摄入量。",
+      "zh-Hant" : "測量血液中維生素B12的濃度；B12參與紅細胞形成和神經功能，不表示攝入量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "pg/mL" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "B12",
     "name" : [
       "维生素B12",
       "維生素B12",
       "Vitamin B12"
     ],
+    "supplemental" : true,
     "unit" : "pg/mL"
   },
   {
+    "about" : {
+      "de" : "Folatkonzentration im Blut; Folat unterstützt DNA-Synthese und Zellteilung, nicht die Nahrungsaufnahme.",
+      "en" : "Blood folate concentration; folate supports DNA synthesis and cell division, distinct from dietary intake.",
+      "ja" : "血中葉酸濃度。DNA合成や細胞分裂に関わり、食事からの摂取量とは異なります。",
+      "ko" : "혈중 엽산 농도입니다. DNA 합성과 세포 분열에 관여하며 식이 섭취량과 다릅니다.",
+      "zh-Hans" : "测量血液中叶酸的浓度；叶酸参与 DNA 合成和细胞分裂，不表示膳食叶酸摄入量。",
+      "zh-Hant" : "測量血液中葉酸的濃度；葉酸參與 DNA 合成和細胞分裂，不表示膳食葉酸攝入量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "ng/mL" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "B9",
     "name" : [
       "叶酸",
       "葉酸",
       "Folate"
     ],
+    "supplemental" : true,
     "unit" : "ng/mL"
   },
   {
+    "about" : {
+      "de" : "Serumferritinkonzentration; Ferritin speichert Eisen, sein Wert kann auch durch Entzündungen beeinflusst werden.",
+      "en" : "Serum ferritin concentration; ferritin stores iron, and its level can also be affected by inflammation.",
+      "ja" : "血清フェリチン濃度。鉄を貯蔵するタンパク質で、炎症の影響も受けます。",
+      "ko" : "혈청 페리틴 농도입니다. 철을 저장하는 단백질로 염증의 영향도 받을 수 있습니다.",
+      "zh-Hans" : "测量血清中铁蛋白的浓度；铁蛋白储存铁，其水平也可能受炎症影响。",
+      "zh-Hant" : "測量血清中鐵蛋白的濃度；鐵蛋白儲存鐵，其水平也可能受炎症影響。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "ng/mL" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "FER",
     "name" : [
       "铁蛋白",
       "鐵蛋白",
       "Ferritin"
     ],
+    "supplemental" : true,
     "unit" : "ng/mL"
   },
   {
+    "about" : {
+      "de" : "Konzentration des zirkulierenden Eisens im Serum, überwiegend an Transferrin gebunden, nicht die gesamten Eisenspeicher.",
+      "en" : "Serum circulating iron concentration, mainly transferrin-bound iron, not total body iron stores.",
+      "ja" : "血清中の循環鉄濃度。主にトランスフェリン結合鉄で、体内の総鉄貯蔵量とは異なります。",
+      "ko" : "혈청 내 순환 철 농도입니다. 주로 트랜스페린에 결합한 철로 체내 철 저장량과 다릅니다.",
+      "zh-Hans" : "测量血清中循环铁的浓度，主要为与转铁蛋白结合的铁，不代表体内铁储量。",
+      "zh-Hant" : "測量血清中循環鐵的濃度，主要為與轉鐵蛋白結合的鐵，不代表體內鐵儲量。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "Fe",
     "name" : [
       "血清铁",
       "血清鐵",
       "Serum iron"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Zinkkonzentration im Blut; Zink ist ein Spurenelement für Enzymreaktionen, Zellwachstum und Immunfunktion.",
+      "en" : "Blood zinc concentration; zinc is a trace element involved in enzyme reactions, cell growth and immune function.",
+      "ja" : "血中亜鉛濃度。酵素反応や細胞の成長、免疫機能に関わる微量元素です。",
+      "ko" : "혈중 아연 농도입니다. 효소 반응, 세포 성장 및 면역 기능에 관여하는 미량 원소입니다.",
+      "zh-Hans" : "测量血液中的锌浓度；锌是参与酶反应、细胞生长和免疫功能的微量元素。",
+      "zh-Hant" : "測量血液中的鋅濃度；鋅是參與酶反應、細胞生長和免疫功能的微量元素。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
     "group" : [
-      "营养与维生素",
-      "營養與維生素",
-      "Nutrition"
+      "维生素与微量元素检验",
+      "維生素與微量元素檢驗",
+      "Lab nutrients"
     ],
+    "groupKey" : "Nutrition",
     "id" : "Zn",
     "name" : [
       "锌",
       "鋅",
       "Zinc"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Homocysteinkonzentration im Blut; Homocystein ist ein Zwischenprodukt des Methioninstoffwechsels.",
+      "en" : "Blood homocysteine concentration; homocysteine is an intermediate in methionine metabolism.",
+      "ja" : "血中ホモシステイン濃度。メチオニン代謝の中間産物です。",
+      "ko" : "혈중 호모시스테인 농도입니다. 메티오닌 대사의 중간산물입니다.",
+      "zh-Hans" : "测量血液中同型半胱氨酸的浓度；它是蛋氨酸代谢的中间产物。",
+      "zh-Hant" : "測量血液中同型半胱氨酸的濃度；它是蛋氨酸代謝的中間產物。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "μmol/L" : 1
     },
     "group" : [
-      "心血管",
-      "心血管",
-      "Cardiovascular"
+      "心血管相关生物标志物",
+      "心血管相關生物標誌物",
+      "Cardiovascular biomarkers"
     ],
+    "groupKey" : "Cardiovascular",
     "id" : "Hcy",
     "name" : [
       "同型半胱氨酸",
       "同型半胱氨酸",
       "Homocysteine"
     ],
+    "supplemental" : true,
     "unit" : "μmol/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtaktivität der Kreatinkinase im Blut; das Enzym wirkt am Energiestoffwechsel von Muskeln und anderen Geweben mit.",
+      "en" : "Total creatine kinase activity in blood; this enzyme participates in energy metabolism in muscle and other tissues.",
+      "ja" : "血中クレアチンキナーゼの総活性。筋肉などの組織のエネルギー代謝に関わります。",
+      "ko" : "혈중 크레아틴 키나아제 총활성입니다. 근육 등 조직의 에너지 대사에 관여합니다.",
+      "zh-Hans" : "测量血液中肌酸激酶的总活性；该酶参与肌肉等组织的能量代谢。",
+      "zh-Hant" : "測量血液中肌酸激酶的總活性；該酶參與肌肉等組織的能量代謝。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
     "group" : [
-      "心血管",
-      "心血管",
-      "Cardiovascular"
+      "心血管相关生物标志物",
+      "心血管相關生物標誌物",
+      "Cardiovascular biomarkers"
     ],
+    "groupKey" : "Cardiovascular",
     "id" : "CK",
     "name" : [
       "肌酸激酶",
       "肌酸激酶",
       "Creatine kinase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Aktivität des CK-MB-Isoenzyms im Blut (U/L), mit Herzmuskel verbunden; nicht die CK-MB-Massenkonzentration.",
+      "en" : "Blood CK-MB isoenzyme activity (U/L), associated with cardiac muscle; distinct from CK-MB mass concentration.",
+      "ja" : "血中CK-MBアイソザイムの活性（U/L）。心筋に関連し、質量濃度の検査とは異なります。",
+      "ko" : "혈중 CK-MB 동종효소 활성(U/L)입니다. 심근과 관련되며 질량 농도 검사와 다릅니다.",
+      "zh-Hans" : "测量血液中肌酸激酶 MB 同工酶的活性（U/L）；它与心肌组织相关，不同于质量浓度检测。",
+      "zh-Hant" : "測量血液中肌酸激酶 MB 同工酶的活性（U/L）；它與心肌組織相關，不同於質量濃度檢測。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
     "group" : [
-      "心血管",
-      "心血管",
-      "Cardiovascular"
+      "心血管相关生物标志物",
+      "心血管相關生物標誌物",
+      "Cardiovascular biomarkers"
     ],
+    "groupKey" : "Cardiovascular",
     "id" : "CK-MB",
     "name" : [
-      "肌酸激酶同工酶",
-      "肌酸激酶同工酶",
+      "肌酸激酶MB同工酶活性",
+      "肌酸激酶MB同工酶活性",
       "CK-MB activity"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Gesamtaktivität der Laktatdehydrogenase im Blut; dieses Enzym kommt in vielen Geweben vor und wirkt am Energiestoffwechsel mit.",
+      "en" : "Total lactate dehydrogenase activity in blood; this enzyme occurs in many tissues and participates in energy metabolism.",
+      "ja" : "血中乳酸脱水素酵素の総活性。多くの組織に存在し、エネルギー代謝に関わります。",
+      "ko" : "혈중 젖산탈수소효소 총활성입니다. 여러 조직에 존재하며 에너지 대사에 관여합니다.",
+      "zh-Hans" : "测量血液中乳酸脱氢酶的总活性；该酶存在于多种组织，参与能量代谢。",
+      "zh-Hant" : "測量血液中乳酸脫氫酶的總活性；該酶存在於多種組織，參與能量代謝。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "U/L" : 1
     },
     "group" : [
-      "心血管",
-      "心血管",
-      "Cardiovascular"
+      "心血管相关生物标志物",
+      "心血管相關生物標誌物",
+      "Cardiovascular biomarkers"
     ],
+    "groupKey" : "Cardiovascular",
     "id" : "LDH",
     "name" : [
       "乳酸脱氢酶",
       "乳酸脫氫酶",
       "Lactate dehydrogenase"
     ],
+    "supplemental" : true,
     "unit" : "U/L"
   },
   {
+    "about" : {
+      "de" : "Konzentration des B-Typ-natriuretischen Peptids im Blut; Herzmuskel kann es bei Dehnung freisetzen, nicht identisch mit NT-proBNP.",
+      "en" : "Blood B-type natriuretic peptide concentration; cardiac muscle can release it when stretched, distinct from NT-proBNP.",
+      "ja" : "血中B型ナトリウム利尿ペプチド濃度。心筋の伸展に伴って放出されることがあり、NT-proBNPとは異なります。",
+      "ko" : "혈중 B형 나트륨이뇨펩타이드 농도입니다. 심근이 늘어날 때 분비될 수 있으며 NT-proBNP와 다릅니다.",
+      "zh-Hans" : "测量血液中B型利钠肽的浓度；心肌细胞在受到牵张时可释放该激素，不同于NT-proBNP。",
+      "zh-Hant" : "測量血液中B型利鈉肽的濃度；心肌細胞在受到牽張時可釋放該激素，不同於NT-proBNP。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "pg/mL" : 1
     },
     "group" : [
-      "心血管",
-      "心血管",
-      "Cardiovascular"
+      "心血管相关生物标志物",
+      "心血管相關生物標誌物",
+      "Cardiovascular biomarkers"
     ],
+    "groupKey" : "Cardiovascular",
     "id" : "BNP",
     "name" : [
       "B型利钠肽",
       "B型利鈉肽",
       "B-type natriuretic peptide"
     ],
+    "supplemental" : true,
     "unit" : "pg/mL"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "L" : 1
     },
@@ -1666,15 +2531,18 @@
       "呼吸",
       "Respiratory"
     ],
+    "groupKey" : "Respiratory",
     "id" : "FVC",
     "name" : [
       "用力肺活量",
       "用力肺活量",
       "Forced vital capacity"
     ],
+    "supplemental" : false,
     "unit" : "L"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "L" : 1
     },
@@ -1683,15 +2551,18 @@
       "呼吸",
       "Respiratory"
     ],
+    "groupKey" : "Respiratory",
     "id" : "FEV1",
     "name" : [
       "第一秒用力呼气量",
       "第一秒用力呼氣量",
-      "Forced expiratory volume"
+      "Forced expiratory volume in 1 second"
     ],
+    "supplemental" : false,
     "unit" : "L"
   },
   {
+    "aggregation" : "mean",
     "factors" : {
       "L/min" : 1
     },
@@ -1700,46 +2571,2490 @@
       "呼吸",
       "Respiratory"
     ],
+    "groupKey" : "Respiratory",
     "id" : "PEF",
     "name" : [
       "呼气流量峰值",
       "呼氣流量峰值",
       "Peak expiratory flow"
     ],
+    "supplemental" : false,
     "unit" : "L/min"
   },
   {
+    "about" : {
+      "de" : "Konzentration des C-reaktiven Proteins im Blut; dieses Leberprotein verändert sich bei Entzündungsreaktionen.",
+      "en" : "Blood C-reactive protein concentration; this liver-produced protein varies with inflammatory responses.",
+      "ja" : "血中C反応性タンパク濃度。肝臓で作られ、炎症反応に伴って変動します。",
+      "ko" : "혈중 C반응단백 농도입니다. 간에서 생성되는 단백질로 염증 반응에 따라 변합니다.",
+      "zh-Hans" : "测量血液中C反应蛋白的浓度；这种由肝脏产生的蛋白会随炎症反应变化。",
+      "zh-Hant" : "測量血液中C反應蛋白的濃度；這種由肝臟產生的蛋白會隨炎症反應變化。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mg/L" : 1
     },
     "group" : [
-      "其他",
-      "其他",
-      "Other"
+      "炎症指标",
+      "炎症指標",
+      "Inflammation"
     ],
+    "groupKey" : "Inflammation",
     "id" : "CRP",
     "name" : [
       "C反应蛋白",
       "C反應蛋白",
       "C-reactive protein"
     ],
+    "supplemental" : true,
     "unit" : "mg/L"
   },
   {
+    "about" : {
+      "de" : "Geschwindigkeit, mit der Erythrozyten in einer Blutprobe absinken (mm/h), ein unspezifischer Entzündungsmarker.",
+      "en" : "The rate at which red cells settle in a blood sample (mm/h), a nonspecific marker of inflammation.",
+      "ja" : "血液試料中の赤血球が沈降する速度（mm/h）。非特異的な炎症指標です。",
+      "ko" : "혈액 검체에서 적혈구가 가라앉는 속도(mm/h)로, 비특이적 염증 지표입니다.",
+      "zh-Hans" : "测量一定时间内红细胞在血样中沉降的速度（mm/h），是一项非特异性炎症指标。",
+      "zh-Hant" : "測量一定時間內紅細胞在血樣中沈降的速度（mm/h），是一項非特異性炎症指標。"
+    },
+    "aggregation" : "mean",
     "factors" : {
       "mm/h" : 1
     },
     "group" : [
-      "其他",
-      "其他",
-      "Other"
+      "炎症指标",
+      "炎症指標",
+      "Inflammation"
     ],
+    "groupKey" : "Inflammation",
     "id" : "ESR",
     "name" : [
       "红细胞沉降率",
       "紅細胞沈降率",
       "Erythrocyte sedimentation rate"
     ],
+    "supplemental" : true,
     "unit" : "mm/h"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "°C" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "wristTemp",
+    "name" : [
+      "睡眠手腕温度",
+      "睡眠手腕溫度",
+      "Sleeping wrist temperature"
+    ],
+    "supplemental" : false,
+    "unit" : "°C"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "°C" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "basalTemp",
+    "name" : [
+      "基础体温",
+      "基礎體溫",
+      "Basal body temperature"
+    ],
+    "supplemental" : false,
+    "unit" : "°C"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "kg" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "bodyWaterMass",
+    "name" : [
+      "体内水分重量",
+      "體內水分重量",
+      "Body water mass"
+    ],
+    "supplemental" : false,
+    "unit" : "kg"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "kg" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "boneMass",
+    "name" : [
+      "骨量",
+      "骨量",
+      "Bone mass"
+    ],
+    "supplemental" : false,
+    "unit" : "kg"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "°C" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "skinTempDelta",
+    "name" : [
+      "皮肤温度变化",
+      "皮膚溫度變化",
+      "Skin temperature change"
+    ],
+    "supplemental" : false,
+    "unit" : "°C"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "μS" : 1
+    },
+    "group" : [
+      "身体测量",
+      "身體測量",
+      "Body"
+    ],
+    "groupKey" : "Body",
+    "id" : "EDA",
+    "name" : [
+      "皮肤电活动",
+      "皮膚電活動",
+      "Electrodermal activity"
+    ],
+    "supplemental" : false,
+    "unit" : "μS"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "ms" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "HRV_SDNN",
+    "name" : [
+      "心率变异性SDNN",
+      "心率變異性SDNN",
+      "Heart rate variability SDNN"
+    ],
+    "supplemental" : false,
+    "unit" : "ms"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "ms" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "HRV_RMSSD",
+    "name" : [
+      "心率变异性RMSSD",
+      "心率變異性RMSSD",
+      "Heart rate variability RMSSD"
+    ],
+    "supplemental" : false,
+    "unit" : "ms"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "bpm" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "HRRecovery",
+    "name" : [
+      "一分钟心率恢复",
+      "一分鐘心率恢復",
+      "One-minute heart rate recovery"
+    ],
+    "supplemental" : false,
+    "unit" : "bpm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "bpm" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "walkingHR",
+    "name" : [
+      "步行平均心率",
+      "步行平均心率",
+      "Average walking heart rate"
+    ],
+    "supplemental" : false,
+    "unit" : "bpm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "mL/kg/min" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "VO2max",
+    "name" : [
+      "最大摄氧量",
+      "最大攝氧量",
+      "VO2 max"
+    ],
+    "supplemental" : false,
+    "unit" : "mL/kg/min"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "AFibBurden",
+    "name" : [
+      "房颤负荷",
+      "房顫負荷",
+      "AFib burden"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "生命体征",
+      "生命體徵",
+      "Vitals"
+    ],
+    "groupKey" : "Vitals",
+    "id" : "peripheralPerfusion",
+    "name" : [
+      "外周灌注指数",
+      "外周灌注指數",
+      "Peripheral perfusion index"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "kcal" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "basalEnergy",
+    "name" : [
+      "基础消耗能量",
+      "基礎消耗能量",
+      "Basal energy burned"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "kcal/day" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "basalMetabolicRate",
+    "name" : [
+      "基础代谢率",
+      "基礎代謝率",
+      "Basal metabolic rate"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal/day"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "kcal" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "totalEnergy",
+    "name" : [
+      "总消耗能量",
+      "總消耗能量",
+      "Total energy burned"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "standTime",
+    "name" : [
+      "站立时间",
+      "站立時間",
+      "Standing time"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "h" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "standHours",
+    "name" : [
+      "站立达标小时数",
+      "站立達標小時數",
+      "Stand goal hours"
+    ],
+    "supplemental" : false,
+    "unit" : "h"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "moveTime",
+    "name" : [
+      "活动时间",
+      "活動時間",
+      "Move time"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "floors" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "floors",
+    "name" : [
+      "爬楼层数",
+      "爬樓層數",
+      "Flights climbed"
+    ],
+    "supplemental" : false,
+    "unit" : "floors"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "cyclingDistance",
+    "name" : [
+      "骑行距离",
+      "騎行距離",
+      "Cycling distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "swimmingDistance",
+    "name" : [
+      "游泳距离",
+      "游泳距離",
+      "Swimming distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "wheelchairDistance",
+    "name" : [
+      "轮椅距离",
+      "輪椅距離",
+      "Wheelchair distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "rowingDistance",
+    "name" : [
+      "划船距离",
+      "划船距離",
+      "Rowing distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "skiingDistance",
+    "name" : [
+      "越野滑雪距离",
+      "越野滑雪距離",
+      "Cross-country skiing distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "downhillDistance",
+    "name" : [
+      "高山雪上运动距离",
+      "高山雪上運動距離",
+      "Downhill snow sports distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "skatingDistance",
+    "name" : [
+      "滑冰运动距离",
+      "滑冰運動距離",
+      "Skating sports distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "km" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "paddleDistance",
+    "name" : [
+      "划桨运动距离",
+      "划槳運動距離",
+      "Paddling distance"
+    ],
+    "supplemental" : false,
+    "unit" : "km"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "cyclingSpeed",
+    "name" : [
+      "骑行速度",
+      "騎行速度",
+      "Cycling speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "rpm" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "cyclingCadence",
+    "name" : [
+      "骑行踏频",
+      "騎行踏頻",
+      "Cycling cadence"
+    ],
+    "supplemental" : false,
+    "unit" : "rpm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "W" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "cyclingPower",
+    "name" : [
+      "骑行功率",
+      "騎行功率",
+      "Cycling power"
+    ],
+    "supplemental" : false,
+    "unit" : "W"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "W" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "cyclingFTP",
+    "name" : [
+      "骑行功能阈值功率",
+      "騎行功能閾值功率",
+      "Cycling functional threshold power"
+    ],
+    "supplemental" : false,
+    "unit" : "W"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "runningSpeed",
+    "name" : [
+      "跑步速度",
+      "跑步速度",
+      "Running speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "W" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "runningPower",
+    "name" : [
+      "跑步功率",
+      "跑步功率",
+      "Running power"
+    ],
+    "supplemental" : false,
+    "unit" : "W"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "rowingSpeed",
+    "name" : [
+      "划船速度",
+      "划船速度",
+      "Rowing speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "crossCountrySkiingSpeed",
+    "name" : [
+      "越野滑雪速度",
+      "越野滑雪速度",
+      "Cross-country skiing speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "paddleSpeed",
+    "name" : [
+      "划桨运动速度",
+      "划槳運動速度",
+      "Paddling speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "activitySpeed",
+    "name" : [
+      "活动速度",
+      "活動速度",
+      "Activity speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "W" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "activityPower",
+    "name" : [
+      "活动功率",
+      "活動功率",
+      "Activity power"
+    ],
+    "supplemental" : false,
+    "unit" : "W"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "steps/min" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "stepsCadence",
+    "name" : [
+      "步频",
+      "步頻",
+      "Step cadence"
+    ],
+    "supplemental" : false,
+    "unit" : "steps/min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "m" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "elevationGain",
+    "name" : [
+      "累计爬升高度",
+      "累計爬升高度",
+      "Elevation gain"
+    ],
+    "supplemental" : false,
+    "unit" : "m"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "strokes" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "swimmingStrokes",
+    "name" : [
+      "游泳划水次数",
+      "游泳划水次數",
+      "Swimming strokes"
+    ],
+    "supplemental" : false,
+    "unit" : "strokes"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "pushes" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "wheelchairPushes",
+    "name" : [
+      "轮椅推动次数",
+      "輪椅推動次數",
+      "Wheelchair pushes"
+    ],
+    "supplemental" : false,
+    "unit" : "pushes"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "workoutDuration",
+    "name" : [
+      "训练时长",
+      "訓練時長",
+      "Workout duration"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "score" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "workoutEffort",
+    "name" : [
+      "训练强度评分",
+      "訓練強度評分",
+      "Workout effort score"
+    ],
+    "supplemental" : false,
+    "unit" : "score"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "score" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "estimatedWorkoutEffort",
+    "name" : [
+      "估算训练强度评分",
+      "估算訓練強度評分",
+      "Estimated workout effort score"
+    ],
+    "supplemental" : false,
+    "unit" : "score"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "kcal/kg/h" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "physicalEffort",
+    "name" : [
+      "身体活动强度",
+      "身體活動強度",
+      "Physical effort"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal/kg/h"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "score" : 1
+    },
+    "group" : [
+      "活动与运动",
+      "活動與運動",
+      "Activity"
+    ],
+    "groupKey" : "Activity",
+    "id" : "nikeFuel",
+    "name" : [
+      "NikeFuel分数",
+      "NikeFuel分數",
+      "NikeFuel score"
+    ],
+    "supplemental" : false,
+    "unit" : "score"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "walkingSpeed",
+    "name" : [
+      "步行速度",
+      "步行速度",
+      "Walking speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "cm" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "walkingStepLength",
+    "name" : [
+      "步长",
+      "步長",
+      "Walking step length"
+    ],
+    "supplemental" : false,
+    "unit" : "cm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "walkingAsymmetry",
+    "name" : [
+      "步行不对称率",
+      "步行不對稱率",
+      "Walking asymmetry"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "walkingDoubleSupport",
+    "name" : [
+      "双脚支撑时间比例",
+      "雙腳支撐時間比例",
+      "Walking double support"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "walkingSteadiness",
+    "name" : [
+      "步行稳定性",
+      "步行穩定性",
+      "Walking steadiness"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "stairAscentSpeed",
+    "name" : [
+      "上楼速度",
+      "上樓速度",
+      "Stair ascent speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m/s" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "stairDescentSpeed",
+    "name" : [
+      "下楼速度",
+      "下樓速度",
+      "Stair descent speed"
+    ],
+    "supplemental" : false,
+    "unit" : "m/s"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "cm" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "runningStrideLength",
+    "name" : [
+      "跑步步幅",
+      "跑步步幅",
+      "Running stride length"
+    ],
+    "supplemental" : false,
+    "unit" : "cm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "ms" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "groundContactTime",
+    "name" : [
+      "跑步触地时间",
+      "跑步觸地時間",
+      "Running ground contact time"
+    ],
+    "supplemental" : false,
+    "unit" : "ms"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "cm" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "verticalOscillation",
+    "name" : [
+      "跑步垂直振幅",
+      "跑步垂直振幅",
+      "Running vertical oscillation"
+    ],
+    "supplemental" : false,
+    "unit" : "cm"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "sixMinuteWalkDistance",
+    "name" : [
+      "六分钟步行距离",
+      "六分鐘步行距離",
+      "Six-minute walk distance"
+    ],
+    "supplemental" : false,
+    "unit" : "m"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "count" : 1
+    },
+    "group" : [
+      "行动能力",
+      "行動能力",
+      "Mobility"
+    ],
+    "groupKey" : "Mobility",
+    "id" : "fallenCount",
+    "name" : [
+      "跌倒次数",
+      "跌倒次數",
+      "Falls"
+    ],
+    "supplemental" : false,
+    "unit" : "count"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "睡眠",
+      "睡眠",
+      "Sleep"
+    ],
+    "groupKey" : "Sleep",
+    "id" : "inBed",
+    "name" : [
+      "卧床时间",
+      "臥床時間",
+      "Time in bed"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "睡眠",
+      "睡眠",
+      "Sleep"
+    ],
+    "groupKey" : "Sleep",
+    "id" : "coreSleep",
+    "name" : [
+      "核心睡眠时间",
+      "核心睡眠時間",
+      "Core sleep duration"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "睡眠",
+      "睡眠",
+      "Sleep"
+    ],
+    "groupKey" : "Sleep",
+    "id" : "awakeSleep",
+    "name" : [
+      "睡眠期间清醒时间",
+      "睡眠期間清醒時間",
+      "Awake during sleep"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "count" : 1
+    },
+    "group" : [
+      "睡眠",
+      "睡眠",
+      "Sleep"
+    ],
+    "groupKey" : "Sleep",
+    "id" : "sleepBreathingDisturbances",
+    "name" : [
+      "睡眠呼吸紊乱",
+      "睡眠呼吸紊亂",
+      "Sleeping breathing disturbances"
+    ],
+    "supplemental" : false,
+    "unit" : "count"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "IU" : 1
+    },
+    "group" : [
+      "血糖",
+      "血糖",
+      "Glucose"
+    ],
+    "groupKey" : "Glucose",
+    "id" : "insulinDelivery",
+    "name" : [
+      "注射或输注胰岛素量",
+      "注射或輸注胰島素量",
+      "Insulin delivered"
+    ],
+    "supplemental" : false,
+    "unit" : "IU"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "daylight",
+    "name" : [
+      "日照时间",
+      "日照時間",
+      "Time in daylight"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "index" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "uvIndex",
+    "name" : [
+      "紫外线指数",
+      "紫外線指數",
+      "UV index"
+    ],
+    "supplemental" : false,
+    "unit" : "index"
+  },
+  {
+    "aggregation" : "latest",
+    "factors" : {
+      "dBASPL" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "environmentAudio",
+    "name" : [
+      "环境声音暴露",
+      "環境聲音暴露",
+      "Environmental audio exposure"
+    ],
+    "supplemental" : false,
+    "unit" : "dBASPL"
+  },
+  {
+    "aggregation" : "latest",
+    "factors" : {
+      "dBASPL" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "headphoneAudio",
+    "name" : [
+      "耳机音频暴露",
+      "耳機音頻暴露",
+      "Headphone audio exposure"
+    ],
+    "supplemental" : false,
+    "unit" : "dBASPL"
+  },
+  {
+    "aggregation" : "latest",
+    "factors" : {
+      "dBASPL" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "soundReduction",
+    "name" : [
+      "环境声音降低量",
+      "環境聲音降低量",
+      "Environmental sound reduction"
+    ],
+    "supplemental" : false,
+    "unit" : "dBASPL"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "°C" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "waterTemp",
+    "name" : [
+      "水温",
+      "水溫",
+      "Water temperature"
+    ],
+    "supplemental" : false,
+    "unit" : "°C"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "m" : 1
+    },
+    "group" : [
+      "环境暴露",
+      "環境暴露",
+      "Environment"
+    ],
+    "groupKey" : "Environment",
+    "id" : "underwaterDepth",
+    "name" : [
+      "水下深度",
+      "水下深度",
+      "Underwater depth"
+    ],
+    "supplemental" : false,
+    "unit" : "m"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "count" : 1
+    },
+    "group" : [
+      "呼吸",
+      "呼吸",
+      "Respiratory"
+    ],
+    "groupKey" : "Respiratory",
+    "id" : "inhalerUsage",
+    "name" : [
+      "吸入器使用次数",
+      "吸入器使用次數",
+      "Inhaler usage"
+    ],
+    "supplemental" : false,
+    "unit" : "count"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "日常健康",
+      "日常健康",
+      "Wellbeing"
+    ],
+    "groupKey" : "Wellbeing",
+    "id" : "mindfulness",
+    "name" : [
+      "正念时间",
+      "正念時間",
+      "Mindfulness duration"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "日常健康",
+      "日常健康",
+      "Wellbeing"
+    ],
+    "groupKey" : "Wellbeing",
+    "id" : "handwashingDuration",
+    "name" : [
+      "洗手时长",
+      "洗手時長",
+      "Handwashing duration"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "min" : 1
+    },
+    "group" : [
+      "日常健康",
+      "日常健康",
+      "Wellbeing"
+    ],
+    "groupKey" : "Wellbeing",
+    "id" : "toothbrushingDuration",
+    "name" : [
+      "刷牙时长",
+      "刷牙時長",
+      "Toothbrushing duration"
+    ],
+    "supplemental" : false,
+    "unit" : "min"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "drinks" : 1
+    },
+    "group" : [
+      "日常健康",
+      "日常健康",
+      "Wellbeing"
+    ],
+    "groupKey" : "Wellbeing",
+    "id" : "alcoholBeverages",
+    "name" : [
+      "酒精饮品数量",
+      "酒精飲品數量",
+      "Alcoholic beverages"
+    ],
+    "supplemental" : false,
+    "unit" : "drinks"
+  },
+  {
+    "aggregation" : "mean",
+    "factors" : {
+      "%" : 1
+    },
+    "group" : [
+      "日常健康",
+      "日常健康",
+      "Wellbeing"
+    ],
+    "groupKey" : "Wellbeing",
+    "id" : "bloodAlcohol",
+    "name" : [
+      "血液酒精浓度",
+      "血液酒精濃度",
+      "Blood alcohol content"
+    ],
+    "supplemental" : false,
+    "unit" : "%"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mL" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryWater",
+    "name" : [
+      "饮水量",
+      "飲水量",
+      "Water intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mL"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "kcal" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryEnergy",
+    "name" : [
+      "能量摄入",
+      "能量攝入",
+      "Energy intake"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "kcal" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryEnergyFromFat",
+    "name" : [
+      "脂肪来源能量摄入",
+      "脂肪來源能量攝入",
+      "Energy from fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "kcal"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryCarbs",
+    "name" : [
+      "碳水化合物摄入",
+      "碳水化合物攝入",
+      "Carbohydrate intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryProtein",
+    "name" : [
+      "蛋白质摄入",
+      "蛋白質攝入",
+      "Protein intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryFat",
+    "name" : [
+      "总脂肪摄入",
+      "總脂肪攝入",
+      "Total fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryFiber",
+    "name" : [
+      "膳食纤维摄入",
+      "膳食纖維攝入",
+      "Fiber intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietarySugar",
+    "name" : [
+      "糖摄入",
+      "糖攝入",
+      "Sugar intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietarySaturatedFat",
+    "name" : [
+      "饱和脂肪摄入",
+      "飽和脂肪攝入",
+      "Saturated fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryMonoFat",
+    "name" : [
+      "单不饱和脂肪摄入",
+      "單不飽和脂肪攝入",
+      "Monounsaturated fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryPolyFat",
+    "name" : [
+      "多不饱和脂肪摄入",
+      "多不飽和脂肪攝入",
+      "Polyunsaturated fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryUnsaturatedFat",
+    "name" : [
+      "不饱和脂肪摄入",
+      "不飽和脂肪攝入",
+      "Unsaturated fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "g" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryTransFat",
+    "name" : [
+      "反式脂肪摄入",
+      "反式脂肪攝入",
+      "Trans fat intake"
+    ],
+    "supplemental" : false,
+    "unit" : "g"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryCholesterol",
+    "name" : [
+      "胆固醇摄入",
+      "膽固醇攝入",
+      "Cholesterol intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryCaffeine",
+    "name" : [
+      "咖啡因摄入",
+      "咖啡因攝入",
+      "Caffeine intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryCalcium",
+    "name" : [
+      "钙摄入",
+      "鈣攝入",
+      "Calcium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryChloride",
+    "name" : [
+      "氯摄入",
+      "氯攝入",
+      "Chloride intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryCopper",
+    "name" : [
+      "铜摄入",
+      "銅攝入",
+      "Copper intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryIron",
+    "name" : [
+      "铁摄入",
+      "鐵攝入",
+      "Iron intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryMagnesium",
+    "name" : [
+      "镁摄入",
+      "鎂攝入",
+      "Magnesium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryManganese",
+    "name" : [
+      "锰摄入",
+      "錳攝入",
+      "Manganese intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryPhosphorus",
+    "name" : [
+      "磷摄入",
+      "磷攝入",
+      "Phosphorus intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryPotassium",
+    "name" : [
+      "钾摄入",
+      "鉀攝入",
+      "Potassium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietarySodium",
+    "name" : [
+      "钠摄入",
+      "鈉攝入",
+      "Sodium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryZinc",
+    "name" : [
+      "锌摄入",
+      "鋅攝入",
+      "Zinc intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryBiotin",
+    "name" : [
+      "生物素摄入",
+      "生物素攝入",
+      "Biotin intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryChromium",
+    "name" : [
+      "铬摄入",
+      "鉻攝入",
+      "Chromium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryFolate",
+    "name" : [
+      "膳食叶酸摄入",
+      "膳食葉酸攝入",
+      "Folate intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryFolicAcid",
+    "name" : [
+      "合成叶酸摄入",
+      "合成葉酸攝入",
+      "Folic acid intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryIodine",
+    "name" : [
+      "碘摄入",
+      "碘攝入",
+      "Iodine intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryMolybdenum",
+    "name" : [
+      "钼摄入",
+      "鉬攝入",
+      "Molybdenum intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietarySelenium",
+    "name" : [
+      "硒摄入",
+      "硒攝入",
+      "Selenium intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminA",
+    "name" : [
+      "维生素A摄入",
+      "維生素A攝入",
+      "Vitamin A intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminB12",
+    "name" : [
+      "维生素B12摄入",
+      "維生素B12攝入",
+      "Vitamin B12 intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminD",
+    "name" : [
+      "维生素D摄入",
+      "維生素D攝入",
+      "Vitamin D intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "μg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminK",
+    "name" : [
+      "维生素K摄入",
+      "維生素K攝入",
+      "Vitamin K intake"
+    ],
+    "supplemental" : false,
+    "unit" : "μg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryNiacin",
+    "name" : [
+      "烟酸摄入",
+      "煙酸攝入",
+      "Niacin intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryPantothenicAcid",
+    "name" : [
+      "泛酸摄入",
+      "泛酸攝入",
+      "Pantothenic acid intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryRiboflavin",
+    "name" : [
+      "核黄素摄入",
+      "核黃素攝入",
+      "Riboflavin intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryThiamin",
+    "name" : [
+      "硫胺素摄入",
+      "硫胺素攝入",
+      "Thiamin intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminB6",
+    "name" : [
+      "维生素B6摄入",
+      "維生素B6攝入",
+      "Vitamin B6 intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminC",
+    "name" : [
+      "维生素C摄入",
+      "維生素C攝入",
+      "Vitamin C intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
+  },
+  {
+    "aggregation" : "sum",
+    "factors" : {
+      "mg" : 1
+    },
+    "group" : [
+      "膳食摄入",
+      "膳食攝入",
+      "Dietary intake"
+    ],
+    "groupKey" : "Dietary intake",
+    "id" : "dietaryVitaminE",
+    "name" : [
+      "维生素E摄入",
+      "維生素E攝入",
+      "Vitamin E intake"
+    ],
+    "supplemental" : false,
+    "unit" : "mg"
   }
 ]

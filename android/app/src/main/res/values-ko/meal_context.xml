@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="meal_context">식사 관계</string>
+  <string name="meal_unspecified">미지정</string>
+  <string name="meal_fasting">공복</string>
+  <string name="meal_before">식전</string>
+  <string name="meal_after">식후</string>
+</resources>

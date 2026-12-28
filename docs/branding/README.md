@@ -1,4 +1,4 @@
-# HealthSet brand assets
+# HealthMore brand assets
 
 - `icon-light.png`, `icon-dark.png`: the approved 3D stacked-heart app icon, resized without changing its artwork to 256 × 256 for the six-language README headers and website brand.
 - `favicon-light.png`, `favicon-dark.png`: the same approved icons at 64 × 64 for browser tabs.

@@ -4,21 +4,21 @@ plugins {
  id 'com.google.devtools.ksp' version '2.3.9'
 }
 android {
- namespace 'cc.ct106.healthset'
+ namespace 'com.ct106.healthmore'
  compileSdk 36
  defaultConfig {
-  applicationId 'cc.ct106.healthset'
+  applicationId 'com.ct106.healthmore'
   minSdk 29
   testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
   targetSdk 36
   versionCode 1
   versionName '0.1'
-  buildConfigField 'String', 'APPSTATS_KEY', '"A-SH-7da28db6c080cefd414df02d43f52207"'
  }
- buildFeatures { compose true; buildConfig true }
+ buildFeatures { compose true }
  sourceSets.main.assets.srcDirs = ['../../shared/metrics']
 }
 dependencies {
+    implementation 'androidx.glance:glance-appwidget:1.1.1'
  androidTestImplementation "androidx.test:runner:1.5.2"
  androidTestImplementation "androidx.test.ext:junit:1.1.5"
  implementation 'androidx.health.connect:connect-client:1.1.0'

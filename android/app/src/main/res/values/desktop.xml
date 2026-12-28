@@ -1,0 +1,15 @@
+<resources>
+    <string name="desktop_title">Widgets and shortcuts</string>
+    <string name="desktop_enable">Show on Home Screen</string>
+    <string name="widget_metrics">Choose a metric</string>
+    <string name="desktop_info">Choose one metric per widget. Others may see local readings. App lock hides them.</string>
+    <string name="desktop_log">Quick record</string>
+    <string name="desktop_open">Open metric</string>
+    <string name="desktop_empty">No local measurements</string>
+    <string name="desktop_setup">Open HealthMore to set up your widget</string>
+    <string name="desktop_description">Quick record and recent local measurements</string>
+    <color name="desktop_foreground">#171719</color>
+    <color name="desktop_secondary">#626268</color>
+    <color name="desktop_accent">#D16B00</color>
+    <color name="desktop_surface">#FFFFFF</color>
+</resources>

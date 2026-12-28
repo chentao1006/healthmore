@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# HealthSet / HealthSet
+# HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -19,7 +19,7 @@
 
 ## 개발 및 빌드
 
-- iOS 17+: Xcode에서 `ios/HealthSet.xcodeproj`를 열어 HealthSet 및 iPhone 시뮬레이터를 선택합니다.
+- iOS 17+: Xcode에서 `ios/HealthMore.xcodeproj`를 열어 HealthMore 및 iPhone 시뮬레이터를 선택합니다.
 - Android 10+: Android Studio에서 `android/`를 엽니다. JDK 17과 Android SDK 36이 필요합니다.
 
 ```sh
@@ -35,10 +35,16 @@ cd android
 swift scripts/generate.swift
 python3 scripts/test_catalog.py
 python3 scripts/test_localizations.py
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 ```
 
 - [암호화 백업 및 교환 형식(중국어)](docs/transfer.md)
 - [요구사항 및 UI 검증(중국어)](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
 - [Website](ko/index.html) · [사용 안내](ko/guide/index.html) · [개인정보 처리방침](ko/privacy/index.html) · [지원](ko/support/index.html)
+
+## 위젯 및 단축어
+
+설정에서 홈 화면 표시를 켜세요. 위젯마다 한 항목만 표시합니다. iOS에서는 위젯을 길게 눌러 편집하고 Android에서는 추가할 때 선택하세요. 여러 항목을 보려면 위젯을 더 추가하세요. 값을 누르면 상세 화면이, +를 누르면 입력 화면이 열립니다. Android에서는 아이콘을 길게 누르세요. iOS에서는 단축어에서 HealthMore을 검색해 로컬 기록을 저장하거나 조회하세요. iOS 빠른 기록에서 항목과 값을 지정하면 앱을 열지 않고 현재 시각으로 새 기록을 저장합니다. 단위를 생략하면 선호 단위를 사용합니다. 측정 시각을 지정하여 저장할 수도 있습니다.
+
+기본적으로 홈 화면 표시는 꺼져 있습니다. 켜면 다른 사람에게 항목 이름, 로컬 측정값과 시간이 보일 수 있습니다. 시스템 건강 데이터는 표시하지 않습니다. 앱 잠금은 표시와 단축어 읽기 및 쓰기를 차단합니다. 다음 동작이 결과를 어떻게 사용하는지 확인하세요.

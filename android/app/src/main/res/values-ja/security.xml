@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_title">セキュリティ</string>
+    <string name="security_require">認証を要求</string>
+    <string name="security_desc">アプリを開くときやバックグラウンドから戻るときに、システムの生体認証または画面ロックで認証します。</string>
+    <string name="security_verify">認証する</string>
+    <string name="security_prompt">健康データを保護するために認証してください。</string>
+    <string name="security_locked">HealthMore はロックされています</string>
+    <string name="security_failed">認証が完了しませんでした。もう一度お試しください。</string>
+    <string name="security_unavailable">認証を利用できません。設定で画面ロックを設定してから再試行してください。</string>
+    <string name="security_privacy">有効にすると、健康データを保護するためスクリーンショットとアプリ切り替え画面のプレビューを無効にします。</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="browse_all">Alle</string>
+  <string name="browse_system">Gesundheit</string>
+  <string name="browse_extra">Ergänzend</string>
+  <string name="search_has_data">Daten</string>
+  <string name="search_no_data">Keine Daten</string>
+  <string name="duplicate_native_metric">Dieser Messwert ist bereits in den Systemgesundheitsdaten vorhanden. Verbinde Health Connect, um ihn anzuzeigen.</string>
+  <string name="browse_filter">Messwerte filtern</string>
+  <string name="browse_custom">Eigene Messwerte</string>
+  <string name="browse_no_custom">Noch keine eigenen Messwerte.</string>
+  <string name="hc_category_activity">Aktivität</string>
+  <string name="hc_category_body">Körpermesswerte</string>
+  <string name="hc_category_cycle">Zyklustracking</string>
+  <string name="hc_category_nutrition">Ernährung</string>
+  <string name="hc_category_sleep">Schlaf</string>
+  <string name="hc_category_vitals">Vitalwerte</string>
+  <string name="hc_category_wellness">Wohlbefinden</string>
+</resources>

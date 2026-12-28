@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="quick_title">빠른 기록</string>
+  <string name="quick_edit">빠른 기록 편집</string>
+  <string name="pin_title">고정 지표</string>
+  <string name="pin_edit">고정 지표 편집</string>
+  <string name="quick_edit_action">편집</string>
+  <string name="quick_empty">빠른 기록 지표가 없습니다. 자주 기록하는 지표를 추가하세요.</string>
+  <string name="quick_selected">선택한 지표</string>
+  <string name="quick_none_selected">선택한 지표가 없습니다.</string>
+  <string name="quick_available">사용 가능한 지표</string>
+  <string name="quick_move_up">위로 이동</string>
+  <string name="quick_move_down">아래로 이동</string>
+  <string name="quick_remove">제거</string>
+  <string name="quick_add">추가</string>
+  <string name="quick_done">완료</string>
+</resources>

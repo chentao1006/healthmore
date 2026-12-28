@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# HealthSet / HealthSet
+# HealthMore
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -19,7 +19,7 @@ For personal recording only. Not medical diagnosis or treatment advice.
 
 ## Development and builds
 
-- iOS 17+: open `ios/HealthSet.xcodeproj` in Xcode, select HealthSet and an iPhone simulator.
+- iOS 17+: open `ios/HealthMore.xcodeproj` in Xcode, select HealthMore and an iPhone simulator.
 - Android 10+: open `android/` in Android Studio. JDK 17 and Android SDK 36 are required.
 
 ```sh
@@ -35,10 +35,16 @@ Measurements keep the original value and unit; the canonical value is the origin
 swift scripts/generate.swift
 python3 scripts/test_catalog.py
 python3 scripts/test_localizations.py
-python3 scripts/build_healthset_site.py
+python3 scripts/build_healthmore_site.py
 python3 scripts/test_website.py
 ```
 
 - [Encrypted backups and exchange format (Chinese documentation)](docs/transfer.md)
 - [Requirements and UI verification (Chinese documentation)](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
 - [Website](en/index.html) · [Guide](en/guide/index.html) · [Privacy](en/privacy/index.html) · [Support](en/support/index.html)
+
+## Widgets and shortcuts
+
+Turn on Show on Home Screen in Settings. Each widget displays one metric. On iOS, touch and hold the widget and choose Edit Widget. On Android, select the metric when adding the widget. Add another widget for each additional metric. Tap a value for details or + to log. On Android, long-press the app icon. On iOS, search for HealthMore in Shortcuts to save or query local records. On iOS, Quick record takes a metric and value and saves a new reading at the current time without opening the app. It defaults to your preferred unit. Use Save measurement to specify a time.
+
+Home Screen display is off by default. Others may see names, local readings and times when enabled. Widgets exclude system health readings. App lock disables display and blocks shortcut reads and writes. Review how subsequent Shortcuts actions use results.

@@ -1,12 +1,33 @@
 import Foundation
+// One shared aggregation policy for the two native charts. Cumulative recorded quantities
+// add their intervals; rates/lab measurements use sample means; logarithmic audio
+// values use the latest measurement rather than an invalid arithmetic dB average.
+let cumulative: Set<String> = [
+ "steps", "distance", "energy", "exercise", "basalEnergy", "totalEnergy",
+ "standTime", "standHours", "moveTime", "floors", "cyclingDistance", "swimmingDistance",
+ "wheelchairDistance", "rowingDistance", "skiingDistance", "downhillDistance",
+ "skatingDistance", "paddleDistance", "elevationGain", "swimmingStrokes", "wheelchairPushes",
+ "workoutDuration", "nikeFuel", "fallenCount", "sleep", "deep", "REM", "inBed", "coreSleep",
+ "awakeSleep", "insulinDelivery", "daylight", "inhalerUsage", "mindfulness",
+ "handwashingDuration", "toothbrushingDuration", "alcoholBeverages"
+]
+let logarithmic: Set<String> = ["environmentAudio", "headphoneAudio", "soundReduction"]
+let aboutData = try Data(contentsOf: URL(fileURLWithPath:"shared/metrics/about.json"))
+let about = try JSONDecoder().decode([String:[String:String]].self, from: aboutData)
+let aboutLocales: Set<String> = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de"]
 var rows = [[String:Any]]()
 var category = [String]()
+var categoryKey = ""
 func names(_ s:String,_ e:String)->[String] {
  [s,s.applyingTransform(StringTransform("Hans-Hant"),reverse:false)!,e.replacingOccurrences(of:"_",with:" ")]
 }
 for line in try String(contentsOfFile:"shared/catalog.txt",encoding:.utf8).components(separatedBy:"\n") where !line.isEmpty {
  let p=line.components(separatedBy:" ")
- if line.first=="#" { category=names(String(p[0].dropFirst()),p[1]); continue }
+ if line.first=="#" {
+  category=names(String(p[0].dropFirst()),p[1])
+  categoryKey=p.count > 2 ? p[2] : category[2]
+  continue
+ }
  let id=p[0], unit=p[3]=="-" ? "" : p[3]
  var factors=[unit:1.0]
  switch id {
@@ -18,7 +39,17 @@ for line in try String(contentsOfFile:"shared/catalog.txt",encoding:.utf8).compo
  case "TG": factors["mg/dL"]=1/88.57
  default: if unit=="g/L" { factors["g/dL"]=10 }
  }
- rows.append(["id":id,"name":names(p[1],p[2]),"group":category,"unit":unit,"factors":factors])
+ let aggregation = logarithmic.contains(id) ? "latest" : (cumulative.contains(id) || id.hasPrefix("dietary") ? "sum" : "mean")
+ let supplemental = p.count > 4 && p[4] == "supplemental"
+ var row: [String:Any] = ["id":id,"name":names(p[1],p[2]),"group":category,"groupKey":categoryKey,"supplemental":supplemental,"unit":unit,"factors":factors,"aggregation":aggregation]
+ if supplemental {
+   guard let text = about[id], Set(text.keys) == aboutLocales,
+      text.values.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+     fatalError("Missing localized metric information for \(id)")
+   }
+   row["about"] = text
+ } else { precondition(about[id] == nil, "Unexpected information for non-supplemental metric \(id)") }
+ rows.append(row)
 }
 try JSONSerialization.data(withJSONObject:rows,options:[.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]).write(to:URL(fileURLWithPath:"shared/metrics/v1.json"))
 print(rows.count)

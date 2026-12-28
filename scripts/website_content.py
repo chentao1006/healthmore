@@ -2,7 +2,7 @@
 # Six localized site and README strings based on implemented features.
 L = {'zh-Hans': {'lang': 'zh-Hans',
              'label': '简体中文',
-             'name': '健康集',
+             'name': '健康+',
              'nav': ['首页', '使用指南', '隐私声明', '帮助与支持'],
              'headline': '补全系统健康没有记录的指标。',
              'intro': '尿酸、肌酐、肝功能、血脂……手动补充系统健康中缺少或不便录入的体检与化验数值，也可连接 Apple 健康或 Health Connect，集中查看已有记录和长期趋势。',
@@ -23,28 +23,28 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                        ('添加记录', '点击指标的添加按钮，填写数值、单位、时间和备注。置顶后可从摘要快速添加。'),
                        ('回看数据', '打开指标详情，切换趋势时间范围，查看历史、编辑或删除记录。'),
                        ('备份和迁移',
-                        '在摘要的设置中打开导入与导出。选择加密 .healthset 备份并设置密码；把文件存放到可访问的位置。新设备选择文件导入，输入密码，预览并确认合并。')],
-             'privacy': [('范围', '本声明适用于陈涛（网遐）开发的健康集（HealthSet，应用标识 cc.ct106.healthset）及其官网。'),
+                        '在摘要的设置中打开导入与导出。选择加密 .healthmore 备份并设置密码；把文件存放到可访问的位置。新设备选择文件导入，输入密码，预览并确认合并。')],
+             'privacy': [('范围', '本声明适用于陈涛（网遐）开发的健康+（HealthMore，应用标识 com.ct106.healthmore）及其官网。'),
                          ('本地数据', '应用在本机保存用户输入的指标定义、测量值、单位、时间、备注及显示偏好。不要求注册账号；无广告 SDK，不向开发者服务器发送这些健康记录。'),
                          ('系统健康数据和权限',
                           '可选连接 Apple 健康或 Health '
                           'Connect，只读取你授权的受支持健康数据，例如身体测量、心率、血压、活动、睡眠和血糖。平台数据仅在设备内存中用于展示，不写入健康平台，不复制进应用本地数据库，不上传开发者服务器。可在系统设置中撤销授权。当前无 '
                           'iCloud 或跨平台自动同步。Android 禁用应用自动备份；iOS 系统级备份取决于系统设置。系统文件选择器仅访问你选择的文件。'),
                          ('导入与导出',
-                          '加密 .healthset 文件使用 AES-256-GCM，密码由你保管且无法由开发者重置。本地记录（手动录入或导入）可导出或备份；由 Apple 健康或 '
+                          '加密 .healthmore 文件使用 AES-256-GCM，密码由你保管且无法由开发者重置。本地记录（手动录入或导入）可导出或备份；由 Apple 健康或 '
                           'Health Connect 读取的记录不纳入文件。JSON、CSV 和 Markdown '
                           '为明文，请谨慎存储或分享。若自行选择云盘等服务存放文件，其处理受该服务政策约束。'),
-                         ('离线与网络', '当前版本的健康集不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。数据处理在本机完成，不需要账号或服务器。经授权，系统健康数据仍可在本机只读访问；系统备份和用户所选文件存储服务由相应系统或服务独立管理。'),
+                         ('离线与网络', '当前版本的健康+不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。数据处理在本机完成，不需要账号或服务器。经授权，系统健康数据仍可在本机只读访问；系统备份和用户所选文件存储服务由相应系统或服务独立管理。'),
                          ('管理和删除',
                           '你可在应用中编辑、删除记录。卸载可能移除设备本地应用数据；系统备份与手动导出的文件需另行管理。开发者无远程副本可查询或删除。 '
-                          '系统健康记录需在原平台或来源应用管理；健康集仅读取，不会编辑或删除原记录。可通过系统设置撤销读取权限。'),
+                          '系统健康记录需在原平台或来源应用管理；健康+仅读取，不会编辑或删除原记录。可通过系统设置撤销读取权限。'),
                          ('官网', '本站不嵌入分析或第三方追踪脚本，不要求输入健康资料。托管服务可能按其政策处理必要的网络请求信息。'),
                          ('联系与变更', '如有隐私疑问，可通过开发者主页联系。功能或处理方式改变时，本声明将在对应版本上线前更新。')],
              'faq': [('可以自动同步吗？',
                       '可在授权后读取 Apple 健康或 Health Connect 已有且受支持的记录；读取并非跨平台同步。手动记录可通过加密文件在 iOS 和 Android '
                       '之间交换，导入仅合并、不覆盖已有记录。'),
                      ('文件密码丢失怎么办？', '无法通过开发者找回。请单独保管密码与备份文件。'),
-                     ('能用于诊断吗？', '健康集是个人记录工具，不提供诊断、治疗建议或医学判断。'),
+                     ('能用于诊断吗？', '健康+是个人记录工具，不提供诊断、治疗建议或医学判断。'),
                      ('支持哪些语言和系统？', '简体中文、繁体中文、英语、日语、韩语和德语。支持 iOS 17 及以上、Android 10 及以上。'),
                      ('如何反馈问题？', '通过开发者主页联系，并说明设备型号、系统版本、问题步骤。请勿发送真实健康数据或解密密码。')],
              'dev': '开发与构建',
@@ -55,7 +55,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
              'hero_privacy': ('数据只留在设备上', '无需账号，不上传健康记录；手动录入的数据可自行导出加密备份。', '指标摘要', '长期趋势')},
  'zh-Hant': {'lang': 'zh-Hant',
              'label': '繁體中文',
-             'name': '健康集',
+             'name': '健康+',
              'nav': ['首頁', '使用指南', '隱私聲明', '幫助與支援'],
              'headline': '補全系統健康未記錄的指標。',
              'intro': '尿酸、肌酐、肝功能、血脂……手動補足系統健康中缺少或不易輸入的健檢與化驗數值，也可連接 Apple 健康或 Health Connect，集中檢視既有紀錄與長期趨勢。',
@@ -74,8 +74,8 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                        ('選擇指標', '在「瀏覽」中搜尋尿酸、肌酐、ALT 等化驗項目，或建立自訂數值指標並指定單位。'),
                        ('新增記錄', '點擊指標的新增按鈕，填寫數值、單位、時間及備註。置頂後可從摘要快速新增。'),
                        ('回顧資料', '開啟指標詳情，切換趨勢時間範圍，查看歷史、編輯或刪除記錄。'),
-                       ('備份及遷移', '在摘要設定中開啟匯入與匯出。選擇加密 .healthset 備份並設定密碼，儲存檔案。新裝置選擇檔案匯入，輸入密碼，預覽並確認合併。')],
-             'privacy': [('適用範圍', '本聲明適用於陳濤（網遐）開發的健康集（HealthSet，應用識別碼 cc.ct106.healthset）及其官網。'),
+                       ('備份及遷移', '在摘要設定中開啟匯入與匯出。選擇加密 .healthmore 備份並設定密碼，儲存檔案。新裝置選擇檔案匯入，輸入密碼，預覽並確認合併。')],
+             'privacy': [('適用範圍', '本聲明適用於陳濤（網遐）開發的健康+（HealthMore，應用識別碼 com.ct106.healthmore）及其官網。'),
                          ('本機資料', '應用程式在本機儲存使用者輸入的指標定義、測量值、單位、時間、備註及顯示偏好。無須註冊帳號，沒有廣告 SDK，不會向開發者伺服器傳送這些健康記錄。'),
                          ('系統健康資料與權限',
                           '可選擇連接 Apple 健康或 Health '
@@ -83,19 +83,19 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                           '本機資料庫，也不上傳開發者伺服器。可於系統設定撤回授權。目前不提供 iCloud 或跨平台自動同步。Android 停用 App 自動備份；iOS '
                           '系統級備份取決於系統設定。系統檔案選擇器僅存取你選定的檔案。'),
                          ('匯入與匯出',
-                          '加密 .healthset 檔案採用 AES-256-GCM，密碼由你保管，開發者無法重設。可匯出或備份手動輸入或匯入的本機記錄；從 Apple 健康或 '
+                          '加密 .healthmore 檔案採用 AES-256-GCM，密碼由你保管，開發者無法重設。可匯出或備份手動輸入或匯入的本機記錄；從 Apple 健康或 '
                           'Health Connect 讀取的記錄不包含在檔案中。JSON、CSV 和 Markdown 為明文。若使用雲端硬碟等服務，適用該服務政策。'),
-                         ('離線與網路', '目前版本的健康集不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。資料於本機處理，不需要帳號或伺服器。經授權仍可在本機唯讀取用系統健康資料；系統備份和使用者選擇的檔案儲存服務由相應系統或服務獨立管理。'),
+                         ('離線與網路', '目前版本的健康+不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。資料於本機處理，不需要帳號或伺服器。經授權仍可在本機唯讀取用系統健康資料；系統備份和使用者選擇的檔案儲存服務由相應系統或服務獨立管理。'),
                          ('管理與刪除',
                           '可在應用程式內編輯、刪除記錄。解除安裝可能移除本機資料；系統備份與手動匯出檔案需另外管理。開發者沒有遠端副本可查詢或刪除。 系統健康記錄須於原平台或來源 App '
-                          '管理；健康集僅讀取，不會編輯或刪除原記錄。可於系統設定撤回讀取權限。'),
+                          '管理；健康+僅讀取，不會編輯或刪除原記錄。可於系統設定撤回讀取權限。'),
                          ('官網', '本站不嵌入分析或第三方追蹤程式，不要求輸入健康資料。託管服務可能依其政策處理必要的網路請求資訊。'),
                          ('聯絡及變更', '若有隱私疑問，可透過開發者主頁聯絡。功能或資料處理方式改變時，本聲明將於相應版本上線前更新。')],
              'faq': [('能自動同步嗎？',
                       '授權後可讀取 Apple 健康或 Health Connect 的既有支援記錄，但這並非跨平台同步。手動記錄可透過加密檔案在 iOS 與 Android '
                       '間交換，匯入只合併，不覆蓋既有記錄。'),
                      ('忘記檔案密碼怎麼辦？', '開發者無法找回。請分開保管密碼和備份檔案。'),
-                     ('能拿來診斷嗎？', '健康集是個人記錄工具，不提供診斷、治療建議或醫學判斷。'),
+                     ('能拿來診斷嗎？', '健康+是個人記錄工具，不提供診斷、治療建議或醫學判斷。'),
                      ('支援哪些語言與系統？', '簡體中文、繁體中文、英語、日語、韓語及德語。支援 iOS 17 及以上、Android 10 及以上。'),
                      ('如何回報問題？', '透過開發者主頁聯絡，附上裝置型號、系統版本及重現步驟，請勿傳送真實健康資料或解密密碼。')],
              'dev': '開發與建置',
@@ -106,7 +106,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
              'hero_privacy': ('資料只留在裝置上', '無須帳號，不上傳健康記錄；手動輸入的資料可自行匯出加密備份。', '指標摘要', '長期趨勢')},
  'en': {'lang': 'en',
         'label': 'English',
-        'name': 'HealthSet',
+        'name': 'HealthMore',
         'nav': ['Home', 'Guide', 'Privacy', 'Support'],
         'headline': 'Track the health metrics your system app misses.',
         'intro': 'Manually log uric acid, creatinine, liver markers and blood lipids from lab reports. '
@@ -129,7 +129,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
         'gallerynote': 'Example data for illustration.',
         'captions': ['Metric summary', 'Uric acid trends', 'Lab categories', 'Encrypted backup'],
         'guide': [('Connect your health app',
-                   'Choose whether to connect when first opening HealthSet. Select the types you allow the '
+                   'Choose whether to connect when first opening HealthMore. Select the types you allow the '
                    'app to read in the system permission screen; revisit access or refresh in Settings. '
                    'Results depend on your OS, granted permissions and available records.'),
                   ('Choose a lab metric',
@@ -141,11 +141,11 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                   ('Review your history',
                    'Open the metric details, change the chart range, inspect, edit or delete a reading.'),
                   ('Back up or move devices',
-                   'Open Import & Export in Summary settings. Choose an encrypted .healthset backup, set a '
+                   'Open Import & Export in Summary settings. Choose an encrypted .healthmore backup, set a '
                    'password and save the file. On the new device, select the file, enter the password, '
                    'review the preview and confirm the merge.')],
         'privacy': [('Scope',
-                     'This statement covers HealthSet (application identifier cc.ct106.healthset), developed '
+                     'This statement covers HealthMore (application identifier com.ct106.healthmore), developed '
                      'by Tao Chen, and its website.'),
                     ('Local data',
                      'The app stores entered metric definitions, measurements, units, timestamps, notes and '
@@ -161,17 +161,17 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'system backups depend on system settings. The system file picker accesses only files '
                      'you select.'),
                     ('Import and export',
-                     'Encrypted .healthset files use AES-256-GCM. You keep the password; the developer '
+                     'Encrypted .healthmore files use AES-256-GCM. You keep the password; the developer '
                      'cannot reset it. Only local records entered manually or imported from files can be '
                      'exported or backed up; records read from Apple Health or Health Connect are excluded. '
                      'JSON, CSV and Markdown are unencrypted. External storage services you choose are '
                      'governed by their own policies.'),
-                    ('Offline and network access', 'The current version of HealthSet makes no network requests and collects no usage statistics and transmits no health records or device identifiers to servers. Processing takes place on your device, without an account or server. Authorized system health data can still be read locally; operating-system backups and file storage services you choose are managed independently by their providers.'),
+                    ('Offline and network access', 'The current version of HealthMore makes no network requests and collects no usage statistics and transmits no health records or device identifiers to servers. Processing takes place on your device, without an account or server. Authorized system health data can still be read locally; operating-system backups and file storage services you choose are managed independently by their providers.'),
                     ('Access and deletion',
                      'You can edit and delete records in the app. Uninstalling may remove local app data; '
                      'manage system backups and exported files separately. The developer has no remote copy '
                      'to access or erase. Manage system health records in their original provider or source '
-                     'app. HealthSet reads them without editing or deleting them; you may revoke read access '
+                     'app. HealthMore reads them without editing or deleting them; you may revoke read access '
                      'in system settings.'),
                     ('Website',
                      'This site does not contain analytics or third-party tracking scripts and does not '
@@ -187,7 +187,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('What if I lose the password?',
                  'The developer cannot recover it. Keep your backup file and password separately.'),
                 ('Can it diagnose a condition?',
-                 'No. HealthSet is a personal recording tool, not a source of medical diagnosis or treatment '
+                 'No. HealthMore is a personal recording tool, not a source of medical diagnosis or treatment '
                  'advice.'),
                 ('Which languages and platforms are supported?',
                  'Simplified Chinese, Traditional Chinese, English, Japanese, Korean and German. Supports '
@@ -207,7 +207,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          'Long-term trends')},
  'ja': {'lang': 'ja',
         'label': '日本語',
-        'name': 'HealthSet',
+        'name': 'HealthMore',
         'nav': ['ホーム', '使い方', 'プライバシー', 'サポート'],
         'headline': '標準の健康アプリで記録しにくい検査項目も。',
         'intro': '尿酸、クレアチニン、肝機能、脂質などの健診・検査値を手動で記録。Apple ヘルスケアまたは Health Connect '
@@ -230,9 +230,9 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                   ('測定値を追加', '追加ボタンから値、単位、測定日時、メモを入力。概要に固定するとすばやく入力できます。'),
                   ('履歴を振り返る', '指標の詳細画面で期間を変更し、履歴の確認、編集、削除ができます。'),
                   ('バックアップと移行',
-                   '概要の設定からインポート・エクスポートを開きます。暗号化 .healthset '
+                   '概要の設定からインポート・エクスポートを開きます。暗号化 .healthmore '
                    'ファイルを選び、パスワードを設定して保存。新しい端末でファイルを選択し、パスワードを入力、内容を確認して統合します。')],
-        'privacy': [('対象', '本声明は Tao Chen が開発した HealthSet（アプリ識別子 cc.ct106.healthset）および公式サイトに適用されます。'),
+        'privacy': [('対象', '本声明は Tao Chen が開発した HealthMore（アプリ識別子 com.ct106.healthmore）および公式サイトに適用されます。'),
                     ('端末内データ',
                      'アプリは入力された項目の定義、測定値、単位、時刻、メモ、表示設定を端末に保存します。アカウントや広告 SDK は不要で、健康記録を開発者サーバーに送信しません。'),
                     ('健康アプリのデータと権限',
@@ -241,14 +241,14 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'や異なるプラットフォーム間の自動同期には未対応です。Android のアプリ自動バックアップは無効、iOS '
                      'のシステムバックアップはシステム設定に従います。ファイル選択では指定したファイルのみ利用します。'),
                     ('入出力',
-                     '暗号化 .healthset ファイルは AES-256-GCM '
+                     '暗号化 .healthmore ファイルは AES-256-GCM '
                      'を使用します。パスワードは自分で管理し、開発者は再設定できません。手動で記録またはファイルから取り込んだ端末内の記録のみバックアップやエクスポートの対象です。Apple '
                      'ヘルスケアや Health Connect から読み取った記録は含まれません。JSON、CSV、Markdown '
                      'は暗号化されません。外部ストレージサービスを利用する場合は、そのポリシーが適用されます。'),
-                    ('オフラインとネットワーク', '現行版のHealthSetはネットワーク通信を行わず、利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。アカウントやサーバーは不要で、端末内で処理します。許可したシステムの健康データは端末内で読み取り専用で利用できます。OSのバックアップや選択したファイル保存サービスは各提供元が独立して管理します。'),
+                    ('オフラインとネットワーク', '現行版のHealthMoreはネットワーク通信を行わず、利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。アカウントやサーバーは不要で、端末内で処理します。許可したシステムの健康データは端末内で読み取り専用で利用できます。OSのバックアップや選択したファイル保存サービスは各提供元が独立して管理します。'),
                     ('管理と削除',
                      '記録はアプリ内で編集・削除できます。アンインストールで端末内データが失われる場合があります。システムバックアップや書き出したファイルは別途管理してください。開発者に遠隔のコピーはありません。 '
-                     '健康アプリの記録は元のプラットフォームや提供元アプリで管理します。HealthSet は読み取り専用で編集・削除を行いません。システム設定から権限を取り消せます。'),
+                     '健康アプリの記録は元のプラットフォームや提供元アプリで管理します。HealthMore は読み取り専用で編集・削除を行いません。システム設定から権限を取り消せます。'),
                     ('ウェブサイト',
                      '本サイトにはアクセス解析や第三者の追跡スクリプトはなく、健康情報の入力を求めません。ホスティングサービスは各自の方針に従い必要な通信情報を処理することがあります。'),
                     ('お問い合わせと変更', 'プライバシーに関する質問は開発者ホームページからご連絡ください。取り扱いが変わる場合は、該当版の公開前に更新します。')],
@@ -267,7 +267,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
         'hero_privacy': ('健康記録は端末内に保存', 'アカウント不要。健康記録を送信せず、手動記録の暗号化バックアップを自分で作成できます。', '検査値の概要', '長期的な推移')},
  'ko': {'lang': 'ko',
         'label': '한국어',
-        'name': 'HealthSet',
+        'name': 'HealthMore',
         'nav': ['홈', '사용 안내', '개인정보 처리방침', '지원'],
         'headline': '기본 건강 앱이 놓친 지표까지 기록하세요.',
         'intro': '요산, 크레아티닌, 간 기능, 혈중 지질 등의 검사 결과를 직접 기록하세요. Apple 건강 또는 Health Connect에 연결하여 지원되는 기존 측정값과 '
@@ -292,9 +292,9 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                   ('측정값 추가', '추가 버튼을 눌러 수치, 단위, 측정 시간 및 메모를 입력합니다. 요약에 고정하면 빠르게 기록할 수 있습니다.'),
                   ('기록 확인', '지표 상세에서 기간을 변경하고 기록을 확인, 수정 또는 삭제할 수 있습니다.'),
                   ('백업 및 기기 변경',
-                   '요약 설정에서 가져오기·내보내기를 엽니다. 암호화 .healthset 파일을 선택해 암호를 설정하고 저장합니다. 새 기기에서 파일을 선택하고 암호를 입력한 후 '
+                   '요약 설정에서 가져오기·내보내기를 엽니다. 암호화 .healthmore 파일을 선택해 암호를 설정하고 저장합니다. 새 기기에서 파일을 선택하고 암호를 입력한 후 '
                    '미리보기를 확인하여 병합합니다.')],
-        'privacy': [('적용 범위', '본 방침은 Tao Chen이 개발한 HealthSet(앱 식별자 cc.ct106.healthset)과 공식 홈페이지에 적용됩니다.'),
+        'privacy': [('적용 범위', '본 방침은 Tao Chen이 개발한 HealthMore(앱 식별자 com.ct106.healthmore)과 공식 홈페이지에 적용됩니다.'),
                     ('기기 내 데이터',
                      '입력한 지표 정의, 측정값, 단위, 시간, 메모 및 표시 설정을 기기에 저장합니다. 계정이나 광고 SDK 없이 사용하며 건강 기록을 개발자 서버에 전송하지 '
                      '않습니다.'),
@@ -304,13 +304,13 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      '않습니다. 시스템 설정에서 권한을 철회할 수 있습니다. iCloud 및 플랫폼 간 자동 동기화는 지원하지 않습니다. Android 앱 자동 백업은 '
                      '비활성화되어 있고 iOS 시스템 백업은 시스템 설정을 따릅니다. 시스템 파일 선택기에서는 선택한 파일에만 접근합니다.'),
                     ('가져오기 및 내보내기',
-                     '암호화 .healthset 파일은 AES-256-GCM을 사용합니다. 암호는 직접 관리하며 개발자는 재설정할 수 없습니다. 수동 입력 또는 파일 가져오기로 '
+                     '암호화 .healthmore 파일은 AES-256-GCM을 사용합니다. 암호는 직접 관리하며 개발자는 재설정할 수 없습니다. 수동 입력 또는 파일 가져오기로 '
                      '만든 로컬 기록만 내보내거나 백업하며 Apple 건강 또는 Health Connect에서 읽은 기록은 제외합니다. JSON, CSV, Markdown은 '
                      '평문입니다. 외부 저장 서비스를 선택하면 해당 정책이 적용됩니다.'),
-                    ('오프라인 및 네트워크', '현재 HealthSet은 네트워크 요청을 하지 않으며 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다. 계정이나 서버 없이 기기에서 처리합니다. 권한을 허용한 시스템 건강 데이터는 기기에서 읽기 전용으로 사용할 수 있으며 운영체제 백업과 선택한 파일 저장 서비스는 각 제공자가 별도로 관리합니다.'),
+                    ('오프라인 및 네트워크', '현재 HealthMore은 네트워크 요청을 하지 않으며 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다. 계정이나 서버 없이 기기에서 처리합니다. 권한을 허용한 시스템 건강 데이터는 기기에서 읽기 전용으로 사용할 수 있으며 운영체제 백업과 선택한 파일 저장 서비스는 각 제공자가 별도로 관리합니다.'),
                     ('관리 및 삭제',
                      '앱 내에서 기록을 수정·삭제할 수 있습니다. 앱 제거 시 기기 내 데이터가 삭제될 수 있습니다. 시스템 백업 및 내보낸 파일은 별도로 관리해야 합니다. '
-                     '개발자는 원격 사본을 보유하지 않습니다. 시스템 건강 기록은 원래 플랫폼이나 출처 앱에서 관리합니다. HealthSet은 읽기만 하며 편집 또는 삭제하지 '
+                     '개발자는 원격 사본을 보유하지 않습니다. 시스템 건강 기록은 원래 플랫폼이나 출처 앱에서 관리합니다. HealthMore은 읽기만 하며 편집 또는 삭제하지 '
                      '않습니다. 시스템 설정에서 권한을 철회할 수 있습니다.'),
                     ('웹사이트',
                      '본 사이트에는 분석이나 제3자 추적 스크립트가 없으며 건강 정보 입력을 요구하지 않습니다. 호스팅 서비스는 자체 정책에 따라 필요한 통신 정보를 처리할 수 '
@@ -334,7 +334,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          '장기 추이')},
  'de': {'lang': 'de',
         'label': 'Deutsch',
-        'name': 'HealthSet',
+        'name': 'HealthMore',
         'nav': ['Start', 'Anleitung', 'Datenschutz', 'Support'],
         'headline': 'Ergänze die Werte, die deiner Gesundheits-App fehlen.',
         'intro': 'Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde '
@@ -376,10 +376,10 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                    'lösche Einträge.'),
                   ('Sichern und Gerät wechseln',
                    'Öffne Import & Export in den Übersichtseinstellungen. Wähle eine verschlüsselte '
-                   '.healthset-Sicherung, vergib ein Passwort und speichere die Datei. Auf dem neuen Gerät '
+                   '.healthmore-Sicherung, vergib ein Passwort und speichere die Datei. Auf dem neuen Gerät '
                    'Datei auswählen, Passwort eingeben, Vorschau prüfen und Zusammenführung bestätigen.')],
         'privacy': [('Geltungsbereich',
-                     'Diese Erklärung gilt für HealthSet (App-ID cc.ct106.healthset) von Tao Chen und seine '
+                     'Diese Erklärung gilt für HealthMore (App-ID com.ct106.healthmore) von Tao Chen und seine '
                      'Website.'),
                     ('Lokale Daten',
                      'Die App speichert eingegebene Messgrößen, Messwerte, Einheiten, Zeitpunkte, Notizen '
@@ -396,19 +396,19 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'iOS-Systemsicherungen hängen von den Systemeinstellungen ab. Die Dateiauswahl greift '
                      'nur auf ausgewählte Dateien zu.'),
                     ('Import und Export',
-                     'Verschlüsselte .healthset-Dateien verwenden AES-256-GCM. Du verwaltest das Passwort '
+                     'Verschlüsselte .healthmore-Dateien verwenden AES-256-GCM. Du verwaltest das Passwort '
                      'selbst; der Entwickler kann es nicht zurücksetzen. Nur manuell erfasste oder aus '
                      'Dateien importierte lokale Einträge sind in Exporten und Sicherungen enthalten; aus '
                      'Apple Health oder Health Connect gelesene Daten sind ausgeschlossen. JSON, CSV und '
                      'Markdown bleiben unverschlüsselt. Für gewählte externe Speicherdienste gelten deren '
                      'Richtlinien.'),
-                    ('Offline und Netzwerkzugriff', 'Die aktuelle Version von HealthSet stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die Verarbeitung erfolgt ohne Konto und Server auf deinem Gerät. Freigegebene System-Gesundheitsdaten können weiterhin lokal gelesen werden; Systemsicherungen und selbst gewählte Dateispeicherdienste verwalten die jeweiligen Anbieter eigenständig.'),
+                    ('Offline und Netzwerkzugriff', 'Die aktuelle Version von HealthMore stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die Verarbeitung erfolgt ohne Konto und Server auf deinem Gerät. Freigegebene System-Gesundheitsdaten können weiterhin lokal gelesen werden; Systemsicherungen und selbst gewählte Dateispeicherdienste verwalten die jeweiligen Anbieter eigenständig.'),
                     ('Zugriff und Löschung',
                      'Einträge können in der App bearbeitet und gelöscht werden. Eine Deinstallation kann '
                      'lokale Daten entfernen. Systemsicherungen und exportierte Dateien müssen separat '
                      'verwaltet werden. Der Entwickler besitzt keine entfernte Kopie. '
                      'System-Gesundheitsdaten verwaltest du in der ursprünglichen Plattform oder Quell-App. '
-                     'HealthSet liest sie nur und ändert oder löscht sie nicht. In den Systemeinstellungen '
+                     'HealthMore liest sie nur und ändert oder löscht sie nicht. In den Systemeinstellungen '
                      'kannst du den Zugriff widerrufen.'),
                     ('Website',
                      'Diese Website enthält keine Analyse- oder Tracking-Skripte Dritter und fragt keine '
@@ -426,7 +426,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('Was, wenn ich das Passwort verliere?',
                  'Der Entwickler kann es nicht wiederherstellen. Bewahre Datei und Passwort getrennt auf.'),
                 ('Kann die App Diagnosen stellen?',
-                 'Nein. HealthSet ist ein persönliches Aufzeichnungswerkzeug und bietet keine Diagnose oder '
+                 'Nein. HealthMore ist ein persönliches Aufzeichnungswerkzeug und bietet keine Diagnose oder '
                  'Behandlungsempfehlung.'),
                 ('Welche Sprachen und Systeme werden unterstützt?',
                  'Vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Koreanisch und Deutsch. '
@@ -455,10 +455,10 @@ _SUPPLEMENT_COUNT=sum(x.get('supplemental') is True for x in _CATALOG) if all('s
 _LOCK={
  'zh-Hans':('可在设置中启用应用锁，防止他人直接查看记录。','应用锁','在设置中打开应用锁，使用系统验证解锁。默认关闭，冷启动及退出到后台后重新进入应用时会锁定。','应用访问保护','应用锁为可选本地访问保护，默认关闭。启用及停用时由操作系统进行身份验证；应用不获取、不保存、不上传密码或生物识别信息。锁定时遮挡应用预览；Android 启用后还会禁止截图。此功能并非数据库加密，不随备份恢复。'),
  'zh-Hant':('可在設定中啟用 App 鎖定，防止他人直接查看記錄。','App 鎖定','在設定中啟用 App 鎖定，使用系統驗證解鎖。預設關閉，冷啟動與進入背景後重新開啟 App 時會鎖定。','App 存取保護','App 鎖定為可選的本機存取保護，預設關閉。啟用及停用時由作業系統進行身分驗證；App 不取得、不儲存、不上傳密碼或生物辨識資訊。鎖定時遮蔽 App 預覽；Android 啟用後亦會禁止截圖。此功能並非資料庫加密，不會隨備份還原。'),
- 'en':('Enable App Lock in Settings to protect access to your records.','App Lock','Enable App Lock in Settings and unlock through system authentication. It is off by default and locks on cold launch and when returning from the background.','App access protection','App Lock is optional local access protection, off by default. The operating system handles authentication when enabling or disabling it; HealthSet does not obtain, store or upload passwords or biometric details. App previews are obscured while protected; Android also prevents screenshots when enabled. App Lock is not database encryption and is not restored from backups.'),
- 'ja':('設定のアプリロックを有効にして、記録を他人に見られないようにできます。','アプリロック','設定でアプリロックを有効にし、システム認証でロックを解除できます。初期状態では無効で、起動時やバックグラウンドから戻る際にロックします。','アプリへのアクセス保護','アプリロックは任意の端末内アクセス保護機能で、初期状態では無効です。有効化・無効化の認証はOSが処理し、HealthSetがパスワードや生体認証情報を取得・保存・送信することはありません。保護中はアプリのプレビューが隠れ、Androidではスクリーンショットも禁止されます。データベースの暗号化ではなく、バックアップから復元されません。'),
- 'ko':('설정에서 앱 잠금을 켜 기록에 대한 접근을 보호할 수 있습니다.','앱 잠금','설정에서 앱 잠금을 켜고 시스템 인증으로 잠금을 해제하세요. 기본적으로 꺼져 있으며 앱을 새로 실행하거나 백그라운드에서 돌아올 때 잠깁니다.','앱 접근 보호','앱 잠금은 선택 가능한 기기 내 접근 보호 기능으로 기본적으로 꺼져 있습니다. 활성화 또는 비활성화 시 운영체제가 인증을 처리하며 HealthSet은 암호나 생체 인증 정보를 취득, 저장, 전송하지 않습니다. 보호 중 앱 미리보기가 가려지며 Android에서는 스크린샷도 차단됩니다. 데이터베이스 암호화 기능이 아니며 백업에서 복원되지 않습니다.'),
- 'de':('Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.','App-Sperre','Aktiviere die App-Sperre in den Einstellungen und entsperre sie per Systemauthentifizierung. Sie ist standardmäßig aus und sperrt die App beim Kaltstart sowie bei der Rückkehr aus dem Hintergrund.','Zugriffsschutz der App','Die App-Sperre ist ein optionaler lokaler Zugriffsschutz und standardmäßig deaktiviert. Das Betriebssystem übernimmt die Authentifizierung beim Aktivieren oder Deaktivieren; HealthSet erfasst, speichert und übermittelt weder Passwörter noch biometrische Daten. Bei aktivem Schutz wird die App-Vorschau verdeckt; Android verhindert zusätzlich Screenshots. Die Funktion verschlüsselt die Datenbank nicht und wird nicht aus Sicherungen wiederhergestellt.')
+ 'en':('Enable App Lock in Settings to protect access to your records.','App Lock','Enable App Lock in Settings and unlock through system authentication. It is off by default and locks on cold launch and when returning from the background.','App access protection','App Lock is optional local access protection, off by default. The operating system handles authentication when enabling or disabling it; HealthMore does not obtain, store or upload passwords or biometric details. App previews are obscured while protected; Android also prevents screenshots when enabled. App Lock is not database encryption and is not restored from backups.'),
+ 'ja':('設定のアプリロックを有効にして、記録を他人に見られないようにできます。','アプリロック','設定でアプリロックを有効にし、システム認証でロックを解除できます。初期状態では無効で、起動時やバックグラウンドから戻る際にロックします。','アプリへのアクセス保護','アプリロックは任意の端末内アクセス保護機能で、初期状態では無効です。有効化・無効化の認証はOSが処理し、HealthMoreがパスワードや生体認証情報を取得・保存・送信することはありません。保護中はアプリのプレビューが隠れ、Androidではスクリーンショットも禁止されます。データベースの暗号化ではなく、バックアップから復元されません。'),
+ 'ko':('설정에서 앱 잠금을 켜 기록에 대한 접근을 보호할 수 있습니다.','앱 잠금','설정에서 앱 잠금을 켜고 시스템 인증으로 잠금을 해제하세요. 기본적으로 꺼져 있으며 앱을 새로 실행하거나 백그라운드에서 돌아올 때 잠깁니다.','앱 접근 보호','앱 잠금은 선택 가능한 기기 내 접근 보호 기능으로 기본적으로 꺼져 있습니다. 활성화 또는 비활성화 시 운영체제가 인증을 처리하며 HealthMore은 암호나 생체 인증 정보를 취득, 저장, 전송하지 않습니다. 보호 중 앱 미리보기가 가려지며 Android에서는 스크린샷도 차단됩니다. 데이터베이스 암호화 기능이 아니며 백업에서 복원되지 않습니다.'),
+ 'de':('Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.','App-Sperre','Aktiviere die App-Sperre in den Einstellungen und entsperre sie per Systemauthentifizierung. Sie ist standardmäßig aus und sperrt die App beim Kaltstart sowie bei der Rückkehr aus dem Hintergrund.','Zugriffsschutz der App','Die App-Sperre ist ein optionaler lokaler Zugriffsschutz und standardmäßig deaktiviert. Das Betriebssystem übernimmt die Authentifizierung beim Aktivieren oder Deaktivieren; HealthMore erfasst, speichert und übermittelt weder Passwörter noch biometrische Daten. Bei aktivem Schutz wird die App-Vorschau verdeckt; Android verhindert zusätzlich Screenshots. Die Funktion verschlüsselt die Datenbank nicht und wird nicht aus Sicherungen wiederhergestellt.')
 }
 for _locale,_content in L.items():
     _sentence,_guide_title,_guide_body,_privacy_title,_privacy_body=_LOCK[_locale]
@@ -484,12 +484,12 @@ for _locale,_content in L.items():
 
 # System health visibility is an explicit local preference, separate from OS authorization.
 _MODE = {
- 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康集会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
- 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康集會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
- 'en':('System health data is off by default.','On first launch, HealthSet asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthSet accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
+ 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康+会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
+ 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康+會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
+ 'en':('System health data is off by default.','On first launch, HealthMore asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthMore accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
  'ja':('システムの健康データは初期状態で非表示です。','初回起動時に、システムの健康データを表示するか確認します。有効にすると、iOSのApple ヘルスケアまたはAndroidのHealth Connectに接続し、システムの許可画面で読み取りを許可するデータを選択できます。「後で」または設定で無効にすると、補足項目とカスタム項目のみを表示し、健康プラットフォームへの問い合わせや接続の案内は行いません。設定からいつでも有効にできます。無効にしても既存記録の削除やシステムのアクセス権限の取り消しは行いません。','システムの健康データ表示は初期状態で無効です。ユーザーが有効にした場合のみ健康プラットフォームにアクセスし、許可されたデータのみを読み取ります。無効にすると読み取りを停止し、システムの健康項目を非表示にします。端末内の既存記録やシステムのアクセス権限は保持されます。'),
  'ko':('시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다.','처음 실행하면 시스템 건강 데이터를 표시할지 묻습니다. 켜면 iOS의 Apple 건강 또는 Android의 Health Connect에 연결하고 시스템 권한 화면에서 읽기를 허용할 데이터를 선택할 수 있습니다. 나중에를 선택하거나 설정에서 끄면 보충 및 사용자 지정 지표만 표시하며 건강 플랫폼을 조회하거나 연결을 안내하지 않습니다. 설정에서 언제든지 다시 켤 수 있습니다. 끄더라도 기존 기록을 삭제하거나 시스템 권한을 취소하지 않습니다.','시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다. 사용자가 켠 경우에만 건강 플랫폼에 접근하여 허용된 데이터를 읽습니다. 끄면 읽기를 중단하고 시스템 지표를 숨기지만 기존 기기 내 기록이나 시스템 권한은 유지됩니다.'),
- 'de':('System-Gesundheitsdaten sind standardmäßig ausgeblendet.','Beim ersten Start fragt HealthSet, ob System-Gesundheitsdaten angezeigt werden sollen. Aktiviere die Anzeige, um auf iOS Apple Health oder auf Android Health Connect zu verbinden und im Systemdialog die freigegebenen Datentypen auszuwählen. Wenn du „Später“ wählst oder die Anzeige in den Einstellungen ausschaltest, erscheinen nur ergänzende und eigene Messgrößen, ohne Abfragen der Gesundheitsplattform oder Hinweise zur Verbindung. Die Anzeige lässt sich jederzeit in den Einstellungen aktivieren. Das Ausschalten löscht keine vorhandenen Einträge und widerruft keine Systemberechtigungen.','Die Anzeige von System-Gesundheitsdaten ist standardmäßig deaktiviert. HealthSet greift erst nach deiner Aktivierung auf die Gesundheitsplattform zu und liest ausschließlich freigegebene Daten. Beim Ausschalten werden keine weiteren Daten gelesen und System-Messgrößen ausgeblendet; vorhandene lokale Einträge und Systemberechtigungen bleiben erhalten.')
+ 'de':('System-Gesundheitsdaten sind standardmäßig ausgeblendet.','Beim ersten Start fragt HealthMore, ob System-Gesundheitsdaten angezeigt werden sollen. Aktiviere die Anzeige, um auf iOS Apple Health oder auf Android Health Connect zu verbinden und im Systemdialog die freigegebenen Datentypen auszuwählen. Wenn du „Später“ wählst oder die Anzeige in den Einstellungen ausschaltest, erscheinen nur ergänzende und eigene Messgrößen, ohne Abfragen der Gesundheitsplattform oder Hinweise zur Verbindung. Die Anzeige lässt sich jederzeit in den Einstellungen aktivieren. Das Ausschalten löscht keine vorhandenen Einträge und widerruft keine Systemberechtigungen.','Die Anzeige von System-Gesundheitsdaten ist standardmäßig deaktiviert. HealthMore greift erst nach deiner Aktivierung auf die Gesundheitsplattform zu und liest ausschließlich freigegebene Daten. Beim Ausschalten werden keine weiteren Daten gelesen und System-Messgrößen ausgeblendet; vorhandene lokale Einträge und Systemberechtigungen bleiben erhalten.')
 }
 
 for _locale,_content in L.items():
@@ -520,3 +520,21 @@ for _locale,_content in L.items():
 _QUICK_RECORD={'zh-Hans': '在指标详情的选项中，将常录指标添加到「快速记录」。在摘要中点对应的快速记录卡片，即可填写数值、单位、时间和备注。置顶指标用于查看最新值和趋势。', 'zh-Hant': '在指標詳情的選項中，將常用記錄項目加入「快速記錄」。在摘要中點擊對應卡片，即可輸入數值、單位、時間及備註。置頂指標可檢視最新值及趨勢。', 'en': 'In metric details, add a frequently logged metric to Quick Record from its options. Tap the corresponding Quick Record card in Summary to enter a value, unit, time and optional note. Pinned metrics show the latest value and trend.', 'ja': '項目の詳細画面のオプションから、よく記録する項目をクイック記録に追加します。概要のクイック記録カードをタップして値・単位・測定時刻・メモを入力します。ピン留めした項目は最新値や推移を確認できます。', 'ko': '지표 상세 화면의 옵션에서 자주 기록할 지표를 빠른 기록에 추가합니다. 요약에서 해당 빠른 기록 카드를 눌러 수치, 단위, 시간 및 메모를 입력합니다. 고정 지표에서는 최신값과 추세를 확인할 수 있습니다.', 'de': 'Füge in den Optionen der Messgrößendetails häufig erfasste Messgrößen zur Schnellerfassung hinzu. Tippe auf die entsprechende Karte in der Übersicht und erfasse Wert, Einheit, Zeitpunkt und eine optionale Notiz. Angeheftete Messgrößen zeigen den neuesten Wert und Verlauf.'}
 for _locale,_content in L.items():
     _content["guide"][2]=(_content["guide"][2][0],_QUICK_RECORD[_locale])
+
+DESKTOP = {
+    'zh-Hans': ('小组件与快捷指令', '先在设置开启「在桌面显示」。每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康+，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。', '桌面显示默认关闭。开启后他人可能看到指标名称、本地读数和时间。小组件不显示系统健康读数。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。'),
+    'zh-Hant': ('小工具與捷徑', '先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康+，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。', '主畫面顯示預設關閉。開啟後他人可能看到指標名稱、本機讀數與時間。小工具不顯示系統健康讀數。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。'),
+    'en': ('Widgets and shortcuts', 'Turn on Show on Home Screen in Settings. Each widget displays one metric. On iOS, touch and hold the widget and choose Edit Widget. On Android, select the metric when adding the widget. Add another widget for each additional metric. Tap a value for details or + to log. On Android, long-press the app icon. On iOS, search for HealthMore in Shortcuts to save or query local records. On iOS, Quick record takes a metric and value and saves a new reading at the current time without opening the app. It defaults to your preferred unit. Use Save measurement to specify a time.', 'Home Screen display is off by default. Others may see names, local readings and times when enabled. Widgets exclude system health readings. App lock disables display and blocks shortcut reads and writes. Review how subsequent Shortcuts actions use results.'),
+    'ja': ('ウィジェットとショートカット', '設定でホーム画面への表示をオンにします。ウィジェットごとに1項目を表示します。iOSでは長押ししてウィジェットを編集し、Androidでは追加時に項目を選びます。複数の項目にはウィジェットを追加します。数値で詳細、＋で入力を開きます。Androidはアイコンを長押し、iOSはショートカットでHealthMoreを検索すると端末内の記録を保存・検索できます。iOSのクイック記録では項目と値を指定すると、アプリを開かずに現在時刻で記録を追加できます。単位は既定で選択済みの単位を使います。測定時刻を指定して保存することもできます。', '初期設定では非表示です。表示すると他の人に項目名、端末内の測定値と時刻が見える場合があります。システムの健康データは表示しません。アプリロックで表示とショートカットの読み書きが無効になります。後続のアクションによる結果の利用にご注意ください。'),
+    'ko': ('위젯 및 단축어', '설정에서 홈 화면 표시를 켜세요. 위젯마다 한 항목만 표시합니다. iOS에서는 위젯을 길게 눌러 편집하고 Android에서는 추가할 때 선택하세요. 여러 항목을 보려면 위젯을 더 추가하세요. 값을 누르면 상세 화면이, +를 누르면 입력 화면이 열립니다. Android에서는 아이콘을 길게 누르세요. iOS에서는 단축어에서 HealthMore을 검색해 로컬 기록을 저장하거나 조회하세요. iOS 빠른 기록에서 항목과 값을 지정하면 앱을 열지 않고 현재 시각으로 새 기록을 저장합니다. 단위를 생략하면 선호 단위를 사용합니다. 측정 시각을 지정하여 저장할 수도 있습니다.', '기본적으로 홈 화면 표시는 꺼져 있습니다. 켜면 다른 사람에게 항목 이름, 로컬 측정값과 시간이 보일 수 있습니다. 시스템 건강 데이터는 표시하지 않습니다. 앱 잠금은 표시와 단축어 읽기 및 쓰기를 차단합니다. 다음 동작이 결과를 어떻게 사용하는지 확인하세요.'),
+    'de': ('Widgets und Kurzbefehle', 'Aktiviere die Anzeige auf dem Startbildschirm. Jedes Widget zeigt eine Messgröße. Halte unter iOS das Widget gedrückt und bearbeite es. Unter Android wählst du die Messgröße beim Hinzufügen. Füge für jede weitere Messgröße ein Widget hinzu. Tippe für Details auf den Wert und zur Eingabe auf +. Halte unter Android das App-Symbol gedrückt. Suche unter iOS in Kurzbefehle nach HealthMore, um lokale Werte zu speichern oder abzufragen. Unter iOS speichert der Schnelleintrag Messgröße und Wert zur aktuellen Uhrzeit, ohne die App zu öffnen. Standardmäßig gilt die bevorzugte Einheit. Beim Speichern einer Messung lässt sich auch die Uhrzeit angeben.', 'Die Anzeige ist standardmäßig aus. Bei Aktivierung können andere Namen, lokale Messwerte und Zeiten sehen. Systemgesundheitsdaten bleiben ausgeblendet. Die App-Sperre deaktiviert die Anzeige und sperrt Lese- und Schreibzugriffe über Kurzbefehle. Prüfe, wie Folgeaktionen die Ergebnisse nutzen.'),
+}
+for lang, (title, usage, privacy) in DESKTOP.items():
+    L[lang]["guide"].append((title, usage))
+    L[lang]["privacy"].append((title, privacy))
+
+# Preserve the earlier encrypted-file extension as an accepted import format.
+_LEGACY_BACKUP={'zh-Hans': '新备份扩展名为 .healthmore，仍可导入旧 .healthset 文件。', 'zh-Hant': '新備份副檔名為 .healthmore，仍可匯入舊 .healthset 檔案。', 'en': 'New backups use .healthmore; existing .healthset encrypted backups can still be imported.', 'ja': '新しいバックアップは .healthmore 形式ですが、従来の .healthset ファイルも読み込めます。', 'ko': '새 백업은 .healthmore 확장자를 사용하지만 기존 .healthset 파일도 가져올 수 있습니다.', 'de': 'Neue Sicherungen verwenden .healthmore; bestehende .healthset-Sicherungen können weiterhin importiert werden.'}
+for _locale,_content in L.items():
+    _title,_description=_content["guide"][5]
+    _content["guide"][5]=(_title,_description+" "+_LEGACY_BACKUP[_locale])

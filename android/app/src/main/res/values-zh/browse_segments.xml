@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="browse_all">全部</string>
+  <string name="browse_system">系统健康</string>
+  <string name="browse_extra">补充指标</string>
+  <string name="search_has_data">数据</string>
+  <string name="search_no_data">无数据</string>
+  <string name="duplicate_native_metric">系统健康已提供此指标。请连接 Health Connect 查看。</string>
+  <string name="browse_filter">筛选指标</string>
+  <string name="browse_custom">自定义指标</string>
+  <string name="browse_no_custom">暂无自定义指标。</string>
+  <string name="hc_category_activity">活动</string>
+  <string name="hc_category_body">身体测量</string>
+  <string name="hc_category_cycle">周期跟踪</string>
+  <string name="hc_category_nutrition">营养</string>
+  <string name="hc_category_sleep">睡眠</string>
+  <string name="hc_category_vitals">生命体征</string>
+  <string name="hc_category_wellness">身心健康</string>
+</resources>

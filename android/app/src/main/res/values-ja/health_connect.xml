@@ -7,13 +7,22 @@
   <string name="hc_unavailable">この端末ではヘルスコネクトを利用できません。手動で記録できます。</string>
   <string name="hc_loading">健康データを更新中…</string>
   <string name="hc_available">利用可能な健康データ</string>
-  <string name="hc_empty">読み取れる健康データがありません。データがないか、アクセスが許可されていない可能性があります。</string>
-  <string name="hc_failed">一部の健康データを更新できませんでした。</string>
+  <string name="hc_empty">ヘルスコネクトに接続して、既存の健康データを表示しましょう。</string>
+  <string name="hc_failed">ヘルスコネクトに接続して、既存の健康データを表示しましょう。</string>
   <string name="hc_manage">健康データへのアクセスを管理</string>
   <string name="hc_refresh">健康データを更新</string>
   <string name="hc_source">ヘルスコネクト · 読み取り専用</string>
   <string name="hc_summary_empty">記録がありません。ヘルスコネクトに接続するか、ブラウズで測定値を追加してください。</string>
-  <string name="hc_privacy_title">HealthSet プライバシーポリシー</string>
-  <string name="hc_privacy">HealthSet はアカウント不要です。手動記録は端末内に保存されます。ヘルスコネクトへの接続は任意で、対応する測定値と、対応端末では履歴の読み取り権限のみを要求します。健康データは端末内でのみ表示し、手動記録のデータベースへのコピーや HealthSet のエクスポート・バックアップへの追加は行いません。ヘルスコネクトへの書き込み・削除は行いません。 HealthSet は健康記録をサーバーへ送信せず、広告やデータ販売も行いません。停止可能な匿名利用統計では、起動、毎日の利用、アプリのバージョン・ビルド・プラットフォーム、一時的なランダムセッション識別子のみを自営の統計サービスへ送信します。サービスは IP アドレスを処理して毎日の匿名利用者数を推定しますが、生の IP アドレスは保存しません。設定で停止できます。アクセスはヘルスコネクトの設定からいつでも解除できます。手動記録は編集・削除・エクスポートできます。HealthSet のアンインストールで端末内の手動記録は削除されます。履歴権限がある場合は最大1年、それ以外は直近29日間の健康データを表示します。</string>
+  <string name="hc_privacy_title">HealthMore プライバシーポリシー</string>
+  <string name="hc_privacy">HealthMore はアカウントもネット接続も不要です。手動記録は端末内に保存されます。ヘルスコネクトへの接続は任意で、対応する測定値と、対応端末では履歴の読み取り権限のみを要求します。健康データは端末内でのみ表示し、手動記録のデータベースへのコピーや HealthMore のエクスポート・バックアップへの追加は行いません。ヘルスコネクトへの書き込み・削除は行いません。利用統計、広告、データ販売、ネットワークサービスは使用しません。アクセスはヘルスコネクトの設定からいつでも解除できます。手動記録は編集・削除・エクスポートできます。HealthMore のアンインストールで端末内の手動記録は削除されます。最初に読み取れる健康データの最大1年分を表示します。許可されている場合、過去のグラフ期間を選ぶと必要なデータを読み取ります。履歴権限がない場合、最初に許可を確認した日を基準とする開始日から、システムが許可する範囲の履歴のみを読み取ります。</string>
   <string name="hc_daily_total">1日の合計</string>
+  <string name="hc_connect_hint">ヘルスコネクトに接続して、既存の健康データを表示しましょう。</string>
+  <string name="hc_expanded_title">さらに多くの健康測定項目</string>
+  <string name="hc_expanded_intro">HealthMore は運動、栄養、睡眠など、ヘルスコネクトのより多くの測定項目に対応しました。必要に応じて追加の読み取りアクセスを許可できます。</string>
+  <string name="hc_pin_hint">固定した測定項目がありません。ブラウズで項目を選び、詳細画面から固定してください。</string>
+  <string name="hc_show_system">システムの健康データを表示</string>
+  <string name="hc_show_system_desc">オフにすると追加項目とカスタム項目だけを表示します。既存の記録と権限は維持されます。</string>
+  <string name="hc_mode_prompt_title">システムの健康データを表示しますか？</string>
+  <string name="hc_mode_prompt_desc">有効にするとヘルスコネクトに接続し、システムの健康データを表示できます。設定でいつでも変更できます。</string>
+  <string name="hc_mode_enable">有効にする</string>
 </resources>

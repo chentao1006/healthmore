@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "HealthMore";
+"NSHealthShareUsageDescription" = "Read the health measurements you select to display them in HealthMore.";
+"NSFaceIDUsageDescription" = "Verify your identity to protect your health data.";
