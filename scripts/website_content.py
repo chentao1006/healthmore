@@ -515,3 +515,23 @@ for _locale,_content in L.items():
     _content['captions'][2]=_caption
     _title,_description=_content['guide'][0]
     _content['guide'][0]=(_title,_description+' '+_history_note)
+
+# System health visibility is an explicit local preference, separate from OS authorization.
+_MODE = {
+ 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康集会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
+ 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康集會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
+ 'en':('System health data is off by default.','On first launch, HealthSet asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthSet accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
+ 'ja':('システムの健康データは初期状態で非表示です。','初回起動時に、システムの健康データを表示するか確認します。有効にすると、iOSのApple ヘルスケアまたはAndroidのHealth Connectに接続し、システムの許可画面で読み取りを許可するデータを選択できます。「後で」または設定で無効にすると、補足項目とカスタム項目のみを表示し、健康プラットフォームへの問い合わせや接続の案内は行いません。設定からいつでも有効にできます。無効にしても既存記録の削除やシステムのアクセス権限の取り消しは行いません。','システムの健康データ表示は初期状態で無効です。ユーザーが有効にした場合のみ健康プラットフォームにアクセスし、許可されたデータのみを読み取ります。無効にすると読み取りを停止し、システムの健康項目を非表示にします。端末内の既存記録やシステムのアクセス権限は保持されます。'),
+ 'ko':('시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다.','처음 실행하면 시스템 건강 데이터를 표시할지 묻습니다. 켜면 iOS의 Apple 건강 또는 Android의 Health Connect에 연결하고 시스템 권한 화면에서 읽기를 허용할 데이터를 선택할 수 있습니다. 나중에를 선택하거나 설정에서 끄면 보충 및 사용자 지정 지표만 표시하며 건강 플랫폼을 조회하거나 연결을 안내하지 않습니다. 설정에서 언제든지 다시 켤 수 있습니다. 끄더라도 기존 기록을 삭제하거나 시스템 권한을 취소하지 않습니다.','시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다. 사용자가 켠 경우에만 건강 플랫폼에 접근하여 허용된 데이터를 읽습니다. 끄면 읽기를 중단하고 시스템 지표를 숨기지만 기존 기기 내 기록이나 시스템 권한은 유지됩니다.'),
+ 'de':('System-Gesundheitsdaten sind standardmäßig ausgeblendet.','Beim ersten Start fragt HealthSet, ob System-Gesundheitsdaten angezeigt werden sollen. Aktiviere die Anzeige, um auf iOS Apple Health oder auf Android Health Connect zu verbinden und im Systemdialog die freigegebenen Datentypen auszuwählen. Wenn du „Später“ wählst oder die Anzeige in den Einstellungen ausschaltest, erscheinen nur ergänzende und eigene Messgrößen, ohne Abfragen der Gesundheitsplattform oder Hinweise zur Verbindung. Die Anzeige lässt sich jederzeit in den Einstellungen aktivieren. Das Ausschalten löscht keine vorhandenen Einträge und widerruft keine Systemberechtigungen.','Die Anzeige von System-Gesundheitsdaten ist standardmäßig deaktiviert. HealthSet greift erst nach deiner Aktivierung auf die Gesundheitsplattform zu und liest ausschließlich freigegebene Daten. Beim Ausschalten werden keine weiteren Daten gelesen und System-Messgrößen ausgeblendet; vorhandene lokale Einträge und Systemberechtigungen bleiben erhalten.')
+}
+
+for _locale,_content in L.items():
+    _feature,_guide,_privacy=_MODE[_locale]
+    _title,_description=_content['features'][1]
+    _content['features'][1]=(_title,_feature+' '+_description)
+    _title,_description=_content['guide'][0]
+    _content['guide'][0]=(_title,_guide+' '+_HISTORY[_locale][1])
+    # Locate the system-health policy by its position after app access protection.
+    _title,_description=_content['privacy'][3]
+    _content['privacy'][3]=(_title,_privacy+' '+_description)

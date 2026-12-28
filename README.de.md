@@ -11,7 +11,7 @@ Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreat
 ## Für Laborwerte und Vorsorgebefunde
 
 - **222 vordefinierte Messgrößen** — Finde Leber-, Nieren- und Lipidwerte nach Name oder Abkürzung. Lege eigene Messgrößen an, wenn sich Werte in deiner System-App nur schwer erfassen lassen.
-- **Gesundheits-App verbinden** — Verbinde optional Apple Health auf iOS oder Health Connect auf Android. Nach deiner Freigabe siehst du unterstützte vorhandene Messungen zusammen mit deinen manuellen Einträgen.
+- **Gesundheits-App verbinden** — System-Gesundheitsdaten sind standardmäßig ausgeblendet. Verbinde optional Apple Health auf iOS oder Health Connect auf Android. Nach deiner Freigabe siehst du unterstützte vorhandene Messungen zusammen mit deinen manuellen Einträgen.
 - **Verlauf und Trends** — Zeige Tages-, Wochen-, Monats-, Halbjahres- und Jahresdiagramme an. Einzelne Messungen lassen sich prüfen und bearbeiten.
 - **Deine Daten bleiben bei dir** — Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen. Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.
 
