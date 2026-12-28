@@ -1,7 +1,10 @@
-# 官网专用截图（合成数据）
+# 官网专用原生截图（合成数据）
 
-- iOS 08-summary.png / 11-detail.png：iPhone 17e，Flows/testWebsiteLabExamples 从 Debug 模拟器隔离内存数据库采集。尿酸、ALT、肌酐均为虚构演示值，不代表医学建议。
-- Android 13-browse.png / 34-backup.png：Android 测试模拟器真实肾功能搜索结果及加密备份界面。
-- 原 docs/screenshots 界面验收图库保持历史版本。
-- 系统亮橙主色浅色 #FF9500、深色 #FF9F0A；指标语义色不随品牌色变更。
-- 执行 python3 scripts/build_healthset_site.py 将图片复制到静态站，随后运行 python3 scripts/test_website.py，以 320/390/1440 像素审核。
+每个支持语言（简体中文、繁体中文、英语、日语、韩语、德语）分别提供四张原生截图，目录为 `<locale>/ios/` 与 `<locale>/android/`。
+
+- iOS `08-summary.png`：最新健康集摘要原生界面，iPhone 17e Debug 模拟器使用 `-uiTest -labFixtures -annualLabFixtures` 隔离内存数据库运行。通过 `scripts/capture_website_ios_summaries.sh` 捕获本地化截图；所有尿酸、ALT、肌酐均为虚构示例值。
+- iOS `11-detail.png`：同一实验室虚构数据的一年趋势图，`Flows/testWebsiteLocalizedExamples` 真正运行六语言界面并选择年视图，XCUITest 附件导出。
+- Android `13-browse.png` / `34-backup.png`：`WebsiteScreenshotTest` 仅在专用模拟器显式 `websiteFixtures=yes` 且本地记录为空时运行，设置应用语言、插入并在结束后移除三条明确命名的虚构记录，实际展示肾功能搜索和加密备份对话框，不读取真实用户数据。可用 `websiteLocales=ko,de` 指定部分语言补录。
+- 使用 `scripts/import_website_screenshots.py` 导入并验证全部 24 张原生 PNG；执行 `python3 scripts/build_healthset_site.py`，生成每个语言专属的首屏、图集及分享图片链接。`python3 scripts/test_website.py` 验证路由和截图不跨语言复用。
+- 旧 `ios/` 与 `android/` 的截图为历史保留；正式生成器只使用当前六语言目录。`docs/screenshots/` 历史界面验收图库保持原样。
+- 品牌主色为系统橙，图表语义色由指标定义；示例测量值不代表医学建议。

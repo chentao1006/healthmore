@@ -10,10 +10,10 @@ Track the health metrics your system app misses. Manually log uric acid, creatin
 
 ## Built for lab results and health checkups
 
-- **101 built-in metrics** — Find liver, kidney and lipid measurements by name or abbreviation. Create custom metrics for values that are hard to record in your system health app.
+- **222 built-in metrics** — Find liver, kidney and lipid measurements by name or abbreviation. Create custom metrics for values that are hard to record in your system health app.
 - **Connect your health app** — Optionally connect Apple Health on iOS or Health Connect on Android, grant access to supported metrics, and see your existing measurements alongside manual records.
 - **History and trends** — Review day, week, month, half-year and year charts. Inspect and edit the original records.
-- **Your data stays yours** — No account required. Store records locally, export an encrypted backup and manually merge it on another device.
+- **Your data stays yours** — No account required. Store records locally, export an encrypted backup and manually merge it on another device. Enable App Lock in Settings to protect access to your records.
 
 For personal recording only. Not medical diagnosis or treatment advice.
 

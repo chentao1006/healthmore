@@ -479,3 +479,39 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          'deiner manuellen Einträge kannst du selbst exportieren.',
                          'Messwertübersicht',
                          'Langzeitverlauf')}}
+
+# Keep the advertised catalogue count aligned with the same bundled native catalogue.
+from pathlib import Path
+import json
+_METRIC_COUNT=len(json.loads((Path(__file__).resolve().parents[1]/'shared/metrics/v1.json').read_text()))
+_LOCK={
+ 'zh-Hans':('可在设置中启用应用锁，防止他人直接查看记录。','应用锁','在设置中打开应用锁，使用系统验证解锁。默认关闭，冷启动及退出到后台后重新进入应用时会锁定。','应用访问保护','应用锁为可选本地访问保护，默认关闭。启用及停用时由操作系统进行身份验证；应用不获取、不保存、不上传密码或生物识别信息。锁定时遮挡应用预览；Android 启用后还会禁止截图。此功能并非数据库加密，不随备份恢复。'),
+ 'zh-Hant':('可在設定中啟用 App 鎖定，防止他人直接查看記錄。','App 鎖定','在設定中啟用 App 鎖定，使用系統驗證解鎖。預設關閉，冷啟動與進入背景後重新開啟 App 時會鎖定。','App 存取保護','App 鎖定為可選的本機存取保護，預設關閉。啟用及停用時由作業系統進行身分驗證；App 不取得、不儲存、不上傳密碼或生物辨識資訊。鎖定時遮蔽 App 預覽；Android 啟用後亦會禁止截圖。此功能並非資料庫加密，不會隨備份還原。'),
+ 'en':('Enable App Lock in Settings to protect access to your records.','App Lock','Enable App Lock in Settings and unlock through system authentication. It is off by default and locks on cold launch and when returning from the background.','App access protection','App Lock is optional local access protection, off by default. The operating system handles authentication when enabling or disabling it; HealthSet does not obtain, store or upload passwords or biometric details. App previews are obscured while protected; Android also prevents screenshots when enabled. App Lock is not database encryption and is not restored from backups.'),
+ 'ja':('設定のアプリロックを有効にして、記録を他人に見られないようにできます。','アプリロック','設定でアプリロックを有効にし、システム認証でロックを解除できます。初期状態では無効で、起動時やバックグラウンドから戻る際にロックします。','アプリへのアクセス保護','アプリロックは任意の端末内アクセス保護機能で、初期状態では無効です。有効化・無効化の認証はOSが処理し、HealthSetがパスワードや生体認証情報を取得・保存・送信することはありません。保護中はアプリのプレビューが隠れ、Androidではスクリーンショットも禁止されます。データベースの暗号化ではなく、バックアップから復元されません。'),
+ 'ko':('설정에서 앱 잠금을 켜 기록에 대한 접근을 보호할 수 있습니다.','앱 잠금','설정에서 앱 잠금을 켜고 시스템 인증으로 잠금을 해제하세요. 기본적으로 꺼져 있으며 앱을 새로 실행하거나 백그라운드에서 돌아올 때 잠깁니다.','앱 접근 보호','앱 잠금은 선택 가능한 기기 내 접근 보호 기능으로 기본적으로 꺼져 있습니다. 활성화 또는 비활성화 시 운영체제가 인증을 처리하며 HealthSet은 암호나 생체 인증 정보를 취득, 저장, 전송하지 않습니다. 보호 중 앱 미리보기가 가려지며 Android에서는 스크린샷도 차단됩니다. 데이터베이스 암호화 기능이 아니며 백업에서 복원되지 않습니다.'),
+ 'de':('Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.','App-Sperre','Aktiviere die App-Sperre in den Einstellungen und entsperre sie per Systemauthentifizierung. Sie ist standardmäßig aus und sperrt die App beim Kaltstart sowie bei der Rückkehr aus dem Hintergrund.','Zugriffsschutz der App','Die App-Sperre ist ein optionaler lokaler Zugriffsschutz und standardmäßig deaktiviert. Das Betriebssystem übernimmt die Authentifizierung beim Aktivieren oder Deaktivieren; HealthSet erfasst, speichert und übermittelt weder Passwörter noch biometrische Daten. Bei aktivem Schutz wird die App-Vorschau verdeckt; Android verhindert zusätzlich Screenshots. Die Funktion verschlüsselt die Datenbank nicht und wird nicht aus Sicherungen wiederhergestellt.')
+}
+for _locale,_content in L.items():
+    _title,_description=_content['features'][0]
+    _content['features'][0]=(_title.replace('101',str(_METRIC_COUNT)),_description)
+    _sentence,_guide_title,_guide_body,_privacy_title,_privacy_body=_LOCK[_locale]
+    _title,_description=_content['features'][-1]
+    _content['features'][-1]=(_title,_description+' '+_sentence)
+    _content['guide'].insert(-1,(_guide_title,_guide_body))
+    _content['privacy'].insert(2,(_privacy_title,_privacy_body))
+
+# Health Connect limits historical access; the app never promises unavailable records.
+_HISTORY={
+ 'zh-Hans':('搜索化验指标','Health Connect 可展示最多近一年可读取的数据。支持历史权限的设备可额外授权；未授权时受系统历史访问范围限制。'),
+ 'zh-Hant':('搜尋化驗指標','Health Connect 可顯示最多近一年可讀取的資料。支援歷史權限的裝置可額外授權；未授權時受系統歷史存取範圍限制。'),
+ 'en':('Search lab metrics','Health Connect shows up to a year of readable data. Grant history access separately where supported; without it, the system limits accessible historical records.'),
+ 'ja':('検査項目の検索','Health Connect では読み取り可能な最大1年分のデータが表示されます。対応端末では履歴へのアクセス権限を別途付与でき、許可しない場合はシステムによって過去の記録へのアクセスが制限されます。'),
+ 'ko':('검사 지표 검색','Health Connect에서 읽을 수 있는 최대 1년간의 데이터가 표시됩니다. 지원 기기에서는 기록 접근 권한을 별도로 허용할 수 있으며 허용하지 않으면 시스템이 과거 기록 접근 범위를 제한합니다.'),
+ 'de':('Laborwerte suchen','Health Connect zeigt bis zu einem Jahr lesbarer Daten. Auf unterstützten Geräten kann der Verlauf separat freigegeben werden; ohne diese Berechtigung beschränkt das System den Zugriff auf ältere Einträge.')
+}
+for _locale,_content in L.items():
+    _caption,_history_note=_HISTORY[_locale]
+    _content['captions'][2]=_caption
+    _title,_description=_content['guide'][0]
+    _content['guide'][0]=(_title,_description+' '+_history_note)
