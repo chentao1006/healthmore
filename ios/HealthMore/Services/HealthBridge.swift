@@ -85,7 +85,7 @@ private struct HealthQuantitySpec {
   @Published private var detailSnapshot: DetailSnapshot?
   private var detailRequest = UUID()
   private var requestedRead = false
-  private var enabled = true
+  private var enabled = false
   private var refreshRequest = UUID()
   private struct DetailSnapshot {
     var key: String
@@ -94,14 +94,16 @@ private struct HealthQuantitySpec {
     var loading = false
     var complete = false
   }
-  private let store = HKHealthStore()
+  // The local-only mode must not instantiate a HealthKit store. Only a guarded
+  // authorization request or an enabled query accesses this lazy property.
+  private lazy var store = HKHealthStore()
   private let test = ProcessInfo.processInfo.arguments.contains("-uiTest")
   private let mock = ProcessInfo.processInfo.arguments.contains("-uiHealthMock")
   private let mockEmpty = ProcessInfo.processInfo.arguments.contains("-uiHealthEmpty")
   private let mockFail = ProcessInfo.processInfo.arguments.contains("-uiHealthFailure")
   var available: Bool { mock || mockEmpty || mockFail || (!test && HKHealthStore.isHealthDataAvailable()) }
 
-  private let specs: [HealthQuantitySpec] = {
+  private lazy var specs: [HealthQuantitySpec] = {
     var items: [HealthQuantitySpec] = [
       .init("height", .height, .meterUnit(with: .centi)),
       .init("weight", .bodyMass, .gramUnit(with: .kilo)),

@@ -200,6 +200,7 @@ struct Home: View {
       .filter { seen.insert($0).inserted }.compactMap { id in visibleMetrics.first { $0.id == id } }
   }
   private var visibleMetrics: [Metric] {
+    guard showSystemHealth else { return metrics.filter { $0.isCustom || $0.isSupplemental } }
     let system = health.supportedMetricIDs
     let manual = Set(rows.map { canonicalMetricID($0.key) })
     return metrics.filter { m in
@@ -289,12 +290,12 @@ struct Home: View {
     showSystemHealth && healthConnectionChoice == "requested" && !health.values.isEmpty
   }
   private func browseCategory(_ metric: Metric) -> BrowseCategory {
-    health.supportedMetricIDs.contains(metric.id)
+    showSystemHealth && health.supportedMetricIDs.contains(metric.id)
       ? BrowseCategory.system(metric) : BrowseCategory.manual(metric)
   }
   var results: [Metric] {
     let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-    let systemIDs = health.supportedMetricIDs
+    let systemIDs = showSystemHealth ? health.supportedMetricIDs : []
     let scope = !systemConnected && metricScope == .system ? MetricScope.all : metricScope
     return visibleMetrics.filter { m in
       let included = scope == .all
@@ -746,6 +747,7 @@ struct Home: View {
     }
     .task {
       health.setEnabled(showSystemHealth)
+      guard showSystemHealth || !systemHealthModeAsked else { return }
       guard health.available else { return }
       try? await Task.sleep(for: .milliseconds(600))
       guard !Task.isCancelled else { return }
