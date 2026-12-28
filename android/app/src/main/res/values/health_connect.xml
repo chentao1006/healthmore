@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="hc_title">Health data</string>
+  <string name="hc_connect">Connect Health Connect</string>
+  <string name="hc_later">Later</string>
+  <string name="hc_intro">Connect Health Connect to display existing measurements alongside your manual records. Access is optional and read-only.</string>
+  <string name="hc_unavailable">Health Connect is unavailable on this device. You can still record your own measurements.</string>
+  <string name="hc_loading">Refreshing health data…</string>
+  <string name="hc_available">Available health data</string>
+  <string name="hc_empty">No readable health data yet. Health data may be empty or access may not have been granted.</string>
+  <string name="hc_failed">Some health data could not be refreshed.</string>
+  <string name="hc_manage">Review health access</string>
+  <string name="hc_refresh">Refresh health data</string>
+  <string name="hc_source">Health Connect · Read-only</string>
+  <string name="hc_summary_empty">No records yet. Connect Health Connect or add your own measurements in Browse.</string>
+  <string name="hc_privacy_title">HealthSet privacy policy</string>
+  <string name="hc_privacy">HealthSet works without an account. Manual records are stored locally on this device. Connecting Health Connect is optional and requests only read access to supported measurements and, when supported, historical data. Readable health data is displayed on this device, is not copied to the manual records database, and is not included in HealthSet exports or backups. HealthSet does not write or delete Health Connect records. HealthSet never sends health records to a server and does not use advertising or sell data. Optional anonymous usage statistics send only app starts and daily activity, app version/build/platform and a temporary random session identifier to a self-hosted statistics service. The service processes IP addresses to estimate anonymous daily users without storing raw IP addresses. You can disable this in Settings. You can revoke access in Health Connect settings at any time. Manual records can be edited, deleted or exported by you. Uninstalling HealthSet removes its local records. Readable Health Connect history is shown for up to one year with history access, or the recent 29 days otherwise.</string>
+  <string name="hc_daily_total">Daily total</string>
+</resources>

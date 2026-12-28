@@ -1,0 +1,44 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+
+# HealthSet / HealthSet
+
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+
+**開発中で、まだアプリストアには公開されていません。 匿名の利用統計は初期状態で有効ですが、設定から無効にできます。健康記録は送信されません。**
+
+標準の健康アプリで記録しにくい検査項目も。 尿酸、クレアチニン、肝機能、脂質などの健診・検査値を手動で記録。Apple ヘルスケアまたは Health Connect に接続すると、対応する既存記録と合わせて長期的な推移を確認できます。
+
+## 健診・血液検査の結果を記録
+
+- **101 種類の測定項目** — 肝機能、腎機能、脂質などを名称や略語で検索。標準の健康アプリに入力しにくい数値は独自の項目として追加できます。
+- **標準の健康アプリに接続** — iOS の Apple ヘルスケアまたは Android の Health Connect に任意で接続し、許可した対応項目の既存記録を手動の記録と合わせて表示します。
+- **履歴とグラフ** — 日・週・月・半年・年のグラフを表示。個別の記録も確認・編集できます。
+- **データは自分の手元に** — アカウント不要。端末内に記録し、暗号化バックアップを手動で別の端末に統合できます。
+
+個人記録用です。診断や治療の助言は行いません。
+
+## 開発・ビルド
+
+- iOS 17 以降：Xcode で `ios/HealthSet.xcodeproj` を開き、HealthSet と iPhone シミュレーターを選択。
+- Android 10 以降：Android Studio で `android/` を開きます。JDK 17 と Android SDK 36 が必要。
+
+```sh
+cd android
+./gradlew assembleDebug
+```
+
+## テストとデータ仕様
+
+測定値は元の値と単位を保持し、標準値は元の値に係数を掛けたものです。インポートは既存記録を上書きしません。自動同期は未対応。
+
+```sh
+swift scripts/generate.swift
+python3 scripts/test_catalog.py
+python3 scripts/test_localizations.py
+python3 scripts/build_healthset_site.py
+python3 scripts/test_website.py
+```
+
+- [暗号化バックアップと交換形式（中国語）](docs/transfer.md)
+- [要件と UI 検証（中国語）](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
+- [Website](ja/index.html) · [使い方](ja/guide/index.html) · [プライバシー](ja/privacy/index.html) · [サポート](ja/support/index.html)

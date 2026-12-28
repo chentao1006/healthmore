@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="hc_title">健康データ</string>
+  <string name="hc_connect">ヘルスコネクトに接続</string>
+  <string name="hc_later">後で</string>
+  <string name="hc_intro">ヘルスコネクトに接続すると、既存の測定データを手動記録と一緒に表示できます。接続は任意で、読み取り専用です。</string>
+  <string name="hc_unavailable">この端末ではヘルスコネクトを利用できません。手動で記録できます。</string>
+  <string name="hc_loading">健康データを更新中…</string>
+  <string name="hc_available">利用可能な健康データ</string>
+  <string name="hc_empty">読み取れる健康データがありません。データがないか、アクセスが許可されていない可能性があります。</string>
+  <string name="hc_failed">一部の健康データを更新できませんでした。</string>
+  <string name="hc_manage">健康データへのアクセスを管理</string>
+  <string name="hc_refresh">健康データを更新</string>
+  <string name="hc_source">ヘルスコネクト · 読み取り専用</string>
+  <string name="hc_summary_empty">記録がありません。ヘルスコネクトに接続するか、ブラウズで測定値を追加してください。</string>
+  <string name="hc_privacy_title">HealthSet プライバシーポリシー</string>
+  <string name="hc_privacy">HealthSet はアカウント不要です。手動記録は端末内に保存されます。ヘルスコネクトへの接続は任意で、対応する測定値と、対応端末では履歴の読み取り権限のみを要求します。健康データは端末内でのみ表示し、手動記録のデータベースへのコピーや HealthSet のエクスポート・バックアップへの追加は行いません。ヘルスコネクトへの書き込み・削除は行いません。 HealthSet は健康記録をサーバーへ送信せず、広告やデータ販売も行いません。停止可能な匿名利用統計では、起動、毎日の利用、アプリのバージョン・ビルド・プラットフォーム、一時的なランダムセッション識別子のみを自営の統計サービスへ送信します。サービスは IP アドレスを処理して毎日の匿名利用者数を推定しますが、生の IP アドレスは保存しません。設定で停止できます。アクセスはヘルスコネクトの設定からいつでも解除できます。手動記録は編集・削除・エクスポートできます。HealthSet のアンインストールで端末内の手動記録は削除されます。履歴権限がある場合は最大1年、それ以外は直近29日間の健康データを表示します。</string>
+  <string name="hc_daily_total">1日の合計</string>
+</resources>

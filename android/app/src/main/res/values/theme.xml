@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">HealthSet</string>
+    <style name="HealthSet" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#FF9500</item>
+        <item name="android:colorPrimary">#FF9500</item>
+    </style>
+</resources>

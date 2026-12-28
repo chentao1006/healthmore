@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="hc_title">健康資料</string>
+  <string name="hc_connect">連接 Health Connect</string>
+  <string name="hc_later">稍後</string>
+  <string name="hc_intro">連接 Health Connect，在手動記錄旁顯示已有的測量資料。此連接為選用項目，僅要求讀取權限。</string>
+  <string name="hc_unavailable">此裝置無法使用 Health Connect。你仍可手動記錄。</string>
+  <string name="hc_loading">正在重新整理健康資料…</string>
+  <string name="hc_available">可讀取的健康資料</string>
+  <string name="hc_empty">暫無可讀取的健康資料。可能沒有資料或尚未授權。</string>
+  <string name="hc_failed">部分健康資料更新失敗。</string>
+  <string name="hc_manage">管理健康權限</string>
+  <string name="hc_refresh">重新整理健康資料</string>
+  <string name="hc_source">Health Connect · 唯讀</string>
+  <string name="hc_summary_empty">暫無記錄。連接 Health Connect，或在瀏覽中加入測量記錄。</string>
+  <string name="hc_privacy_title">健康集隱私權政策</string>
+  <string name="hc_privacy">健康集不需要帳號。手動記錄僅儲存在本機。連接 Health Connect 為選用項目，僅要求讀取支援的測量資料及裝置支援時的歷史資料權限。可讀取的健康資料僅在本機顯示，不複製到手動記錄資料庫，亦不包含在健康集的匯出或備份中。健康集不會寫入或刪除 Health Connect 資料。 健康集不會將健康記錄傳送至伺服器，不使用廣告，亦不出售資料。可關閉的匿名使用統計僅向自行託管的統計服務傳送應用程式啟動、每日活躍、應用程式版本、建置版本、平台和臨時隨機工作階段識別碼。統計服務處理 IP 位址以估算每日匿名使用者，不儲存原始 IP 位址。你可在設定中關閉統計。你可以隨時在 Health Connect 設定撤銷權限。手動記錄可由你編輯、刪除或匯出。解除安裝健康集會刪除本機記錄。有歷史權限時最多顯示一年系統健康記錄，否則顯示最近 29 天。</string>
+  <string name="hc_daily_total">每日合計</string>
+</resources>

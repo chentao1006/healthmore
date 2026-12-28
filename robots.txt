@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://healthset.ct106.com/sitemap.xml

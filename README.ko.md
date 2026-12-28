@@ -1,0 +1,44 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+
+# HealthSet / HealthSet
+
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+
+**개발 버전이며 아직 앱 스토어에 출시되지 않았습니다. 익명 사용 통계는 기본적으로 켜져 있으며 설정에서 끌 수 있습니다. 건강 기록은 업로드하지 않습니다.**
+
+기본 건강 앱이 놓친 지표까지 기록하세요. 요산, 크레아티닌, 간 기능, 혈중 지질 등의 검사 결과를 직접 기록하세요. Apple 건강 또는 Health Connect에 연결하여 지원되는 기존 측정값과 수동 기록을 함께 보고 장기 추세를 확인할 수 있습니다.
+
+## 건강검진과 검사 결과를 위한 기록
+
+- **101개 기본 지표** — 간 기능, 신장 기능, 지질 등 분류를 이름이나 약어로 검색할 수 있습니다. 기본 건강 앱에서 기록하기 어려운 수치도 사용자 지표로 추가하세요.
+- **건강 앱에 연결** — iOS의 Apple 건강 또는 Android의 Health Connect에 선택적으로 연결하고, 허용한 지원 지표를 기존 기록과 함께 확인할 수 있습니다.
+- **기록과 추세** — 일·주·월·반년·연간 차트를 확인하고 원본 기록을 조회하거나 수정합니다.
+- **내 데이터는 내 손에** — 계정 없이 기기에 저장합니다. 암호화 백업을 내보내 다른 기기에서 수동으로 병합할 수 있습니다.
+
+개인 기록용입니다. 의학적 진단이나 치료 조언을 제공하지 않습니다.
+
+## 개발 및 빌드
+
+- iOS 17+: Xcode에서 `ios/HealthSet.xcodeproj`를 열어 HealthSet 및 iPhone 시뮬레이터를 선택합니다.
+- Android 10+: Android Studio에서 `android/`를 엽니다. JDK 17과 Android SDK 36이 필요합니다.
+
+```sh
+cd android
+./gradlew assembleDebug
+```
+
+## 테스트 및 데이터 규약
+
+원래 측정값과 단위를 유지하며 표준값은 원래 값에 변환 계수를 곱한 값입니다. 가져오기는 기존 기록을 덮어쓰지 않으며 자동 동기화는 지원하지 않습니다.
+
+```sh
+swift scripts/generate.swift
+python3 scripts/test_catalog.py
+python3 scripts/test_localizations.py
+python3 scripts/build_healthset_site.py
+python3 scripts/test_website.py
+```
+
+- [암호화 백업 및 교환 형식(중국어)](docs/transfer.md)
+- [요구사항 및 UI 검증(중국어)](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
+- [Website](ko/index.html) · [사용 안내](ko/guide/index.html) · [개인정보 처리방침](ko/privacy/index.html) · [지원](ko/support/index.html)

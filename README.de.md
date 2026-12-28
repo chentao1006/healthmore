@@ -1,0 +1,44 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+
+# HealthSet / HealthSet
+
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+
+**In Entwicklung; noch nicht in App-Stores veröffentlicht. Anonyme Nutzungsstatistik ist standardmäßig aktiv und in den Einstellungen abschaltbar; Gesundheitsdaten werden nicht hochgeladen.**
+
+Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde auf Wunsch Apple Health oder Health Connect, um unterstützte vorhandene Messungen zusammen mit deinen eigenen Einträgen und Langzeittrends anzusehen.
+
+## Für Laborwerte und Vorsorgebefunde
+
+- **101 vordefinierte Messgrößen** — Finde Leber-, Nieren- und Lipidwerte nach Name oder Abkürzung. Lege eigene Messgrößen an, wenn sich Werte in deiner System-App nur schwer erfassen lassen.
+- **Gesundheits-App verbinden** — Verbinde optional Apple Health auf iOS oder Health Connect auf Android. Nach deiner Freigabe siehst du unterstützte vorhandene Messungen zusammen mit deinen manuellen Einträgen.
+- **Verlauf und Trends** — Zeige Tages-, Wochen-, Monats-, Halbjahres- und Jahresdiagramme an. Einzelne Messungen lassen sich prüfen und bearbeiten.
+- **Deine Daten bleiben bei dir** — Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen.
+
+Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.
+
+## Entwicklung und Build
+
+- iOS 17+: `ios/HealthSet.xcodeproj` in Xcode öffnen, HealthSet und einen iPhone-Simulator auswählen.
+- Android 10+: `android/` in Android Studio öffnen; JDK 17 und Android SDK 36 werden benötigt.
+
+```sh
+cd android
+./gradlew assembleDebug
+```
+
+## Tests und Datenkonventionen
+
+Messungen behalten Originalwert und Einheit; der Standardwert entspricht dem Originalwert mal Umrechnungsfaktor. Import führt Daten zusammen, ohne bestehende Einträge zu überschreiben; keine automatische Synchronisierung.
+
+```sh
+swift scripts/generate.swift
+python3 scripts/test_catalog.py
+python3 scripts/test_localizations.py
+python3 scripts/build_healthset_site.py
+python3 scripts/test_website.py
+```
+
+- [Verschlüsselte Sicherung und Austauschformat (chinesische Dokumentation)](docs/transfer.md)
+- [Anforderungen und UI-Prüfung (chinesische Dokumentation)](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)
+- [Website](de/index.html) · [Anleitung](de/guide/index.html) · [Datenschutz](de/privacy/index.html) · [Support](de/support/index.html)

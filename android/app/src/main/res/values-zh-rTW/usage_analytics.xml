@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="usage_stats">匿名使用統計</string>
+  <string name="usage_stats_desc">僅回報應用程式啟動、每日活躍、應用程式版本及平台，以及臨時隨機工作階段識別碼。不回報健康資料、帳號、裝置識別碼或健康權限狀態。可隨時關閉。</string>
+</resources>

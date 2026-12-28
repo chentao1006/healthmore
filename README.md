@@ -1,0 +1,42 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthSet" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+
+# 健康集 HealthSet
+
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+
+
+补充系统健康未覆盖或不便录入的化验指标 · Lab & Health Metrics
+
+记录尿酸、肌酐、肝功能、血脂等体检和化验结果，集中查看长期趋势，也可创建自定义指标。健康集是系统健康应用的补充，不替代医学诊断。可选连接 Apple 健康（iOS）或 Health Connect（Android），经授权只读支持的既有记录，与手动记录一起查看。平台数据仅在设备内存显示，不写入源平台、不上传、不进入本地数据库及导出/备份。匿名使用统计默认开启，可在设置中关闭；仅启动与每日活跃事件及基础应用版本信息，不上传健康记录。
+
+目前是开发版本，尚未在商店发布。支持简体中文、繁体中文、英文、日语、韩语、德语，随系统/应用语言切换；所有内置指标及界面均已提供对应译文。支持按分类浏览、搜索、置顶、创建数值指标、记录数值与备注、查看历史和趋势、编辑记录、确认删除、设置摘要显示内容。手动记录保存在本地数据库；已授权的系统健康数据仅在设备内存中展示。支持手动记录的离线加密备份和双端合并导入，不提供跨平台自动同步。详见[手动备份与换机](docs/transfer.md)。
+
+## 本地开发
+
+- iOS 17+ · 用 Xcode 打开 `ios/HealthSet.xcodeproj`，选择 HealthSet 和 iPhone 模拟器。
+- Android 10+ · 用 Android Studio 打开 `android/`，或在该目录执行 `./gradlew assembleDebug`。使用 JDK 17 和 Android SDK 36。
+- 共享指标 · 修改 `shared/catalog.txt` 后在仓库根目录执行 `swift scripts/generate.swift`，再运行 `python3 scripts/test_catalog.py` 和 `python3 scripts/test_localizations.py`。发布后保留既有 ID 和标准单位。其他语言的界面、指标和分类译文放在共享的 `shared/metrics/translations.json`，不改变指标 ID 或数据格式。繁体术语由转换生成，仍须校对。
+
+## 数据约定
+
+`shared/metrics/v1.json` 的名称和分类依次对应简体、繁体、英文。每个指标独立定义单位系数，标准值等于录入值乘以所选单位的系数。保留原值和原单位，图表使用标准值。当前仅支持乘法换算。记录时间在 Android 以 Unix 毫秒表示，在 iOS 使用 Date。
+
+## 进度
+
+完整范围见 [产品需求](docs/requirements.md)。下一阶段包括非数值类型、分类管理、参考范围、批量模板及自动备份。当前未实现应用锁和跨端同步。模拟器验证不能替代真机验收。
+
+## 界面与回归测试
+
+- [双端截图图册](docs/screenshots/index.html) 直接用浏览器打开。原始 PNG 在同目录的 ios 和 android 子目录。更换截图后在仓库根目录运行 `python3 scripts/gallery.py`。
+- iOS 在 Xcode 中选择 HealthSet 和 iPhone 模拟器，按 ⌘U。测试通过内存数据库和独立偏好设置运行，截图保存在测试附件中。
+- Android 在一次性模拟器上运行 `cd android && ./gradlew connectedDebugAndroidTest`。数据库回归测试使用内存库。截图用例需显式指定 instrumentation 参数 `fixtures=yes`，仅在空记录的模拟器中使用，会写入 27 条演示记录并设置置顶项。
+
+## 官网与声明
+
+[官网预览](zh-Hans/index.html) · [使用指南](zh-Hans/guide/index.html) · [隐私声明](zh-Hans/privacy/index.html) · [帮助与支持](zh-Hans/support/index.html)。官网地址：[healthset.ct106.com](https://healthset.ct106.com/)。应用尚未在商店发布。
+
+```sh
+python3 scripts/build_healthset_site.py
+python3 scripts/test_website.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="hc_title">건강 데이터</string>
+  <string name="hc_connect">헬스 커넥트 연결</string>
+  <string name="hc_later">나중에</string>
+  <string name="hc_intro">헬스 커넥트에 연결하면 기존 측정값을 수동 기록과 함께 표시합니다. 연결은 선택 사항이며 읽기 전용입니다.</string>
+  <string name="hc_unavailable">이 기기에서는 헬스 커넥트를 사용할 수 없습니다. 직접 기록할 수 있습니다.</string>
+  <string name="hc_loading">건강 데이터 새로 고침 중…</string>
+  <string name="hc_available">사용 가능한 건강 데이터</string>
+  <string name="hc_empty">읽을 수 있는 건강 데이터가 없습니다. 데이터가 없거나 권한이 부여되지 않았을 수 있습니다.</string>
+  <string name="hc_failed">일부 건강 데이터를 새로 고칠 수 없습니다.</string>
+  <string name="hc_manage">건강 데이터 접근 관리</string>
+  <string name="hc_refresh">건강 데이터 새로 고침</string>
+  <string name="hc_source">헬스 커넥트 · 읽기 전용</string>
+  <string name="hc_summary_empty">기록이 없습니다. 헬스 커넥트에 연결하거나 탐색에서 측정값을 추가하세요.</string>
+  <string name="hc_privacy_title">HealthSet 개인정보 처리방침</string>
+  <string name="hc_privacy">HealthSet은 계정이 필요하지 않습니다. 수동 기록은 기기에 저장됩니다. 헬스 커넥트 연결은 선택 사항이며 지원되는 측정값과 지원 기기에서의 기록 내역 읽기 권한만 요청합니다. 건강 데이터는 이 기기에서만 표시하며 수동 기록 데이터베이스에 복사하거나 HealthSet 내보내기 또는 백업에 포함하지 않습니다. 헬스 커넥트 데이터를 쓰거나 삭제하지 않습니다. HealthSet은 건강 기록을 서버에 전송하지 않으며 광고를 사용하거나 데이터를 판매하지 않습니다. 선택 가능한 익명 사용 통계는 앱 시작, 일일 활동, 앱 버전·빌드·플랫폼, 임시 무작위 세션 식별자만 자체 운영 통계 서비스에 보냅니다. 서비스는 일일 익명 사용자 수를 추정하기 위해 IP 주소를 처리하며 원본 IP 주소는 저장하지 않습니다. 설정에서 끌 수 있습니다. 헬스 커넥트 설정에서 언제든 접근을 취소할 수 있습니다. 수동 기록은 수정·삭제·내보내기할 수 있습니다. HealthSet을 제거하면 로컬 기록이 삭제됩니다. 기록 내역 권한이 있으면 최대 1년, 그렇지 않으면 최근 29일을 표시합니다.</string>
+  <string name="hc_daily_total">일일 합계</string>
+</resources>
