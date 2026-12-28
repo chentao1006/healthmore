@@ -13,7 +13,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                           ('连接系统健康',
                            '可选择连接 Apple 健康（iOS）或 Health Connect（Android），经授权读取支持的指标，将已有记录与手动记录一同查看。'),
                           ('历史与趋势', '用日、周、月、半年和年视图回看趋势，查看或编辑每条原始记录。'),
-                          ('数据由你掌控', '无需账号，数据留在设备上。可手动导出加密备份并在另一设备合并导入。')],
+                          ('数据由你掌控', '无需账号，数据留在设备上。可手动导出加密备份并在另一设备合并导入。 应用可完全离线使用，不发送使用统计。')],
              'gallery': '看见每一次变化',
              'gallerynote': '示例数据，仅供展示。',
              'captions': ['指标摘要', '尿酸趋势', '化验指标分类', '加密备份'],
@@ -34,10 +34,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                           '加密 .healthset 文件使用 AES-256-GCM，密码由你保管且无法由开发者重置。本地记录（手动录入或导入）可导出或备份；由 Apple 健康或 '
                           'Health Connect 读取的记录不纳入文件。JSON、CSV 和 Markdown '
                           '为明文，请谨慎存储或分享。若自行选择云盘等服务存放文件，其处理受该服务政策约束。'),
-                         ('匿名使用统计',
-                          '默认启用匿名使用统计，可在应用设置中关闭以停止新的统计。自托管 AppStats '
-                          '仅接收启动和每日活跃事件及其时间、随机进程会话、应用版本和构建号、平台、调试标志与协议版本，不包含任何健康指标、数值、记录、权限状态、导出内容、设备型号或持久设备/用户标识。服务端为估算使用人数，按应用与日期对连接 '
-                          'IP 进行匿名哈希，不保存原始 IP。'),
+                         ('离线与网络', '当前版本的健康集不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。数据处理在本机完成，不需要账号或服务器。经授权，系统健康数据仍可在本机只读访问；系统备份和用户所选文件存储服务由相应系统或服务独立管理。'),
                          ('管理和删除',
                           '你可在应用中编辑、删除记录。卸载可能移除设备本地应用数据；系统备份与手动导出的文件需另行管理。开发者无远程副本可查询或删除。 '
                           '系统健康记录需在原平台或来源应用管理；健康集仅读取，不会编辑或删除原记录。可通过系统设置撤销读取权限。'),
@@ -52,7 +49,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('如何反馈问题？', '通过开发者主页联系，并说明设备型号、系统版本、问题步骤。请勿发送真实健康数据或解密密码。')],
              'dev': '开发与构建',
              'test': '测试与数据约定',
-             'readme': '当前为离线开发原型，尚未发布。 匿名使用统计默认开启，可在设置中关闭；不会上传健康记录。',
+             'readme': '当前为开发版本，尚未在商店发布。应用可离线使用，不发起网络请求，不收集使用统计或上传健康记录。',
              'contact': '开发者主页',
              'notice': '仅用于个人记录，不提供医学诊断或治疗建议。',
              'hero_privacy': ('数据只留在设备上', '无需账号，不上传健康记录；手动录入的数据可自行导出加密备份。', '指标摘要', '长期趋势')},
@@ -69,7 +66,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                           ('連接系統健康',
                            '可選擇連接 Apple 健康（iOS）或 Health Connect（Android），經授權讀取支援的指標，將既有記錄與手動記錄一同檢視。'),
                           ('歷史與趨勢', '透過日、週、月、半年及年檢視趨勢，查看或編輯每筆原始記錄。'),
-                          ('資料由你掌控', '無須帳號，資料留在裝置上。可手動匯出加密備份，並在另一裝置合併匯入。')],
+                          ('資料由你掌控', '無須帳號，資料留在裝置上。可手動匯出加密備份，並在另一裝置合併匯入。 App 可完全離線使用，不傳送使用統計。')],
              'gallery': '看見每一次變化',
              'gallerynote': '示例資料，僅供展示。',
              'captions': ['指標摘要', '尿酸趨勢', '化驗指標分類', '加密備份'],
@@ -88,10 +85,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          ('匯入與匯出',
                           '加密 .healthset 檔案採用 AES-256-GCM，密碼由你保管，開發者無法重設。可匯出或備份手動輸入或匯入的本機記錄；從 Apple 健康或 '
                           'Health Connect 讀取的記錄不包含在檔案中。JSON、CSV 和 Markdown 為明文。若使用雲端硬碟等服務，適用該服務政策。'),
-                         ('匿名使用統計',
-                          '匿名使用統計預設啟用，可在 App 設定中停用以停止後續統計。自託管 AppStats 僅接收啟動及每日活躍事件與時間、隨機程序工作階段、App '
-                          '版本及建置號碼、平台、偵錯標記及協定版本。不包含健康指標、數值、記錄、權限狀態、匯出內容、裝置型號或持續裝置／使用者識別碼。伺服器為估算使用人數，按 App '
-                          '與日期對連線 IP 進行匿名雜湊，不保存原始 IP。'),
+                         ('離線與網路', '目前版本的健康集不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。資料於本機處理，不需要帳號或伺服器。經授權仍可在本機唯讀取用系統健康資料；系統備份和使用者選擇的檔案儲存服務由相應系統或服務獨立管理。'),
                          ('管理與刪除',
                           '可在應用程式內編輯、刪除記錄。解除安裝可能移除本機資料；系統備份與手動匯出檔案需另外管理。開發者沒有遠端副本可查詢或刪除。 系統健康記錄須於原平台或來源 App '
                           '管理；健康集僅讀取，不會編輯或刪除原記錄。可於系統設定撤回讀取權限。'),
@@ -106,7 +100,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('如何回報問題？', '透過開發者主頁聯絡，附上裝置型號、系統版本及重現步驟，請勿傳送真實健康資料或解密密碼。')],
              'dev': '開發與建置',
              'test': '測試與資料規約',
-             'readme': '目前為開發版本，尚未在商店發布。 匿名使用統計預設開啟，可在設定中關閉；不會上傳健康記錄。',
+             'readme': '目前為開發版本，尚未在商店發布。App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。',
              'contact': '開發者主頁',
              'notice': '僅供個人記錄，不提供醫學診斷或治療建議。',
              'hero_privacy': ('資料只留在裝置上', '無須帳號，不上傳健康記錄；手動輸入的資料可自行匯出加密備份。', '指標摘要', '長期趨勢')},
@@ -130,9 +124,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('History and trends',
                       'Review day, week, month, half-year and year charts. Inspect and edit the original '
                       'records.'),
-                     ('Your data stays yours',
-                      'No account required. Store records locally, export an encrypted backup and manually '
-                      'merge it on another device.')],
+                     ('Your data stays yours', 'No account required. Store records locally, export an encrypted backup and manually merge it on another device. The app works entirely offline and sends no usage statistics.')],
         'gallery': 'See the whole picture',
         'gallerynote': 'Example data for illustration.',
         'captions': ['Metric summary', 'Uric acid trends', 'Lab categories', 'Encrypted backup'],
@@ -174,14 +166,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'exported or backed up; records read from Apple Health or Health Connect are excluded. '
                      'JSON, CSV and Markdown are unencrypted. External storage services you choose are '
                      'governed by their own policies.'),
-                    ('Anonymous usage statistics',
-                     'Anonymous usage statistics are enabled by default. You can turn them off in app '
-                     'Settings to stop new reports. Self-hosted AppStats receives only launch and daily '
-                     'activity events, their timestamps, a random process session, app version and build, '
-                     'platform, debug flag and protocol version. It receives no health metrics, values, '
-                     'records, permission state, export content, device model or persistent device or user '
-                     'identifier. To estimate user counts, the server uses an anonymous per-app, per-day '
-                     'hash of the connection IP and does not retain the raw IP.'),
+                    ('Offline and network access', 'The current version of HealthSet makes no network requests and collects no usage statistics and transmits no health records or device identifiers to servers. Processing takes place on your device, without an account or server. Authorized system health data can still be read locally; operating-system backups and file storage services you choose are managed independently by their providers.'),
                     ('Access and deletion',
                      'You can edit and delete records in the app. Uninstalling may remove local app data; '
                      'manage system backups and exported files separately. The developer has no remote copy '
@@ -212,8 +197,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'steps to reproduce. Please do not send real health records or backup passwords.')],
         'dev': 'Development and builds',
         'test': 'Testing and data conventions',
-        'readme': 'In development; not yet released in app stores. Anonymous usage statistics are on by '
-                  'default and can be disabled in Settings; no health records are uploaded.',
+        'readme': 'In development; not yet released in app stores. The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.',
         'contact': 'Developer homepage',
         'notice': 'For personal recording only. Not medical diagnosis or treatment advice.',
         'hero_privacy': ('Your health records stay on your device',
@@ -235,7 +219,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('標準の健康アプリに接続',
                       'iOS の Apple ヘルスケアまたは Android の Health Connect に任意で接続し、許可した対応項目の既存記録を手動の記録と合わせて表示します。'),
                      ('履歴とグラフ', '日・週・月・半年・年のグラフを表示。個別の記録も確認・編集できます。'),
-                     ('データは自分の手元に', 'アカウント不要。端末内に記録し、暗号化バックアップを手動で別の端末に統合できます。')],
+                     ('データは自分の手元に', 'アカウント不要。端末内に記録し、暗号化バックアップを手動で別の端末に統合できます。 アプリは完全にオフラインで利用でき、利用統計を送信しません。')],
         'gallery': '変化をひと目で確認',
         'gallerynote': '表示用のサンプルデータです。',
         'captions': ['検査値の概要', '尿酸の推移', '検査項目の分類', '暗号化バックアップ'],
@@ -261,10 +245,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'を使用します。パスワードは自分で管理し、開発者は再設定できません。手動で記録またはファイルから取り込んだ端末内の記録のみバックアップやエクスポートの対象です。Apple '
                      'ヘルスケアや Health Connect から読み取った記録は含まれません。JSON、CSV、Markdown '
                      'は暗号化されません。外部ストレージサービスを利用する場合は、そのポリシーが適用されます。'),
-                    ('匿名の利用統計',
-                     '匿名の利用統計は初期状態で有効ですが、設定で無効にして新規送信を停止できます。自前で運用する AppStats '
-                     'が受け取る情報は起動と日次の利用イベント、時刻、ランダムなプロセスセッション、アプリのバージョン・ビルド番号、プラットフォーム、デバッグフラグ、プロトコルバージョンのみです。健康項目・数値・記録、権限の状態、エクスポート内容、端末機種、永続的な端末・利用者 '
-                     'ID は含みません。サーバーは利用者数の推定のため、接続元 IP をアプリと日付ごとに匿名ハッシュ化し、生の IP を保存しません。'),
+                    ('オフラインとネットワーク', '現行版のHealthSetはネットワーク通信を行わず、利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。アカウントやサーバーは不要で、端末内で処理します。許可したシステムの健康データは端末内で読み取り専用で利用できます。OSのバックアップや選択したファイル保存サービスは各提供元が独立して管理します。'),
                     ('管理と削除',
                      '記録はアプリ内で編集・削除できます。アンインストールで端末内データが失われる場合があります。システムバックアップや書き出したファイルは別途管理してください。開発者に遠隔のコピーはありません。 '
                      '健康アプリの記録は元のプラットフォームや提供元アプリで管理します。HealthSet は読み取り専用で編集・削除を行いません。システム設定から権限を取り消せます。'),
@@ -280,7 +261,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('不具合の報告方法は？', '開発者ホームページから、端末名、OS、再現手順をご連絡ください。実際の健康記録やバックアップのパスワードは送らないでください。')],
         'dev': '開発・ビルド',
         'test': 'テストとデータ仕様',
-        'readme': '開発中で、まだアプリストアには公開されていません。 匿名の利用統計は初期状態で有効ですが、設定から無効にできます。健康記録は送信されません。',
+        'readme': '開発中で、まだアプリストアには公開されていません。オフラインで利用でき、通信や利用統計の収集、健康記録の送信は行いません。',
         'contact': '開発者ホームページ',
         'notice': '個人記録用です。診断や治療の助言は行いません。',
         'hero_privacy': ('健康記録は端末内に保存', 'アカウント不要。健康記録を送信せず、手動記録の暗号化バックアップを自分で作成できます。', '検査値の概要', '長期的な推移')},
@@ -300,7 +281,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                       'iOS의 Apple 건강 또는 Android의 Health Connect에 선택적으로 연결하고, 허용한 지원 지표를 기존 기록과 함께 확인할 수 '
                       '있습니다.'),
                      ('기록과 추세', '일·주·월·반년·연간 차트를 확인하고 원본 기록을 조회하거나 수정합니다.'),
-                     ('내 데이터는 내 손에', '계정 없이 기기에 저장합니다. 암호화 백업을 내보내 다른 기기에서 수동으로 병합할 수 있습니다.')],
+                     ('내 데이터는 내 손에', '계정 없이 기기에 저장합니다. 암호화 백업을 내보내 다른 기기에서 수동으로 병합할 수 있습니다. 앱은 완전히 오프라인으로 작동하며 사용 통계를 전송하지 않습니다.')],
         'gallery': '변화를 한눈에',
         'gallerynote': '표시용 예시 데이터입니다.',
         'captions': ['지표 요약', '요산 추이', '검사 지표 분류', '암호화 백업'],
@@ -326,11 +307,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      '암호화 .healthset 파일은 AES-256-GCM을 사용합니다. 암호는 직접 관리하며 개발자는 재설정할 수 없습니다. 수동 입력 또는 파일 가져오기로 '
                      '만든 로컬 기록만 내보내거나 백업하며 Apple 건강 또는 Health Connect에서 읽은 기록은 제외합니다. JSON, CSV, Markdown은 '
                      '평문입니다. 외부 저장 서비스를 선택하면 해당 정책이 적용됩니다.'),
-                    ('익명 사용 통계',
-                     '익명 사용 통계는 기본적으로 활성화되어 있습니다. 앱 설정에서 끄면 새로운 통계 전송을 중단할 수 있습니다. 자체 호스팅 AppStats는 앱 실행 및 '
-                     '일일 활동 이벤트, 시간, 무작위 프로세스 세션, 앱 버전과 빌드, 플랫폼, 디버그 플래그 및 프로토콜 버전만 받습니다. 건강 지표, 수치, 기록, 권한 '
-                     '상태, 내보내기 내용, 기기 모델 또는 지속적인 기기·사용자 식별자는 포함하지 않습니다. 서버는 사용자 수를 추정하기 위해 접속 IP를 앱 및 날짜별로 '
-                     '익명 해시 처리하며 원본 IP는 보관하지 않습니다.'),
+                    ('오프라인 및 네트워크', '현재 HealthSet은 네트워크 요청을 하지 않으며 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다. 계정이나 서버 없이 기기에서 처리합니다. 권한을 허용한 시스템 건강 데이터는 기기에서 읽기 전용으로 사용할 수 있으며 운영체제 백업과 선택한 파일 저장 서비스는 각 제공자가 별도로 관리합니다.'),
                     ('관리 및 삭제',
                      '앱 내에서 기록을 수정·삭제할 수 있습니다. 앱 제거 시 기기 내 데이터가 삭제될 수 있습니다. 시스템 백업 및 내보낸 파일은 별도로 관리해야 합니다. '
                      '개발자는 원격 사본을 보유하지 않습니다. 시스템 건강 기록은 원래 플랫폼이나 출처 앱에서 관리합니다. HealthSet은 읽기만 하며 편집 또는 삭제하지 '
@@ -348,7 +325,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('문제는 어떻게 신고하나요?', '개발자 홈페이지를 통해 기기 모델, OS 버전 및 재현 절차를 알려 주세요. 실제 건강 기록이나 암호는 보내지 마세요.')],
         'dev': '개발 및 빌드',
         'test': '테스트 및 데이터 규약',
-        'readme': '개발 버전이며 아직 앱 스토어에 출시되지 않았습니다. 익명 사용 통계는 기본적으로 켜져 있으며 설정에서 끌 수 있습니다. 건강 기록은 업로드하지 않습니다.',
+        'readme': '개발 버전이며 아직 앱 스토어에 출시되지 않았습니다. 오프라인에서 사용할 수 있으며 네트워크 요청, 사용 통계 수집 또는 건강 기록 업로드를 하지 않습니다.',
         'contact': '개발자 홈페이지',
         'notice': '개인 기록용입니다. 의학적 진단이나 치료 조언을 제공하지 않습니다.',
         'hero_privacy': ('건강 기록은 기기에만 보관',
@@ -376,9 +353,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('Verlauf und Trends',
                       'Zeige Tages-, Wochen-, Monats-, Halbjahres- und Jahresdiagramme an. Einzelne '
                       'Messungen lassen sich prüfen und bearbeiten.'),
-                     ('Deine Daten bleiben bei dir',
-                      'Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen '
-                      'exportieren und auf einem anderen Gerät manuell zusammenführen.')],
+                     ('Deine Daten bleiben bei dir', 'Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen. Die App funktioniert vollständig offline und sendet keine Nutzungsstatistiken.')],
         'gallery': 'Veränderungen auf einen Blick',
         'gallerynote': 'Beispieldaten zur Veranschaulichung.',
         'captions': ['Messwertübersicht',
@@ -427,15 +402,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      'Apple Health oder Health Connect gelesene Daten sind ausgeschlossen. JSON, CSV und '
                      'Markdown bleiben unverschlüsselt. Für gewählte externe Speicherdienste gelten deren '
                      'Richtlinien.'),
-                    ('Anonyme Nutzungsstatistik',
-                     'Anonyme Nutzungsstatistik ist standardmäßig aktiviert und kann in den '
-                     'App-Einstellungen deaktiviert werden, um neue Meldungen zu unterbinden. Das selbst '
-                     'gehostete AppStats erhält nur Start- und tägliche Aktivitätsereignisse, Zeitstempel, '
-                     'eine zufällige Prozess-Sitzung, App-Version und Build, Plattform, Debug-Flag und '
-                     'Protokollversion. Es erhält keine Gesundheitsmessgrößen, Werte, Datensätze, '
-                     'Berechtigungszustände, Exportinhalte, Gerätemodelle oder dauerhafte Geräte- oder '
-                     'Nutzerkennung. Zur Schätzung der Nutzerzahl bildet der Server einen anonymen Hash der '
-                     'Verbindungs-IP pro App und Tag; die ursprüngliche IP wird nicht gespeichert.'),
+                    ('Offline und Netzwerkzugriff', 'Die aktuelle Version von HealthSet stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die Verarbeitung erfolgt ohne Konto und Server auf deinem Gerät. Freigegebene System-Gesundheitsdaten können weiterhin lokal gelesen werden; Systemsicherungen und selbst gewählte Dateispeicherdienste verwalten die jeweiligen Anbieter eigenständig.'),
                     ('Zugriff und Löschung',
                      'Einträge können in der App bearbeitet und gelöscht werden. Eine Deinstallation kann '
                      'lokale Daten entfernen. Systemsicherungen und exportierte Dateien müssen separat '
@@ -469,9 +436,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'Schritte zur Reproduktion. Sende keine echten Gesundheitsdaten oder Passwörter.')],
         'dev': 'Entwicklung und Build',
         'test': 'Tests und Datenkonventionen',
-        'readme': 'In Entwicklung; noch nicht in App-Stores veröffentlicht. Anonyme Nutzungsstatistik ist '
-                  'standardmäßig aktiv und in den Einstellungen abschaltbar; Gesundheitsdaten werden nicht '
-                  'hochgeladen.',
+        'readme': 'In Entwicklung; noch nicht in App-Stores veröffentlicht. Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.',
         'contact': 'Entwickler-Homepage',
         'notice': 'Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.',
         'hero_privacy': ('Deine Gesundheitsdaten bleiben auf dem Gerät',

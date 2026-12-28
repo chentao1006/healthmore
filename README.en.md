@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**In development; not yet released in app stores. Anonymous usage statistics are on by default and can be disabled in Settings; no health records are uploaded.**
+**In development; not yet released in app stores. The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.**
 
 Track the health metrics your system app misses. Manually log uric acid, creatinine, liver markers and blood lipids from lab reports. Optionally connect Apple Health or Health Connect to review supported existing measurements alongside your own records and long-term trends.
 
@@ -13,7 +13,7 @@ Track the health metrics your system app misses. Manually log uric acid, creatin
 - **74 additional lab metrics** — Browse 12 categories, including blood counts, liver and kidney function, lipids and inflammation. Search names or abbreviations, add custom metrics and enable system health to view the supported metrics on your platform.
 - **Connect your health app** — System health data is off by default. Optionally connect Apple Health on iOS or Health Connect on Android, grant access to supported metrics, and see your existing measurements alongside manual records.
 - **History and trends** — Review day, week, month, half-year and year charts. Inspect and edit the original records.
-- **Your data stays yours** — No account required. Store records locally, export an encrypted backup and manually merge it on another device. Enable App Lock in Settings to protect access to your records.
+- **Your data stays yours** — No account required. Store records locally, export an encrypted backup and manually merge it on another device. The app works entirely offline and sends no usage statistics. Enable App Lock in Settings to protect access to your records.
 
 For personal recording only. Not medical diagnosis or treatment advice.
 

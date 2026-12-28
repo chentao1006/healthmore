@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**In Entwicklung; noch nicht in App-Stores veröffentlicht. Anonyme Nutzungsstatistik ist standardmäßig aktiv und in den Einstellungen abschaltbar; Gesundheitsdaten werden nicht hochgeladen.**
+**In Entwicklung; noch nicht in App-Stores veröffentlicht. Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.**
 
 Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde auf Wunsch Apple Health oder Health Connect, um unterstützte vorhandene Messungen zusammen mit deinen eigenen Einträgen und Langzeittrends anzusehen.
 
@@ -13,7 +13,7 @@ Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreat
 - **74 ergänzende Laborwerte** — Durchsuche 12 Kategorien wie Blutbild, Leber- und Nierenwerte, Blutfette und Entzündung nach Namen oder Abkürzungen. Lege eigene Messgrößen an und aktiviere System-Gesundheitsdaten, um unterstützte Werte auf deiner Plattform anzuzeigen.
 - **Gesundheits-App verbinden** — System-Gesundheitsdaten sind standardmäßig ausgeblendet. Verbinde optional Apple Health auf iOS oder Health Connect auf Android. Nach deiner Freigabe siehst du unterstützte vorhandene Messungen zusammen mit deinen manuellen Einträgen.
 - **Verlauf und Trends** — Zeige Tages-, Wochen-, Monats-, Halbjahres- und Jahresdiagramme an. Einzelne Messungen lassen sich prüfen und bearbeiten.
-- **Deine Daten bleiben bei dir** — Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen. Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.
+- **Deine Daten bleiben bei dir** — Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen. Die App funktioniert vollständig offline und sendet keine Nutzungsstatistiken. Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.
 
 Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.
 
