@@ -483,7 +483,10 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
 # Keep the advertised catalogue count aligned with the same bundled native catalogue.
 from pathlib import Path
 import json
-_METRIC_COUNT=len(json.loads((Path(__file__).resolve().parents[1]/'shared/metrics/v1.json').read_text()))
+_CATALOG=json.loads((Path(__file__).resolve().parents[1]/'shared/metrics/v1.json').read_text())
+# Websites are deployable separately from the native source; use the verified public-copy count
+# if an older source checkout predates the supplemental metadata.
+_SUPPLEMENT_COUNT=sum(x.get('supplemental') is True for x in _CATALOG) if all('supplemental' in x for x in _CATALOG) else 74
 _LOCK={
  'zh-Hans':('可在设置中启用应用锁，防止他人直接查看记录。','应用锁','在设置中打开应用锁，使用系统验证解锁。默认关闭，冷启动及退出到后台后重新进入应用时会锁定。','应用访问保护','应用锁为可选本地访问保护，默认关闭。启用及停用时由操作系统进行身份验证；应用不获取、不保存、不上传密码或生物识别信息。锁定时遮挡应用预览；Android 启用后还会禁止截图。此功能并非数据库加密，不随备份恢复。'),
  'zh-Hant':('可在設定中啟用 App 鎖定，防止他人直接查看記錄。','App 鎖定','在設定中啟用 App 鎖定，使用系統驗證解鎖。預設關閉，冷啟動與進入背景後重新開啟 App 時會鎖定。','App 存取保護','App 鎖定為可選的本機存取保護，預設關閉。啟用及停用時由作業系統進行身分驗證；App 不取得、不儲存、不上傳密碼或生物辨識資訊。鎖定時遮蔽 App 預覽；Android 啟用後亦會禁止截圖。此功能並非資料庫加密，不會隨備份還原。'),
@@ -493,8 +496,6 @@ _LOCK={
  'de':('Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.','App-Sperre','Aktiviere die App-Sperre in den Einstellungen und entsperre sie per Systemauthentifizierung. Sie ist standardmäßig aus und sperrt die App beim Kaltstart sowie bei der Rückkehr aus dem Hintergrund.','Zugriffsschutz der App','Die App-Sperre ist ein optionaler lokaler Zugriffsschutz und standardmäßig deaktiviert. Das Betriebssystem übernimmt die Authentifizierung beim Aktivieren oder Deaktivieren; HealthSet erfasst, speichert und übermittelt weder Passwörter noch biometrische Daten. Bei aktivem Schutz wird die App-Vorschau verdeckt; Android verhindert zusätzlich Screenshots. Die Funktion verschlüsselt die Datenbank nicht und wird nicht aus Sicherungen wiederhergestellt.')
 }
 for _locale,_content in L.items():
-    _title,_description=_content['features'][0]
-    _content['features'][0]=(_title.replace('101',str(_METRIC_COUNT)),_description)
     _sentence,_guide_title,_guide_body,_privacy_title,_privacy_body=_LOCK[_locale]
     _title,_description=_content['features'][-1]
     _content['features'][-1]=(_title,_description+' '+_sentence)
@@ -535,3 +536,22 @@ for _locale,_content in L.items():
     # Locate the system-health policy by its position after app access protection.
     _title,_description=_content['privacy'][3]
     _content['privacy'][3]=(_title,_privacy+' '+_description)
+
+# Product copy distinguishes the additional lab catalog from platform-specific system metrics.
+_SUPPLEMENT = {
+'zh-Hans':('{count} 项补充化验指标','涵盖血常规、肝肾功能、血脂、炎症等 12 类化验指标，可按名称或缩写搜索。开启系统健康数据后还能查看本平台支持的指标；也可创建自定义指标。'),
+'zh-Hant':('{count} 項補充化驗指標','涵蓋血常規、肝腎功能、血脂、炎症等 12 類化驗指標，可按名稱或縮寫搜尋。啟用系統健康資料後還能檢視本平台支援的指標，也可建立自訂指標。'),
+'en':('{count} additional lab metrics','Browse 12 categories, including blood counts, liver and kidney function, lipids and inflammation. Search names or abbreviations, add custom metrics and enable system health to view the supported metrics on your platform.'),
+'ja':('{count} 種類の補足検査項目','血算、肝機能、腎機能、脂質、炎症など12の分類から、名称や略語で検査項目を検索できます。独自の項目を追加でき、システムの健康データを有効にすれば対応する項目も表示できます。'),
+'ko':('{count}개 보충 검사 지표','혈구 검사, 간·신장 기능, 지질, 염증 등 12개 분류에서 이름이나 약어로 검색할 수 있습니다. 사용자 지정 지표도 추가할 수 있으며 시스템 건강 데이터를 켜면 해당 플랫폼에서 지원되는 지표도 볼 수 있습니다.'),
+'de':('{count} ergänzende Laborwerte','Durchsuche 12 Kategorien wie Blutbild, Leber- und Nierenwerte, Blutfette und Entzündung nach Namen oder Abkürzungen. Lege eigene Messgrößen an und aktiviere System-Gesundheitsdaten, um unterstützte Werte auf deiner Plattform anzuzeigen.'),
+}
+
+for _locale,_content in L.items():
+    _title,_description=_SUPPLEMENT[_locale]
+    _content['features'][0]=(_title.format(count=_SUPPLEMENT_COUNT),_description)
+
+# Verified quick-record entry points, not the independent list-editor workflow.
+_QUICK_RECORD={'zh-Hans': '在指标详情的选项中，将常录指标添加到「快速记录」。在摘要中点对应的快速记录卡片，即可填写数值、单位、时间和备注。置顶指标用于查看最新值和趋势。', 'zh-Hant': '在指標詳情的選項中，將常用記錄項目加入「快速記錄」。在摘要中點擊對應卡片，即可輸入數值、單位、時間及備註。置頂指標可檢視最新值及趨勢。', 'en': 'In metric details, add a frequently logged metric to Quick Record from its options. Tap the corresponding Quick Record card in Summary to enter a value, unit, time and optional note. Pinned metrics show the latest value and trend.', 'ja': '項目の詳細画面のオプションから、よく記録する項目をクイック記録に追加します。概要のクイック記録カードをタップして値・単位・測定時刻・メモを入力します。ピン留めした項目は最新値や推移を確認できます。', 'ko': '지표 상세 화면의 옵션에서 자주 기록할 지표를 빠른 기록에 추가합니다. 요약에서 해당 빠른 기록 카드를 눌러 수치, 단위, 시간 및 메모를 입력합니다. 고정 지표에서는 최신값과 추세를 확인할 수 있습니다.', 'de': 'Füge in den Optionen der Messgrößendetails häufig erfasste Messgrößen zur Schnellerfassung hinzu. Tippe auf die entsprechende Karte in der Übersicht und erfasse Wert, Einheit, Zeitpunkt und eine optionale Notiz. Angeheftete Messgrößen zeigen den neuesten Wert und Verlauf.'}
+for _locale,_content in L.items():
+    _content["guide"][2]=(_content["guide"][2][0],_QUICK_RECORD[_locale])
