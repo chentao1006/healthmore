@@ -6,8 +6,9 @@ from html import unescape
 import xml.etree.ElementTree as ET
 import re, hashlib, json, subprocess, struct
 from distribution_links import APPLE, PLAY, APK, STORE_STATUS, STORE_NAMES, direct_release
-from website_content import L, REMINDERS
+from website_content import L, REMINDERS, PUBLIC_SUPPLEMENT_COUNT, SOURCE_SUPPLEMENT_COUNT
 from seo_content import SEO, LAB
+from submission_health_policy import HEALTH_POLICY
 
 ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT
@@ -70,9 +71,20 @@ for f in pages:
    assert p.meta['description'] not in descriptions,(f,descriptions.get(p.meta['description']))
    titles[title]=f;descriptions[p.meta['description']]=f
  assert p.meta['og:site_name']=='HealthMore' and 'https://healthset.ct106.com' not in s,f
+ assert '健康+' not in unescape(s),f
+ assert p.meta['og:site_name']=='HealthMore',f
+ if p.lang.startswith('zh'):
+  assert '健益' in unescape(s),f
+
  assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s,f
  assert s.count('https://static.cloudflareinsights.com/beacon.min.js')==1 and s.count('b5dd93110d1040ba8a8855440dcf1df1')==1,f
  if idx==2:assert 'com.ct106.healthmore' in s and 'update_android.json' in s and 'Cloudflare Web Analytics' in s,f
+ if idx==2:
+  for key in ('scope','system','delete'):
+   assert HEALTH_POLICY[p.lang][key] in unescape(s),f
+ if idx in (1,3):
+  assert HEALTH_POLICY[p.lang]['guide'] in unescape(s),f
+
  if idx==1:assert '.healthmore' in s and '.healthset' in s,f
  if idx==1:
   title_reminder, feature_reminder, guide_reminder=REMINDERS[p.lang]
@@ -157,14 +169,19 @@ for l in LOCALES:
  assert 'pixelWidth: 1200' in dimensions and 'pixelHeight: 630' in dimensions,l
  f=ROOT/('README.md' if l=='zh-Hans' else f'README.{l}.md')
  s=f.read_text()
- assert 'docs/branding/icon-light.png' in s and 'docs/branding/icon-dark.png' in s,f
+ assert 'docs/branding/icon-readme.png' in s and 'docs/branding/icon-dark.png' not in s and 'prefers-color-scheme' not in s.splitlines()[0],f
  assert s.count(APPLE)==1 and s.count(PLAY)==1,f
  assert 'update_android.json' in s and STORE_STATUS[l][1] in s,f
  assert (APK in s)==bool(release),f
+ assert '健康+' not in s,f
+ assert str(PUBLIC_SUPPLEMENT_COUNT) in s,f
+ if SOURCE_SUPPLEMENT_COUNT>PUBLIC_SUPPLEMENT_COUNT:assert str(SOURCE_SUPPLEMENT_COUNT) in s,f
  assert REMINDERS[l][0] in s and REMINDERS[l][2] in s,f
+ assert HEALTH_POLICY[l]['guide'] in s,f
 
 catalog=json.loads((SITE/'shared/metrics/v1.json').read_text())
 supplemental={x['id'] for x in catalog if x.get('supplemental')}
-assert len(supplemental)==74
+assert len(supplemental)==SOURCE_SUPPLEMENT_COUNT
+assert SOURCE_SUPPLEMENT_COUNT>=PUBLIC_SUPPLEMENT_COUNT==74
 assert {'UA','Cr','ALT','AST','GGT','TC','TG','HDL-C','LDL-C','WBC','RBC','HGB','PLT','CRP','FER'}<=supplemental
 print('PASS: 32 pages, 31 canonical sitemap URLs, reciprocal hreflang and x-default, unique localized metadata, factual software/breadcrumb schema, 6 verified lab guides, 24 lossless WebP screenshots with PNG fallback, six 1200x630 share images, existing store/APK links and privacy.')

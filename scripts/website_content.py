@@ -2,7 +2,7 @@
 # Six localized site and README strings based on implemented features.
 L = {'zh-Hans': {'lang': 'zh-Hans',
              'label': '简体中文',
-             'name': '健康+',
+             'name': '健益',
              'nav': ['首页', '使用指南', '隐私声明', '帮助与支持'],
              'headline': '补全系统健康没有记录的指标。',
              'intro': '尿酸、肌酐、肝功能、血脂……手动补充系统健康中缺少或不便录入的体检与化验数值，也可连接 Apple 健康或 Health Connect，集中查看已有记录和长期趋势。',
@@ -24,7 +24,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                        ('回看数据', '打开指标详情，切换趋势时间范围，查看历史、编辑或删除记录。'),
                        ('备份和迁移',
                         '在摘要的设置中打开导入与导出。选择加密 .healthmore 备份并设置密码；把文件存放到可访问的位置。新设备选择文件导入，输入密码，预览并确认合并。')],
-             'privacy': [('范围', '本声明适用于陈涛（网遐）开发的健康+（HealthMore，应用标识 com.ct106.healthmore）及其官网。'),
+             'privacy': [('范围', '本声明适用于陈涛（网遐）开发的健益（HealthMore，应用标识 com.ct106.healthmore）及其官网。'),
                          ('本地数据', '应用在本机保存用户输入的指标定义、测量值、单位、时间、备注及显示偏好。不要求注册账号；无广告 SDK，不向开发者服务器发送这些健康记录。'),
                          ('系统健康数据和权限',
                           '可选连接 Apple 健康或 Health '
@@ -34,17 +34,17 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                           '加密 .healthmore 文件使用 AES-256-GCM，密码由你保管且无法由开发者重置。本地记录（手动录入或导入）可导出或备份；由 Apple 健康或 '
                           'Health Connect 读取的记录不纳入文件。JSON、CSV 和 Markdown '
                           '为明文，请谨慎存储或分享。若自行选择云盘等服务存放文件，其处理受该服务政策约束。'),
-                         ('离线与网络', '当前版本的健康+不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。数据处理在本机完成，不需要账号或服务器。经授权，系统健康数据仍可在本机只读访问；系统备份和用户所选文件存储服务由相应系统或服务独立管理。'),
+                         ('离线与网络', '当前版本的健益不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。数据处理在本机完成，不需要账号或服务器。经授权，系统健康数据仍可在本机只读访问；系统备份和用户所选文件存储服务由相应系统或服务独立管理。'),
                          ('管理和删除',
                           '你可在应用中编辑、删除记录。卸载可能移除设备本地应用数据；系统备份与手动导出的文件需另行管理。开发者无远程副本可查询或删除。 '
-                          '系统健康记录需在原平台或来源应用管理；健康+仅读取，不会编辑或删除原记录。可通过系统设置撤销读取权限。'),
+                          '系统健康记录需在原平台或来源应用管理；健益仅读取，不会编辑或删除原记录。可通过系统设置撤销读取权限。'),
                          ('官网', '本站不嵌入分析或第三方追踪脚本，不要求输入健康资料。托管服务可能按其政策处理必要的网络请求信息。'),
                          ('联系与变更', '如有隐私疑问，可通过开发者主页联系。功能或处理方式改变时，本声明将在对应版本上线前更新。')],
              'faq': [('可以自动同步吗？',
                       '可在授权后读取 Apple 健康或 Health Connect 已有且受支持的记录；读取并非跨平台同步。手动记录可通过加密文件在 iOS 和 Android '
                       '之间交换，导入仅合并、不覆盖已有记录。'),
                      ('文件密码丢失怎么办？', '无法通过开发者找回。请单独保管密码与备份文件。'),
-                     ('能用于诊断吗？', '健康+是个人记录工具，不提供诊断、治疗建议或医学判断。'),
+                     ('能用于诊断吗？', '健益是个人记录工具，不提供诊断、治疗建议或医学判断。'),
                      ('支持哪些语言和系统？', '简体中文、繁体中文、英语、日语、韩语和德语。支持 iOS 17 及以上、Android 10 及以上。'),
                      ('如何反馈问题？', '通过开发者主页联系，并说明设备型号、系统版本、问题步骤。请勿发送真实健康数据或解密密码。')],
              'dev': '开发与构建',
@@ -55,7 +55,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
              'hero_privacy': ('数据只留在设备上', '无需账号，不上传健康记录；手动录入的数据可自行导出加密备份。', '指标摘要', '长期趋势')},
  'zh-Hant': {'lang': 'zh-Hant',
              'label': '繁體中文',
-             'name': '健康+',
+             'name': '健益',
              'nav': ['首頁', '使用指南', '隱私聲明', '幫助與支援'],
              'headline': '補全系統健康未記錄的指標。',
              'intro': '尿酸、肌酐、肝功能、血脂……手動補足系統健康中缺少或不易輸入的健檢與化驗數值，也可連接 Apple 健康或 Health Connect，集中檢視既有紀錄與長期趨勢。',
@@ -75,7 +75,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                        ('新增記錄', '點擊指標的新增按鈕，填寫數值、單位、時間及備註。置頂後可從摘要快速新增。'),
                        ('回顧資料', '開啟指標詳情，切換趨勢時間範圍，查看歷史、編輯或刪除記錄。'),
                        ('備份及遷移', '在摘要設定中開啟匯入與匯出。選擇加密 .healthmore 備份並設定密碼，儲存檔案。新裝置選擇檔案匯入，輸入密碼，預覽並確認合併。')],
-             'privacy': [('適用範圍', '本聲明適用於陳濤（網遐）開發的健康+（HealthMore，應用識別碼 com.ct106.healthmore）及其官網。'),
+             'privacy': [('適用範圍', '本聲明適用於陳濤（網遐）開發的健益（HealthMore，應用識別碼 com.ct106.healthmore）及其官網。'),
                          ('本機資料', '應用程式在本機儲存使用者輸入的指標定義、測量值、單位、時間、備註及顯示偏好。無須註冊帳號，沒有廣告 SDK，不會向開發者伺服器傳送這些健康記錄。'),
                          ('系統健康資料與權限',
                           '可選擇連接 Apple 健康或 Health '
@@ -85,17 +85,17 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          ('匯入與匯出',
                           '加密 .healthmore 檔案採用 AES-256-GCM，密碼由你保管，開發者無法重設。可匯出或備份手動輸入或匯入的本機記錄；從 Apple 健康或 '
                           'Health Connect 讀取的記錄不包含在檔案中。JSON、CSV 和 Markdown 為明文。若使用雲端硬碟等服務，適用該服務政策。'),
-                         ('離線與網路', '目前版本的健康+不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。資料於本機處理，不需要帳號或伺服器。經授權仍可在本機唯讀取用系統健康資料；系統備份和使用者選擇的檔案儲存服務由相應系統或服務獨立管理。'),
+                         ('離線與網路', '目前版本的健益不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。資料於本機處理，不需要帳號或伺服器。經授權仍可在本機唯讀取用系統健康資料；系統備份和使用者選擇的檔案儲存服務由相應系統或服務獨立管理。'),
                          ('管理與刪除',
                           '可在應用程式內編輯、刪除記錄。解除安裝可能移除本機資料；系統備份與手動匯出檔案需另外管理。開發者沒有遠端副本可查詢或刪除。 系統健康記錄須於原平台或來源 App '
-                          '管理；健康+僅讀取，不會編輯或刪除原記錄。可於系統設定撤回讀取權限。'),
+                          '管理；健益僅讀取，不會編輯或刪除原記錄。可於系統設定撤回讀取權限。'),
                          ('官網', '本站不嵌入分析或第三方追蹤程式，不要求輸入健康資料。託管服務可能依其政策處理必要的網路請求資訊。'),
                          ('聯絡及變更', '若有隱私疑問，可透過開發者主頁聯絡。功能或資料處理方式改變時，本聲明將於相應版本上線前更新。')],
              'faq': [('能自動同步嗎？',
                       '授權後可讀取 Apple 健康或 Health Connect 的既有支援記錄，但這並非跨平台同步。手動記錄可透過加密檔案在 iOS 與 Android '
                       '間交換，匯入只合併，不覆蓋既有記錄。'),
                      ('忘記檔案密碼怎麼辦？', '開發者無法找回。請分開保管密碼和備份檔案。'),
-                     ('能拿來診斷嗎？', '健康+是個人記錄工具，不提供診斷、治療建議或醫學判斷。'),
+                     ('能拿來診斷嗎？', '健益是個人記錄工具，不提供診斷、治療建議或醫學判斷。'),
                      ('支援哪些語言與系統？', '簡體中文、繁體中文、英語、日語、韓語及德語。支援 iOS 17 及以上、Android 10 及以上。'),
                      ('如何回報問題？', '透過開發者主頁聯絡，附上裝置型號、系統版本及重現步驟，請勿傳送真實健康資料或解密密碼。')],
              'dev': '開發與建置',
@@ -445,13 +445,16 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                          'Messwertübersicht',
                          'Langzeitverlauf')}}
 
-# Keep the advertised catalogue count aligned with the same bundled native catalogue.
+# Website/README public product copy must reflect the currently distributed APK,
+# not unreleased native changes. Advance PUBLIC_SUPPLEMENT_COUNT together with a
+# verified release of the expanded catalogue (currently direct APK v1.0 code 1).
 from pathlib import Path
 import json
 _CATALOG=json.loads((Path(__file__).resolve().parents[1]/'shared/metrics/v1.json').read_text())
-# Websites are deployable separately from the native source; use the verified public-copy count
-# if an older source checkout predates the supplemental metadata.
-_SUPPLEMENT_COUNT=sum(x.get('supplemental') is True for x in _CATALOG) if all('supplemental' in x for x in _CATALOG) else 74
+PUBLIC_SUPPLEMENT_COUNT=74
+SOURCE_SUPPLEMENT_COUNT=sum(x.get('supplemental') is True for x in _CATALOG) if all('supplemental' in x for x in _CATALOG) else PUBLIC_SUPPLEMENT_COUNT
+assert SOURCE_SUPPLEMENT_COUNT >= PUBLIC_SUPPLEMENT_COUNT
+_SUPPLEMENT_COUNT=PUBLIC_SUPPLEMENT_COUNT
 _LOCK={
  'zh-Hans':('可在设置中启用应用锁，防止他人直接查看记录。','应用锁','在设置中打开应用锁，使用系统验证解锁。默认关闭，冷启动及退出到后台后重新进入应用时会锁定。','应用访问保护','应用锁为可选本地访问保护，默认关闭。启用及停用时由操作系统进行身份验证；应用不获取、不保存、不上传密码或生物识别信息。锁定时遮挡应用预览；Android 启用后还会禁止截图。此功能并非数据库加密，不随备份恢复。'),
  'zh-Hant':('可在設定中啟用 App 鎖定，防止他人直接查看記錄。','App 鎖定','在設定中啟用 App 鎖定，使用系統驗證解鎖。預設關閉，冷啟動與進入背景後重新開啟 App 時會鎖定。','App 存取保護','App 鎖定為可選的本機存取保護，預設關閉。啟用及停用時由作業系統進行身分驗證；App 不取得、不儲存、不上傳密碼或生物辨識資訊。鎖定時遮蔽 App 預覽；Android 啟用後亦會禁止截圖。此功能並非資料庫加密，不會隨備份還原。'),
@@ -484,8 +487,8 @@ for _locale,_content in L.items():
 
 # System health visibility is an explicit local preference, separate from OS authorization.
 _MODE = {
- 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康+会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
- 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康+會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
+ 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健益会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
+ 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健益會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
  'en':('System health data is off by default.','On first launch, HealthMore asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthMore accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
  'ja':('システムの健康データは初期状態で非表示です。','初回起動時に、システムの健康データを表示するか確認します。有効にすると、iOSのApple ヘルスケアまたはAndroidのHealth Connectに接続し、システムの許可画面で読み取りを許可するデータを選択できます。「後で」または設定で無効にすると、補足項目とカスタム項目のみを表示し、健康プラットフォームへの問い合わせや接続の案内は行いません。設定からいつでも有効にできます。無効にしても既存記録の削除やシステムのアクセス権限の取り消しは行いません。','システムの健康データ表示は初期状態で無効です。ユーザーが有効にした場合のみ健康プラットフォームにアクセスし、許可されたデータのみを読み取ります。無効にすると読み取りを停止し、システムの健康項目を非表示にします。端末内の既存記録やシステムのアクセス権限は保持されます。'),
  'ko':('시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다.','처음 실행하면 시스템 건강 데이터를 표시할지 묻습니다. 켜면 iOS의 Apple 건강 또는 Android의 Health Connect에 연결하고 시스템 권한 화면에서 읽기를 허용할 데이터를 선택할 수 있습니다. 나중에를 선택하거나 설정에서 끄면 보충 및 사용자 지정 지표만 표시하며 건강 플랫폼을 조회하거나 연결을 안내하지 않습니다. 설정에서 언제든지 다시 켤 수 있습니다. 끄더라도 기존 기록을 삭제하거나 시스템 권한을 취소하지 않습니다.','시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다. 사용자가 켠 경우에만 건강 플랫폼에 접근하여 허용된 데이터를 읽습니다. 끄면 읽기를 중단하고 시스템 지표를 숨기지만 기존 기기 내 기록이나 시스템 권한은 유지됩니다.'),
@@ -522,8 +525,8 @@ for _locale,_content in L.items():
     _content["guide"][2]=(_content["guide"][2][0],_QUICK_RECORD[_locale])
 
 DESKTOP = {
-    'zh-Hans': ('小组件与快捷指令', '先在设置开启「在桌面显示」。每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康+，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。', '桌面显示默认关闭。开启后他人可能看到指标名称、本地读数和时间。小组件不显示系统健康读数。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。'),
-    'zh-Hant': ('小工具與捷徑', '先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康+，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。', '主畫面顯示預設關閉。開啟後他人可能看到指標名稱、本機讀數與時間。小工具不顯示系統健康讀數。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。'),
+    'zh-Hans': ('小组件与快捷指令', '先在设置开启「在桌面显示」。每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健益，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。', '桌面显示默认关闭。开启后他人可能看到指标名称、本地读数和时间。小组件不显示系统健康读数。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。'),
+    'zh-Hant': ('小工具與捷徑', '先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健益，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。', '主畫面顯示預設關閉。開啟後他人可能看到指標名稱、本機讀數與時間。小工具不顯示系統健康讀數。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。'),
     'en': ('Widgets and shortcuts', 'Turn on Show on Home Screen in Settings. Each widget displays one metric. On iOS, touch and hold the widget and choose Edit Widget. On Android, select the metric when adding the widget. Add another widget for each additional metric. Tap a value for details or + to log. On Android, long-press the app icon. On iOS, search for HealthMore in Shortcuts to save or query local records. On iOS, Quick record takes a metric and value and saves a new reading at the current time without opening the app. It defaults to your preferred unit. Use Save measurement to specify a time.', 'Home Screen display is off by default. Others may see names, local readings and times when enabled. Widgets exclude system health readings. App lock disables display and blocks shortcut reads and writes. Review how subsequent Shortcuts actions use results.'),
     'ja': ('ウィジェットとショートカット', '設定でホーム画面への表示をオンにします。ウィジェットごとに1項目を表示します。iOSでは長押ししてウィジェットを編集し、Androidでは追加時に項目を選びます。複数の項目にはウィジェットを追加します。数値で詳細、＋で入力を開きます。Androidはアイコンを長押し、iOSはショートカットでHealthMoreを検索すると端末内の記録を保存・検索できます。iOSのクイック記録では項目と値を指定すると、アプリを開かずに現在時刻で記録を追加できます。単位は既定で選択済みの単位を使います。測定時刻を指定して保存することもできます。', '初期設定では非表示です。表示すると他の人に項目名、端末内の測定値と時刻が見える場合があります。システムの健康データは表示しません。アプリロックで表示とショートカットの読み書きが無効になります。後続のアクションによる結果の利用にご注意ください。'),
     'ko': ('위젯 및 단축어', '설정에서 홈 화면 표시를 켜세요. 위젯마다 한 항목만 표시합니다. iOS에서는 위젯을 길게 눌러 편집하고 Android에서는 추가할 때 선택하세요. 여러 항목을 보려면 위젯을 더 추가하세요. 값을 누르면 상세 화면이, +를 누르면 입력 화면이 열립니다. Android에서는 아이콘을 길게 누르세요. iOS에서는 단축어에서 HealthMore을 검색해 로컬 기록을 저장하거나 조회하세요. iOS 빠른 기록에서 항목과 값을 지정하면 앱을 열지 않고 현재 시각으로 새 기록을 저장합니다. 단위를 생략하면 선호 단위를 사용합니다. 측정 시각을 지정하여 저장할 수도 있습니다.', '기본적으로 홈 화면 표시는 꺼져 있습니다. 켜면 다른 사람에게 항목 이름, 로컬 측정값과 시간이 보일 수 있습니다. 시스템 건강 데이터는 표시하지 않습니다. 앱 잠금은 표시와 단축어 읽기 및 쓰기를 차단합니다. 다음 동작이 결과를 어떻게 사용하는지 확인하세요.'),
@@ -619,16 +622,16 @@ for _locale,_copy in _REPORT_EXPORT.items():
 # Keep the rest of each locale's existing data and backup policy unchanged.
 _UPDATE_COPY = {
  'zh-Hans': (
-  '当前版本的健康+不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。',
-  '健康+不收集使用统计，也不向服务器发送健康记录或设备标识。iOS 和 Google Play 版不会主动联网。Android 官网 APK 仅在你主动点击「检查更新」时，向 https://healthmore.ct106.com/download/update_android.json 发出 HTTPS GET 请求，只获取版本信息；服务器普通连接日志可能包含 IP 地址和 User-Agent。没有后台联网。选择下载新版时，由系统浏览器下载。',
+  '当前版本的健益不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。',
+  '健益不收集使用统计，也不向服务器发送健康记录或设备标识。iOS 和 Google Play 版不会主动联网。Android 官网 APK 仅在你主动点击「检查更新」时，向 https://healthmore.ct106.com/download/update_android.json 发出 HTTPS GET 请求，只获取版本信息；服务器普通连接日志可能包含 IP 地址和 User-Agent。没有后台联网。选择下载新版时，由系统浏览器下载。',
   '应用可离线使用，不发起网络请求，不收集使用统计或上传健康记录。',
   '应用可离线使用，不收集使用统计或上传健康记录。',
   '如何更新',
   'iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在设置中主动检查更新，点击下载后由系统浏览器下载。此操作仅获取版本信息。不同渠道的 APK 签名可能不同，请沿用原安装渠道更新；不要为了切换渠道卸载应用，以免丢失本地记录，先做好加密备份。'
  ),
  'zh-Hant': (
-  '目前版本的健康+不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。',
-  '健康+不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。',
+  '目前版本的健益不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。',
+  '健益不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。',
   'App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。',
   'App 可離線使用，不收集使用統計或上傳健康記錄。',
   '如何更新',
@@ -723,3 +726,14 @@ REMINDERS = {
 for _locale, (_title, _feature, _guide) in REMINDERS.items():
     L[_locale]['features'].append((_title, _feature))
     L[_locale]['guide'].append((_title, _guide))
+
+# Policy covers the unchanged currently distributed 1.0 APK and the newer store
+# submission. Existing system/structured entries remain read-only; new writes
+# occur only through an explicitly confirmed supported new-record action.
+from submission_health_policy import HEALTH_POLICY
+for _locale, _policy in HEALTH_POLICY.items():
+    _content=L[_locale]
+    for _i,_key in ((0,'scope'),(3,'system'),(6,'delete')):
+        _content['privacy'][_i]=(_content['privacy'][_i][0],_policy[_key])
+    _content['guide'].append((_policy['guide_title'],_policy['guide']))
+    _content['faq'].append((_policy['guide_title'],_policy['guide']))

@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<img alt="HealthMore" src="docs/branding/icon-readme.png" width="96" height="96">
 
-# 健康+：補充健康指標
+# 健益：補充健康指標
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
@@ -14,9 +14,11 @@ App Store 審核中 · Google Play 尚未發布
 
 **1.0 首發版本準備發布，商店公開狀態以實際審核結果為準。App 可離線使用，不收集使用統計或上傳健康記錄。**
 
-健康+不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。
+健益不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。
 
 iOS 與 Google Play 版透過各自商店更新。官網 Android APK 版可在設定中主動檢查更新，點選下載後由系統瀏覽器下載。此操作僅取得版本資訊。不同管道的 APK 簽章可能不同，請沿用原安裝管道更新；不要為了切換管道解除安裝 App，以免遺失本機記錄，請先做好加密備份。
+
+目前官網下載版 1.0 支援唯讀連接（74 項補充指標）。本次送審新版擴充至 100 項；在支援的系統指標輸入頁面，你可明確選擇儲存至 Apple 健康或 Health Connect，並依系統提示授權相關類型寫入。系統儲存該記錄，App 不另存副本；編輯或刪除既有系統記錄請在原健康 App 操作。部分結構化記錄須另行授權讀取，依系統支援於裝置內查看。不會自動寫入或連網。
 
 補全系統健康未記錄的指標。 尿酸、肌酐、肝功能、血脂……手動補足系統健康中缺少或不易輸入的健檢與化驗數值，也可連接 Apple 健康或 Health Connect，集中檢視既有紀錄與長期趨勢。
 
@@ -63,6 +65,6 @@ python3 scripts/test_website.py
 
 ## 小工具與捷徑
 
-先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康+，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。
+先在設定開啟「在主畫面顯示」。每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健益，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。
 
 主畫面顯示預設關閉。開啟後他人可能看到指標名稱、本機讀數與時間。小工具不顯示系統健康讀數。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。

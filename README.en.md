@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<img alt="HealthMore" src="docs/branding/icon-readme.png" width="96" height="96">
 
 # HealthMore
 
@@ -17,6 +17,8 @@ App Store under review · Google Play not yet available
 HealthMore collects no usage statistics and sends no health records or device identifiers to servers. The iOS and Google Play versions make no network requests. Only when you explicitly tap Check for updates in the direct Android APK does the app make an HTTPS GET request to https://healthmore.ct106.com/download/update_android.json, retrieving version information only. Ordinary server connection logs may contain your IP address and User-Agent. There is no background networking. Choosing to download a new version opens the system browser.
 
 Update iOS and Google Play versions through their respective stores. In the direct Android APK version, you can manually check for updates in Settings; selecting a download opens the system browser. The check retrieves version information only. APK signing keys may differ between distribution channels, so continue updating through your original channel. Do not uninstall just to switch channels, because that may delete local records. Make an encrypted backup first.
+
+The direct website APK 1.0 supports read-only access (74 supplemental metrics). The newer store submission expands the catalog to 100; for supported system metrics, explicitly choose to save a new reading to Apple Health or Health Connect and grant write access for that type in the system permission prompt. The provider stores the new record without a duplicate app database entry. Edit or delete existing system records in the source health app. Supported structured record types require separate read authorization and are viewed on-device. There is no automatic write or network transmission.
 
 Track the health metrics your system app misses. Manually log uric acid, creatinine, liver markers and blood lipids from lab reports. Optionally connect Apple Health or Health Connect to review supported existing measurements alongside your own records and long-term trends.
 

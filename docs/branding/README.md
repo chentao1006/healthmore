@@ -1,6 +1,7 @@
 # HealthMore brand assets
 
-- `icon-light.png`, `icon-dark.png`: the approved 3D stacked-heart app icon, resized without changing its artwork to 256 × 256 for the six-language README headers and website brand.
-- `favicon-light.png`, `favicon-dark.png`: the same approved icons at 64 × 64 for browser tabs.
-- The website generator copies these four files into `assets/`. Site and README choose the dark variant using `prefers-color-scheme`, with light fallback. The HTML also includes the light Apple touch icon.
-- Update the website and documentation derivatives whenever the official native icon changes; do not substitute a placeholder or generate a new visual design without approval.
+- `icon-light.png`, `icon-dark.png`: approved stacked-heart artwork resized to 256 × 256 for the website brand. Native masters are in the iOS AppIcon asset catalog. The dark matte is now near-black (`#08090B`); the approved heart geometry, colors and interior pixels remain unchanged.
+- `icon-readme.png`: dedicated light artwork on a white rounded square, with a subtle gray border and transparent antialiased corners (256 × 256, corner radius 56 px, border 3 px). All six READMEs use it regardless of theme.
+- `favicon-light.png`, `favicon-dark.png`: website browser icons at 64 × 64. The site copies the four light/dark website and favicon assets into `assets/`, follows color scheme and uses the regular light Apple touch icon.
+- Android adaptive icons keep the same approved foreground geometry and match their light/dark background colors to the masters. The Store's light icon is retained.
+- Update the documentation and website derivatives whenever the native icon changes. Do not substitute a placeholder or generate a different visual design without approval.

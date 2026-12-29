@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
+<img alt="HealthMore" src="docs/branding/icon-readme.png" width="96" height="96">
 
 # HealthMore
 
@@ -17,6 +17,8 @@ App Store in Prüfung · Google Play noch nicht verfügbar
 HealthMore erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die iOS- und Google-Play-Versionen stellen keine Netzwerkanfragen. Nur wenn du in der Android-APK von der Website ausdrücklich „Auf Updates prüfen“ auswählst, sendet die App eine HTTPS-GET-Anfrage an https://healthmore.ct106.com/download/update_android.json und ruft ausschließlich Versionsinformationen ab. Übliche Server-Verbindungsprotokolle können IP-Adresse und User-Agent enthalten. Es gibt keine Netzwerkzugriffe im Hintergrund. Wenn du eine neue Version herunterladen möchtest, öffnet sich der Systembrowser.
 
 Aktualisiere iOS- und Google-Play-Versionen über den jeweiligen Store. In der Android-APK von der Website kannst du in den Einstellungen manuell nach Updates suchen; der Download öffnet den Systembrowser. Die Prüfung ruft ausschließlich Versionsinformationen ab. APK-Signaturen können sich je nach Vertriebskanal unterscheiden. Aktualisiere deshalb weiterhin über deinen ursprünglichen Kanal. Deinstalliere die App nicht nur zum Kanalwechsel, da dabei lokale Daten verloren gehen können. Erstelle zuerst eine verschlüsselte Sicherung.
+
+Die derzeitige Website-APK 1.0 bietet lesenden Zugriff und 74 ergänzende Messwerte. Die neuere Version zur Store-Prüfung erweitert den Katalog auf 100. Bei unterstützten Systemwerten kannst du ausdrücklich einen neuen Messwert in Apple Health oder Health Connect speichern und die Schreibberechtigung für den jeweiligen Typ erteilen. Der Anbieter speichert den Eintrag; keine doppelte Kopie in der App-Datenbank. Bearbeite oder lösche bestehende Systemeinträge in der ursprünglichen Gesundheits-App. Strukturierte Einträge benötigen eigene Leseberechtigungen und werden nur auf unterstützten Geräten lokal angesehen. Kein automatischer Schreibzugriff, keine Netzwerkübertragung.
 
 Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde auf Wunsch Apple Health oder Health Connect, um unterstützte vorhandene Messungen zusammen mit deinen eigenen Einträgen und Langzeittrends anzusehen.
 
