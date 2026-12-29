@@ -2,26 +2,47 @@
 from pathlib import Path
 from html import escape as E
 from xml.sax.saxutils import escape as X
-import shutil, os, json
+import shutil, os, json, subprocess, struct, tempfile
 from website_content import L
-from distribution_links import website_links, STORE_NAMES
+from distribution_links import website_links, STORE_NAMES, APK, direct_release
+from seo_content import SEO, LAB
 ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT; BASE=os.environ.get('HEALTHMORE_SITE_URL','https://healthmore.ct106.com').rstrip('/')
-PAGES=['','guide/','privacy/','support/']
+PAGES=['','guide/','privacy/','support/','lab-results/']
 IMAGES=[('ios','08-summary'),('ios','11-detail'),('android','13-browse'),('android','34-backup')]
 (SITE/'assets').mkdir(exist_ok=True)
 def image_path(locale,plat,img):
+ return f'assets/screenshots/{locale}/{plat}-{img}.webp'
+def png_path(locale,plat,img):
  return f'assets/screenshots/{locale}/{plat}-{img}.png'
+def share_path(locale):
+ return f'assets/social/{locale}.jpg'
+def image_size(locale,plat,img):
+ with (SITE/png_path(locale,plat,img)).open('rb') as f:
+  assert f.read(8)==b'\x89PNG\r\n\x1a\n'; f.read(8);return struct.unpack('>II',f.read(8))
+def screenshot(locale,plat,img,prefix,alt,lazy=False):
+ w,h=image_size(locale,plat,img)
+ return f'<picture><source type="image/webp" srcset="{prefix}{image_path(locale,plat,img)}"><img src="{prefix}{png_path(locale,plat,img)}" alt="{E(alt)}" width="{w}" height="{h}"'+(' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high" decoding="async"')+'></picture>'
 # Each language uses actual matching native captures, including the root's English fallback.
 for locale in L:
  for plat,img in IMAGES:
   source=ROOT/'docs/website-screenshots'/locale/plat/(img+'.png')
-  target=SITE/image_path(locale,plat,img)
+  target=SITE/png_path(locale,plat,img)
   target.parent.mkdir(parents=True,exist_ok=True)
   shutil.copy2(source,target)
+  # Lossless WebP retains the original screenshot text and geometry. Keep PNG fallback.
+  webp=SITE/image_path(locale,plat,img)
+  subprocess.run(['cwebp','-quiet','-lossless','-z','3',str(target),'-o',str(webp)],check=True)
+ # Actual localized sample capture, cropped to a landscape sharing format; no generated UI.
+ share=SITE/share_path(locale);share.parent.mkdir(parents=True,exist_ok=True)
+ with tempfile.TemporaryDirectory() as tmp:
+  crop=Path(tmp)/'crop.png'
+  subprocess.run(['sips','--cropToHeightWidth','614','1170','--cropOffset','940','0',str(SITE/png_path(locale,'ios','08-summary')),'--out',str(crop)],check=True,stdout=subprocess.DEVNULL)
+  subprocess.run(['sips','--resampleHeightWidth','630','1200','--setProperty','format','jpeg','--setProperty','formatOptions','85',str(crop),'--out',str(share)],check=True,stdout=subprocess.DEVNULL)
+
 # Preserve older direct image URLs for cached website/OG cards; the current pages never use these aliases.
 for plat,img in IMAGES:
- shutil.copy2(SITE/image_path('zh-Hans',plat,img),SITE/'assets'/f'{plat}-{img}.png')
+ shutil.copy2(SITE/png_path('zh-Hans',plat,img),SITE/'assets'/f'{plat}-{img}.png')
 for name in ('icon-light.png','icon-dark.png','favicon-light.png','favicon-dark.png'):
  shutil.copy2(ROOT/'docs/branding'/name,SITE/'assets'/name)
 # Root selects first supported browser language; explicit locale pages never redirect.
@@ -30,29 +51,51 @@ REMEMBER='''<script>document.querySelectorAll('[data-language]').forEach(a=>a.ad
 def cards(items, cls='cards'):
  return '<div class="'+cls+'">'+''.join(f'<article><h3>{E(t)}</h3><p>{E(b)}</p></article>' for t,b in items)+'</div>'
 def page(locale,i,root=False,alias=False):
- d=L[locale]; name=d['name']; title=STORE_NAMES.get(locale,'HealthMore')+' | '+(d['headline'] if i==0 else d['nav'][i]); desc=d['intro'] if i==0 else d['nav'][i]+' · '+d['intro']; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
+ d=L[locale]; name=d['name']; suffix,desc,heading=SEO[locale][i]; title=STORE_NAMES.get(locale,'HealthMore')+' | '+suffix; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
  href=lambda lang,j: prefix+lang+'/'+PAGES[j]
  canon=BASE+'/' if root else BASE+'/'+locale+'/'+PAGES[i]
  alternates=''.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{PAGES[i]}">' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{BASE}/{"" if i==0 else "en/"+PAGES[i]}">'
  nav=''.join(f'<a href="{href(locale,j)}"'+(' aria-current="page"' if j==i else '')+'>'+E(n)+'</a>' for j,n in enumerate(d['nav']))
  langs=''.join(f'<a data-language="{l}" href="{href(l,i)}" lang="{l}"'+(' aria-current="true"' if l==locale else '')+'>'+E(x['label'])+'</a>' for l,x in L.items())
  if i==0:
-  content=f'<section class="hero"><div><p class="eyebrow">{E(d["status"])}</p><h1>{E(d["headline"])}</h1><p class="intro">{E(d["intro"])}</p><div class="privacy-promise"><span class="shield" aria-hidden="true">✓</span><div><strong>{E(d["hero_privacy"][0])}</strong><p>{E(d["hero_privacy"][1])}</p></div></div>{website_links(locale,prefix)}<a class="button" href="{href(locale,1)}">{E(d["cta"])}</a></div><figure class="hero-product"><div class="product-stack"><div class="product-panel summary-panel"><div class="panel-label">{E(d["hero_privacy"][2])}</div><div class="product-crop"><img src="{prefix}{image_path(locale,"ios","08-summary")}" alt="{E(d["captions"][0])}" width="1170" height="2532"></div></div><div class="product-panel trend-panel"><div class="panel-label">{E(d["hero_privacy"][3])}</div><div class="product-crop"><img src="{prefix}{image_path(locale,"ios","11-detail")}" alt="{E(d["captions"][1])}" width="1170" height="2532"></div></div></div><figcaption>{E(d["gallerynote"])}</figcaption></figure></section><section><h2>{E(d["feature_title"])}</h2>{cards(d["features"])}</section><section><h2>{E(d["gallery"])}</h2><div class="gallery">'+''.join(f'<figure><img loading="lazy" src="{prefix}{image_path(locale,p,s)}" alt="{E(d["captions"][n])}"><figcaption>{E(d["captions"][n])}</figcaption></figure>' for n,(p,s) in enumerate(IMAGES))+'</div><p class="muted">'+E(d['gallerynote'])+'</p></section>'
+  content=f'<section class="hero"><div><p class="eyebrow">{E(d["status"])}</p><h1>{E(heading)}</h1><p class="intro">{E(d["intro"])}</p><div class="privacy-promise"><span class="shield" aria-hidden="true">✓</span><div><strong>{E(d["hero_privacy"][0])}</strong><p>{E(d["hero_privacy"][1])}</p></div></div>{website_links(locale,prefix)}<a class="button" href="{href(locale,1)}">{E(d["cta"])}</a></div><figure class="hero-product"><div class="product-stack"><div class="product-panel summary-panel"><div class="panel-label">{E(d["hero_privacy"][2])}</div><div class="product-crop">{screenshot(locale,"ios","08-summary",prefix,LAB[locale]["alt"][0])}</div></div><div class="product-panel trend-panel"><div class="panel-label">{E(d["hero_privacy"][3])}</div><div class="product-crop">{screenshot(locale,"ios","11-detail",prefix,LAB[locale]["alt"][1])}</div></div></div><figcaption>{E(d["gallerynote"])}</figcaption></figure></section><section><h2>{E(d["feature_title"])}</h2>{cards(d["features"])}<p class="context-link"><a href="{href(locale,4)}">{E(LAB[locale]["link"])} →</a></p></section><section><h2>{E(d["gallery"])}</h2><div class="gallery">'+''.join(f'<figure>{screenshot(locale,p,s,prefix,LAB[locale]["alt"][n],lazy=True)}<figcaption>{E(d["captions"][n])}</figcaption></figure>' for n,(p,s) in enumerate(IMAGES))+'</div><p class="muted">'+E(d['gallerynote'])+'</p></section>'
+ elif i==4:
+  lab=LAB[locale]
+  content=f'<section class="article"><p class="eyebrow">{E(name)}</p><h1>{E(heading)}</h1><p class="intro">{E(lab["lead"])}</p>'+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in lab['sections'])+f'<div class="gallery lab-gallery"><figure>{screenshot(locale,"ios","08-summary",prefix,lab["alt"][0],lazy=True)}<figcaption>{E(d["captions"][0])}</figcaption></figure><figure>{screenshot(locale,"ios","11-detail",prefix,lab["alt"][1],lazy=True)}<figcaption>{E(d["captions"][1])}</figcaption></figure></div><p class="muted">{E(d["gallerynote"])}</p><p class="context-link"><a href="{href(locale,1)}">{E(SEO[locale][1][2])} →</a> · <a href="{href(locale,0)}">{E(name)}</a> · <a href="{href(locale,2)}">{E(d["nav"][2])}</a></p></section>'
  else:
-  items=d[['','guide','privacy','faq'][i]]; content=f'<section class="article"><p class="eyebrow">HealthMore</p><h1>{E(d["nav"][i])}</h1>'+('' if i!=2 else '<p class="muted">2026-12-29 · v1.0</p>')+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in items)+'</section>'
- meta=f'<meta property="og:type" content="website"><meta property="og:site_name" content="HealthMore"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/{image_path(locale,"ios","08-summary")}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{BASE}/{image_path(locale,"ios","08-summary")}">'
- structured=json.dumps({'@context':'https://schema.org','@type':'SoftwareApplication','name':STORE_NAMES.get(locale,'HealthMore'),'operatingSystem':'iOS, Android','applicationCategory':'HealthApplication','description':d['intro'],'url':canon},ensure_ascii=False).replace('</','<\\/') if i==0 else ''
- return '<!doctype html>\n<html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(title)+'</title><meta name="description" content="'+E(desc)+'"><link rel="canonical" href="'+canon+'">'+alternates+meta+'<link rel="stylesheet" href="'+prefix+'assets/site.css?v=20261229-download"><link rel="icon" href="'+prefix+'assets/favicon-light.png" type="image/png" sizes="64x64"><link rel="icon" href="'+prefix+'assets/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="'+prefix+'assets/icon-light.png">'+(f'<script type="application/ld+json">{structured}</script>' if structured else '')+'</head><body><header><div class="header"><a class="brand" href="'+href(locale,0)+'"><picture class="brand-icon"><source media="(prefers-color-scheme: dark)" srcset="'+prefix+'assets/icon-dark.png"><img src="'+prefix+'assets/icon-light.png" alt="" width="32" height="32"></picture>'+E(name)+'</a><nav>'+nav+'</nav><details class="languages"><summary>'+E(d['label'])+'</summary><div>'+langs+'</div></details></div></header><main>'+content+'<p class="notice">'+E(d['notice'])+'</p></main><footer><div><a href="https://ct106.com">'+E(d['contact'])+'</a><span>© 2026 HealthMore · Tao Chen</span></div><nav>'+nav+'</nav></footer>'+REMEMBER+(JS if root else '')+'</body></html>\n'
+  items=d[['','guide','privacy','faq'][i]]; content=f'<section class="article"><p class="eyebrow">{E(name)}</p><h1>{E(heading)}</h1>'+('' if i!=2 else '<p class="muted">2026-12-29 · v1.0</p>')+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in items)
+  if i in (1,3):content+=f'<p class="context-link"><a href="{href(locale,4)}">{E(LAB[locale]["link"])} →</a></p>'
+  content+='</section>'
+ share_url=BASE+'/'+share_path(locale); image_alt=LAB[locale]['image_alt']
+ og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE'}
+ meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}">'
+ website={'@type':'WebSite','@id':BASE+'/#website','name':'HealthMore','alternateName':'健康+','url':BASE+'/'}
+ webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':1200,'height':630,'caption':image_alt}}
+ graph=[website,webpage]
+ if i==0:
+  app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '健康+','operatingSystem':['iOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':BASE+'/'+image_path(locale,'ios','08-summary'),'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
+  if direct_release():app.update({'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','url':APK},'downloadUrl':APK})
+  webpage['mainEntity']={'@id':app['@id']};graph.append(app)
+ else:
+  crumb={'@type':'BreadcrumbList','@id':canon+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':name,'item':BASE+'/'+locale+'/'},{'@type':'ListItem','position':2,'name':heading,'item':canon}]}
+  webpage['breadcrumb']={'@id':crumb['@id']};graph.append(crumb)
+ structured=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
+ return '<!doctype html>\n<html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(title)+'</title><meta name="description" content="'+E(desc)+'"><link rel="canonical" href="'+canon+'">'+alternates+meta+'<link rel="stylesheet" href="'+prefix+'assets/site.css?v=20261229-seo"><link rel="icon" href="'+prefix+'assets/favicon-light.png" type="image/png" sizes="64x64"><link rel="icon" href="'+prefix+'assets/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="'+prefix+'assets/icon-light.png">'+(f'<script type="application/ld+json">{structured}</script>' if structured else '')+'</head><body><header><div class="header"><a class="brand" href="'+href(locale,0)+'"><picture class="brand-icon"><source media="(prefers-color-scheme: dark)" srcset="'+prefix+'assets/icon-dark.png"><img src="'+prefix+'assets/icon-light.png" alt="" width="32" height="32"></picture>'+E(name)+'</a><nav>'+nav+'</nav><details class="languages"><summary>'+E(d['label'])+'</summary><div>'+langs+'</div></details></div></header><main>'+content+'<p class="notice">'+E(d['notice'])+'</p></main><footer><div><a href="https://ct106.com">'+E(d['contact'])+'</a><span>© 2026 HealthMore · Tao Chen</span></div><nav>'+nav+'</nav></footer>'+REMEMBER+(JS if root else '')+'</body></html>\n'
 for l,d in L.items():
  for i,p in enumerate(PAGES):
   output=SITE/l/p/'index.html';output.parent.mkdir(parents=True,exist_ok=True);output.write_text(page(l,i),encoding='utf-8')
 (SITE/'index.html').write_text(page('en',0,root=True),encoding='utf-8')
 (SITE/'privacy.html').write_text(page('en',2,alias=True),encoding='utf-8')
-# Sitemap maps all published-ready routes, no alias duplicates.
-rows=[f'<url><loc>{BASE}/</loc></url>']
+# Sitemap lists each canonical with identical self/reciprocal alternate sets.
+def sitemap_alternates(path):
+ return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}/{l}/{path}"/>' for l in L)+f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{"" if not path else "en/"+path}"/>'
+def sitemap_images(locales):
+ return ''.join(f'<image:image><image:loc>{BASE}/{image_path(l,p,img)}</image:loc></image:image>' for l in locales for p,img in IMAGES)
+rows=[f'<url><loc>{BASE}/</loc>'+sitemap_alternates('')+sitemap_images(['en'])+'</url>']
 for l in L:
- for p in PAGES:
-  rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+p)}</loc>'+''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{BASE}/{a}/{p}"/>' for a in L)+'</url>')
-(SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>')
-(SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
-print('Generated 26 HTML pages, 24 localized demo screenshots, sitemap and robots.')
+ for path in PAGES:
+  images=sitemap_images([l]) if not path else (''.join(f'<image:image><image:loc>{BASE}/{image_path(l,"ios",img)}</image:loc></image:image>' for img in ['08-summary','11-detail']) if path=='lab-results/' else '')
+  rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+path)}</loc>'+sitemap_alternates(path)+images+'</url>')
+(SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(rows)+'</urlset>')
+(SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /ios/\nDisallow: /android/\nDisallow: /shared/\nDisallow: /scripts/\nDisallow: /docs/\nSitemap: {BASE}/sitemap.xml\n')
+print('Generated 32 HTML pages, 24 localized WebP/PNG screenshots, 6 actual-capture share images, sitemap and robots.')

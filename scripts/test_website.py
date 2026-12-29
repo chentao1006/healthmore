@@ -1,83 +1,160 @@
+"""Verify every crawlable page and image, metadata, locale cluster and download."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
+from html import unescape
 import xml.etree.ElementTree as ET
-import re, hashlib
+import re, hashlib, json, subprocess, struct
 from distribution_links import APPLE, PLAY, APK, STORE_STATUS, STORE_NAMES, direct_release
 from website_content import L
-ROOT=Path(__file__).resolve().parent.parent; SITE=ROOT
+from seo_content import SEO, LAB
+
+ROOT=Path(__file__).resolve().parent.parent
+SITE=ROOT
+BASE='https://healthmore.ct106.com'
+LOCALES=list(L)
+ROUTES=['','guide','privacy','support','lab-results']
+IMAGES=['ios-08-summary','ios-11-detail','android-13-browse','android-34-backup']
+NS={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','xhtml':'http://www.w3.org/1999/xhtml','image':'http://www.google.com/schemas/sitemap-image/1.1'}
 class Parser(HTMLParser):
- def __init__(self):super().__init__();self.refs=[];self.links=[];self.lang='';self.h1=0
+ def __init__(self):
+  super().__init__();self.refs=[];self.links=[];self.meta={};self.lang='';self.h1=0;self.images=[];self.anchors=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='html':self.lang=a.get('lang','')
   if tag=='h1':self.h1+=1
   if tag=='link':self.links.append(a)
+  if tag=='meta':self.meta[a.get('name') or a.get('property')]=a.get('content')
+  if tag=='img':self.images.append(a)
+  if tag=='a':self.anchors.append(a)
   for k in ('href','src','srcset'):
    if k in a:self.refs.append(a[k])
-locales=['zh-Hans','zh-Hant','en','ja','ko','de']; total=0
-BASE='https://healthmore.ct106.com'
-assert (SITE/'CNAME').read_text().strip()=='healthmore.ct106.com'
-assert f'Sitemap: {BASE}/sitemap.xml' in (SITE/'robots.txt').read_text()
-pages=[SITE/'index.html',SITE/'privacy.html']+[SITE/l/p/'index.html' for l in locales for p in ['','guide','privacy','support']]
-for f in pages:
- p=Parser(); s=f.read_text();p.feed(s);assert p.h1==1 and p.lang in locales,f
- assert '<meta name="description"' in s and 'og:image' in s,f
- from html import unescape
- title=unescape(re.search(r'<title>([^<]*)</title>',s).group(1))
- expected_prefix=STORE_NAMES.get(p.lang,'HealthMore')+' | '
- assert title.startswith(expected_prefix),(f,title)
- for name in ('property="og:title"','name="twitter:title"'):
-  assert unescape(re.search(r'<meta '+name+r' content="([^"]*)"',s).group(1))==title,(f,name)
 
+assert (SITE/'CNAME').read_text().strip()=='healthmore.ct106.com'
+robots=(SITE/'robots.txt').read_text()
+assert f'Sitemap: {BASE}/sitemap.xml' in robots
+assert all(f'Disallow: /{p}/' in robots for p in ('ios','android','shared','scripts','docs'))
+assert 'Disallow: /assets' not in robots and 'Disallow: /download' not in robots
+pages=[SITE/'index.html',SITE/'privacy.html']+[SITE/l/p/'index.html' for l in LOCALES for p in ROUTES]
+canonical_pages={}; clusters={}; titles={}; descriptions={}; release=direct_release()
+assert set(SEO)==set(LAB)==set(LOCALES)
+for f in pages:
+ p=Parser();s=f.read_text();p.feed(s)
+ assert p.h1==1 and p.lang in LOCALES,f
+ root=f==SITE/'index.html'; alias=f==SITE/'privacy.html'
+ route='' if root or f.parent.name in LOCALES else ('privacy' if alias else f.parent.name)
+ idx=ROUTES.index(route); path=(route+'/' if route else '')
+ title=unescape(re.search(r'<title>([^<]*)</title>',s).group(1))
+ assert title==STORE_NAMES.get(p.lang,'HealthMore')+' | '+SEO[p.lang][idx][0],(f,title)
+ assert p.meta['description']==SEO[p.lang][idx][1],f
+ assert p.meta['og:title']==p.meta['twitter:title']==title,f
+ assert p.meta['og:description']==p.meta['twitter:description']==p.meta['description'],f
+ assert 'index,follow' in p.meta['robots'],f
+ assert '<h1>'+SEO[p.lang][idx][2]+'</h1>' in s,f
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
+ canon_links=[l['href'] for l in p.links if l.get('rel')=='canonical']
+ assert canon_links==[BASE+'/' if root else BASE+'/'+p.lang+'/'+path],(f,canon_links)
+ canon=canon_links[0]
+ assert p.meta['og:url']==canon
+ expected={locale:BASE+'/'+locale+'/'+path for locale in LOCALES}
+ expected['x-default']=BASE+'/' if route=='' else BASE+'/en/'+path
+ actual={l['hreflang']:l['href'] for l in p.links if l.get('rel')=='alternate'}
+ assert actual==expected,(f,actual)
  assert len([l for l in p.links if l.get('rel')=='alternate'])==7,f
- assert len([l for l in p.links if l.get('rel')=='canonical'])==1,f
- canon=[l['href'] for l in p.links if l.get('rel')=='canonical'][0]
- assert canon.startswith(BASE+'/'),(f,canon)
- assert all(l['href'].startswith(BASE+'/') for l in p.links if l.get('rel')=='alternate'),f
- assert 'property="og:site_name" content="HealthMore"' in s and 'https://healthset.ct106.com' not in s,f
- assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s,f
- if f.name=='privacy.html' or f.parent.name=='privacy':assert 'com.ct106.healthmore' in s,f
- if f.parent.name=='guide':assert '.healthmore' in s and '.healthset' in s,f
- assert 'location.replace' not in s or f==SITE/'index.html',f
- # Every OG image and homepage screenshot must point to this page's own language, not Chinese fallback.
- assert f'/assets/screenshots/{p.lang}/ios-08-summary.png' in s,f
- if f==SITE/'index.html' or f.parent.name in locales:
-  shots=[r for r in p.refs if 'assets/screenshots/' in r]
-  assert len(shots)==6 and all(f'assets/screenshots/{p.lang}/' in r for r in shots),(f,shots)
+ if not alias:
+  assert canon not in canonical_pages,f
+  canonical_pages[canon]=f
+  clusters[canon]=expected
+  if not root:
+   assert title not in titles,(f,titles.get(title))
+   assert p.meta['description'] not in descriptions,(f,descriptions.get(p.meta['description']))
+   titles[title]=f;descriptions[p.meta['description']]=f
+ assert p.meta['og:site_name']=='HealthMore' and 'https://healthset.ct106.com' not in s,f
+ assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s and 'cloudflareinsights' not in s,f
+ if idx==2:assert 'com.ct106.healthmore' in s and 'update_android.json' in s,f
+ if idx==1:assert '.healthmore' in s and '.healthset' in s,f
+ assert 'location.replace' not in s or root,f
+ assert p.meta['og:image']==BASE+'/assets/social/'+p.lang+'.jpg'
+ assert p.meta['og:image']==p.meta['twitter:image'] and p.meta['og:image:alt']==LAB[p.lang]['image_alt']
+ assert p.meta['og:image:width']=='1200' and p.meta['og:image:height']=='630' and p.meta['twitter:card']=='summary_large_image'
+ schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s).group(1))
+ graph=schema['@graph'];webpage=next(x for x in graph if x['@type']=='WebPage')
+ assert webpage['url']==canon and webpage['name']==title and webpage['description']==p.meta['description'] and webpage['inLanguage']==p.lang
+ assert not any(k in s for k in ('"aggregateRating"','"reviewRating"','"ratingValue"')),f
+ if idx==0:
+  app=next(x for x in graph if 'SoftwareApplication' in x['@type'])
+  assert app['name']==STORE_NAMES.get(p.lang,'HealthMore') and app['applicationCategory']=='HealthApplication'
+  assert app['operatingSystem']==['iOS 17 or later','Android 10 or later'] and app['isAccessibleForFree'] is True
+  if release:assert app['offers']['price']=='0' and app['offers']['url']==APK and app['downloadUrl']==APK
+  assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
+  assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
+  assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
+  assert STORE_STATUS[p.lang][1] not in s and 'download-status' not in s,f
+  links=[r for r in p.refs if 'download/healthmore.apk' in r]
+  assert len(links)==(1 if release else 0),f
+  if release:assert links[0].endswith(f'?v={release["versionCode"]}'),f
+ else:
+  crumb=next(x for x in graph if x['@type']=='BreadcrumbList')
+  assert crumb['itemListElement'][1]['item']==canon and crumb['itemListElement'][0]['item']==BASE+'/'+p.lang+'/'
+  assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
+ if idx in (0,1,3):
+  assert BASE+'/'+p.lang+'/lab-results/' in {urljoin(canon,a.get('href','')) for a in p.anchors},f
+ if idx==4:
+  for section_title,body in LAB[p.lang]['sections']:
+   assert section_title in s and len(body)>50,f
+  assert BASE+'/'+p.lang+'/guide/' in {urljoin(canon,a.get('href','')) for a in p.anchors}
  for ref in p.refs:
   u=urlsplit(ref)
   if u.scheme or ref.startswith('#'):continue
   t=(f.parent/u.path).resolve();assert t.exists(),(f,ref)
   if t.is_dir():assert (t/'index.html').is_file(),(f,ref)
- assert 'cloudflareinsights' not in s,f
- is_home=f==SITE/'index.html' or f.parent.name in locales
- if is_home:
-  assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
-  assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
-  assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
-  assert STORE_STATUS[p.lang][1] not in s and 'download-status' not in s,f
-  release=direct_release()
-  links=[r for r in p.refs if 'download/healthmore.apk' in r]
-  assert len(links)==(1 if release else 0),f
-  if release: assert links[0].endswith(f'?v={release["versionCode"]}'),f
- else:
-  assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
- if f.name=='privacy.html' or f.parent.name in ['privacy','guide','support']:
-  assert ('update_android.json' in s if f.name=='privacy.html' or f.parent.name=='privacy' else True),f
- total+=1
-assert total==26,total
-for name in ('ios-08-summary','ios-11-detail','android-13-browse','android-34-backup'):
- hashes={hashlib.sha256((SITE/f'assets/screenshots/{l}/{name}.png').read_bytes()).hexdigest() for l in locales}
- assert len(hashes)==len(locales),(name,'localized screenshots were reused')
-ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}; urls=ET.parse(SITE/'sitemap.xml').findall('s:url',ns); assert len(urls)==25
-assert all(u.find('s:loc',ns).text.startswith(BASE+'/') for u in urls)
-for k in locales:
- f=ROOT/('README.md' if k=='zh-Hans' else f'README.{k}.md');assert f.exists(),f
+ # Check actual screenshots and lazy loading; distinct locales never reuse a fallback.
+ shots=[r for r in p.refs if 'assets/screenshots/' in r]
+ expected_shots=12 if idx==0 else (4 if idx==4 else 0)
+ assert len(shots)==expected_shots and all(f'assets/screenshots/{p.lang}/' in r for r in shots),(f,shots)
+ imgs=[a for a in p.images if 'assets/screenshots/' in a.get('src','')]
+ for a in imgs:
+  assert a.get('alt') and int(a['width'])>0 and int(a['height'])>0,f
+  assert a.get('decoding')=='async'
+ assert sum(a.get('loading')=='lazy' for a in imgs)==(4 if idx==0 else (2 if idx==4 else 0)),f
+ assert sum(a.get('fetchpriority')=='high' for a in imgs)==(2 if idx==0 else 0),f
+
+assert len(pages)==32 and len(canonical_pages)==31
+for url,cluster in clusters.items():
+ for alternate in cluster.values():
+  assert alternate in clusters,(url,alternate)
+  assert clusters[alternate]==cluster,(url,alternate)
+urls=ET.parse(SITE/'sitemap.xml').findall('s:url',NS)
+assert len(urls)==31
+assert {u.find('s:loc',NS).text for u in urls}==set(canonical_pages)
+for node in urls:
+ url=node.find('s:loc',NS).text
+ assert {x.attrib['hreflang']:x.attrib['href'] for x in node.findall('xhtml:link',NS)}==clusters[url]
+ for img in node.findall('image:image/image:loc',NS):
+  assert (SITE/urlsplit(img.text).path.lstrip('/')).is_file(),img.text
+for l in LOCALES:
+ for name in IMAGES:
+  png=SITE/f'assets/screenshots/{l}/{name}.png'
+  webp=png.with_suffix('.webp')
+  assert webp.stat().st_size < png.stat().st_size,(l,name)
+  assert webp.read_bytes()[0:4]==b'RIFF' and webp.read_bytes()[8:12]==b'WEBP'
+  # webpinfo decodes the bitstream structure and verifies lossless VP8L payload.
+  output=subprocess.check_output(['webpinfo',str(webp)],text=True)
+  assert 'VP8L' in output,(l,name)
+ for name in IMAGES:
+  hashes={hashlib.sha256((SITE/f'assets/screenshots/{k}/{name}.png').read_bytes()).hexdigest() for k in LOCALES}
+  assert len(hashes)==len(LOCALES),(name,'localized screenshots were reused')
+ share=SITE/f'assets/social/{l}.jpg'
+ dimensions=subprocess.check_output(['sips','-g','pixelWidth','-g','pixelHeight',str(share)],text=True)
+ assert 'pixelWidth: 1200' in dimensions and 'pixelHeight: 630' in dimensions,l
+ f=ROOT/('README.md' if l=='zh-Hans' else f'README.{l}.md')
  s=f.read_text()
  assert 'docs/branding/icon-light.png' in s and 'docs/branding/icon-dark.png' in s,f
  assert s.count(APPLE)==1 and s.count(PLAY)==1,f
- assert 'update_android.json' in s and STORE_STATUS[k][1] in s,f
- assert (APK in s)==bool(direct_release()),f
-print('PASS: 26 HTML pages, all local links, 7 alternates, canonical/metadata, root-only language redirect, 25 sitemap entries, six README files; 24 distinct locale-matched native screenshots; verified store destinations, no website review status, product-first titles, conditional direct APK, no trackers.')
+ assert 'update_android.json' in s and STORE_STATUS[l][1] in s,f
+ assert (APK in s)==bool(release),f
+catalog=json.loads((SITE/'shared/metrics/v1.json').read_text())
+supplemental={x['id'] for x in catalog if x.get('supplemental')}
+assert len(supplemental)==74
+assert {'UA','Cr','ALT','AST','GGT','TC','TG','HDL-C','LDL-C','WBC','RBC','HGB','PLT','CRP','FER'}<=supplemental
+print('PASS: 32 pages, 31 canonical sitemap URLs, reciprocal hreflang and x-default, unique localized metadata, factual software/breadcrumb schema, 6 verified lab guides, 24 lossless WebP screenshots with PNG fallback, six 1200x630 share images, existing store/APK links and privacy.')
