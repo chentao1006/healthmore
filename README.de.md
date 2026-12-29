@@ -27,8 +27,13 @@ Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreat
 - **Verlauf und Trends** — Zeige Tages-, Wochen-, Monats-, Halbjahres- und Jahresdiagramme an. Einzelne Messungen lassen sich prüfen und bearbeiten.
 - **Deine Daten bleiben bei dir** — Kein Konto erforderlich. Daten lokal speichern, verschlüsselte Sicherungen exportieren und auf einem anderen Gerät manuell zusammenführen. Die App funktioniert vollständig offline und sendet keine Nutzungsstatistiken. Aktiviere die App-Sperre in den Einstellungen, um den Zugriff auf deine Einträge zu schützen.
 - **Eigener Exportbereich** — Erstelle PDF-Gesundheitsberichte, Markdown-Analysedokumente, CSV-, XLSX-, JSON-Dateien oder PNG-Karten nach Zeitraum, Messgröße und Quelle – vollständig auf deinem Gerät.
+- **Erinnerungen und Benachrichtigungen** — Lege mehrere lokale Erinnerungstermine pro Messgröße fest, einmalig oder mit eigenen täglichen, wöchentlichen und monatlichen Wiederholungen. Tippe auf die Benachrichtigung, um die Aufzeichnung zu öffnen. Erinnerungen lassen sich pausieren, aktivieren, bearbeiten oder löschen, ohne Internetverbindung.
 
 Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.
+
+## Erinnerungen und Benachrichtigungen
+
+Füge in der Detailansicht einer Messgröße eine Erinnerung mit Datum und Uhrzeit hinzu: einmalig, täglich oder alle N Tage, wöchentlich oder alle N Wochen (Wochentage auswählen), monatlich oder alle N Monate (Monatstag auswählen). Wiederholungen können ein optionales Enddatum haben. Aktiviere, pausiere, bearbeite oder lösche jede Erinnerung einzeln; ein Tippen auf die Benachrichtigung öffnet die Aufzeichnung der Messgröße. Die Planung erfolgt lokal, ohne Gesundheitsdaten zu übertragen. iOS kann bei nicht nativ unterstützten Wiederholungen nur begrenzt viele künftige Benachrichtigungen planen; öffne die App regelmäßig, um weitere zu planen. Unter Android hängen Zustellung und genaue Uhrzeit von Benachrichtigungs- und Alarmberechtigungen sowie Systembeschränkungen ab.
 
 ## Entwicklung und Build
 

@@ -692,3 +692,34 @@ for _locale, (_section, _policy) in _WEB_ANALYTICS_POLICY.items():
     _entries = L[_locale]['privacy']
     _i = next(i for i, (title, _) in enumerate(_entries) if title == _section)
     _entries[_i] = (_section, _policy)
+
+# Local reminder features and scheduling constraints, shared by all six websites/READMEs.
+REMINDERS = {
+ 'zh-Hans': (
+  '记录提醒与通知',
+  '为每个指标设置多条本地记录提醒，支持单次及自定义按日、周、月重复；点击通知打开对应指标的记录入口。可随时暂停、启用、编辑或删除，不需要联网。',
+  '在指标详情中添加提醒，设置日期和时间，选择单次、每天或每 N 天、每周或每 N 周（选星期）、每月或每 N 月（选日期），重复提醒还可设置结束日期。可启停、编辑或删除每条提醒，点击通知进入相应指标的记录入口。提醒在设备上安排，不发送健康数据。iOS 仅能提前排定部分非系统原生支持的重复提醒，需定期打开 App 补充安排；Android 的通知和准时提醒受系统权限及系统限制影响。'),
+ 'zh-Hant': (
+  '記錄提醒與通知',
+  '為每個指標設定多筆本機記錄提醒，支援單次及自訂按日、週、月重複；點選通知開啟對應指標的記錄入口。可隨時暫停、啟用、編輯或刪除，不需要連網。',
+  '在指標詳細資料中新增提醒，設定日期與時間，選擇單次、每天或每 N 天、每週或每 N 週（選星期）、每月或每 N 月（選日期），重複提醒還可設定結束日期。可啟停、編輯或刪除每筆提醒，點選通知進入對應指標的記錄入口。提醒在裝置上排定，不傳送健康資料。iOS 僅能事先排定部分非系統原生支援的重複提醒，需定期開啟 App 補充排程；Android 的通知與準時提醒受系統權限及系統限制影響。'),
+ 'en': (
+  'Recording reminders and notifications',
+  'Set multiple local reminders per metric, with one-time or custom daily, weekly and monthly schedules. Tap a notification to open the metric’s recording entry point. Pause, enable, edit or delete reminders; no internet connection is required.',
+  'Add a reminder in a metric’s details, choose a date and time, and select once, every day or every N days, every week or every N weeks (choose weekdays), or every month or every N months (choose a day of the month). Repeating reminders can have an optional end date. Enable, pause, edit or delete each reminder; tapping its notification opens the metric’s recording entry point. Reminders are scheduled on the device without sending health data. iOS can only schedule a limited number of upcoming notifications for schedules not supported natively; open the app periodically to replenish them. On Android, delivery and exact timing depend on notification and exact-alarm permissions and system restrictions.'),
+ 'ja': (
+  '記録リマインダーと通知',
+  '項目ごとに複数のローカルリマインダーを設定できます。単発、日・週・月ごとの繰り返しに対応し、通知をタップすると対象項目の記録画面を開けます。停止・再開・編集・削除が可能で、ネット接続は不要です。',
+  '項目の詳細画面でリマインダーを追加し、日時を設定します。単発、毎日または N 日ごと、毎週または N 週ごと（曜日を選択）、毎月または N か月ごと（日付を選択）に対応し、繰り返しの終了日も設定できます。個別に停止・再開・編集・削除でき、通知をタップすると対象項目の記録画面を開きます。通知は端末内で予約され、健康データは送信しません。iOS でシステムが直接対応しない繰り返しは事前に予約できる件数が限られるため、定期的にアプリを開いて追加予約してください。Android では通知と正確な時刻の配信が権限やシステム制限に左右されます。'),
+ 'ko': (
+  '기록 알림 및 리마인더',
+  '지표마다 여러 로컬 기록 알림을 설정하고 일회성 또는 일·주·월 단위 반복을 지정하세요. 알림을 탭하면 해당 지표의 기록 화면을 열 수 있습니다. 알림을 중지·활성화·편집·삭제할 수 있으며 인터넷 연결이 필요하지 않습니다.',
+  '지표 상세 화면에서 알림을 추가하고 날짜와 시간을 지정하세요. 일회성, 매일 또는 N일마다, 매주 또는 N주마다(요일 선택), 매월 또는 N개월마다(날짜 선택) 반복할 수 있으며 반복 종료 날짜도 선택할 수 있습니다. 개별 알림을 활성화·중지·편집·삭제하고 알림을 탭해 해당 기록 화면을 엽니다. 알림은 기기에서 예약하며 건강 데이터를 전송하지 않습니다. iOS에서 시스템이 직접 지원하지 않는 반복은 미리 예약할 수 있는 알림 수가 제한되므로 주기적으로 앱을 열어 추가 예약하세요. Android 알림 및 정확한 시간에 전달되는지는 알림·정확한 알람 권한과 시스템 제한에 따라 달라집니다.'),
+ 'de': (
+  'Erinnerungen und Benachrichtigungen',
+  'Lege mehrere lokale Erinnerungstermine pro Messgröße fest, einmalig oder mit eigenen täglichen, wöchentlichen und monatlichen Wiederholungen. Tippe auf die Benachrichtigung, um die Aufzeichnung zu öffnen. Erinnerungen lassen sich pausieren, aktivieren, bearbeiten oder löschen, ohne Internetverbindung.',
+  'Füge in der Detailansicht einer Messgröße eine Erinnerung mit Datum und Uhrzeit hinzu: einmalig, täglich oder alle N Tage, wöchentlich oder alle N Wochen (Wochentage auswählen), monatlich oder alle N Monate (Monatstag auswählen). Wiederholungen können ein optionales Enddatum haben. Aktiviere, pausiere, bearbeite oder lösche jede Erinnerung einzeln; ein Tippen auf die Benachrichtigung öffnet die Aufzeichnung der Messgröße. Die Planung erfolgt lokal, ohne Gesundheitsdaten zu übertragen. iOS kann bei nicht nativ unterstützten Wiederholungen nur begrenzt viele künftige Benachrichtigungen planen; öffne die App regelmäßig, um weitere zu planen. Unter Android hängen Zustellung und genaue Uhrzeit von Benachrichtigungs- und Alarmberechtigungen sowie Systembeschränkungen ab.'),
+}
+for _locale, (_title, _feature, _guide) in REMINDERS.items():
+    L[_locale]['features'].append((_title, _feature))
+    L[_locale]['guide'].append((_title, _guide))

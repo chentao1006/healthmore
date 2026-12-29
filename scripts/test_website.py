@@ -6,7 +6,7 @@ from html import unescape
 import xml.etree.ElementTree as ET
 import re, hashlib, json, subprocess, struct
 from distribution_links import APPLE, PLAY, APK, STORE_STATUS, STORE_NAMES, direct_release
-from website_content import L
+from website_content import L, REMINDERS
 from seo_content import SEO, LAB
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -74,6 +74,10 @@ for f in pages:
  assert s.count('https://static.cloudflareinsights.com/beacon.min.js')==1 and s.count('b5dd93110d1040ba8a8855440dcf1df1')==1,f
  if idx==2:assert 'com.ct106.healthmore' in s and 'update_android.json' in s and 'Cloudflare Web Analytics' in s,f
  if idx==1:assert '.healthmore' in s and '.healthset' in s,f
+ if idx==1:
+  title_reminder, feature_reminder, guide_reminder=REMINDERS[p.lang]
+  assert title_reminder in s and guide_reminder in unescape(s),f
+
  assert 'location.replace' not in s or root,f
  assert p.meta['og:image']==BASE+'/assets/social/'+p.lang+'.jpg'
  assert p.meta['og:image']==p.meta['twitter:image'] and p.meta['og:image:alt']==LAB[p.lang]['image_alt']
@@ -86,6 +90,9 @@ for f in pages:
   app=next(x for x in graph if 'SoftwareApplication' in x['@type'])
   assert app['name']==STORE_NAMES.get(p.lang,'HealthMore') and app['applicationCategory']=='HealthApplication'
   assert app['operatingSystem']==['iOS 17 or later','Android 10 or later'] and app['isAccessibleForFree'] is True
+  title_reminder, feature_reminder, guide_reminder=REMINDERS[p.lang]
+  assert title_reminder in app['featureList'] and title_reminder in s and feature_reminder in unescape(s),f
+
   if release:assert app['offers']['price']=='0' and app['offers']['url']==APK and app['downloadUrl']==APK
   assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
   assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
@@ -154,6 +161,8 @@ for l in LOCALES:
  assert s.count(APPLE)==1 and s.count(PLAY)==1,f
  assert 'update_android.json' in s and STORE_STATUS[l][1] in s,f
  assert (APK in s)==bool(release),f
+ assert REMINDERS[l][0] in s and REMINDERS[l][2] in s,f
+
 catalog=json.loads((SITE/'shared/metrics/v1.json').read_text())
 supplemental={x['id'] for x in catalog if x.get('supplemental')}
 assert len(supplemental)==74

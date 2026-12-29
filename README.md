@@ -28,6 +28,12 @@ iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在�
 
 底部「导出」提供 PDF 健康报告、Markdown 分析文档、CSV、XLSX、JSON 和 PNG 分享卡的本地生成入口。按时间、指标、来源与适用选项配置，预览、保存或分享文件；默认只包含本机记录且排除备注，系统健康记录需要用户明确选择。普通报告与原有 AES-256-GCM 加密完整备份及合并恢复分开。详见 [报告导出协议](docs/export-protocol.md)。
 
+<!-- record-reminders:start -->
+## 记录提醒与通知
+
+在指标详情中添加提醒，设置日期和时间，选择单次、每天或每 N 天、每周或每 N 周（选星期）、每月或每 N 月（选日期），重复提醒还可设置结束日期。可启停、编辑或删除每条提醒，点击通知进入相应指标的记录入口。提醒在设备上安排，不发送健康数据。iOS 仅能提前排定部分非系统原生支持的重复提醒，需定期打开 App 补充安排；Android 的通知和准时提醒受系统权限及系统限制影响。
+<!-- record-reminders:end -->
+
 ## 本地开发
 
 - iOS 17+ · 用 Xcode 打开 `ios/HealthMore.xcodeproj`，选择 HealthMore 和 iPhone 模拟器。

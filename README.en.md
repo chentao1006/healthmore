@@ -27,8 +27,13 @@ Track the health metrics your system app misses. Manually log uric acid, creatin
 - **History and trends** — Review day, week, month, half-year and year charts. Inspect and edit the original records.
 - **Your data stays yours** — No account required. Store records locally, export an encrypted backup and manually merge it on another device. The app works entirely offline and sends no usage statistics. Enable App Lock in Settings to protect access to your records.
 - **Dedicated export workspace** — Create PDF health reports, Markdown analysis documents, CSV, XLSX, JSON or PNG cards by date, metric and source, entirely on your device.
+- **Recording reminders and notifications** — Set multiple local reminders per metric, with one-time or custom daily, weekly and monthly schedules. Tap a notification to open the metric’s recording entry point. Pause, enable, edit or delete reminders; no internet connection is required.
 
 For personal recording only. Not medical diagnosis or treatment advice.
+
+## Recording reminders and notifications
+
+Add a reminder in a metric’s details, choose a date and time, and select once, every day or every N days, every week or every N weeks (choose weekdays), or every month or every N months (choose a day of the month). Repeating reminders can have an optional end date. Enable, pause, edit or delete each reminder; tapping its notification opens the metric’s recording entry point. Reminders are scheduled on the device without sending health data. iOS can only schedule a limited number of upcoming notifications for schedules not supported natively; open the app periodically to replenish them. On Android, delivery and exact timing depend on notification and exact-alarm permissions and system restrictions.
 
 ## Development and builds
 
