@@ -431,6 +431,12 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                         ListItem(leadingContent={Icon(Icons.Default.Lock,null)},headlineContent={Text(t("本地存储","本機儲存","Local storage"))},
                             supportingContent={Text(t("记录保存在此设备上。卸载应用会同时删除本地记录。","記錄儲存在此裝置上。解除安裝會一併刪除本機記錄。","Records are stored on this device. Uninstalling removes local records."))})
                     }
+                    Card(colors=surfaceColor()) {
+                        ListItem(modifier=Modifier.clickable {
+                            context.startActivity(android.content.Intent(context,HealthPrivacyActivity::class.java))
+                        },leadingContent={Icon(Icons.Default.Lock,null)},
+                            headlineContent={Text(stringResource(R.string.hc_privacy_title))})
+                    }
                     header(reportUiLabel("备份与恢复","備份與還原","Backup & restore"))
                     TransferPanel(dao,metrics,all,manualRows,prefs,pins,true,
                         selectableMetrics=editableMetrics,reportPresets=reportState.portablePresets()) { options ->
@@ -441,7 +447,10 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                         }.apply()
                         unitRevision++
                     }
-                    Text(stringResource(R.string.app_name)+" · 0.1",style=MaterialTheme.typography.bodySmall)
+                    val appVersion = remember(context) {
+                        context.packageManager.getPackageInfo(context.packageName,0).versionName.orEmpty()
+                    }
+                    Text(stringResource(R.string.app_name)+" · "+appVersion,style=MaterialTheme.typography.bodySmall)
                 }
                 m!=null -> Detail(frame,m,historyRows,m.id in visiblePins,dao,
                     onBack={back()},onEdit={editId=it?.id;editor=it?.metric ?: m.id},onPin={

@@ -260,6 +260,30 @@ class FullUiRegressionTest {
    if(drawer!=null){drawer.performAction(AccessibilityNodeInfo.ACTION_CLICK);SystemClock.sleep(400);tap("Downloads")}
    val doc=waitNode{it.text?.toString()==filename};val box=bounds(doc);shell("input tap ${box.centerX()} ${box.centerY()}");SystemClock.sleep(1000)
  }
+ @Test fun releasePrivacyAvailableWithoutHealthConnection(){
+   if(InstrumentationRegistry.getArguments().getString("privacyUI")!="yes")return
+   require(Build.HARDWARE=="ranchu")
+   val prefs=ctx.getSharedPreferences("settings",0)
+   val old=prefs.all.toMap()
+   val localeManager=ctx.getSystemService(android.app.LocaleManager::class.java);val previous=localeManager.applicationLocales
+   prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+   inst.runOnMainSync{localeManager.applicationLocales=android.os.LocaleList.forLanguageTags("en")}
+   val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+   try {
+     waitNode{it.text?.toString()=="Summary"};tap("Settings")
+     seek("HealthMore privacy policy");tap("HealthMore privacy policy")
+     waitNode{it.text?.toString()=="HealthMore privacy policy"}
+     val text=waitNode{it.text?.toString()?.contains("AES-256-GCM")==true}.text.toString()
+     assertTrue(text.contains("HealthMore"));assertTrue(text.contains("healthmore.ct106.com/en/privacy/"))
+     assertTrue(text.contains("developer server"));assertTrue(text.contains("reports"))
+     ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+     seek("HealthMore · 1.0");assertTrue(matches("HealthMore · 1.0").isNotEmpty())
+   }finally{
+     inst.runOnMainSync{activity.finishAndRemoveTask();localeManager.applicationLocales=previous}
+     val edit=prefs.edit().clear();old.forEach{(k,v)->when(v){is Boolean->edit.putBoolean(k,v);is String->edit.putString(k,v);is Int->edit.putInt(k,v);is Long->edit.putLong(k,v);is Float->edit.putFloat(k,v);is Set<*>->edit.putStringSet(k,v.filterIsInstance<String>().toSet())}};edit.commit()
+   }
+ }
+
  @Test fun realSettingsBackupAndRestore(){
    if(InstrumentationRegistry.getArguments().getString("backupUI")!="yes")return
    require(Build.HARDWARE=="ranchu")
