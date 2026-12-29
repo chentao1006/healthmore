@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_section">應用程式更新</string>
+    <string name="update_check">檢查更新</string>
+    <string name="update_direct_description">手動在官網檢查是否有新版本。</string>
+    <string name="update_play_description">前往 Google Play 檢查更新。</string>
+    <string name="update_checking">正在檢查更新…</string>
+    <string name="update_current">目前已是最新版本。</string>
+    <string name="update_available">發現新版本 %1$s</string>
+    <string name="update_version_comparison">目前版本：%1$s · 最新版本：%2$s</string>
+    <string name="update_browser_hint">APK 由系統瀏覽器下載，應用程式不會自動下載或安裝。</string>
+    <string name="update_download">在瀏覽器下載</string>
+    <string name="update_cancel">取消</string>
+    <string name="update_timeout">檢查更新逾時，請重試。</string>
+    <string name="update_http">更新伺服器回傳 HTTP %1$d，請稍後重試。</string>
+    <string name="update_invalid">更新資訊無效或伺服器發生重新導向，未開啟下載。</string>
+    <string name="update_network">無法連線至更新伺服器，請檢查網路後重試。</string>
+    <string name="update_open_failed">無法開啟 Google Play 或瀏覽器。</string>
+</resources>

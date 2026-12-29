@@ -76,6 +76,91 @@ class FullUiRegressionTest {
   error("Could not scroll to $s; visible: "+nodes().mapNotNull{it.text?.toString()?:it.contentDescription?.toString()}.take(24))
  }
  private fun hideKeyboard(){val root=ui.rootInActiveWindow; if(root?.packageName?.toString()?.contains("inputmethod")==true || nodes().any{it.isEditable && it.isFocused}) {ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);SystemClock.sleep(400)}}
+ @Test fun realChartFollowsFingerAndCoasts(){
+  if(InstrumentationRegistry.getArguments().getString("fullUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0)
+  val db=Room.databaseBuilder(ctx,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+  val dao=db.records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Requires clean isolated emulator"}
+  val oldState=prefs.all
+  val today=java.time.LocalDate.now()
+  val zone=java.time.ZoneId.systemDefault()
+  val seed=(0..15).map { offset->
+   Reading(metric="UA",raw=300.0+offset,unit="μmol/L",value=300.0+offset,base="μmol/L",
+    time=today.minusDays(offset.toLong()).atTime(12,0).atZone(zone).toInstant().toEpochMilli(),note="")
+  }
+  runBlocking{dao.insertRows(seed)}
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).putInt("detailPeriod",1).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   tap("Browse",true);input("Uric acid");tap("Uric acid")
+   fun chart()=waitNode{it.contentDescription?.toString()?.startsWith("History chart · ")==true}
+   fun start():Long {
+    ui.clearCache()
+    val txt=chart().contentDescription.toString().substringAfter("History chart · ").substringBefore(" – ")
+    return java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT).parse(txt)!!.time
+   }
+   SystemClock.sleep(1000)
+   val initial=start()
+   val r=bounds(chart());val x=r.left+r.width()*.18f;val y=r.centerY().toFloat()
+   val now=SystemClock.uptimeMillis()
+   fun event(action:Int,position:Float,down:Long=now){
+    MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,position,y,0).apply{source=InputDevice.SOURCE_TOUCHSCREEN;assertTrue(ui.injectInputEvent(this,true));recycle()}
+   }
+   fun blueMarker(bitmap:android.graphics.Bitmap):Double {
+    var sum=0L;var count=0
+    for(y in r.top until r.bottom)for(x in r.left until r.right){
+     val c=bitmap.getPixel(x,y);val red=android.graphics.Color.red(c);val green=android.graphics.Color.green(c);val blue=android.graphics.Color.blue(c)
+     if(blue>80 && blue>red*1.2 && blue>green*1.02){sum+=x;count++}
+    }
+    assertTrue("Expected real plotted blue marker",count>8)
+    return sum.toDouble()/count
+   }
+   fun screenshot(name:String):android.graphics.Bitmap {
+    val bitmap=ui.takeScreenshot()?:error("No screenshot")
+    java.io.File(ctx.cacheDir,name).outputStream().use{bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)}
+    return bitmap
+   }
+   val before=screenshot("chart-before.png")
+   val markerBefore=blueMarker(before);before.recycle()
+   event(MotionEvent.ACTION_DOWN,x)
+   repeat(12){i->event(MotionEvent.ACTION_MOVE,x+r.width()*.25f*(i+1)/12f);SystemClock.sleep(55)}
+   SystemClock.sleep(250)
+   // UIAutomation caches accessibility semantics while a finger is held. Verify
+   // the rendered marker has actually translated before releasing the pointer.
+   val held=screenshot("chart-held.png")
+   val markerHeld=blueMarker(held);held.recycle()
+   assertTrue("Marker must follow a quarter-width finger drag before release: ${markerHeld-markerBefore}",markerHeld-markerBefore in r.width()*.20..r.width()*.30)
+   event(MotionEvent.ACTION_UP,x+r.width()*.25f)
+   SystemClock.sleep(700)
+   val settledImage=screenshot("chart-settled.png")
+   val markerSettled=blueMarker(settledImage);settledImage.recycle()
+   assertTrue("Slow release must preserve the rendered marker",kotlin.math.abs(markerSettled-markerHeld)<r.width()*.04)
+   val settled=start()
+   assertTrue("Slow drag should move 4–8 hours, not snap: ${initial-settled}",initial-settled in 4*3600000L..8*3600000L)
+   val fast=SystemClock.uptimeMillis()
+   event(MotionEvent.ACTION_DOWN,x,fast)
+   repeat(6){i->event(MotionEvent.ACTION_MOVE,x+r.width()*.32f*(i+1)/6f,fast);SystemClock.sleep(11)}
+   event(MotionEvent.ACTION_UP,x+r.width()*.32f,fast)
+   SystemClock.sleep(900)
+   val coasted=start()
+   // Finger motion alone is about 7.8h; >9h proves a decaying inertial tail.
+   assertTrue("Fast fling must coast beyond direct finger travel: ${settled-coasted}",settled-coasted>9*3600000L)
+   screenshot("chart-coasted.png").recycle()
+   println("Actual marker travel=${markerHeld-markerBefore}px; slow scroll=${(initial-settled)/3600000.0}h; fast scroll=${(settled-coasted)/3600000.0}h")
+   assertTrue(coasted<settled)
+   assertEquals(16,runBlocking{dao.allRows().size})
+  } finally {
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{seed.forEach{dao.remove(it)}};db.close()
+   val edit=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","detailPeriod")){
+    when(val value=oldState[key]){is Boolean->edit.putBoolean(key,value);is Int->edit.putInt(key,value);else->edit.remove(key)}
+   }
+   edit.commit()
+  }
+ }
  @Test fun localRecordAndNativeExportFlow(){
   if(InstrumentationRegistry.getArguments().getString("fullUi")!="yes")return
   require(Build.FINGERPRINT.contains("generic")||Build.HARDWARE=="ranchu")
@@ -98,21 +183,14 @@ class FullUiRegressionTest {
    var row=runBlocking{dao.allRows().single()}
    assertEquals("UA",row.metric);assertEquals(382.0,row.raw,0.0)
    tap("Y");assertEquals(365,prefs.getInt("detailPeriod",30))
-   val thisYear=java.time.LocalDate.now().year.toString()
-   val olderYear=(java.time.LocalDate.now().year-1).toString()
-   val twoYears=(java.time.LocalDate.now().year-2).toString()
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $thisYear")==true}
+   // The actual record anchors the viewport. Bounds prevent scrolling into
+   // inaccessible empty history; a separate synthetic swipe test exercises movement.
+   val expectedStart=java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(java.time.LocalDate.now().withDayOfYear(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()))
+   val originalLabel=waitNode{it.contentDescription?.toString()?.startsWith("History chart · $expectedStart")==true}.contentDescription.toString()
    chartSwipe(true)
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $olderYear")==true}
-   waitNode{it.text?.toString()=="No records in this period"}
-   chartSwipe(true)
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $twoYears")==true}
+   assertEquals(originalLabel,waitNode{it.contentDescription?.toString()?.startsWith("History chart")==true}.contentDescription.toString())
    chartSwipe(false)
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $olderYear")==true}
-   chartSwipe(false)
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $thisYear")==true}
-   chartSwipe(false)
-   waitNode{it.contentDescription?.toString()?.startsWith("History chart · $thisYear")==true}
+   assertEquals(originalLabel,waitNode{it.contentDescription?.toString()?.startsWith("History chart")==true}.contentDescription.toString())
    val chart=waitNode{it.contentDescription?.toString()?.startsWith("History chart")==true}
    val rect=bounds(chart);touch(rect.centerX().toFloat(),rect.centerY().toFloat())
    val bucket=java.time.Instant.ofEpochMilli(row.time).atZone(java.time.ZoneId.systemDefault()).toLocalDate().withDayOfMonth(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -146,7 +224,7 @@ class FullUiRegressionTest {
    tap("Close")
    waitNode{it.text?.toString()=="Keep recent files"}
    val generate=waitNode{it.text?.toString()=="Generate"}
-   assertTrue(bounds(generate).centerY()<180)
+   assertTrue(bounds(generate).centerY()<ui.takeScreenshot()!!.height*.12f)
    assertTrue(bounds(generate).centerX()>ui.takeScreenshot()!!.width*.55f)
    assertTrue(matches("Share").isEmpty())
    assertTrue(ctx.filesDir.resolve("reports").listFiles().orEmpty().none{it.extension=="pdf"})
@@ -311,6 +389,44 @@ class FullUiRegressionTest {
    }finally{
     inst.runOnMainSync{activity.finishAndRemoveTask();localeManager.applicationLocales=previous};runBlocking{dao.allRows().forEach{dao.remove(it)}}
    }
+ }
+
+ @Test fun realSettingsUpdateEntry(){
+  if(InstrumentationRegistry.getArguments().getString("updateUI")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val dao=HealthDatabase.get(ctx).records();check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()})
+  val prefs=ctx.getSharedPreferences("settings",0)
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+  val localeManager=ctx.getSystemService(android.app.LocaleManager::class.java);val previous=localeManager.applicationLocales
+  inst.runOnMainSync{localeManager.applicationLocales=android.os.LocaleList.forLanguageTags("en")}
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   waitNode{it.text?.toString()=="Summary"};tap("Settings");seekWithSystemSwipe("Check for updates")
+   val description=if(UpdateDistribution.direct) "Manually check the official website for a new version." else "Open the Google Play listing to check for updates."
+   assertTrue(matches(description).isNotEmpty());assertTrue(matches("Checking for updates…").isEmpty());capture(if(UpdateDistribution.direct)"direct-update-settings.png"else"play-update-settings.png")
+   tap("Check for updates")
+   val end=SystemClock.uptimeMillis()+25000
+   if(UpdateDistribution.direct){
+    var actual:String?=null
+    do{
+     val labels=nodes().mapNotNull{it.text?.toString()}
+     actual=labels.firstOrNull{it=="You have the latest version." || it.startsWith("Version ")&&it.endsWith(" is available") || it.startsWith("The update server returned HTTP") || it.startsWith("The version check timed out") || it.startsWith("The update information is invalid") || it.startsWith("Could not connect to the update server")}
+     if(actual!=null)break
+     SystemClock.sleep(300)
+    }while(SystemClock.uptimeMillis()<end)
+    assertNotNull("Direct click must produce explicit result",actual)
+    android.util.Log.i("HealthMoreUpdateAcceptance","Direct Settings result: $actual")
+    capture("direct-update-result.png")
+    if(actual!!.startsWith("Version ")){assertTrue(matches("Download in browser").isNotEmpty());tap("Cancel")}
+   }else{
+    var pkg:String?=null
+    do{pkg=ui.rootInActiveWindow?.packageName?.toString();if(pkg=="com.android.vending"||pkg=="com.android.chrome")break;SystemClock.sleep(250)}while(SystemClock.uptimeMillis()<end)
+    assertTrue("Play release opens Play or browser, actual package=$pkg",pkg=="com.android.vending"||pkg=="com.android.chrome")
+    android.util.Log.i("HealthMoreUpdateAcceptance","Play Settings opened: $pkg")
+    capture("play-update-store.png")
+   }
+   assertTrue(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()})
+  }finally{inst.runOnMainSync{activity.finishAndRemoveTask();localeManager.applicationLocales=previous}}
  }
 
 }

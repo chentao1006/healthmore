@@ -4,7 +4,19 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**Version 1.0 is being prepared for release; store availability depends on review. The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.**
+<!-- distribution-links:start -->
+**Free download**
+
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="Download Android APK" width="135" height="40"></a>
+
+App Store under review · Google Play not yet available
+<!-- distribution-links:end -->
+
+**Version 1.0 is being prepared for release; store availability depends on review. The app works offline, collects no usage statistics, and uploads no health records.**
+
+HealthMore collects no usage statistics and sends no health records or device identifiers to servers. The iOS and Google Play versions make no network requests. Only when you explicitly tap Check for updates in the direct Android APK does the app make an HTTPS GET request to https://healthmore.ct106.com/download/update_android.json, retrieving version information only. Ordinary server connection logs may contain your IP address and User-Agent. There is no background networking. Choosing to download a new version opens the system browser.
+
+Update iOS and Google Play versions through their respective stores. In the direct Android APK version, you can manually check for updates in Settings; selecting a download opens the system browser. The check retrieves version information only. APK signing keys may differ between distribution channels, so continue updating through your original channel. Do not uninstall just to switch channels, because that may delete local records. Make an encrypted backup first.
 
 Track the health metrics your system app misses. Manually log uric acid, creatinine, liver markers and blood lipids from lab reports. Optionally connect Apple Health or Health Connect to review supported existing measurements alongside your own records and long-term trends.
 

@@ -34,7 +34,14 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.animation.core.AnimationState
+import androidx.compose.animation.core.animateDecay
+import androidx.compose.animation.core.exponentialDecay
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import org.json.JSONArray
@@ -73,48 +80,86 @@ internal data class TrendSample(val time:Long,val value:Double,val daily:Boolean
 internal data class TrendBucket(val time:Long,val value:Double,val count:Int,val series:Int)
 internal data class MetricTrend(val start:Long,val end:Long,val ticks:List<Long>,
     val buckets:List<TrendBucket>,val summary:Double?,val bin:ChronoUnit,val policy:TrendPolicy)
+internal class PreparedTrend(samples:List<TrendSample>,val period:Int,val policy:TrendPolicy,
+                             private val zone:ZoneId=ZoneId.systemDefault()){
+    private fun z(time:Long)=Instant.ofEpochMilli(time).atZone(zone)
+    private fun millis(value:ZonedDateTime)=value.toInstant().toEpochMilli()
+    val bin=if(period==1 && samples.none{it.daily})ChronoUnit.HOURS else if(period<=30)ChronoUnit.DAYS else ChronoUnit.MONTHS
+    private val rows:List<TrendSample>
+    private val prefix:DoubleArray
+    private val buckets:List<TrendBucket>
+    private fun edge(time:Long)=when(bin){
+        ChronoUnit.HOURS->z(time).truncatedTo(ChronoUnit.HOURS)
+        ChronoUnit.DAYS->z(time).toLocalDate().atStartOfDay(zone)
+        else->z(time).toLocalDate().withDayOfMonth(1).atStartOfDay(zone)
+    }
+    private fun aggregate(values:List<TrendSample>):Double?=if(values.isEmpty())null else when(policy){
+        TrendPolicy.MEAN->values.sumOf{it.value/values.size}
+        TrendPolicy.SUM->values.sumOf{it.value}
+        TrendPolicy.LATEST->values.last().value
+    }
+    init {
+        var valid=samples.filter{it.value.isFinite()}
+        if(policy==TrendPolicy.SUM){
+            val covered=valid.filter{it.daily}.map{z(it.time).toLocalDate()}.toSet()
+            valid=valid.filter{it.daily || z(it.time).toLocalDate() !in covered}
+        }
+        rows=valid.sortedBy{it.time}
+        prefix=DoubleArray(rows.size+1)
+        for(i in rows.indices)prefix[i+1]=prefix[i]+rows[i].value
+        var series=0;var previous:ZonedDateTime?=null
+        buckets=rows.groupBy{edge(it.time)}.mapNotNull{(date,values)->
+            if(previous?.plus(1,bin)?.let{it!=date}==true)series++
+            previous=date
+            aggregate(values)?.takeIf{it.isFinite()}?.let{TrendBucket(millis(date),it,values.size,series)}
+        }
+    }
+    private fun lowerBound(size:Int,key:Long,time:(Int)->Long):Int {
+        var lo=0;var hi=size
+        while(lo<hi){val mid=(lo+hi) ushr 1;if(time(mid)<key)lo=mid+1 else hi=mid}
+        return lo
+    }
+    fun viewport(startMillis:Long,endMillis:Long):MetricTrend{
+        val start=z(startMillis);val end=z(endMillis)
+        val first=lowerBound(rows.size,startMillis){rows[it].time}
+        val last=lowerBound(rows.size,endMillis){rows[it].time}
+        val sum=if(first==last)null else when(policy){
+            TrendPolicy.LATEST->rows[last-1].value
+            TrendPolicy.SUM->prefix[last]-prefix[first]
+            TrendPolicy.MEAN->(prefix[last]-prefix[first])/(last-first)
+        }
+        // Complete bins are cached; moving edges never change a plotted bucket.
+        // Include the adjacent earlier bin for bars/lines clipped to the viewport.
+        val bFirst=lowerBound(buckets.size,millis(edge(startMillis))){buckets[it].time}
+        val bLast=lowerBound(buckets.size,endMillis){buckets[it].time}
+        val visible=buckets.subList(bFirst,bLast)
+        val ticks=mutableListOf<Long>()
+        var d=when(period){
+            1,7->start.toLocalDate().atStartOfDay(zone)
+            30->start.toLocalDate().with(java.time.DayOfWeek.MONDAY).atStartOfDay(zone).let{if(it>start)it.minusWeeks(1)else it}
+            else->start.toLocalDate().withDayOfMonth(1).atStartOfDay(zone)
+        }
+        while(d<end){
+            if(d>=start)ticks.add(millis(d))
+            d=when(period){1->d.plusHours(6);7->d.plusDays(1);30->d.plusDays(7);else->d.plusMonths(1)}
+        }
+        return MetricTrend(startMillis,endMillis,ticks,visible,sum?.takeIf{it.isFinite()},bin,policy)
+    }
+}
 internal fun metricTrend(samples:List<TrendSample>,period:Int,policy:TrendPolicy,
-                         now:Long=System.currentTimeMillis(),zone:ZoneId=ZoneId.systemDefault()):MetricTrend {
-    fun z(time:Long)=Instant.ofEpochMilli(time).atZone(zone)
-    fun millis(value:ZonedDateTime)=value.toInstant().toEpochMilli()
-    val today=z(now).toLocalDate().atStartOfDay(zone)
+                         now:Long=System.currentTimeMillis(),zone:ZoneId=ZoneId.systemDefault(),window:Pair<Long,Long>?=null):MetricTrend {
+    val today=Instant.ofEpochMilli(now).atZone(zone).toLocalDate().atStartOfDay(zone)
     val month=today.withDayOfMonth(1)
     val year=today.withDayOfYear(1)
-    val (start,end)=when(period) {
-        1 -> today to today.plusDays(1)
-        7 -> today.minusDays(6) to today.plusDays(1)
-        30 -> month to month.plusMonths(1)
-        180 -> month.minusMonths(5) to month.plusMonths(1)
-        else -> year to year.plusYears(1)
+    val (start,end)=when(period){
+        1->today to today.plusDays(1)
+        7->today.minusDays(6) to today.plusDays(1)
+        30->month to month.plusMonths(1)
+        180->month.minusMonths(5) to month.plusMonths(1)
+        else->year to year.plusYears(1)
     }
-    var valid=samples.filter{it.time in millis(start) until millis(end)&&it.value.isFinite()}
-    if(policy==TrendPolicy.SUM) {
-        val covered=valid.filter{it.daily}.map{z(it.time).toLocalDate()}.toSet()
-        valid=valid.filter{it.daily || z(it.time).toLocalDate() !in covered}
-    }
-    val bin=if(period==1 && valid.none{it.daily}) ChronoUnit.HOURS else if(period<=30) ChronoUnit.DAYS else ChronoUnit.MONTHS
-    fun edge(time:Long)=when(bin) {
-        ChronoUnit.HOURS -> z(time).truncatedTo(ChronoUnit.HOURS)
-        ChronoUnit.DAYS -> z(time).toLocalDate().atStartOfDay(zone)
-        else -> z(time).toLocalDate().withDayOfMonth(1).atStartOfDay(zone)
-    }
-    fun aggregate(rows:List<TrendSample>):Double? = if(rows.isEmpty()) null else when(policy) {
-        TrendPolicy.MEAN -> rows.sumOf{it.value/rows.size}
-        TrendPolicy.SUM -> rows.sumOf{it.value}
-        TrendPolicy.LATEST -> rows.maxBy{it.time}.value
-    }
-    var series=0; var previous:ZonedDateTime?=null
-    val buckets=valid.groupBy{edge(it.time)}.toSortedMap().mapNotNull { (date,rows) ->
-        if(previous?.plus(1,bin)?.let{it!=date}==true) series++
-        previous=date
-        aggregate(rows)?.takeIf{it.isFinite()}?.let{TrendBucket(millis(date),it,rows.size,series)}
-    }
-    val ticks=mutableListOf<Long>(); var d=start
-    while(d<end) {
-        ticks.add(millis(d))
-        d=when(period) {1->d.plusHours(6);7->d.plusDays(1);30->d.plusDays(7);else->d.plusMonths(1)}
-    }
-    return MetricTrend(millis(start),millis(end),ticks,buckets,aggregate(valid),bin,policy)
+    return PreparedTrend(samples,period,policy,zone).viewport(window?.first?:start.toInstant().toEpochMilli(),
+        window?.second?:end.toInstant().toEpochMilli())
 }
 // Same calendar anchoring rule as iOS. Do not manufacture dates or values.
 internal fun preferredTrendAnchor(samples:List<TrendSample>,period:Int,now:Long=System.currentTimeMillis(),zone:ZoneId=ZoneId.systemDefault()):Long {
@@ -123,44 +168,15 @@ internal fun preferredTrendAnchor(samples:List<TrendSample>,period:Int,now:Long=
     if(valid.any{it.time in current.start until current.end})return now
     return valid.filter{it.time<=now}.maxOfOrNull{it.time} ?: now
 }
-/** Move one non-overlapping calendar page. Weeks keep their rolling seven-day
- * alignment, months and six-month periods use calendar boundaries, never milliseconds. */
-internal fun pageTrendAnchor(anchor:Long,period:Int,direction:Int,
-                             now:Long=System.currentTimeMillis(),zone:ZoneId=ZoneId.systemDefault()):Long {
-    if(direction==0)return anchor
-    val p=normalizedDetailPeriod(period)
-    val present=metricTrend(emptyList(),p,TrendPolicy.MEAN,now,zone)
-    val current=metricTrend(emptyList(),p,TrendPolicy.MEAN,anchor,zone)
-    if(direction>0 && current.start>=present.start)return anchor
-    val delta=if(direction<0)-1L else 1L
-    val date=Instant.ofEpochMilli(anchor).atZone(zone).toLocalDate()
-    val candidate=when(p) {
-        1->date.plusDays(delta)
-        7->date.plusDays(delta*7)
-        30->date.withDayOfMonth(1).plusMonths(delta)
-        180->date.withDayOfMonth(1).plusMonths(delta*6)
-        else->date.withDayOfYear(1).plusYears(delta)
-    }.atStartOfDay(zone).toInstant().toEpochMilli()
-    val target=metricTrend(emptyList(),p,TrendPolicy.MEAN,candidate,zone)
-    return if(direction>0 && target.start>=present.start)now else candidate
+/** A viewport holds a precise fixed elapsed-time width, including across DST.
+ * Its calendar alignment is only the initial position, never a drag snap. */
+internal data class TrendViewport(val start:Long,val span:Long){
+    val end:Long get()=start+span
+    fun shifted(delta:Double,minimum:Long,maximum:Long):TrendViewport =
+        copy(start=(start.toDouble()+delta).toLong().coerceIn(minimum,maximum))
 }
-
-/** Horizontal drag pages on release. Ordinary taps are independent and continue
- * to select a plotted point; no vertical scroll gesture is consumed. */
-private fun Modifier.trendPagingGesture(start:Long,end:Long,page:(Int)->Unit):Modifier =
-    pointerInput(start,end) {
-        var distance=0f
-        detectHorizontalDragGestures(
-            onDragStart={distance=0f},
-            onDragCancel={distance=0f},
-            onDragEnd={
-                val threshold=maxOf(42.dp.toPx(),size.width*.13f)
-                if(abs(distance)>=threshold)page(if(distance>0f)-1 else 1)
-                distance=0f
-            },
-            onHorizontalDrag={change,amount->change.consume();distance+=amount}
-        )
-    }
+internal fun trendDragDelta(pixels:Float,plotWidth:Float,span:Long):Double =
+    if(plotWidth>0f) -pixels.toDouble()/plotWidth*span else 0.0
 
 @Composable private fun policy(metric:Metric):TrendPolicy {
     val context=LocalContext.current
@@ -195,6 +211,7 @@ fun metricDisplayValue(value:Double,metric:Metric,unit:String=metric.unit):Strin
     }.format(value)
 }
 private fun levels(data:List<TrendBucket>,policy:TrendPolicy):List<Double> {
+    if(data.isEmpty())return listOf(0.0,1.0,2.0,3.0,4.0)
     val low=if(policy==TrendPolicy.SUM) minOf(0.0,data.minOf{it.value}) else data.minOf{it.value}
     val high=data.maxOf{it.value}
     val raw=if(high>low) (high-low)/3 else maxOf(abs(low)*0.01,0.1)
@@ -210,7 +227,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
     val valid=metricPreferredUnit(metric,unit)
     return metric.factors[valid]?.takeIf{it.isFinite()&&it>0.0}?.let{canonical/it} ?: canonical
 }
-@Composable private fun HealthPlot(trend:MetricTrend,period:Int,ink:Color,selected:Long?,other:MetricTrend?,rangeLabel:String,canMoveNewer:Boolean,page:(Int)->Unit,select:(Long)->Unit) {
+@Composable private fun HealthPlot(trend:MetricTrend,period:Int,ink:Color,selected:Long?,other:MetricTrend?,rangeLabel:String,canMoveOlder:Boolean,canMoveNewer:Boolean,move:(Double)->Boolean,select:(Long)->Unit,gestureActive:(Boolean)->Unit,emptyText:String?) {
     val data=trend.buckets
     val lines=levels(data+other?.buckets.orEmpty(),trend.policy)
     val axis=MaterialTheme.colorScheme.onSurfaceVariant
@@ -223,25 +240,92 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
         color=axis.toArgb()
         textSize=with(androidx.compose.ui.platform.LocalDensity.current){10.sp.toPx()}
     }
-    val margin=with(androidx.compose.ui.platform.LocalDensity.current) {
-        captions.maxOf{paint.measureText(it)}.toDp().coerceAtMost(90.dp)+8.dp
-    }
-    val olderLabel=t("上一段时间","上一段時間","Previous period")
-    val newerLabel=t("下一段时间","下一段時間","Next period")
+    // A fixed right axis margin keeps the drag-to-time ratio constant.
+    val margin=72.dp
+    val olderLabel=t("向过去滚动","向過去捲動","Scroll earlier")
+    val newerLabel=t("向现在滚动","向現在捲動","Scroll later")
     val chartLabel=t("历史趋势图","歷史趨勢圖","History chart")
-    val currentPage by rememberUpdatedState(page)
-    Canvas(Modifier.fillMaxWidth().height(244.dp).padding(end=margin,bottom=24.dp)
+    val currentMove by rememberUpdatedState(move)
+    val currentSelect by rememberUpdatedState(select)
+    val currentGesture by rememberUpdatedState(gestureActive)
+    val currentTrend by rememberUpdatedState(trend)
+    var plotWidth by remember { mutableIntStateOf(1) }
+    val density=androidx.compose.ui.platform.LocalDensity.current
+    val usableWidth=(plotWidth-with(density){6.dp.toPx()}).coerceAtLeast(1f)
+    val currentWidth by rememberUpdatedState(usableWidth)
+    val gestureScope=rememberCoroutineScope()
+    var flingJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    Box(Modifier.fillMaxWidth().height(244.dp)) {
+    Canvas(Modifier.fillMaxSize().padding(end=margin,bottom=24.dp).onSizeChanged{plotWidth=it.width}
         .semantics {
-            contentDescription=chartLabel+" · "+rangeLabel+" · "+data.joinToString { timestamp(it.time)+" "+plotted(it.value) }
-            customActions=listOf(CustomAccessibilityAction(olderLabel){currentPage(-1);true})+
-                if(canMoveNewer)listOf(CustomAccessibilityAction(newerLabel){currentPage(1);true})else emptyList()
+            contentDescription=chartLabel+" · "+rangeLabel
+            customActions=(if(canMoveOlder)listOf(CustomAccessibilityAction(olderLabel){currentMove(-span*.5);true})else emptyList())+
+                if(canMoveNewer)listOf(CustomAccessibilityAction(newerLabel){currentMove(span*.5);true})else emptyList()
         }
-        .pointerInput(trend) {
-            detectTapGestures { pt ->
-                val target=trend.start+span*(pt.x/size.width).coerceIn(0f,1f).toDouble()
-                select(data.minBy {abs(it.time-target)}.time)
+        .pointerInput(Unit) {
+            awaitEachGesture {
+                val down=awaitFirstDown(requireUnconsumed=false)
+                flingJob?.cancel()
+                currentGesture(false)
+                // Use recent actual movement, not a duplicate UP sample. A held
+                // finger naturally expires its velocity before release.
+                val motion=ArrayDeque<Pair<Long,Float>>().apply{add(down.uptimeMillis to down.position.x)}
+                var horizontal=false;var cancelled=false;var total=Offset.Zero
+                try {
+                    while(true){
+                        val event=awaitPointerEvent()
+                        val change=event.changes.firstOrNull{it.id==down.id}?:break
+                        if(!change.pressed){
+                            if(horizontal){
+                                change.consume()
+                                val last=motion.last()
+                                val first=motion.first()
+                                val elapsed=last.first-first.first
+                                val vx=if(change.uptimeMillis-last.first>110L || elapsed<=0L)0f
+                                    else ((last.second-first.second)*1000f/elapsed).coerceIn(-10000f,10000f)
+                                if(abs(vx)>25f){
+                                    flingJob=gestureScope.launch {
+                                        try {
+                                            var previous=0f
+                                            AnimationState(initialValue=0f,initialVelocity=vx).animateDecay(exponentialDecay(frictionMultiplier=1.5f)){
+                                                val delta=value-previous;previous=value
+                                                if(abs(delta)>0.001f && !currentMove(trendDragDelta(delta,currentWidth,currentTrend.end-currentTrend.start)))cancelAnimation()
+                                            }
+                                        }finally {
+                                            if(kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]?.isCancelled!=true)currentGesture(false)
+                                        }
+                                    }
+                                }else currentGesture(false)
+                            } else if(!cancelled && !change.isConsumed) {
+                                val chart=currentTrend
+                                val pad=3.dp.toPx()
+                                val target=chart.start+(chart.end-chart.start)*((change.position.x-pad)/currentWidth).coerceIn(0f,1f).toDouble()
+                                chart.buckets.filter{it.time in chart.start until chart.end}.minByOrNull{abs(it.time-target)}?.let{currentSelect(it.time)}
+                                change.consume()
+                            }
+                            break
+                        }
+                        if(change.isConsumed){cancelled=true;break}
+                        val delta=change.positionChange()
+                        if(abs(delta.x)>0f){
+                            motion.addLast(change.uptimeMillis to change.position.x)
+                            while(motion.size>2 && motion.last().first-motion.first().first>120L)motion.removeFirst()
+                        }
+                        total+=delta
+                        if(!horizontal){
+                            if(abs(total.y)>viewConfiguration.touchSlop && abs(total.y)>abs(total.x)){cancelled=true;break}
+                            if(abs(total.x)>viewConfiguration.touchSlop && abs(total.x)>abs(total.y)){
+                                horizontal=true;currentGesture(true);change.consume()
+                                currentMove(trendDragDelta(total.x,currentWidth,currentTrend.end-currentTrend.start))
+                            }
+                        }else {
+                            change.consume()
+                            currentMove(trendDragDelta(delta.x,currentWidth,currentTrend.end-currentTrend.start))
+                        }
+                    }
+                }finally {if(cancelled)currentGesture(false)}
             }
-        }.trendPagingGesture(trend.start,trend.end){currentPage(it)}) {
+        }) {
         val pad=3.dp.toPx()
         val grid=axis.copy(alpha=.23f)
         val right=size.width-pad
@@ -258,6 +342,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                 pathEffect=PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(),3.dp.toPx())))
             drawContext.canvas.nativeCanvas.drawText(formatter.format(Date(time)),pos,size.height+13.dp.toPx(),paint)
         }
+        clipRect(left=pad,top=0f,right=right,bottom=size.height) {
         if(trend.policy==TrendPolicy.SUM) {
             data.forEach { b ->
                 val next=Instant.ofEpochMilli(b.time).atZone(ZoneId.systemDefault()).plus(1,trend.bin).toInstant().toEpochMilli()
@@ -285,6 +370,9 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
         data.firstOrNull{it.time==selected}?.let {
             val p=Offset(x(it.time),y(it.value));drawLine(axis.copy(alpha=.6f),Offset(p.x,pad),Offset(p.x,size.height-pad),1.dp.toPx());drawCircle(ink,5.dp.toPx(),p)
         }
+        }
+    }
+    if(emptyText!=null)Text(emptyText,Modifier.align(Alignment.Center),color=axis)
     }
 }
 @Composable fun Trend(rows:List<Reading>,metric:Metric,healthHistoryStart:Long?=null,healthHistoryLimited:Boolean=false,
@@ -297,30 +385,43 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
     val prefs=remember(context){context.getSharedPreferences("settings",android.content.Context.MODE_PRIVATE)}
     var period by remember(metric.id) { mutableIntStateOf(readDetailPeriod(prefs)) }
     var selected by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
-    var viewportAnchor by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
-    var explicitPage by rememberSaveable(metric.id) { mutableStateOf(false) }
+    var viewportStart by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
+    var viewportSpan by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
+    var moved by rememberSaveable(metric.id) { mutableStateOf(false) }
+    var dragging by remember { mutableStateOf(false) }
     val policy=policy(metric)
     val samples=remember(rows,selectedUnit){rows.map{TrendSample(it.time,metricConvertedValue(it.value,metric,selectedUnit),it.isHealthReading() && it.id.startsWith("health-connect:"+it.metric+":day:"))}}
     val usable=samples.any{it.value.isFinite()}
-    val resolvedAnchor=viewportAnchor ?: preferredTrendAnchor(samples,period)
-    // An initially empty screen may receive records asynchronously once. A later
-    // refresh may update values, but must not move an already chosen period.
-    LaunchedEffect(usable,metric.id) {
-        if(viewportAnchor==null && usable)viewportAnchor=preferredTrendAnchor(samples,period)
+    val currentWindow=remember(period,policy){metricTrend(emptyList(),period,policy)}
+    val initial=remember(samples,period,policy){metricTrend(emptyList(),period,policy,preferredTrendAnchor(samples,period))}
+    val span=viewportSpan?: (initial.end-initial.start)
+    val maximum=currentWindow.end-span
+    // Local-only and limited provider history stop at the earliest real accessible range.
+    // With full provider history permission the older boundary is unknown until queried.
+    val earliest=remember(samples,period,healthHistoryStart,healthHistoryLimited){
+        val oldest=samples.filter{it.value.isFinite()}.minOfOrNull{it.time}
+        if(healthHistoryStart!=null && !healthHistoryLimited) null
+        else listOfNotNull(oldest,healthHistoryStart).minOrNull()?.let{metricTrend(emptyList(),period,policy,it).start}
     }
-    val trend=remember(samples,period,policy,resolvedAnchor) {
-        metricTrend(samples,period,policy,resolvedAnchor)
+    val minimum=if(healthHistoryStart!=null&&!healthHistoryLimited)0L else minOf(earliest?:initial.start,maximum)
+    val start=(viewportStart?:initial.start).coerceIn(minimum,maximum)
+    val window=TrendViewport(start,span)
+    LaunchedEffect(usable,metric.id,period) {
+        if(viewportStart==null && usable){viewportStart=initial.start;viewportSpan=initial.end-initial.start}
     }
-    LaunchedEffect(metric.id,trend.start,trend.end) { onRangeRequested(trend.start,trend.end) }
-    val currentWindow=metricTrend(emptyList(),period,policy)
-    val canMoveNewer=trend.start<currentWindow.start
-    val page:(Int)->Unit={ direction->
-        val next=pageTrendAnchor(resolvedAnchor,period,direction)
-        if(next!=resolvedAnchor){viewportAnchor=next;explicitPage=true;selected=null}
+    val prepared=remember(samples,period,policy){PreparedTrend(samples,period,policy)}
+    val trend=remember(prepared,window){prepared.viewport(window.start,window.end)}
+    // Load provider history only once the gesture settles; don't cancel/reissue a
+    // provider query for every animation frame.
+    LaunchedEffect(metric.id,window,dragging) {
+        if(!dragging){kotlinx.coroutines.delay(160);onRangeRequested(window.start,window.end)}
     }
-    val olderLabel=t("上一段时间","上一段時間","Previous period")
-    val newerLabel=t("下一段时间","下一段時間","Next period")
-    val chartLabel=t("历史趋势图","歷史趨勢圖","History chart")
+    val move:(Double)->Boolean={delta->
+        val from=(viewportStart?:start).coerceIn(minimum,maximum)
+        val next=TrendViewport(from,span).shifted(delta,minimum,maximum)
+        if(next.start!=from){viewportStart=next.start;viewportSpan=span;moved=true}
+        next.start!=from
+    }
     val requestedRangeCovered=healthRangeStart!=null && healthRangeEnd!=null && healthRangeStart<=trend.start && healthRangeEnd>=trend.end
     val muted=MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -332,53 +433,46 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                 Box(Modifier.weight(1f).heightIn(min=34.dp).clip(CircleShape)
                     .background(if(active) MaterialTheme.colorScheme.surface else Color.Transparent)
                     .selectable(active){
-                        if(period!=p){period=p;writeDetailPeriod(prefs,p);selected=null
-                            if(!explicitPage)viewportAnchor=if(usable)preferredTrendAnchor(samples,p) else null
+                        if(period!=p){
+                            val anchor=if(moved)(window.end-1)else preferredTrendAnchor(samples,p)
+                            val target=metricTrend(emptyList(),p,policy,anchor)
+                            period=p;writeDetailPeriod(prefs,p);selected=null
+                            viewportStart=target.start;viewportSpan=target.end-target.start
                         }
                     },contentAlignment=Alignment.Center) {
                     Text(label,fontSize=13.sp,fontWeight=if(active) FontWeight.Bold else FontWeight.Medium)
                 }
             }
         }
-        if(!requestedRangeCovered && healthHistoryStart!=null && trend.start<healthHistoryStart) {
-            Text(t("系统健康的可读取记录从此日期开始：","系統健康的可讀取記錄從此日期開始：","System health records are available from:")+" "+DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(healthHistoryStart)),
-                 color=muted,fontSize=13.sp)
+        val secondaryPrepared=remember(rows,period,policy,selectedUnit) {
+            if(metric.fields.isEmpty()) null else PreparedTrend(rows.mapNotNull{row->
+                row.secondary?.let{TrendSample(row.time,metricConvertedValue(it,metric,selectedUnit))}
+            },period,policy)
         }
-        val other=remember(rows,period,policy,resolvedAnchor) {
-            if(metric.fields.isEmpty()) null else metricTrend(rows.mapNotNull { row ->
-                row.secondary?.let { TrendSample(row.time,it) }
-            },period,policy,resolvedAnchor)
-        }
-        val current=trend.buckets.firstOrNull{it.time==selected}
+        val other=remember(secondaryPrepared,window){secondaryPrepared?.viewport(window.start,window.end)}
+        val current=trend.buckets.firstOrNull{it.time==selected && it.time in window.start until window.end}
         val value=current?.value ?: trend.summary
         val format=DateFormat.getDateInstance(DateFormat.MEDIUM)
-        val rangeLabel=when(period) {
-            365 -> java.text.SimpleDateFormat(if(Locale.getDefault().language=="zh")"yyyy年" else "yyyy",Locale.getDefault()).format(Date(trend.start))
-            30 -> java.text.SimpleDateFormat(if(Locale.getDefault().language=="zh")"yyyy年M月" else "MMMM yyyy",Locale.getDefault()).format(Date(trend.start))
-            1 -> format.format(Date(trend.start))
-            else -> format.format(Date(trend.start))+" – "+format.format(Date(trend.end-1))
-        }
-        val emptyArea=Modifier.fillMaxWidth().height(245.dp).semantics {
-            contentDescription=chartLabel+" · "+rangeLabel
-            customActions=listOf(CustomAccessibilityAction(olderLabel){page(-1);true})+
-                if(canMoveNewer)listOf(CustomAccessibilityAction(newerLabel){page(1);true})else emptyList()
-        }.trendPagingGesture(trend.start,trend.end,page)
-        if(healthRangeLoading && !requestedRangeCovered && healthHistoryStart!=null && trend.start<healthHistoryStart) {
-            Text(rangeLabel,color=muted,fontSize=14.sp)
-            Box(emptyArea,contentAlignment=Alignment.Center) {CircularProgressIndicator()}
-        } else if(value==null) {
-            Text(rangeLabel,color=muted,fontSize=14.sp)
-            Box(emptyArea,contentAlignment=Alignment.Center) {Text(t("这段时间没有记录","這段時間沒有記錄","No records in this period"),color=muted)}
-        } else {
-            Column {
-                Text(when(policy){TrendPolicy.SUM->t("总计","總計","Total");TrendPolicy.LATEST->t("最新","最新","Latest");else->t("平均","平均","Average")},color=muted,fontWeight=FontWeight.Medium,fontSize=15.sp)
-                Row(verticalAlignment=Alignment.Bottom) {
-                    Text(metric.readingText(value,other?.buckets?.firstOrNull{it.time==selected}?.value ?: other?.summary,selectedUnit),fontWeight=FontWeight.Bold,fontSize=37.sp,lineHeight=43.sp)
-                    Text(" "+unit,Modifier.padding(bottom=5.dp),fontWeight=FontWeight.SemiBold,color=muted)
-                }
-                Text(current?.let{format.format(Date(it.time))} ?: rangeLabel,color=muted,fontSize=14.sp)
+        val rangeLabel=if(period==1) {
+            val f=DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT)
+            f.format(Date(trend.start))+" – "+f.format(Date(trend.end))
+        }else format.format(Date(trend.start))+" – "+format.format(Date(trend.end-1))
+        // Keep the chart in the same place even when there are gaps or a load is pending.
+        Column(Modifier.height(91.dp)) {
+            Text(when(policy){TrendPolicy.SUM->t("总计","總計","Total");TrendPolicy.LATEST->t("最新","最新","Latest");else->t("平均","平均","Average")},color=muted,fontWeight=FontWeight.Medium,fontSize=15.sp)
+            Row(verticalAlignment=Alignment.Bottom) {
+                Text(value?.let{metric.readingText(it,other?.buckets?.firstOrNull{b->b.time==selected}?.value ?: other?.summary,selectedUnit)}?:"—",fontWeight=FontWeight.Bold,fontSize=37.sp,lineHeight=43.sp,maxLines=1)
+                Text(" "+unit,Modifier.padding(bottom=5.dp),fontWeight=FontWeight.SemiBold,color=muted)
             }
-            HealthPlot(trend,period,ink,selected,other,rangeLabel,canMoveNewer,page){ selected=it }
+            Text(current?.let{if(period==1)DateFormat.getDateTimeInstance().format(Date(it.time))else format.format(Date(it.time))} ?: rangeLabel,color=muted,fontSize=14.sp,maxLines=1)
+        }
+        HealthPlot(trend,period,ink,selected,other,rangeLabel,start>minimum,start<maximum,move,{selected=it},{dragging=it},
+            if(healthRangeLoading&&!requestedRangeCovered)t("正在读取记录…","正在讀取記錄…","Loading records…")
+            else if(value==null)t("这段时间没有记录","這段時間沒有記錄","No records in this period")else null)
+
+        if(healthHistoryLimited && !requestedRangeCovered && healthHistoryStart!=null && trend.start<healthHistoryStart) {
+            Text(t("系统健康的可读取记录从此日期开始：","系統健康的可讀取記錄從此日期開始：","System health records are available from:")+" "+DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(healthHistoryStart)),
+                 color=muted,fontSize=13.sp)
         }
     }
 }

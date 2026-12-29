@@ -1,10 +1,22 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>
 
-# 健康+ / HealthMore
+# 健康+：補充健康指標
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**1.0 首發版本準備發布，商店公開狀態以實際審核結果為準。App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。**
+<!-- distribution-links:start -->
+**免費下載**
+
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="下載 Android APK" width="135" height="40"></a>
+
+App Store 審核中 · Google Play 尚未發布
+<!-- distribution-links:end -->
+
+**1.0 首發版本準備發布，商店公開狀態以實際審核結果為準。App 可離線使用，不收集使用統計或上傳健康記錄。**
+
+健康+不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。
+
+iOS 與 Google Play 版透過各自商店更新。官網 Android APK 版可在設定中主動檢查更新，點選下載後由系統瀏覽器下載。此操作僅取得版本資訊。不同管道的 APK 簽章可能不同，請沿用原安裝管道更新；不要為了切換管道解除安裝 App，以免遺失本機記錄，請先做好加密備份。
 
 補全系統健康未記錄的指標。 尿酸、肌酐、肝功能、血脂……手動補足系統健康中缺少或不易輸入的健檢與化驗數值，也可連接 Apple 健康或 Health Connect，集中檢視既有紀錄與長期趨勢。
 

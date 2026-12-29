@@ -1,0 +1,51 @@
+"""Verified distribution destinations shared by website and all README languages."""
+from html import escape
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parent.parent
+APPLE = "https://apps.apple.com/app/id6853467463"
+PLAY = "https://play.google.com/store/apps/details?id=com.ct106.healthmore"
+APK = "https://healthmore.ct106.com/download/healthmore.apk"
+# Store URLs are assigned but not publicly available until the stores approve.
+STORE_NAMES = {"zh-Hans": "健康+：补充健康指标", "zh-Hant": "健康+：補充健康指標"}
+STORE_STATUS = {
+    "zh-Hans": ("免费下载", "App Store 审核中 · Google Play 尚未发布", "下载 Android APK"),
+    "zh-Hant": ("免費下載", "App Store 審核中 · Google Play 尚未發布", "下載 Android APK"),
+    "en": ("Free download", "App Store under review · Google Play not yet available", "Download Android APK"),
+    "ja": ("無料ダウンロード", "App Store 審査中 · Google Play 未公開", "Android APK をダウンロード"),
+    "ko": ("무료 다운로드", "App Store 심사 중 · Google Play 출시 전", "Android APK 다운로드"),
+    "de": ("Kostenloser Download", "App Store in Prüfung · Google Play noch nicht verfügbar", "Android-APK herunterladen"),
+}
+
+def direct_release():
+    """Publish only when the actual release APK and well-formed metadata are present."""
+    binary = ROOT / "download/healthmore.apk"
+    manifest = ROOT / "download/update_android.json"
+    if not binary.exists() and not manifest.exists():
+        return None
+    assert binary.is_file() and binary.stat().st_size > 100, "Missing release APK"
+    data = json.loads(manifest.read_text())
+    assert type(data["versionCode"]) is int and data["versionCode"] > 0
+    assert isinstance(data["versionName"], str) and data["versionName"]
+    assert data["downloadUrl"] == APK
+    assert isinstance(data["releaseNotes"], str)
+    return data
+
+def store_badges(prefix):
+    return (f'<a href="{APPLE}"><img src="{prefix}assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> '
+            f'<a href="{PLAY}"><img src="{prefix}assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a>')
+
+def website_links(locale, prefix):
+    title, status, label = STORE_STATUS[locale]
+    release = direct_release()
+    download = (f'<a class="apk-download" href="{prefix}download/healthmore.apk?v={release["versionCode"]}" download>'
+                f'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{escape(label)}</a>') if release else ""
+    return (f'<div class="distribution"><p class="download-title">{escape(title)}</p><div class="download-buttons">'
+            f'{store_badges(prefix)}{download}</div><p class="download-status">{escape(status)}</p></div>')
+
+def readme_links(locale):
+    title, status, label = STORE_STATUS[locale]
+    release = direct_release()
+    download = f' <a href="{APK}?v={release["versionCode"]}"><img src="assets/badges/android-apk.svg" alt="{escape(label)}" width="135" height="40"></a>' if release else ""
+    return f'<!-- distribution-links:start -->\n**{title}**\n\n{store_badges("")}{download}\n\n{status}\n<!-- distribution-links:end -->\n'

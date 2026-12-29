@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 import re, hashlib
+from distribution_links import APPLE, PLAY, APK, STORE_STATUS, direct_release
 ROOT=Path(__file__).resolve().parent.parent; SITE=ROOT
 class Parser(HTMLParser):
  def __init__(self):super().__init__();self.refs=[];self.links=[];self.lang='';self.h1=0
@@ -42,7 +43,21 @@ for f in pages:
   if u.scheme or ref.startswith('#'):continue
   t=(f.parent/u.path).resolve();assert t.exists(),(f,ref)
   if t.is_dir():assert (t/'index.html').is_file(),(f,ref)
- assert not re.search(r'apps\.apple\.com|play\.google\.com|cloudflareinsights',s),f
+ assert 'cloudflareinsights' not in s,f
+ is_home=f==SITE/'index.html' or f.parent.name in locales
+ if is_home:
+  assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
+  assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
+  assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
+  assert STORE_STATUS[p.lang][1] in s,f
+  release=direct_release()
+  links=[r for r in p.refs if 'download/healthmore.apk' in r]
+  assert len(links)==(1 if release else 0),f
+  if release: assert links[0].endswith(f'?v={release["versionCode"]}'),f
+ else:
+  assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
+ if f.name=='privacy.html' or f.parent.name in ['privacy','guide','support']:
+  assert ('update_android.json' in s if f.name=='privacy.html' or f.parent.name=='privacy' else True),f
  total+=1
 assert total==26,total
 for name in ('ios-08-summary','ios-11-detail','android-13-browse','android-34-backup'):
@@ -52,5 +67,9 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}; urls=ET.parse(SITE/'site
 assert all(u.find('s:loc',ns).text.startswith(BASE+'/') for u in urls)
 for k in locales:
  f=ROOT/('README.md' if k=='zh-Hans' else f'README.{k}.md');assert f.exists(),f
- assert 'docs/branding/icon-light.png' in f.read_text() and 'docs/branding/icon-dark.png' in f.read_text(),f
-print('PASS: 26 HTML pages, all local links, 7 alternates, canonical/metadata, root-only language redirect, 25 sitemap entries, six README files; 24 distinct locale-matched native screenshots; no invented store links or trackers.')
+ s=f.read_text()
+ assert 'docs/branding/icon-light.png' in s and 'docs/branding/icon-dark.png' in s,f
+ assert s.count(APPLE)==1 and s.count(PLAY)==1,f
+ assert 'update_android.json' in s and STORE_STATUS[k][1] in s,f
+ assert (APK in s)==bool(direct_release()),f
+print('PASS: 26 HTML pages, all local links, 7 alternates, canonical/metadata, root-only language redirect, 25 sitemap entries, six README files; 24 distinct locale-matched native screenshots; verified store destinations, localized status, conditional direct APK, no trackers.')

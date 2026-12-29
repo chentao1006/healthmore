@@ -614,3 +614,67 @@ for _locale,_copy in _REPORT_EXPORT.items():
         if _old in _p_data: _p_data=_p_data.replace(_old,_system)
     _content['privacy'][3]=(_p_title,_p_data)
     _content['privacy'][4]=(_content['privacy'][4][0],_privacy)
+
+# Distribution-channel privacy: only direct Android APK has a manual update check.
+# Keep the rest of each locale's existing data and backup policy unchanged.
+_UPDATE_COPY = {
+ 'zh-Hans': (
+  '当前版本的健康+不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。',
+  '健康+不收集使用统计，也不向服务器发送健康记录或设备标识。iOS 和 Google Play 版不会主动联网。Android 官网 APK 仅在你主动点击「检查更新」时，向 https://healthmore.ct106.com/download/update_android.json 发出 HTTPS GET 请求，只获取版本信息；服务器普通连接日志可能包含 IP 地址和 User-Agent。没有后台联网。选择下载新版时，由系统浏览器下载。',
+  '应用可离线使用，不发起网络请求，不收集使用统计或上传健康记录。',
+  '应用可离线使用，不收集使用统计或上传健康记录。',
+  '如何更新',
+  'iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在设置中主动检查更新，点击下载后由系统浏览器下载。此操作仅获取版本信息。不同渠道的 APK 签名可能不同，请沿用原安装渠道更新；不要为了切换渠道卸载应用，以免丢失本地记录，先做好加密备份。'
+ ),
+ 'zh-Hant': (
+  '目前版本的健康+不發起網路請求，不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。',
+  '健康+不收集使用統計，也不向伺服器傳送健康記錄或裝置識別碼。iOS 和 Google Play 版不會主動連網。Android 官網 APK 僅在你主動點選「檢查更新」時，向 https://healthmore.ct106.com/download/update_android.json 發出 HTTPS GET 請求，只取得版本資訊；伺服器一般連線日誌可能包含 IP 位址及 User-Agent。沒有背景連網。選擇下載新版時，由系統瀏覽器下載。',
+  'App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。',
+  'App 可離線使用，不收集使用統計或上傳健康記錄。',
+  '如何更新',
+  'iOS 與 Google Play 版透過各自商店更新。官網 Android APK 版可在設定中主動檢查更新，點選下載後由系統瀏覽器下載。此操作僅取得版本資訊。不同管道的 APK 簽章可能不同，請沿用原安裝管道更新；不要為了切換管道解除安裝 App，以免遺失本機記錄，請先做好加密備份。'
+ ),
+ 'en': (
+  'The current version of HealthMore makes no network requests and collects no usage statistics and transmits no health records or device identifiers to servers.',
+  'HealthMore collects no usage statistics and sends no health records or device identifiers to servers. The iOS and Google Play versions make no network requests. Only when you explicitly tap Check for updates in the direct Android APK does the app make an HTTPS GET request to https://healthmore.ct106.com/download/update_android.json, retrieving version information only. Ordinary server connection logs may contain your IP address and User-Agent. There is no background networking. Choosing to download a new version opens the system browser.',
+  'The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.',
+  'The app works offline, collects no usage statistics, and uploads no health records.',
+  'How do I update?',
+  'Update iOS and Google Play versions through their respective stores. In the direct Android APK version, you can manually check for updates in Settings; selecting a download opens the system browser. The check retrieves version information only. APK signing keys may differ between distribution channels, so continue updating through your original channel. Do not uninstall just to switch channels, because that may delete local records. Make an encrypted backup first.'
+ ),
+ 'ja': (
+  '現行版のHealthMoreはネットワーク通信を行わず、利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。',
+  'HealthMoreは利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。iOS版とGoogle Play版から通信は行いません。公式サイトのAndroid APK版のみ、ユーザーが「アップデートを確認」を明示的に選択したときに https://healthmore.ct106.com/download/update_android.json へHTTPS GETリクエストを送り、バージョン情報だけを取得します。通常のサーバー接続ログにはIPアドレスやUser-Agentが含まれる場合があります。バックグラウンド通信はありません。新しい版のダウンロードを選ぶとシステムブラウザーが開きます。',
+  'オフラインで利用でき、通信や利用統計の収集、健康記録の送信は行いません。',
+  'オフラインで利用でき、利用統計の収集や健康記録の送信は行いません。',
+  'アップデート方法',
+  'iOS版とGoogle Play版は各ストアで更新してください。公式サイトのAndroid APK版では設定から手動でアップデートを確認し、ダウンロードを選ぶとシステムブラウザーが開きます。確認ではバージョン情報だけを取得します。配布経路によってAPKの署名が異なる場合があります。最初にインストールした経路で更新を続けてください。経路を切り替えるためのアンインストールは端末内の記録が失われるおそれがあるので避け、先に暗号化バックアップを作成してください。'
+ ),
+ 'ko': (
+  '현재 HealthMore은 네트워크 요청을 하지 않으며 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다.',
+  'HealthMore은 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다. iOS 및 Google Play 버전은 네트워크 요청을 하지 않습니다. 공식 웹사이트의 Android APK 버전에서 사용자가 직접 업데이트 확인을 선택할 때만 https://healthmore.ct106.com/download/update_android.json 으로 HTTPS GET 요청을 보내 버전 정보만 가져옵니다. 일반 서버 연결 로그에는 IP 주소와 User-Agent가 포함될 수 있습니다. 백그라운드 네트워크 연결은 없습니다. 새 버전 다운로드를 선택하면 시스템 브라우저가 열립니다.',
+  '오프라인에서 사용할 수 있으며 네트워크 요청, 사용 통계 수집 또는 건강 기록 업로드를 하지 않습니다.',
+  '오프라인에서 사용할 수 있으며 사용 통계를 수집하거나 건강 기록을 업로드하지 않습니다.',
+  '업데이트 방법',
+  'iOS와 Google Play 버전은 각 스토어에서 업데이트하세요. 공식 웹사이트 Android APK 버전은 설정에서 수동으로 업데이트를 확인하고 다운로드를 선택하면 시스템 브라우저가 열립니다. 확인은 버전 정보만 가져옵니다. 배포 경로에 따라 APK 서명이 다를 수 있으므로 처음 설치한 경로를 계속 이용하세요. 경로를 바꾸기 위해 앱을 삭제하면 로컬 기록을 잃을 수 있으니 먼저 암호화된 백업을 만들고 앱 삭제를 피하세요.'
+ ),
+ 'de': (
+  'Die aktuelle Version von HealthMore stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server.',
+  'HealthMore erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die iOS- und Google-Play-Versionen stellen keine Netzwerkanfragen. Nur wenn du in der Android-APK von der Website ausdrücklich „Auf Updates prüfen“ auswählst, sendet die App eine HTTPS-GET-Anfrage an https://healthmore.ct106.com/download/update_android.json und ruft ausschließlich Versionsinformationen ab. Übliche Server-Verbindungsprotokolle können IP-Adresse und User-Agent enthalten. Es gibt keine Netzwerkzugriffe im Hintergrund. Wenn du eine neue Version herunterladen möchtest, öffnet sich der Systembrowser.',
+  'Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.',
+  'Die App funktioniert offline, erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.',
+  'Wie aktualisiere ich die App?',
+  'Aktualisiere iOS- und Google-Play-Versionen über den jeweiligen Store. In der Android-APK von der Website kannst du in den Einstellungen manuell nach Updates suchen; der Download öffnet den Systembrowser. Die Prüfung ruft ausschließlich Versionsinformationen ab. APK-Signaturen können sich je nach Vertriebskanal unterscheiden. Aktualisiere deshalb weiterhin über deinen ursprünglichen Kanal. Deinstalliere die App nicht nur zum Kanalwechsel, da dabei lokale Daten verloren gehen können. Erstelle zuerst eine verschlüsselte Sicherung.'
+ ),
+}
+for _locale, (_old_policy, _policy, _old_readme, _readme, _update_title, _update_help) in _UPDATE_COPY.items():
+    _d = L[_locale]
+    _i = next(i for i, (_, body) in enumerate(_d['privacy']) if _old_policy in body)
+    _t, _b = _d['privacy'][_i]
+    _d['privacy'][_i] = (_t, _b.replace(_old_policy, _policy))
+    assert _old_readme in _d['readme']
+    _d['readme'] = _d['readme'].replace(_old_readme, _readme)
+    _d['guide'].append((_update_title, _update_help))
+    _d['faq'].append((_update_title, _update_help))
+    _d['distribution_privacy'] = _policy
+    _d['distribution_help'] = _update_help

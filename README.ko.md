@@ -4,7 +4,19 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**버전 1.0 출시를 준비 중이며 스토어 공개 여부는 심사 결과에 따릅니다. 오프라인에서 사용할 수 있으며 네트워크 요청, 사용 통계 수집 또는 건강 기록 업로드를 하지 않습니다.**
+<!-- distribution-links:start -->
+**무료 다운로드**
+
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="Android APK 다운로드" width="135" height="40"></a>
+
+App Store 심사 중 · Google Play 출시 전
+<!-- distribution-links:end -->
+
+**버전 1.0 출시를 준비 중이며 스토어 공개 여부는 심사 결과에 따릅니다. 오프라인에서 사용할 수 있으며 사용 통계를 수집하거나 건강 기록을 업로드하지 않습니다.**
+
+HealthMore은 사용 통계를 수집하지 않고 건강 기록이나 기기 식별자를 서버로 전송하지 않습니다. iOS 및 Google Play 버전은 네트워크 요청을 하지 않습니다. 공식 웹사이트의 Android APK 버전에서 사용자가 직접 업데이트 확인을 선택할 때만 https://healthmore.ct106.com/download/update_android.json 으로 HTTPS GET 요청을 보내 버전 정보만 가져옵니다. 일반 서버 연결 로그에는 IP 주소와 User-Agent가 포함될 수 있습니다. 백그라운드 네트워크 연결은 없습니다. 새 버전 다운로드를 선택하면 시스템 브라우저가 열립니다.
+
+iOS와 Google Play 버전은 각 스토어에서 업데이트하세요. 공식 웹사이트 Android APK 버전은 설정에서 수동으로 업데이트를 확인하고 다운로드를 선택하면 시스템 브라우저가 열립니다. 확인은 버전 정보만 가져옵니다. 배포 경로에 따라 APK 서명이 다를 수 있으므로 처음 설치한 경로를 계속 이용하세요. 경로를 바꾸기 위해 앱을 삭제하면 로컬 기록을 잃을 수 있으니 먼저 암호화된 백업을 만들고 앱 삭제를 피하세요.
 
 기본 건강 앱이 놓친 지표까지 기록하세요. 요산, 크레아티닌, 간 기능, 혈중 지질 등의 검사 결과를 직접 기록하세요. Apple 건강 또는 Health Connect에 연결하여 지원되는 기존 측정값과 수동 기록을 함께 보고 장기 추세를 확인할 수 있습니다.
 

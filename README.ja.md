@@ -4,7 +4,19 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**バージョン1.0はリリース準備中です。ストアでの公開は審査結果によります。オフラインで利用でき、通信や利用統計の収集、健康記録の送信は行いません。**
+<!-- distribution-links:start -->
+**無料ダウンロード**
+
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="Android APK をダウンロード" width="135" height="40"></a>
+
+App Store 審査中 · Google Play 未公開
+<!-- distribution-links:end -->
+
+**バージョン1.0はリリース準備中です。ストアでの公開は審査結果によります。オフラインで利用でき、利用統計の収集や健康記録の送信は行いません。**
+
+HealthMoreは利用統計を収集せず、健康記録や端末識別子をサーバーへ送信しません。iOS版とGoogle Play版から通信は行いません。公式サイトのAndroid APK版のみ、ユーザーが「アップデートを確認」を明示的に選択したときに https://healthmore.ct106.com/download/update_android.json へHTTPS GETリクエストを送り、バージョン情報だけを取得します。通常のサーバー接続ログにはIPアドレスやUser-Agentが含まれる場合があります。バックグラウンド通信はありません。新しい版のダウンロードを選ぶとシステムブラウザーが開きます。
+
+iOS版とGoogle Play版は各ストアで更新してください。公式サイトのAndroid APK版では設定から手動でアップデートを確認し、ダウンロードを選ぶとシステムブラウザーが開きます。確認ではバージョン情報だけを取得します。配布経路によってAPKの署名が異なる場合があります。最初にインストールした経路で更新を続けてください。経路を切り替えるためのアンインストールは端末内の記録が失われるおそれがあるので避け、先に暗号化バックアップを作成してください。
 
 標準の健康アプリで記録しにくい検査項目も。 尿酸、クレアチニン、肝機能、脂質などの健診・検査値を手動で記録。Apple ヘルスケアまたは Health Connect に接続すると、対応する既存記録と合わせて長期的な推移を確認できます。
 

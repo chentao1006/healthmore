@@ -4,7 +4,19 @@
 
 [简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
 
-**Version 1.0 wird zur Veröffentlichung vorbereitet; die Verfügbarkeit hängt von der Store-Prüfung ab. Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.**
+<!-- distribution-links:start -->
+**Kostenloser Download**
+
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="Android-APK herunterladen" width="135" height="40"></a>
+
+App Store in Prüfung · Google Play noch nicht verfügbar
+<!-- distribution-links:end -->
+
+**Version 1.0 wird zur Veröffentlichung vorbereitet; die Verfügbarkeit hängt von der Store-Prüfung ab. Die App funktioniert offline, erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.**
+
+HealthMore erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsdaten noch Gerätekennungen an Server. Die iOS- und Google-Play-Versionen stellen keine Netzwerkanfragen. Nur wenn du in der Android-APK von der Website ausdrücklich „Auf Updates prüfen“ auswählst, sendet die App eine HTTPS-GET-Anfrage an https://healthmore.ct106.com/download/update_android.json und ruft ausschließlich Versionsinformationen ab. Übliche Server-Verbindungsprotokolle können IP-Adresse und User-Agent enthalten. Es gibt keine Netzwerkzugriffe im Hintergrund. Wenn du eine neue Version herunterladen möchtest, öffnet sich der Systembrowser.
+
+Aktualisiere iOS- und Google-Play-Versionen über den jeweiligen Store. In der Android-APK von der Website kannst du in den Einstellungen manuell nach Updates suchen; der Download öffnet den Systembrowser. Die Prüfung ruft ausschließlich Versionsinformationen ab. APK-Signaturen können sich je nach Vertriebskanal unterscheiden. Aktualisiere deshalb weiterhin über deinen ursprünglichen Kanal. Deinstalliere die App nicht nur zum Kanalwechsel, da dabei lokale Daten verloren gehen können. Erstelle zuerst eine verschlüsselte Sicherung.
 
 Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde auf Wunsch Apple Health oder Health Connect, um unterstützte vorhandene Messungen zusammen mit deinen eigenen Einträgen und Langzeittrends anzusehen.
 

@@ -23,6 +23,7 @@ local.properties
 *.xcarchive/
 *.ipa
 *.apk
+!/download/healthmore.apk
 *.aab
 *.healthmore
 *.healthset

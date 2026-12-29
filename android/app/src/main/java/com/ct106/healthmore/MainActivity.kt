@@ -345,12 +345,16 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
         val metric=m
         val range=rangeRequest
         val cutoff=health.historyStartMillis
-        historical=null
         if(showSystemHealth && metric!=null && range!=null && cutoff!=null && health.granted &&
             metric.id in health.systemMetrics && range.first<cutoff) {
+            val cached=historical
+            if(cached?.complete==true && cached.coveredStart?.let{it<=range.first}==true &&
+                cached.coveredEnd?.let{it>=minOf(range.second,cutoff)}==true)return@LaunchedEffect
             historyLoading=true
             try {
-                historical=withContext(Dispatchers.IO){loadHealthRange(context,metric,range.first,range.second,cutoff)}
+                val width=range.second-range.first
+                val result=withContext(Dispatchers.IO){loadHealthRange(context,metric,range.first-width/2,range.second+width/2,cutoff)}
+                if(result.complete || result.rows.isNotEmpty())historical=result
             } finally { historyLoading=false }
         } else historyLoading=false
     }
@@ -365,7 +369,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
         result?.complete==true && base!=null && coveredStart!=null && coveredEnd!=null &&
             coveredStart<=range.first && coveredEnd>=minOf(range.second,base)
     }
-    val detailCutoff=health.historyStartMillis?.let{base->minOf(base,historical?.coveredStart?:base)}
+    val detailCutoff=health.historyStartMillis
     fun back() {
         when {
             settings -> settings=false
@@ -447,6 +451,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                         }.apply()
                         unitRevision++
                     }
+                    UpdateSettingsSection()
                     val appVersion = remember(context) {
                         context.packageManager.getPackageInfo(context.packageName,0).versionName.orEmpty()
                     }

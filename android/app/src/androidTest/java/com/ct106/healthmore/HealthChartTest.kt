@@ -57,40 +57,29 @@ class HealthChartTest {
             assertEquals(setOf(DETAIL_PERIOD_KEY),prefs.all.keys)
         } finally {context.deleteSharedPreferences(name)}
     }
-    @Test fun swipeCalendarPagesRespectMonthYearAndDST() {
-        fun bounds(anchor:Long,p:Int)=metricTrend(emptyList(),p,TrendPolicy.MEAN,anchor,zone)
-        val now=d(12,28)
-        val marchDay=d(3,8)
-        val day=bounds(marchDay,1)
-        val previousDay=bounds(pageTrendAnchor(marchDay,1,-1,now,zone),1)
-        assertEquals(day.start,previousDay.end)
-        assertEquals(23L*3600*1000,day.end-day.start)
-        val week=bounds(d(3,10),7)
-        assertEquals(week.start,bounds(pageTrendAnchor(d(3,10),7,-1,now,zone),7).end)
-        val february=bounds(pageTrendAnchor(d(3,31),30,-1,now,zone),30)
-        assertEquals(LocalDate.of(2026,2,1).atStartOfDay(zone).toInstant().toEpochMilli(),february.start)
-        assertEquals(LocalDate.of(2026,3,1).atStartOfDay(zone).toInstant().toEpochMilli(),february.end)
-        val half=bounds(d(12,28),180)
-        assertEquals(half.start,bounds(pageTrendAnchor(now,180,-1,now,zone),180).end)
-        val year=bounds(now,365)
-        assertEquals(year.start,bounds(pageTrendAnchor(now,365,-1,now,zone),365).end)
-        for(p in listOf(1,7,30,180,365)){
-            val older=pageTrendAnchor(now,p,-1,now,zone)
-            val restored=pageTrendAnchor(older,p,1,now,zone)
-            assertEquals(bounds(now,p).start,bounds(restored,p).start)
-            assertEquals(now,pageTrendAnchor(now,p,1,now,zone))
-            val empty=metricTrend(listOf(TrendSample(now,10.0)),p,TrendPolicy.MEAN,older,zone)
-            assertTrue(empty.buckets.isEmpty())
-        }
-        val future=LocalDate.of(2028,1,1).atStartOfDay(zone).toInstant().toEpochMilli()
-        assertEquals(now,preferredTrendAnchor(listOf(TrendSample(future,1.0)),30,now,zone))
+    @Test fun continuousTimeWindowKeepsExactWidthAcrossCalendarBoundaries(){
+        val original=metricTrend(emptyList(),30,TrendPolicy.MEAN,d(3,31),zone)
+        val view=TrendViewport(original.start,original.end-original.start)
+        val shifted=view.shifted(trendDragDelta(250f,1000f,view.span),0L,d(12,28))
+        assertEquals(view.span/4,view.start-shifted.start)
+        assertEquals(view.span,shifted.end-shifted.start)
+        val restored=shifted.shifted(trendDragDelta(-250f,1000f,view.span),0L,d(12,28))
+        assertEquals(view,restored)
+        val march=metricTrend(emptyList(),1,TrendPolicy.MEAN,d(3,8),zone)
+        val day=TrendViewport(march.start,march.end-march.start)
+        assertEquals(23L*3600*1000,day.span)
+        assertEquals(day.span,day.shifted(-86400000.0,0,d(12,28)).span)
+        assertEquals(view.start,view.shifted(1e16,0,view.start).start)
+        assertEquals(0L,view.shifted(-1e16,0,view.start).start)
     }
-    @Test fun weeklyNewerClampReachesCurrentWindowInsteadOfFuture(){
-        val now=d(12,28)
-        val past=d(12,25)
-        val next=pageTrendAnchor(past,7,1,now,zone)
-        assertEquals(now,next)
-        assertEquals(metricTrend(emptyList(),7,TrendPolicy.MEAN,now,zone).end,metricTrend(emptyList(),7,TrendPolicy.MEAN,next,zone).end)
+    @Test fun movingWindowDoesNotChangeCalendarBucketValue(){
+        val rows=listOf(TrendSample(d(3,1,12),100.0),TrendSample(d(3,20,12),200.0))
+        val one=metricTrend(rows,365,TrendPolicy.MEAN,d(12,28),zone,window=d(3,5) to d(4,5))
+        val two=metricTrend(rows,365,TrendPolicy.MEAN,d(12,28),zone,window=d(3,15) to d(4,15))
+        assertEquals(150.0,one.buckets.single().value,0.0)
+        assertEquals(one.buckets,two.buckets)
+        assertEquals(200.0,one.summary!!,0.0)
+        assertEquals(200.0,two.summary!!,0.0)
     }
     @Test fun compatibleDisplayUnitConversionUsesActualCatalog() {
         val context=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext

@@ -1,5 +1,7 @@
 from pathlib import Path
 from website_content import L, DESKTOP
+from distribution_links import readme_links, STORE_NAMES
+import re
 ROOT=Path(__file__).resolve().parent.parent
 files={'zh-Hans':'README.md','zh-Hant':'README.zh-Hant.md','en':'README.en.md','ja':'README.ja.md','ko':'README.ko.md','de':'README.de.md'}
 brand='<picture><source media="(prefers-color-scheme: dark)" srcset="docs/branding/icon-dark.png"><img alt="HealthMore" src="docs/branding/icon-light.png" width="96" height="96"></picture>'
@@ -12,7 +14,7 @@ info={
 'de':['iOS 17+: `ios/HealthMore.xcodeproj` in Xcode öffnen, HealthMore und einen iPhone-Simulator auswählen.','Android 10+: `android/` in Android Studio öffnen; JDK 17 und Android SDK 36 werden benötigt.','Messungen behalten Originalwert und Einheit; der Standardwert entspricht dem Originalwert mal Umrechnungsfaktor. Import führt Daten zusammen, ohne bestehende Einträge zu überschreiben; keine automatische Synchronisierung.','Verschlüsselte Sicherung und Austauschformat (chinesische Dokumentation)','Anforderungen und UI-Prüfung (chinesische Dokumentation)']}
 for k,v in files.items():
  if k=='zh-Hans':continue
- d=L[k]; x=info[k]; title=d["name"] if d["name"]=="HealthMore" else d["name"]+" / HealthMore"; s=f'{brand}\n\n# {title}\n\n{nav}\n\n**{d["readme"]}**\n\n{d["headline"]} {d["intro"]}\n\n## {d["feature_title"]}\n\n'+''.join(f'- **{a}** — {b}\n' for a,b in d['features'])+f'\n{d["notice"]}\n\n## {d["dev"]}\n\n- {x[0]}\n- {x[1]}\n\n```sh\ncd android\n./gradlew assembleDebug\n```\n\n## {d["test"]}\n\n{x[2]}\n\n```sh\nswift scripts/generate.swift\npython3 scripts/test_catalog.py\npython3 scripts/test_localizations.py\npython3 scripts/build_healthmore_site.py\npython3 scripts/test_website.py\n```\n\n- [{x[3]}](docs/transfer.md)\n- [{x[4]}](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)\n- [Website]({k}/index.html) · [{d["nav"][1]}]({k}/guide/index.html) · [{d["nav"][2]}]({k}/privacy/index.html) · [{d["nav"][3]}]({k}/support/index.html)\n'
+ d=L[k]; x=info[k]; title=STORE_NAMES.get(k,"HealthMore"); s=f'{brand}\n\n# {title}\n\n{nav}\n\n{readme_links(k)}\n**{d["readme"]}**\n\n{d["distribution_privacy"]}\n\n{d["distribution_help"]}\n\n{d["headline"]} {d["intro"]}\n\n## {d["feature_title"]}\n\n'+''.join(f'- **{a}** — {b}\n' for a,b in d['features'])+f'\n{d["notice"]}\n\n## {d["dev"]}\n\n- {x[0]}\n- {x[1]}\n\n```sh\ncd android\n./gradlew assembleDebug\n```\n\n## {d["test"]}\n\n{x[2]}\n\n```sh\nswift scripts/generate.swift\npython3 scripts/test_catalog.py\npython3 scripts/test_localizations.py\npython3 scripts/build_healthmore_site.py\npython3 scripts/test_website.py\n```\n\n- [{x[3]}](docs/transfer.md)\n- [{x[4]}](docs/ui-review.md) · [docs/requirements.md](docs/requirements.md)\n- [Website]({k}/index.html) · [{d["nav"][1]}]({k}/guide/index.html) · [{d["nav"][2]}]({k}/privacy/index.html) · [{d["nav"][3]}]({k}/support/index.html)\n'
  title,usage,privacy=DESKTOP[k]
  s+=f"\n## {title}\n\n{usage}\n\n{privacy}\n"
  (ROOT/v).write_text(s,encoding='utf-8')
@@ -23,3 +25,15 @@ if '[English](README.en.md)' not in s:
 s=p.read_text()
 if 'docs/branding/icon-light.png' not in s:
  p.write_text(brand+'\n\n'+s,encoding='utf-8')
+
+# Preserve the hand-maintained Simplified Chinese README outside the marked block.
+s=p.read_text()
+block=readme_links('zh-Hans').replace('<!-- distribution-links:end -->', '\n'+L['zh-Hans']['distribution_privacy']+'\n\n'+L['zh-Hans']['distribution_help']+'\n<!-- distribution-links:end -->')
+if '<!-- distribution-links:start -->' in s:
+ s=re.sub(r'<!-- distribution-links:start -->.*?<!-- distribution-links:end -->\n?',lambda _:block,s,flags=re.S)
+else:
+ assert nav in s
+ s=s.replace(nav,nav+'\n\n'+block,1)
+s=s.replace('# 健康+ HealthMore', '# '+STORE_NAMES['zh-Hans'],1)
+s=s.replace('当前版本完全离线，不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。','应用的健康记录功能可完全离线使用，不收集使用统计，也不向服务器发送健康记录或设备标识。')
+p.write_text(s,encoding='utf-8')

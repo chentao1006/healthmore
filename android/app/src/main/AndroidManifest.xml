@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
-<!-- Keep the app offline even if a future transitive library declares network permissions. -->
-<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+<!-- Distribution-specific INTERNET policy is enforced by the higher-priority play/direct manifests. -->
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
+<uses-permission android:name="android.permission.INSTALL_PACKAGES" tools:node="remove"/>
 <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
 <queries><package android:name="com.google.android.apps.healthdata"/></queries>
 <uses-permission android:name="android.permission.health.READ_HEIGHT"/>

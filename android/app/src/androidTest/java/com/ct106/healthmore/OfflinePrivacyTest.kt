@@ -16,11 +16,13 @@ class OfflinePrivacyTest {
         val pkg=pm.getPackageInfo(context.packageName,PackageManager.GET_PERMISSIONS)
         assertEquals("com.ct106.healthmore",context.packageName)
         val requested=pkg.requestedPermissions.orEmpty().toSet()
-        for(permission in listOf(Manifest.permission.INTERNET,Manifest.permission.ACCESS_NETWORK_STATE)) {
+        for(permission in listOf(Manifest.permission.ACCESS_NETWORK_STATE,Manifest.permission.REQUEST_INSTALL_PACKAGES,Manifest.permission.INSTALL_PACKAGES)) {
             assertFalse(permission in requested)
             assertEquals(PackageManager.PERMISSION_DENIED,pm.checkPermission(permission,context.packageName))
         }
-        // Platform health stays available without a network permission.
+        assertEquals(UpdateDistribution.direct,Manifest.permission.INTERNET in requested)
+        assertEquals(if(UpdateDistribution.direct)PackageManager.PERMISSION_GRANTED else PackageManager.PERMISSION_DENIED,pm.checkPermission(Manifest.permission.INTERNET,context.packageName))
+        // Platform health remains available without a network-state permission.
         assertTrue("android.permission.health.READ_WEIGHT" in requested)
         assertTrue(Manifest.permission.USE_BIOMETRIC in requested)
     }
