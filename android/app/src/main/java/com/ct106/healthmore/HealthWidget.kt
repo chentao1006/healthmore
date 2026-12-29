@@ -20,7 +20,8 @@ import androidx.glance.appwidget.*
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.layout.*
 import androidx.glance.text.*
-import androidx.glance.unit.ColorProvider
+import androidx.glance.color.ColorProvider
+import androidx.compose.ui.graphics.Color
 import androidx.room.Room
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -38,7 +39,7 @@ internal object HealthDatabase {
     @Volatile private var store:Store?=null
     fun get(context:Context):Store=store ?: synchronized(this) {
         store ?: Room.databaseBuilder(context.applicationContext,Store::class.java,"healthmore.db")
-            .addMigrations(STORE_MIGRATION_1_2).build().also {store=it}
+            .addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build().also {store=it}
     }
 }
 
@@ -93,7 +94,9 @@ internal suspend fun widgetCatalog(context: Context): List<Metric> = withContext
         Metric(it.id,it.title,"",it.unit,mapOf(it.unit to 1.0),it.title,isCustom=true)
     }
     val system = prefs.getBoolean("show_system_health",false)
-    custom + catalog(context).filter { it.id !in legacyGlucoseIds && (system || it.supplemental) }
+    val definitions=catalog(context)
+    val componentIds=definitions.flatMap{it.fields}.toSet()
+    custom + definitions.filter { it.id !in legacyGlucoseIds && ((system || it.availableLocally) && it.id !in componentIds) }
 }
 
 private suspend fun desktopRow(context: Context, id: Int): DesktopRow? = withContext(Dispatchers.IO) {
@@ -106,7 +109,7 @@ private suspend fun desktopRow(context: Context, id: Int): DesktopRow? = withCon
     val latest=points.firstOrNull()
     val (text,unit)=latest?.let {
         val (v,u)=displayReading(m,it,prefs.getString("unit."+m.id,null))
-        metricDisplayValue(v,m,u) to displayUnit(u,m)
+        m.readingText(v,it.secondary,u) to displayUnit(u,m)
     } ?: (context.getString(R.string.desktop_empty) to "")
     if (widgetSelection(prefs,id) == key)
         DesktopRow(m.id,m.title,text,unit,latest?.let{timestamp(it.time)} ?: "",points)
@@ -120,13 +123,18 @@ internal fun miniChart(rows:List<Reading>):Bitmap {
     val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {color=0xffeb8500.toInt();strokeWidth=6f;strokeCap=Paint.Cap.ROUND}
     val start=rows.minOf{it.time}
     val end=rows.maxOf{it.time}
-    val low=rows.minOf{it.value}
-    val high=rows.maxOf{it.value}
+    val values=rows.flatMap { listOfNotNull(it.value,it.secondary) }
+    val low=values.min()
+    val high=values.max()
     var previous:Pair<Float,Float>?=null
     for(r in rows) {
         val x=if(start==end)180f else 9f+342f*((r.time-start).toDouble()/(end-start)).toFloat()
         val y=if(high==low)47f else 85f-76f*((r.value-low)/(high-low)).toFloat()
-        previous?.let {canvas.drawLine(it.first,it.second,x,y,paint)}
+        if(r.secondary!=null) {
+            val bottom=if(high==low)47f else 85f-76f*((r.secondary-low)/(high-low)).toFloat()
+            canvas.drawLine(x,y,x,bottom,paint)
+            canvas.drawCircle(x,bottom,7f,paint)
+        } else previous?.let {canvas.drawLine(it.first,it.second,x,y,paint)}
         canvas.drawCircle(x,y,7f,paint)
         previous=x to y
     }
@@ -165,10 +173,20 @@ class HealthWidgetReceiver:GlanceAppWidgetReceiver() {
     val context=LocalContext.current
     val size=LocalSize.current
 
-    val main=ColorProvider(R.color.desktop_foreground)
-    val subtle=ColorProvider(R.color.desktop_secondary)
-    val accent=ColorProvider(R.color.desktop_accent)
-    Column(GlanceModifier.fillMaxSize().background(ColorProvider(R.color.desktop_surface)).padding(12.dp),
+    // Glance 1.1's resource-ID ColorProvider overload is restricted. Resolve the existing
+    // resource day/night palette through configuration contexts and use its public API.
+    fun themed(id:Int):androidx.glance.unit.ColorProvider {
+        fun mode(night:Int):Color {
+            val configuration=android.content.res.Configuration(context.resources.configuration)
+            configuration.uiMode=(configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK.inv()) or night
+            return Color(context.createConfigurationContext(configuration).getColor(id))
+        }
+        return ColorProvider(day=mode(android.content.res.Configuration.UI_MODE_NIGHT_NO),night=mode(android.content.res.Configuration.UI_MODE_NIGHT_YES))
+    }
+    val main=themed(R.color.desktop_foreground)
+    val subtle=themed(R.color.desktop_secondary)
+    val accent=themed(R.color.desktop_accent)
+    Column(GlanceModifier.fillMaxSize().background(themed(R.color.desktop_surface)).padding(12.dp),
         verticalAlignment=Alignment.CenterVertically) {
         if(r == null) {
             val enabled = desktopAllowed(context.getSharedPreferences("settings", Context.MODE_PRIVATE))

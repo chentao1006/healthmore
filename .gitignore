@@ -37,3 +37,6 @@ local.properties
 .xcode-build/
 __pycache__/
 *.pyc
+
+# Local store listing artwork and raw screenshots
+/assets/store/

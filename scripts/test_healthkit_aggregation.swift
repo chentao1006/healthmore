@@ -1,9 +1,15 @@
 import Foundation
 import HealthKit
-struct Metric { var id:String; var unit:String; var group:[String]=["","","Body"]; var name:[String]=["","","Body"]; var categoryKey: String { group[2] }; static let all:[Metric] = [] }
-final class Reading { var id:UUID=UUID(); var key=""; var unit=""; var raw=0.0; var value=0.0; var date=Date(); var note=""; var mealContext: String? = nil }
+// Minimal synthetic definitions for compiling the actual HealthBridge and Language source.
+struct Metric {
+  var id:String; var unit:String; var group:[String]=["","","Body"]; var name:[String]=["","","Body"]
+  var fields:[String]? = nil; var aliases:[String]? = nil
+  var categoryKey:String { group[2] }
+  static let all:[Metric] = [.init(id:"BP",unit:"mmHg",fields:["SBP","DBP"]),.init(id:"SBP",unit:"mmHg"),.init(id:"DBP",unit:"mmHg")]
+}
+final class Reading { var id:UUID=UUID(); var key=""; var unit=""; var raw=0.0; var value=0.0; var date=Date(); var note=""; var mealContext: String? = nil; var secondary: Double? = nil }
 import Foundation
-@main struct AggregationCheck {
+@MainActor @main struct AggregationCheck {
   static func main() {
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = TimeZone(identifier: "Asia/Shanghai")!
@@ -46,6 +52,24 @@ import Foundation
     precondition(metricDisplayUnit("steps",localeTag:"ko")=="걸음")
     precondition(metricDisplayUnit("steps",localeTag:"de")=="Schritte")
     precondition(normalizedMetricName("Blood-Glucose") == normalizedMetricName("blood glucose"))
-    print("HealthKit checks passed: overlap union, midnight split, DST, unified glucose latest+meal context/molar mass, six-locale unit labels")
+    // Actual production refresh reducer: one query failure must not erase unrelated
+    // verified readings; successful empty/explicit denied remain authoritative.
+    let priorGLU=HealthDatum(id:"old-glu",key:"GLU",unit:"mmol/L",value:4.7,date:start)
+    let priorBP=HealthDatum(id:"old-bp",key:"BP",unit:"mmHg",value:128,date:start,secondary:85)
+    let weight=HealthDatum(id:"new-weight",key:"weight",unit:"kg",value:70,date:second)
+    let partial=HealthRefreshMerge.apply(previous:[priorGLU,priorBP],known:["GLU","BP"],pieces:[.init(keys:["GLU"],rows:[],status:.temporaryFailure),.init(keys:["BP"],rows:[],status:.temporaryFailure),.init(keys:["weight"],rows:[weight],status:.updated)])
+    precondition(partial.rows.count==3 && partial.stale==["GLU","BP"] && partial.knownReadable==["GLU","BP","weight"] && partial.failed)
+    let empty=HealthRefreshMerge.apply(previous:partial.rows,known:partial.knownReadable,pieces:[.init(keys:["GLU"],rows:[],status:.updated),.init(keys:["BP"],rows:[],status:.unavailable),.init(keys:["weight"],rows:[weight],status:.updated)])
+    precondition(empty.rows.count==1 && empty.rows.first?.key=="weight" && empty.knownReadable.contains("GLU") && !empty.knownReadable.contains("BP") && empty.stale.isEmpty && !empty.failed)
+    let locked=NSError(domain:HKErrorDomain,code:HKError.Code.errorDatabaseInaccessible.rawValue)
+    let denied=NSError(domain:HKErrorDomain,code:HKError.Code.errorAuthorizationDenied.rawValue)
+    let noData=NSError(domain:HKErrorDomain,code:HKError.Code.errorNoData.rawValue)
+    guard case .temporaryFailure=HealthBridge.refreshStatus(locked),case .unavailable=HealthBridge.refreshStatus(denied),case .updated=HealthBridge.refreshStatus(noData) else{fatalError("incorrect refresh classification")}
+    #if DEBUG && targetEnvironment(simulator)
+    HealthBridge().verifyCorrelation()
+    let manual=Reading();manual.key="BP";manual.raw=128;manual.value=128;manual.secondary=85;manual.unit="mmHg"
+    let paired=DisplayReading(manual);precondition(paired.value==128 && paired.secondary==85 && paired.key=="BP")
+    #endif
+    print("HealthKit checks passed: overlap union, midnight split, DST, unified glucose latest+meal context/molar mass, six-locale unit labels; paired blood pressure correlation; per-metric temporary failure, empty and denied refresh policies")
   }
 }

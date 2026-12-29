@@ -43,7 +43,7 @@ class StoreTest {
         // Only enabled by explicit instrumentation argument on a disposable emulator.
         if(InstrumentationRegistry.getArguments().getString("fixtures")!="yes") return@runBlocking
         check(android.os.Build.FINGERPRINT.contains("generic") || android.os.Build.HARDWARE=="ranchu")
-        val db=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2).build()
+        val db=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
         try {
             val dao=db.records()
             check(dao.readings().first().isEmpty())

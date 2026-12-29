@@ -57,6 +57,41 @@ class HealthChartTest {
             assertEquals(setOf(DETAIL_PERIOD_KEY),prefs.all.keys)
         } finally {context.deleteSharedPreferences(name)}
     }
+    @Test fun swipeCalendarPagesRespectMonthYearAndDST() {
+        fun bounds(anchor:Long,p:Int)=metricTrend(emptyList(),p,TrendPolicy.MEAN,anchor,zone)
+        val now=d(12,28)
+        val marchDay=d(3,8)
+        val day=bounds(marchDay,1)
+        val previousDay=bounds(pageTrendAnchor(marchDay,1,-1,now,zone),1)
+        assertEquals(day.start,previousDay.end)
+        assertEquals(23L*3600*1000,day.end-day.start)
+        val week=bounds(d(3,10),7)
+        assertEquals(week.start,bounds(pageTrendAnchor(d(3,10),7,-1,now,zone),7).end)
+        val february=bounds(pageTrendAnchor(d(3,31),30,-1,now,zone),30)
+        assertEquals(LocalDate.of(2026,2,1).atStartOfDay(zone).toInstant().toEpochMilli(),february.start)
+        assertEquals(LocalDate.of(2026,3,1).atStartOfDay(zone).toInstant().toEpochMilli(),february.end)
+        val half=bounds(d(12,28),180)
+        assertEquals(half.start,bounds(pageTrendAnchor(now,180,-1,now,zone),180).end)
+        val year=bounds(now,365)
+        assertEquals(year.start,bounds(pageTrendAnchor(now,365,-1,now,zone),365).end)
+        for(p in listOf(1,7,30,180,365)){
+            val older=pageTrendAnchor(now,p,-1,now,zone)
+            val restored=pageTrendAnchor(older,p,1,now,zone)
+            assertEquals(bounds(now,p).start,bounds(restored,p).start)
+            assertEquals(now,pageTrendAnchor(now,p,1,now,zone))
+            val empty=metricTrend(listOf(TrendSample(now,10.0)),p,TrendPolicy.MEAN,older,zone)
+            assertTrue(empty.buckets.isEmpty())
+        }
+        val future=LocalDate.of(2028,1,1).atStartOfDay(zone).toInstant().toEpochMilli()
+        assertEquals(now,preferredTrendAnchor(listOf(TrendSample(future,1.0)),30,now,zone))
+    }
+    @Test fun weeklyNewerClampReachesCurrentWindowInsteadOfFuture(){
+        val now=d(12,28)
+        val past=d(12,25)
+        val next=pageTrendAnchor(past,7,1,now,zone)
+        assertEquals(now,next)
+        assertEquals(metricTrend(emptyList(),7,TrendPolicy.MEAN,now,zone).end,metricTrend(emptyList(),7,TrendPolicy.MEAN,next,zone).end)
+    }
     @Test fun compatibleDisplayUnitConversionUsesActualCatalog() {
         val context=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
         val metrics=catalog(context).associateBy{it.id}

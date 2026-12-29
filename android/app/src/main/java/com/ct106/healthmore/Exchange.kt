@@ -16,7 +16,7 @@ enum class FileKind(val suffix:String) {
     BACKUP("healthmore"), JSON("json"), CSV("csv"), MARKDOWN("md")
 }
 
-data class Preferences(val pins:List<String>,val recent:Boolean,val units:Map<String,String>)
+data class Preferences(val pins:List<String>,val recent:Boolean,val units:Map<String,String>,val reportPresets:String?=null)
 data class MergePlan(val custom:List<Custom>,val records:List<Reading>,val skipped:Int,val conflicts:Int,val settings:Preferences?)
 class BadPassword:Exception()
 class Conflict:Exception()
@@ -29,6 +29,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
         fun encrypted(input:ByteArray)=input.size>=5 && input.copyOfRange(0,5).contentEquals(magic)
         private val header=listOf("type","id","metric","name","raw","unit","value","base","timeUTC","note")
         private val contextHeader=header+"mealContext"
+        private val pairedHeader=contextHeader+"secondary"
         private val uuid=Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
         private fun cipher(mode:Int,password:String,salt:ByteArray,nonce:ByteArray):Cipher {
             val spec=PBEKeySpec(password.toCharArray(),salt,600000,256)
@@ -60,13 +61,14 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
             val rows=root.getJSONArray("records").objects().map{
                 Reading(it.text("id"),it.text("metric"),it.number("raw"),it.text("unit"),it.number("value"),
                     it.text("base"),it.get("time").toString().toLong(),it.text("note"),
-                    if(it.has("mealContext")&&!it.isNull("mealContext"))it.text("mealContext") else null)
+                    if(it.has("mealContext")&&!it.isNull("mealContext"))it.text("mealContext") else null,
+                    if(it.isNull("secondary"))null else it.number("secondary"))
             }
             val prefs=if(root.isNull("settings")) null else root.getJSONObject("settings").let { obj ->
                 val pins=obj.getJSONArray("pins")
                 val units=obj.getJSONObject("units")
                 Preferences(List(pins.length()){pins.get(it) as String},obj.get("recent") as Boolean,
-                    units.keys().asSequence().associateWith { units.text(it) })
+                    units.keys().asSequence().associateWith { units.text(it) },obj.optJSONArray("reportPresets")?.toString())
             }
             return Archive(defs,rows,prefs)
         }
@@ -78,10 +80,11 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
             val cell=StringBuilder()
             var first=true
             var hasContext=false
+            var paired=false
             var quoted=false
             var closed=false
             fun field(){
-                require(fields.size<contextHeader.size)
+                require(fields.size<pairedHeader.size)
                 fields.add(cell.toString())
                 cell.clear()
                 closed=false
@@ -90,17 +93,19 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
                 field()
                 if(fields.size==1 && fields[0].isEmpty()){fields.clear();return}
                 if(first) {
-                    require(fields==header || fields==contextHeader)
-                    hasContext=fields==contextHeader
+                    require(fields==header || fields==contextHeader || fields==pairedHeader)
+                    paired=fields==pairedHeader
+                    hasContext=paired || fields==contextHeader
                     first=false
                 }
                 else {
-                    require(fields.size==if(hasContext)contextHeader.size else header.size)
+                    require(fields.size==if(paired)pairedHeader.size else if(hasContext)contextHeader.size else header.size)
                     for(i in listOf(3,5,7,9)) fields[i]=fields[i].removePrefix("'")
                     when(fields[0]) {
                         "metric"->defs.add(Custom(fields[1],fields[3],fields[5]))
                         "reading"->rows.add(Reading(fields[1],fields[2],fields[4].toDouble(),fields[5],
-                            fields[6].toDouble(),fields[7],Instant.parse(fields[8]).toEpochMilli(),fields[9],if(hasContext)fields[10].takeIf(String::isNotEmpty) else null))
+                            fields[6].toDouble(),fields[7],Instant.parse(fields[8]).toEpochMilli(),fields[9],if(hasContext)fields[10].takeIf(String::isNotEmpty) else null,
+                            if(paired && fields[11].isNotEmpty())fields[11].toDouble() else null))
                         else -> error("type")
                     }
                 }
@@ -126,11 +131,12 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
         root.put("records",JSONArray(records.map {
             JSONObject().put("id",it.id).put("metric",it.metric).put("raw",it.raw).put("unit",it.unit)
                 .put("value",it.value).put("base",it.base).put("time",it.time).put("note",it.note).apply {
+                    it.secondary?.let{v->put("secondary",v)}
                     it.mealContext?.let{context->put("mealContext",context)}
                 }
         }))
         settings?.let {
-            root.put("settings",JSONObject().put("pins",JSONArray(it.pins)).put("recent",it.recent).put("units",JSONObject(it.units)))
+            root.put("settings",JSONObject().put("pins",JSONArray(it.pins)).put("recent",it.recent).put("units",JSONObject(it.units)).apply{it.reportPresets?.let{encoded->put("reportPresets",JSONArray(encoded))}})
         }
         return root.toString().toByteArray()
     }
@@ -149,13 +155,14 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
                 }.joinToString(",")).append("\r\n")
             }
         }
-        val includeContext=records.any{it.mealContext!=null}
-        val columns=if(includeContext)contextHeader else header
+        val paired=records.any{it.secondary!=null}
+        val includeContext=paired || records.any{it.mealContext!=null}
+        val columns=if(paired)pairedHeader else if(includeContext)contextHeader else header
         write(columns)
         if(markdown) text.append("| --- ".repeat(columns.size)+"|\n")
-        custom.forEach{write(listOf("metric",it.id,"",it.title,"",it.unit,"","","","")+(if(includeContext)listOf("") else emptyList()))}
+        custom.forEach{write(listOf("metric",it.id,"",it.title,"",it.unit,"","","","")+List(columns.size-header.size){""})}
         records.forEach{write(listOf("reading",it.id,it.metric,names[it.metric] ?: it.metric,it.raw.toString(),it.unit,
-            it.value.toString(),it.base,Instant.ofEpochMilli(it.time).toString(),it.note)+(if(includeContext)listOf(it.mealContext.orEmpty()) else emptyList()))}
+            it.value.toString(),it.base,Instant.ofEpochMilli(it.time).toString(),it.note)+(if(includeContext)listOf(it.mealContext.orEmpty()) else emptyList())+(if(paired)listOf(it.secondary?.toString().orEmpty()) else emptyList()))}
         return text.toString().toByteArray()
     }
     fun encode(format:FileKind,password:String="",names:Map<String,String> = emptyMap()):ByteArray {
@@ -190,13 +197,14 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
             if(defs[key]?.unit==unit) 1.0 else metrics[key]?.factors?.get(unit)
         for(r in records) {
             val f=requireNotNull(factor(r.metric,r.unit))
+            require((metrics[r.metric]?.fields?.isNotEmpty()==true)==(r.secondary!=null) && r.secondary?.isFinite()!=false)
             require(validMealContext(r.metric,r.mealContext) && uuid.matches(r.id) && r.time in -62135596800000L..253402300799999L &&
                 r.base==(defs[r.metric]?.unit ?: metrics[r.metric]?.unit) &&
                 r.value.isFinite() && (r.raw*f).isFinite() &&
                 abs(r.value-r.raw*f)<=maxOf(abs(r.value),abs(r.raw*f))*1e-12)
             val old=seen.putIfAbsent(r.id.lowercase(),r)
             if(old==null) inserted.add(r)
-            else if(old.metric==r.metric && old.time==r.time && old.raw==r.raw && old.unit==r.unit && old.note==r.note && old.mealContext==r.mealContext) skipped++
+            else if(old.metric==r.metric && old.time==r.time && old.raw==r.raw && old.unit==r.unit && old.note==r.note && old.mealContext==r.mealContext && old.secondary==r.secondary) skipped++
             else conflicts++
         }
         settings?.let { s ->

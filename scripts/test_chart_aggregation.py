@@ -53,6 +53,19 @@ for option in [1,7,30,180,365] {
 }
 preferences.set(99,forKey:MetricTrend.periodPreferenceKey)
 precondition(MetricTrend.normalizedPeriod(preferences.integer(forKey:MetricTrend.periodPreferenceKey))==30)
+// Page with calendar arithmetic: November -> December, back with no future,
+// leap day, fall/spring DST and year/six-month boundaries.
+let dec=d(12,28);let nov=MetricTrend.pageAnchor(from:dec,period:30,direction:-1,now:dec,calendar:cal)
+precondition(cal.component(.month,from:nov)==11)
+precondition(MetricTrend.pageAnchor(from:nov,period:30,direction:1,now:dec,calendar:cal)==dec)
+precondition(MetricTrend.pageAnchor(from:dec,period:30,direction:1,now:dec,calendar:cal)==dec)
+let prior=MetricTrend.pageAnchor(from:d(3,9),period:1,direction:-1,now:dec,calendar:cal)
+precondition(cal.component(.day,from:prior)==8 && MetricTrend(samples:[],period:1,policy:.mean,now:prior,calendar:cal).bounds.upperBound.timeIntervalSince(MetricTrend(samples:[],period:1,policy:.mean,now:prior,calendar:cal).bounds.lowerBound)==23*3600)
+let six=MetricTrend.pageAnchor(from:dec,period:180,direction:-1,now:dec,calendar:cal)
+precondition(cal.component(.month,from:six)==6)
+let yearBack=MetricTrend.pageAnchor(from:dec,period:365,direction:-1,now:dec,calendar:cal)
+precondition(cal.component(.year,from:yearBack)==2025)
+print("PASS: swiping day/week/month/six-month/year history uses calendar intervals and cannot move beyond latest page.")
 print("PASS: detail granularity persists for all supported values and corrupt preferences normalize to month.")
 print("PASS: latest historical period fallback on all five granularities, current valid period preserved, no-data and nonfinite samples.")
 print("PASS: annual 12 calendar ticks; sparse months; weighted sample mean; DST day; cumulative day dedupe; logarithmic latest; missing data.")

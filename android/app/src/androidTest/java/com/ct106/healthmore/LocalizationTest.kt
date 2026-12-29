@@ -21,7 +21,7 @@ class LocalizationTest {
             val config=Configuration(context.resources.configuration)
             config.setLocales(LocaleList(Locale.forLanguageTag(language)))
             val rows=catalog(context.createConfigurationContext(config))
-            assertEquals(222,rows.size)
+            assertEquals(223,rows.size)
             assertEquals(74,rows.count { it.supplemental })
             assertTrue(rows.filter { it.supplemental }.all { !metricAbout(it).isNullOrBlank() })
             assertNull(metricAbout(rows.single { it.id == "weight" }))

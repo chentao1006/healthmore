@@ -1,6 +1,6 @@
 # 手动备份与换机
 
-从「摘要 → 设置」打开「导入与导出」。安卓可直接点「导出数据」或「选择文件导入」。
+从摘要右上角的「设置」打开备份与恢复。普通健康报告与换机备份是不同功能。
 
 新导出的加密备份使用 `.healthmore` 扩展名，兼容导入旧 `.healthset` 文件；内部 HSET1 格式、密码及加密算法保持不变。
 
@@ -26,7 +26,7 @@
 
 ## v1 交换约定
 
-JSON 外层为 version（1）、custom、records 和可选 settings。custom 元素含 id、title、unit。records 元素含 id、metric、raw、unit、value、base、time、note，以及可选 mealContext（仅 GLU/FPG/PPG，值为 unspecified、fasting、before_meal、after_meal；缺省维持旧语义，无需修改原 ID/备注）。time 是 Unix 纪元毫秒。metric 引用预置指标稳定 ID 或自定义 ID。value 必须与 raw 乘该指标的单位系数相符。settings 包含 pins、recent 和 units。recent 是 v1 兼容字段，继续读取及写入，但当前摘要不再用它控制最近记录显示。系统健康显示开关和授权状态是本设备偏好，不随备份恢复；关闭模式只隐藏映射的系统指标及其手动记录，不删除它们，完整备份仍包含所有本机手动记录。平台只读数据不进入备份或导出。
+JSON 外层为 version（1）、custom、records 和可选 settings。custom 元素含 id、title、unit。records 元素含 id、metric、raw、unit、value、base、time、note，以及可选 mealContext（仅 GLU/FPG/PPG，值为 unspecified、fasting、before_meal、after_meal；缺省维持旧语义，无需修改原 ID/备注）。time 是 Unix 纪元毫秒。metric 引用预置指标稳定 ID 或自定义 ID。value 必须与 raw 乘该指标的单位系数相符。settings 包含 pins、recent 和 units，可选 reportPresets 保存命名报告预设。该字段不含报告文件、系统授权或身份凭据，缺省时兼容旧备份。只有在用户选择恢复偏好时合并预设，已存在的同名预设不覆盖。导出系统数据仍需重新明确选择。recent 是 v1 兼容字段，继续读取及写入，但当前摘要不再用它控制最近记录显示。系统健康显示开关和授权状态是本设备偏好，不随备份恢复；关闭模式只隐藏映射的系统指标及其手动记录，不删除它们，完整备份仍包含所有本机手动记录。平台只读数据不进入换机备份或旧版交换文件；普通健康报告使用独立协议，并且仅在用户明确选择、已有系统健康授权时导出可读取的系统数据。详见 [普通报告协议](export-protocol.md)。
 
 CSV 首行为 `type,id,metric,name,raw,unit,value,base,timeUTC,note`。metric 行用 id、name、unit 描述自定义指标。reading 行用 id 标记记录，metric 指定指标，timeUTC 为 ISO 8601 时间。数字采用点作小数点。文本中的双引号写成两个双引号，允许带引号的字段中出现换行。为避免被电子表格解释为公式，敏感前缀的文本加单引号，导入时移除这一层转义。
 
@@ -39,3 +39,7 @@ iOS 和 Android 各生成一组 JSON、CSV 和加密文件，互换后分别写�
 ### 血糖上下文兼容
 
 JSON 和 HSET1 加密备份可增加可选 `mealContext` 字段。CSV 不含任何显式上下文时仍输出原十列；存在时在原表头后追加 `mealContext` 第十一列，无显式上下文的行留空。当前读取器同时支持两种表头，拒绝未知上下文或非血糖指标附带上下文。旧 FPG、PPG 的原始指标 ID 和全部记录信息保留，界面统一 GLU，添加记录使用 GLU 与明确上下文。相同 UUID 但不同上下文视为冲突，不覆盖本机。旧版读取器可能无法读取新增上下文列 CSV；不使用备注前缀或其他会破坏用户内容的编码。
+
+### 血压
+
+BP 一条本地记录共用 ID、时间和备注。raw 和 value 为收缩压，secondary 为舒张压，单位 mmHg。v1 的可选字段 secondary 对 BP 必填且必须有限。含双值的 CSV 在 mealContext 后追加第 12 列 secondary，仍接受旧版 10、11 列。旧版本无法识别 BP。SwiftData 新增可选属性，Room 2 → 3 增加可空列。既有 SBP、DBP 不推测配对。备份仅包含本地记录。

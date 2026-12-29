@@ -86,7 +86,7 @@ fun openHealthSettings(context:Context) {
 private const val HEALTH_PREFIX="health-connect:"
 fun Reading.isHealthReading()=id.startsWith(HEALTH_PREFIX)
 data class HealthSnapshot(val rows:List<Reading> = emptyList(),val available:Boolean=false,val granted:Boolean=false,val failed:Boolean=false,val expansion:Set<String> = emptySet(),val systemMetrics:Set<String> = emptySet(),val historyStartMillis:Long?=null,val historyLimited:Boolean=false)
-internal data class Sample(val metric:String,val time:Instant,val value:Double,val id:String,val mealContext:String?=null)
+internal data class Sample(val metric:String,val time:Instant,val value:Double,val id:String,val mealContext:String?=null,val secondary:Double?=null)
 private fun sample(metric:String,time:Instant,value:Double,id:String,mealContext:String?=null)=Sample(metric,time,value,id,mealContext)
 internal fun recordSamples(r:Record):List<Sample> = when(r) {
     is HeightRecord -> listOf(sample("height",r.time,r.height.inMeters*100,r.metadata.id))
@@ -95,7 +95,8 @@ internal fun recordSamples(r:Record):List<Sample> = when(r) {
     is LeanBodyMassRecord -> listOf(sample("lean",r.time,r.mass.inKilograms,r.metadata.id))
     is HeartRateRecord -> r.samples.mapIndexed { i,s -> sample("HR",s.time,s.beatsPerMinute.toDouble(),r.metadata.id+":"+i) }
     is RestingHeartRateRecord -> listOf(sample("RHR",r.time,r.beatsPerMinute.toDouble(),r.metadata.id))
-    is BloodPressureRecord -> listOf(sample("SBP",r.time,r.systolic.inMillimetersOfMercury,r.metadata.id+":sys"),sample("DBP",r.time,r.diastolic.inMillimetersOfMercury,r.metadata.id+":dia"))
+    is BloodPressureRecord -> listOf(Sample("BP",r.time,r.systolic.inMillimetersOfMercury,
+        r.metadata.id,secondary=r.diastolic.inMillimetersOfMercury))
     is BodyTemperatureRecord -> listOf(sample("temp",r.time,r.temperature.inCelsius,r.metadata.id))
     is OxygenSaturationRecord -> listOf(sample("SpO2",r.time,r.percentage.value,r.metadata.id))
     is RespiratoryRateRecord -> listOf(sample("RR",r.time,r.rate,r.metadata.id))
@@ -140,9 +141,9 @@ internal fun projectHealthSamples(samples:List<Sample>,metrics:List<Metric>,note
     val units=metrics.associate{it.id to it.unit}
     return samples.mapNotNull { s ->
         val unit=units[s.metric]?:return@mapNotNull null
-        if(!s.value.isFinite())return@mapNotNull null
+        if(!s.value.isFinite() || s.secondary?.isFinite()==false)return@mapNotNull null
         Reading(HEALTH_PREFIX+s.metric+":"+s.id,s.metric,s.value,unit,s.value,unit,s.time.toEpochMilli(),
-            note+(if(s.id.startsWith("day:"))" · "+dailyTotal else ""),s.mealContext)
+            note+(if(s.id.startsWith("day:"))" · "+dailyTotal else ""),s.mealContext,s.secondary)
     }.distinctBy{it.id}.sortedByDescending{it.time}
 }
 internal fun mergeHealthReadings(manual:List<Reading>,system:List<Reading>)=(manual+system).sortedByDescending{it.time}
@@ -221,7 +222,7 @@ private val directMetricIds:Map<KClass<out Record>,Set<String>> = mapOf(
     HeightRecord::class to setOf("height"), WeightRecord::class to setOf("weight"),
     BodyFatRecord::class to setOf("fat"), LeanBodyMassRecord::class to setOf("lean"),
     HeartRateRecord::class to setOf("HR"), RestingHeartRateRecord::class to setOf("RHR"),
-    BloodPressureRecord::class to setOf("SBP","DBP"), BodyTemperatureRecord::class to setOf("temp"),
+    BloodPressureRecord::class to setOf("BP"), BodyTemperatureRecord::class to setOf("temp"),
     OxygenSaturationRecord::class to setOf("SpO2"), RespiratoryRateRecord::class to setOf("RR"),
     BloodGlucoseRecord::class to setOf("GLU"),
     SleepSessionRecord::class to setOf("deep","REM","coreSleep","awakeSleep"),
@@ -283,7 +284,7 @@ internal fun browseMetrics(metrics:List<Metric>,segment:Int,systemIds:Set<String
         // Actual system definitions stay hidden until connection is confirmed.
         // A local historical record remains discoverable even if it used a native
         // metric definition before connection or that type isn't device-supported.
-        val allowed=metric.isCustom || metric.supplemental || (connected && system) || metric.id in localRecordIds
+        val allowed=metric.availableLocally || (connected && system) || metric.id in localRecordIds
         val chosen=if(!connected && segment==1)0 else segment
         val category=if(connected && system)nativeCategory(metric.id) else null
         val search=metric.search+" "+(category?.english.orEmpty())+" "+(categoryLabels[category].orEmpty())

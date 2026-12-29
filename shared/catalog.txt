@@ -9,6 +9,7 @@ lean 瘦体重 Lean_mass kg
 #生命体征 Vitals
 HR 心率 Heart_rate bpm
 RHR 静息心率 Resting_heart_rate bpm
+BP 血压 Blood_pressure mmHg
 SBP 收缩压 Systolic_pressure mmHg
 DBP 舒张压 Diastolic_pressure mmHg
 temp 体温 Temperature °C

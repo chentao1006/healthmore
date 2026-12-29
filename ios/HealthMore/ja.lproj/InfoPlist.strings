@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "HealthMore";
 "NSHealthShareUsageDescription" = "選択したヘルスケアの測定データを読み取り、HealthMore に表示します。";
 "NSFaceIDUsageDescription" = "健康データを保護するために認証してください。";
+"NSHealthUpdateUsageDescription" = "HealthMore は許可されたヘルスケアデータを読み取るだけで、Apple ヘルスケアに書き込んだり変更したりしません。";

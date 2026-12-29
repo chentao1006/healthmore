@@ -6,11 +6,13 @@ struct DesktopItem: Codable, Equatable {
   struct Point: Codable, Equatable {
     let time: Date
     let value: Double
+    var secondary: Double? = nil
   }
   let id: String
   let name: String
   let reading: String
   let unit: String?
+  var aliases: [String]? = nil
   let points: [Point]
   static let group = "group.com.ct106.healthmore"
   static var file: URL? {

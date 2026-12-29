@@ -27,12 +27,12 @@ import WidgetKit
     let grouped = Dictionary(grouping: rows) { canonicalMetricID($0.key) }
     return metrics.map { m in
       let matching=(grouped[m.id] ?? []).prefix(14)
-      let points=matching.reversed().map{DesktopItem.Point(time:$0.date,value:$0.value)}
+      let points=matching.reversed().map{DesktopItem.Point(time:$0.date,value:$0.value,secondary:$0.secondary)}
       let unit=prefs.string(forKey:"unit."+m.id) ?? m.unit
       let display=m.factors[unit] == nil ? m.unit:unit
-      let label=points.last.map { ($0.value/(m.factors[display] ?? 1)).formatted(.number.precision(.fractionLength(0...6))) }
+      let label=points.last.map { point in point.secondary != nil ? m.readingText(point.value, point.secondary,unit:display) : (point.value/(m.factors[display] ?? 1)).formatted(.number.precision(.fractionLength(0...6))) }
       return DesktopItem(id:m.id,name:m.title,reading:label ?? tr("暂无记录","暫無記錄","No records"),
-                         unit:label == nil ? nil : metricDisplayUnit(display,metric:m),points:Array(points))
+                         unit:label == nil ? nil : metricDisplayUnit(display,metric:m),aliases:m.aliases,points:Array(points))
     }
   }
   static func context() throws -> ModelContext {
@@ -44,7 +44,7 @@ import WidgetKit
     let system=preferences.bool(forKey:"showSystemHealth")
     let manual=Set(try db.fetch(FetchDescriptor<Reading>()).map{canonicalMetricID($0.key)})
     return try db.fetch(FetchDescriptor<Custom>()).map(\.metric)+Metric.all.filter{
-      $0.id==canonicalMetricID($0.id) && ($0.isSupplemental || (system && manual.contains($0.id)))
+      $0.id==canonicalMetricID($0.id) && ($0.availableLocally || (system && manual.contains($0.id)))
     }
   }
   static func resolve(_ id:String)throws->Metric {
@@ -90,18 +90,21 @@ struct MetricLookup:EntityStringQuery {
     try DesktopStore.metrics().map(MetricEntity.init)
   }
   @MainActor func entities(matching string:String)async throws->[MetricEntity] {
-    try DesktopStore.metrics().filter{ ($0.name+[$0.title,$0.id]).contains{$0.localizedCaseInsensitiveContains(string)} }.map(MetricEntity.init)
+    try DesktopStore.metrics().filter{ ($0.name+[$0.title,$0.id]+metricSearchAliases($0)).contains{$0.localizedCaseInsensitiveContains(string)} }.map(MetricEntity.init)
   }
 }
 extension DesktopStore {
-  static func saveReading(id: String, value: Double, unit: String?, date: Date, usePreferredUnit: Bool) throws {
+  static func saveReading(id: String, value: Double, secondary: Double?, unit: String?, date: Date, usePreferredUnit: Bool) throws {
     let metric = try resolve(id)
     let preferred = preferences.string(forKey: "unit." + id)
     let fallback = usePreferredUnit ? preferred.flatMap { metric.factors[$0] == nil ? nil : $0 } : nil
     let code = unit ?? fallback ?? metric.unit
     let db = try context()
     guard metric.accepts(value, code), !db.hasChanges else { throw ShortcutIssue.invalid }
-    db.insert(Reading(metric, value, code, date, ""))
+    guard (metric.fields != nil) == (secondary != nil), secondary?.isFinite != false else { throw ShortcutIssue.invalid }
+    let row = Reading(metric, value, code, date, "")
+    row.secondary = secondary
+    db.insert(row)
     do { try db.save() } catch {
       db.rollback()
       throw ShortcutIssue.invalid
@@ -116,10 +119,11 @@ struct QuickEntryIntent: AppIntent {
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   @Parameter(title: "Metric") var metric: MetricEntity
   @Parameter(title: "Value") var value: Double
+  @Parameter(title: "Second value") var secondary: Double?
   @Parameter(title: "Unit code (optional)") var unit: String?
 
   @MainActor func perform() async throws -> some IntentResult {
-    try DesktopStore.saveReading(id: metric.id, value: value, unit: unit, date: .now, usePreferredUnit: true)
+    try DesktopStore.saveReading(id: metric.id, value: value, secondary: secondary, unit: unit, date: .now, usePreferredUnit: true)
     return .result()
   }
 }
@@ -129,10 +133,11 @@ struct LogMetricIntent:AppIntent {
   static let authenticationPolicy:IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
   @Parameter(title:"Metric") var metric:MetricEntity
   @Parameter(title:"Value") var value:Double
+  @Parameter(title: "Second value") var secondary: Double?
   @Parameter(title:"Unit code (optional)") var unit:String?
   @Parameter(title:"Measurement time") var date:Date?
   @MainActor func perform()async throws -> some IntentResult {
-    try DesktopStore.saveReading(id: metric.id, value: value, unit: unit, date: date ?? .now, usePreferredUnit: false)
+    try DesktopStore.saveReading(id: metric.id, value: value, secondary: secondary, unit: unit, date: date ?? .now, usePreferredUnit: false)
     return .result()
   }
 }
@@ -143,7 +148,7 @@ struct LatestMetricIntent: AppIntent {
   @MainActor func perform()async throws -> some IntentResult & ReturnsValue<String> {
     let m=try DesktopStore.resolve(metric.id)
     guard let r=try DesktopStore.rows(m.id).first else {throw ShortcutIssue.empty}
-    return .result(value:r.raw.formatted()+" "+metricDisplayUnit(r.unit,metric:m))
+    return .result(value:(r.secondary == nil ? r.raw.formatted() : m.readingText(r.raw,r.secondary,unit:r.unit))+" "+metricDisplayUnit(r.unit,metric:m))
   }
 }
 struct RangeMetricIntent:AppIntent {
@@ -155,7 +160,7 @@ struct RangeMetricIntent:AppIntent {
   @MainActor func perform()async throws -> some IntentResult & ReturnsValue<[String]> {
     let m=try DesktopStore.resolve(metric.id)
     let rows=try DesktopStore.rows(m.id,from:start,to:end)
-    return .result(value:rows.map{$0.date.formatted()+" · "+$0.raw.formatted()+" "+metricDisplayUnit($0.unit,metric:m)})
+    return .result(value:rows.map{$0.date.formatted()+" · "+($0.secondary == nil ? $0.raw.formatted() : m.readingText($0.raw,$0.secondary,unit:$0.unit))+" "+metricDisplayUnit($0.unit,metric:m)})
   }
 }
 struct HealthActions:AppShortcutsProvider {
@@ -168,6 +173,22 @@ struct HealthActions:AppShortcutsProvider {
 #if DEBUG && targetEnvironment(simulator)
 extension DesktopStore {
   static func check() async throws {
+    HealthBridge().verifyCorrelation()
+    let pair = try resolve("BP")
+    let action = QuickEntryIntent()
+    action.metric = MetricEntity(pair)
+    action.value = 128
+    do { _ = try await action.perform(); preconditionFailure() } catch ShortcutIssue.invalid {}
+    action.secondary = 85
+    _ = try await action.perform()
+    let sample = try Archive.snapshot(context(),preferences)
+    precondition(sample.records.count == 1 && sample.records[0].secondary == 85)
+    for format in [FileKind.csv, .json, .healthmore] {
+      let contents = try sample.encode(format,password:"test-fixture")
+      let restored = try Archive.decode(contents,password:"test-fixture")
+      let plan = try restored.preview(Archive(custom:[],records:[]))
+      precondition(plan.records == sample.records)
+    }
     let m=try resolve("UA")
     let e=MetricEntity(m)
     let log=LogMetricIntent()

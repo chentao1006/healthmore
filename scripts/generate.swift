@@ -15,6 +15,7 @@ let logarithmic: Set<String> = ["environmentAudio", "headphoneAudio", "soundRedu
 let aboutData = try Data(contentsOf: URL(fileURLWithPath:"shared/metrics/about.json"))
 let about = try JSONDecoder().decode([String:[String:String]].self, from: aboutData)
 let aboutLocales: Set<String> = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de"]
+let nativeRecords = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath:"shared/native-records.json"))) as! [String:[String:Any]]
 var rows = [[String:Any]]()
 var category = [String]()
 var categoryKey = ""
@@ -49,7 +50,17 @@ for line in try String(contentsOfFile:"shared/catalog.txt",encoding:.utf8).compo
    }
    row["about"] = text
  } else { precondition(about[id] == nil, "Unexpected information for non-supplemental metric \(id)") }
+ if let definition = nativeRecords[id] { row.merge(definition) { _, value in value } }
  rows.append(row)
+}
+for (key, definition) in nativeRecords {
+ let fields = definition["fields"] as! [String]
+ let record = rows.first { $0["id"] as? String == key }!
+ precondition(fields.count == 2 && Set(fields).count == 2 && !fields.contains(key))
+ for field in fields {
+   let component = rows.first { $0["id"] as? String == field }!
+   precondition(component["unit"] as? String == record["unit"] as? String)
+ }
 }
 try JSONSerialization.data(withJSONObject:rows,options:[.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]).write(to:URL(fileURLWithPath:"shared/metrics/v1.json"))
 print(rows.count)

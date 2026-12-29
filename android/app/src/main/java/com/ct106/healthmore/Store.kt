@@ -10,7 +10,7 @@ import java.util.UUID
 data class Reading(
     @PrimaryKey val id:String = UUID.randomUUID().toString(),
     val metric:String, val raw:Double, val unit:String, val value:Double,
-    val base:String, val time:Long, val note:String, val mealContext:String?=null
+    val base:String, val time:Long, val note:String, val mealContext:String?=null, val secondary:Double?=null
 )
 
 @Entity
@@ -43,5 +43,11 @@ internal val STORE_MIGRATION_1_2=object:Migration(1,2) {
     }
 }
 
-@Database(entities=[Reading::class, Custom::class],version=2,exportSchema=false)
+internal val STORE_MIGRATION_2_3=object:Migration(2,3) {
+    override fun migrate(db:SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE Reading ADD COLUMN secondary REAL")
+    }
+}
+
+@Database(entities=[Reading::class, Custom::class],version=3,exportSchema=false)
 abstract class Store:RoomDatabase() { abstract fun records():Records }

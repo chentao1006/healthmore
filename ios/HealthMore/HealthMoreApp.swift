@@ -32,11 +32,19 @@ extension EnvironmentValues {
     #if DEBUG && targetEnvironment(simulator)
       if ProcessInfo.processInfo.arguments.contains("-uiTest") {
         if ProcessInfo.processInfo.arguments.contains("-uiDark") { testScheme = .dark }
-        preferences = UserDefaults(suiteName: "HealthMoreTests")!
-        let preservedPeriod = ProcessInfo.processInfo.arguments.contains("-preserveDetailPeriod")
-          ? preferences.object(forKey: "detailPeriod") : nil
-        preferences.removePersistentDomain(forName: "HealthMoreTests")
-        if let preservedPeriod { preferences.set(preservedPeriod, forKey: "detailPeriod") }
+        let args=ProcessInfo.processInfo.arguments
+        let persistentRun=args.firstIndex(of:"-uiPersistentPrefs").flatMap { i in args.indices.contains(i+1) ? UUID(uuidString:args[i+1])?.uuidString:nil }
+        let suite=persistentRun.map{"HealthMoreTests-"+$0} ?? "HealthMoreTests"
+        preferences=UserDefaults(suiteName:suite)!
+        if persistentRun==nil {
+          let preservedPeriod=args.contains("-preserveDetailPeriod") ? preferences.object(forKey:"detailPeriod"):nil
+          preferences.removePersistentDomain(forName:suite)
+          if let preservedPeriod{preferences.set(preservedPeriod,forKey:"detailPeriod")}
+        }
+        if args.contains("-uiHealthTransientRefresh") {
+          preferences.set("GLU,BP",forKey:"pins")
+          preferences.set(true,forKey:"pinsCustomized")
+        }
         if ProcessInfo.processInfo.arguments.contains("-uiHealthOff") {
           preferences.set(false, forKey: "showSystemHealth")
           preferences.set("requested", forKey: "healthConnectionChoice")
@@ -55,20 +63,49 @@ extension EnvironmentValues {
           preferences.set(true, forKey: "showSystemHealth")
         }
         Self.migrateSystemHealthChoice(preferences)
-        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        container = try! ModelContainer(for: Reading.self, Custom.self, configurations: config)
-        if ProcessInfo.processInfo.arguments.contains("-exchangeCheck") {
+        let config:ModelConfiguration
+        if let persistentRun,args.contains("-uiPersistentStore") {
+          let folder=URL.applicationSupportDirectory.appending(path:"UITestStores",directoryHint:.isDirectory).appending(path:persistentRun,directoryHint:.isDirectory)
+          try! FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+          config=ModelConfiguration(url:folder.appending(path:"HealthMore.store"),cloudKitDatabase:.none)
+        } else {config=ModelConfiguration(isStoredInMemoryOnly:true,cloudKitDatabase:.none)}
+        container=try! ModelContainer(for: Reading.self,Custom.self,configurations:config)
+        if ProcessInfo.processInfo.arguments.contains("-reportExportCheck") {
+          ReportExportCheck.run()
+        } else if ProcessInfo.processInfo.arguments.contains("-exchangeCheck") {
           ExchangeCheck.run(container,prefs:preferences)
+        } else if ProcessInfo.processInfo.arguments.contains("-reportManyMetricsFixture") {
+          // Isolated synthetic simulator records; never used on physical devices.
+          let db=container.mainContext
+          let count=ProcessInfo.processInfo.arguments.contains("-report133") ? 133:55
+          let metrics=Metric.all.filter{$0.fields==nil && !Metric.componentIDs.contains($0.id) && canonicalMetricID($0.id)==$0.id}.prefix(count)
+          for (i,m) in metrics.enumerated(){db.insert(Reading(m,Double(i+1),m.unit,Date(),""));db.insert(Reading(m,Double(i+2),m.unit,Date().addingTimeInterval(-86400),""))}
+          try! db.save()
         } else if ProcessInfo.processInfo.arguments.contains("-labFixtures") {
           let db = container.mainContext
           preferences.set("UA,ALT,Cr", forKey: "pins")
           preferences.set(true, forKey: "pinsCustomized")
+          let storeFixture=ProcessInfo.processInfo.arguments.contains("-storeScreenshotFixtures")
+          func storeTime(_ date:Date)->Date {
+            storeFixture ? (Calendar.current.date(bySettingHour:8,minute:20,second:0,of:date) ?? date):date
+          }
+          if storeFixture {
+            // Store art is an isolated simulated local profile, never real user data.
+            preferences.set("UA,FER", forKey: "quickRecordIDs")
+            preferences.set(365,forKey:"detailPeriod")
+            if let metric=Metric.all.first(where:{$0.id=="FER"}) {
+              for (i,value) in [84.0,91,88,86].enumerated() {
+                let day=Calendar.current.date(byAdding:.day,value:(i-3)*3,to:Date())!
+                db.insert(Reading(metric,value,metric.unit,storeTime(day),""))
+              }
+            }
+          }
           // Website-only annual timeline: fictitious lab values at distinct dates, plus the recent samples below.
           if ProcessInfo.processInfo.arguments.contains("-annualLabFixtures") {
             let m = Metric.all.first { $0.id == "UA" }!
             for (i, value) in [391.0, 419, 401, 428, 387, 396, 371, 406, 385, 412, 377].enumerated() {
               let day = Calendar.current.date(byAdding: .day, value: -350 + i * 30, to: Date())!
-              db.insert(Reading(m, value, m.unit, day, ""))
+              db.insert(Reading(m, value, m.unit, storeTime(day), ""))
             }
           }
           for (key, values) in [
@@ -79,7 +116,8 @@ extension EnvironmentValues {
             let m = Metric.all.first { $0.id == key }!
             for (i, v) in values.enumerated() {
               let day = Calendar.current.date(byAdding: .day, value: (i - 8) * 2, to: Date())!
-              db.insert(Reading(m, v, m.unit, day, ""))
+              let note = ProcessInfo.processInfo.arguments.contains("-reportNotesFixture") && key == "UA" && i == values.count-1 ? "Synthetic export note, not user data" : ""
+              db.insert(Reading(m, v, m.unit, storeTime(day), note))
             }
           }
           try! db.save()
@@ -123,7 +161,7 @@ extension EnvironmentValues {
   }
   var body: some Scene {
     WindowGroup {
-      SecurityRoot(preferences: preferences) { Home() }
+      SecurityRoot(preferences: preferences) { Home(healthPreferenceStore:preferences) }
         .environment(\.healthPreferences, preferences).defaultAppStorage(preferences)
         .preferredColorScheme(testScheme).tint(Color(uiColor: .systemOrange))
     }

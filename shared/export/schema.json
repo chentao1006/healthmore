@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HealthMore ordinary health report v1",
+  "type": "object",
+  "required": ["format","schema_version","exported_at","locale","timezone","metrics","measurements"],
+  "properties": {
+    "format": {"const": "healthmore.export"},
+    "schema_version": {"const": 1},
+    "exported_at": {"type":"string","format":"date-time"},
+    "locale": {"type":"string","minLength":1},
+    "timezone": {"type":"string","minLength":1},
+    "metrics": {"type":"array","items":{
+      "type":"object","required":["id","name","category","canonical_unit","value_type"],
+      "properties":{"id":{"type":"string","minLength":1},"name":{"type":"string"},"category":{"type":"string"},"canonical_unit":{"type":"string"},"value_type":{"const":"decimal"},"fields":{"type":"array","items":{"type":"string"}}}
+    }},
+    "measurements": {"type":"array","items":{
+      "type":"object","required":["id","metric_id","measured_at","timezone","value","unit","normalized_value","normalized_unit","source","aggregation"],
+      "properties":{
+        "id":{"type":"string","minLength":1},"metric_id":{"type":"string","minLength":1},"original_metric_id":{"type":"string"},
+        "measured_at":{"type":"string","format":"date-time"},"timezone":{"type":["string","null"]},
+        "value":{"type":"number"},"unit":{"type":"string"},"normalized_value":{"type":"number"},"normalized_unit":{"type":"string"},
+        "secondary_value":{"type":["number","null"]},"secondary_normalized_value":{"type":["number","null"]},
+        "condition":{"type":["object","null"],"properties":{"meal_context":{"type":"string"}}},
+        "source":{"type":"object","required":["type"],"properties":{"type":{"enum":["local","apple_health","health_connect"]}}},
+        "aggregation":{"enum":["raw","daily_total"]},"note":{"type":["string","null"]}
+      }
+    }}
+  }
+}

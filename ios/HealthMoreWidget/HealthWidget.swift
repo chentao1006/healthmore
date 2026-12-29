@@ -8,6 +8,7 @@ struct WidgetMetric: AppEntity {
   static let defaultQuery = WidgetMetricQuery()
   let id: String
   let name: String
+  var aliases: [String] = []
   var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
 }
 
@@ -19,12 +20,13 @@ struct WidgetMetricQuery: EntityStringQuery {
     }
   }
   func suggestedEntities() async throws -> [WidgetMetric] {
-    DesktopItem.load().map { WidgetMetric(id: $0.id, name: $0.name) }
+    DesktopItem.load().map { WidgetMetric(id: $0.id, name: $0.name, aliases: $0.aliases ?? []) }
       .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
   }
   func entities(matching string: String) async throws -> [WidgetMetric] {
     try await suggestedEntities().filter {
       string.isEmpty || $0.name.localizedCaseInsensitiveContains(string) || $0.id.localizedCaseInsensitiveContains(string)
+        || $0.aliases.contains { $0.localizedCaseInsensitiveContains(string) }
     }
   }
 }
@@ -84,7 +86,12 @@ struct DesktopView:View {
                 if let date=item.points.last?.time {
                   Text(date.formatted(date:.numeric,time:.shortened)).font(.caption2).foregroundStyle(.secondary)
                   Chart(Array(item.points.enumerated()),id:\.offset) { _,point in
-                    LineMark(x:.value("Date",point.time),y:.value(item.name,point.value))
+                    if let second = point.secondary {
+                      RuleMark(x: .value("Date",point.time), yStart: .value(item.name,second), yEnd: .value(item.name,point.value))
+                        .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
+                    } else {
+                      LineMark(x:.value("Date",point.time),y:.value(item.name,point.value))
+                    }
                     PointMark(x:.value("Date",point.time),y:.value(item.name,point.value)).symbolSize(13)
                   }.chartXAxis(.hidden).chartYAxis(.hidden).chartYScale(domain:.automatic(includesZero:false))
                     .foregroundStyle(.orange).padding(.vertical,4).accessibilityHidden(true)

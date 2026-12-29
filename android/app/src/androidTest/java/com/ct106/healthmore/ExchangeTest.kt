@@ -22,6 +22,30 @@ class ExchangeTest {
             Reading("ea421288-a6c7-494f-b4cb-a8578acc4d04",key,7.5,"分",7.5,"分",1730622600222L,"'test")
         ),Preferences(listOf(key,"weight"),false,mapOf("weight" to "lb"))
     )
+    @Test fun nativePairRoundTrip() = runBlocking {
+        val metrics=catalog(context)
+        val row=Reading(metric="BP",raw=128.0,value=128.0,unit="mmHg",base="mmHg",time=1730622600123L,note=note,secondary=85.0)
+        val data=Archive(emptyList(),listOf(row))
+        val empty=Archive(emptyList(),emptyList())
+        for(kind in listOf(FileKind.JSON,FileKind.CSV,FileKind.BACKUP)) {
+            val restored=Archive.decode(data.encode(kind,password),password)
+            assertEquals(data,restored)
+            assertEquals(listOf(row),restored.plan(empty,metrics).records)
+            assertEquals(1,restored.plan(data.copy(records=listOf(row.copy(secondary=88.0))),metrics).conflicts)
+        }
+        assertTrue(runCatching { data.copy(records=listOf(row.copy(secondary=null))).plan(empty,metrics) }.isFailure)
+        val db=Room.inMemoryDatabaseBuilder(context,Store::class.java).build()
+        try {
+            val dao=db.records()
+            dao.add(row)
+            assertEquals(row,dao.allRows().single())
+            val edited=row.copy(secondary=81.0)
+            dao.update(edited)
+            assertEquals(edited,dao.allRows().single())
+            dao.remove(edited)
+            assertTrue(dao.allRows().isEmpty())
+        } finally { db.close() }
+    }
     @Test fun roundTrip()=runBlocking {
         val metrics=catalog(context)
         for(kind in listOf(FileKind.JSON,FileKind.CSV,FileKind.BACKUP)) {

@@ -1,0 +1,147 @@
+{
+  "format": "healthmore.export",
+  "schema_version": 1,
+  "exported_at": "2026-12-29T00:00:00Z",
+  "locale": "en",
+  "timezone": "Asia/Shanghai",
+  "metrics": [
+    {
+      "id": "UA",
+      "name": "Uric acid",
+      "category": "Kidney",
+      "canonical_unit": "μmol/L",
+      "value_type": "decimal"
+    },
+    {
+      "id": "GLU",
+      "name": "Blood glucose",
+      "category": "Glucose",
+      "canonical_unit": "mmol/L",
+      "value_type": "decimal"
+    },
+    {
+      "id": "BP",
+      "name": "Blood pressure",
+      "category": "Vitals",
+      "canonical_unit": "mmHg",
+      "value_type": "decimal",
+      "fields": [
+        "SBP",
+        "DBP"
+      ]
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "category": "Activity",
+      "canonical_unit": "steps",
+      "value_type": "decimal"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "metric_id": "UA",
+      "measured_at": "2026-12-28T15:59:59Z",
+      "timezone": null,
+      "value": 6.2,
+      "unit": "mg/dL",
+      "normalized_value": 368.776,
+      "normalized_unit": "μmol/L",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "metric_id": "UA",
+      "measured_at": "2026-12-28T16:00:00Z",
+      "timezone": null,
+      "value": 370,
+      "unit": "μmol/L",
+      "normalized_value": 370,
+      "normalized_unit": "μmol/L",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "metric_id": "UA",
+      "measured_at": "2026-12-28T16:00:00Z",
+      "timezone": null,
+      "value": 370,
+      "unit": "μmol/L",
+      "normalized_value": 370,
+      "normalized_unit": "μmol/L",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "metric_id": "GLU",
+      "measured_at": "2026-12-28T17:00:00Z",
+      "timezone": null,
+      "value": 100,
+      "unit": "mg/dL",
+      "normalized_value": 5.55000555000555,
+      "normalized_unit": "mmol/L",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw",
+      "condition": {
+        "meal_context": "before_meal"
+      },
+      "original_metric_id": "FPG"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "metric_id": "BP",
+      "measured_at": "2026-12-28T17:01:00Z",
+      "timezone": null,
+      "value": 125,
+      "unit": "mmHg",
+      "normalized_value": 125,
+      "normalized_unit": "mmHg",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw",
+      "secondary_value": 78,
+      "secondary_normalized_value": 78
+    },
+    {
+      "id": "system-daily-steps-2026-12-28",
+      "metric_id": "steps",
+      "measured_at": "2026-12-28T16:00:00Z",
+      "timezone": null,
+      "value": 1200,
+      "unit": "steps",
+      "normalized_value": 1200,
+      "normalized_unit": "steps",
+      "source": {
+        "type": "apple_health"
+      },
+      "aggregation": "daily_total"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "metric_id": "steps",
+      "measured_at": "2026-12-28T18:00:00Z",
+      "timezone": null,
+      "value": 100,
+      "unit": "steps",
+      "normalized_value": 100,
+      "normalized_unit": "steps",
+      "source": {
+        "type": "local"
+      },
+      "aggregation": "raw"
+    }
+  ]
+}

@@ -53,7 +53,7 @@ class GlucoseExchangeTest {
         val helper=FrameworkSQLiteOpenHelperFactory().create(SupportSQLiteOpenHelper.Configuration.builder(context).name(file).callback(callback).build())
         helper.writableDatabase
         helper.close()
-        val migrated=Room.databaseBuilder(context,Store::class.java,file).addMigrations(STORE_MIGRATION_1_2).build()
+        val migrated=Room.databaseBuilder(context,Store::class.java,file).addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
         try {
             assertEquals(listOf(legacy),migrated.records().allRows())
             assertEquals("fasting",readingMealContext(migrated.records().allRows().single()))

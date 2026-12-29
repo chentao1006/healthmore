@@ -8,6 +8,14 @@ struct Metric: Codable, Identifiable {
   let unit: String
   let factors: [String: Double]
   // Shared reviewed lab supplement classification, independent of this device's native APIs.
+  var fields: [String]? = nil
+  var separator: String? = nil
+  var aliases: [String]? = nil
+  var manual: Bool? = nil
+  var fieldLabels: [String] { (fields ?? []).compactMap { key in Self.all.first { $0.id == key }?.title } }
+  func readingText(_ first: Double, _ second: Double?, unit: String) -> String {
+    [first, second].compactMap { $0 }.map { metricDisplayValue($0,metric:self,unit:unit) }.joined(separator: separator ?? " ")
+  }
   var supplemental: Bool? = nil
   var groupKey: String? = nil
   var about: [String: String]? = nil
@@ -19,7 +27,9 @@ struct Metric: Codable, Identifiable {
   var title: String { name[0] == name[1] && name[1] == name[2] ? name[0] : trNames(name) }
   var groupTitle: String { trNames(group) }
   var isCustom: Bool { categoryKey == "Custom" }
+  var availableLocally: Bool { isCustom || isSupplemental || manual == true }
   var isSupplemental: Bool { supplemental == true }
+  static let componentIDs = Set(all.flatMap { $0.fields ?? [] })
   static let all =
     (try? JSONDecoder().decode(
       [Metric].self,
@@ -29,6 +39,7 @@ struct Metric: Codable, Identifiable {
 @Model final class Reading {
   @Attribute(.unique) var id: UUID
   var key: String
+  var secondary: Double? = nil
   var raw: Double
   var value: Double
   var unit: String

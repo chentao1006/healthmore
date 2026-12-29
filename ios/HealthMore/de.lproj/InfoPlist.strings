@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "HealthMore";
 "NSHealthShareUsageDescription" = "Ausgewählte Gesundheitsmesswerte lesen und in HealthMore anzeigen.";
 "NSFaceIDUsageDescription" = "Authentifizieren Sie sich, um Ihre Gesundheitsdaten zu schützen.";
+"NSHealthUpdateUsageDescription" = "HealthMore liest nur freigegebene Gesundheitsdaten und schreibt oder ändert keine Daten in Apple Health.";

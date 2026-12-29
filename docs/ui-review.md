@@ -81,3 +81,38 @@ iOS 模拟器 testDesktopActions 通过，验证快照单独传递本地化单�
 ### 更名后的官网截图与站点验证
 
 新 bundle/application ID `com.ct106.healthmore`，新版 `HealthMoreUITests/Flows/testWebsiteLocalizedExamples` 在 iPhone 17e 27.2 专用模拟器运行通过（129.424 秒），导出六语 12 张真实附件；Android API 35 专用模拟器 `com.ct106.healthmore.WebsiteScreenshotTest` 英语及其余五语测试均通过（13.743 / 54.007 秒），导出 12 张真实截图。导入脚本确认 24 张有效、独立且图像字节与网站资产一致。未使用真实用户记录。站点 26 页 SEO 与本地链接验证、38 组历史图册验证通过；隔离 Chrome 实测 6 语 × 4 页面 × 320/390/1440 × 浅/深模式 = 144 组，导航、品牌、图像解码、无溢出及新 canonical 均通过。历史图册截图保留原验收画面，勿作为新版本截图。
+
+### 血压搜索与本地录入
+
+iOS 模拟器 testBloodPressureSearch、testDesktopActions 通过。搜索血压仅出现一个组合指标，双值保存后显示 128/85。使用构造的 HKCorrelation 验证读取，模拟器验证快捷录入和三种备份往返。
+Android API 35 的投影、交换、语言、输入法和图表等测试共 35 项通过。未实测真实设备健康数据或中日韩输入法候选流程。
+
+## 2026-12-29 全量回归与用户现场反馈
+
+- Android 完整原生 instrumentation：51/51；Lint 0 errors（将受限制的 Glance 颜色重载替换为公开 API）；六语实际搜索、备份界面共 12 张截图。小组件宿主实际绑定后撤销临时测试授权。使用隔离 AVD 和合成数据，未操作用户手机。Android 历史图表后续专项 9/9：日历边界、夏令时和实际横滑空历史、当前边界，数据编辑与导出复测通过。
+- iPhone Duo 展开式关键 UI 全套 8/8：适配与草稿、筛选、日期范围持久、首次键入、快速/置顶编辑、逐格式真实导出、预设再生成、等高卡片。导出每格式真实文件、27 条记录的 JSON/CSV/XLSX ID 一致；数据筛选与预设复导仅当日一个指标及主动选定备注。`scripts/test_report_ui_artifacts.py` 可校验测试运行目录，禁止指向正式数据目录。
+- 系统健康反馈：原实现对全部读取结果整体替换，临时不成功会丢失前次结果；已改成每种指标分别判定更新、明确不可访问、临时失败。成功空结果是权威的；临时失败保留仅内存中已读取记录并显示提示；明确不授权或关闭系统健康时清除，不把缓存写进普通本地记录/备份。系统健康主动选择由一处持久偏好写入，摘要与详情共享状态。iPhone 17 同 Bundle ID 覆盖安装并启动，未删除或重置数据，实际设备仍需用户观察旧问题是否再现。
+- Duo 专项：系统健康开关在开启/关闭后分别重启均保留；原有隐藏/还原、空访问、失败访问回归通过；模拟临时 HealthKit 读取失败后，血糖与血压仍有实际详情和搜索结果；报告逐次授权实际文件验证为 27 本地 vs 27 本地 + 6 模拟系统数据，取得系统记录无需额外权限。本机 HealthKit 合成样本测试验证实际血糖转换、血压相关性、跨天与 DST，以及临时失败、明确无数据和拒绝的分类。
+- 图表：模拟器实际右滑到上月、左滑返回、禁止未来测试通过；无需拖动来选择数据点，点击选择保留。局部日期窗口使用 Calendar 计算，变换粒度保留浏览日期，历史数据按需读取。
+- 双端功能和导出采用模拟记录，不能替代物理设备上的 HealthKit/Health Connect 实际历史授权、真实生物识别、第三方分享服务兼容性与真实输入法所有情形。构建产物无直接应用联网接口/Android INTERNET 权限，不等于保证 iOS 区域性无线数据权限弹窗永不出现。
+- 2026-12-29 后续：使用独立 UUID 的真实磁盘 SwiftData + UserDefaults 测试保存尿酸 382 与备注、置顶，跨进程重启核对；删除并再次重启确认不恢复已删记录且置顶偏好保留。Duo 完整测试通过，未读正式数据库。图表空的上一年也可滑回当前年。
+- 年报高频数据回归：iOS 真实模拟器合成 216,777 条（活动强度 55,663；心率 161,114），月聚合每个系列最多 13 个点（测试范围跨 13 个自然月），保留原始计数与范围，实际 PDF 2 页、PNG 合计约 1.1 秒（包含构造合成数据）；非对真实设备 HealthKit 查询时长的承诺。Android 合成 55,663 条、12 月聚合：生成 PDF 278ms、PNG 75ms（单指标、压缩报告），实测中文报告与图表。两端固定顶部导出入口、生成任务与预览解码后台执行，预览关闭返回配置；机器协议原始数据约定不变。
+
+### 2026-12-29 扩大验收（桌面入口、报告和历史）
+
+- iPhone Air 全量 41 个用例中 40 个首次通过；额外语言用例因搜索键盘遮挡导航的测试定位问题修正后，单项真实界面复测通过。Duo 核心 8/8 用例、重启持久化、历史横滑、系统数据选择及临时故障独立回归通过；iPhone 17 已覆盖安装带详细导出错误的新版本。
+- 最新 iOS 导出 UI 6 个用例：五项首次通过，方图说明的界面自动化需下滚到实际说明，修正后单项通过。31 项真实合成数据触发可见提示，不产生截断报告；6 种实际文件打开预览检查通过。Android 51 项全量回归通过，导出后续压力及布局错误专项均通过。双端全部使用合成数据；JSON、CSV、XLSX 216,777 个原始记录的身份与数值逐条校验一致。
+- Android Pixel Launcher 隔离 AVD 中实际长按图标并点击快捷记录及打开详情；从系统小组件列表添加，选择尿酸，显示 382，点击 + 后写入 399，回到桌面确认 399 和趋势自动刷新，点击小组件进详情。真实运行测试，不仅验证源码或模拟 RemoteViews。截图均保留；转场黑屏截图不纳入验收。
+- 目录、单位、聚合、HealthKit 映射、六语言、本地网站共 6 个脚本于最新源代码再次通过。223 指标、74 个补充指标的 444 条多语言说明、122 个 HealthKit 数值类型映射、26 HTML 页面和 24 张真实语言匹配截图均完成检查。
+- iPhone Air 系统桌面实测：通过真实 SpringBoard 添加健康+小组件、编辑选择尿酸，显示 321 μmol/L；点击读数打开指标详情，点击小组件快速记录并输入 334，保存后回到桌面约 2 秒实际时间线刷新为 334，App Group 测试快照保留两条记录。截图为真实系统桌面与编辑界面。未触及用户物理手机的健康记录。
+- iOS 系统快捷指令实际目录识别四个可用操作（保存测量记录、快速记录、当地最新值、范围记录查询），弹出实体选择器，搜索 UA 返回尿酸及尿白蛋白肌酐比等真实目录。四个 AppIntent 的直接 perform 测试通过，但 Shortcuts 系统 App 的 XCUITest 在键盘/idle quiescence 阶段卡住，未能认证从系统 App 执行到持久写入的完整链路；不能声称真机 Siri/快捷指令已经端到端通过。仅影响外部系统 UI 自动化验证，未确认生产故障。
+- 两个隔离测试环境（Android AVD 与 iPhone Air）已关闭，原有设备与生产数据保留。所有测试及修复未提交/推送 GitHub，未发布到商店。
+
+
+### 2026-12-29: PNG auto-pagination, report language, and Settings data transfer
+
+- Removed fixed metric-count caps on both platforms. Synthetic native render checks cover 55/133 populated metrics and small single-page reports. iOS used 4/9 vertical pages and 28/67 square pages (actual trend charts); Android 2/5 vertical pages and 11/27 square pages. Every metric ID is present exactly once; actual PNG headers and sizes match manifests. The number of pages varies with content and layout, rather than a metric cap.
+- Actual iOS XCUITest 55- and 133-metric export paths passed; page navigation, retaining configuration, and opening the native multi-item share sheet verified. 55-metric UI export saved four real files through Files, independently verified byte-identical to the originals. Android isolated simulator two independent UI cases passed (41.368 s), including native share-all, actual SAF folder save and SHA-256 verification of all five pages, preview navigation and returning to configuration. No third-party share was sent.
+- Report Markdown UI defaults to English for English app, switching explicitly to Chinese and back to app language works on both platforms; native generated files verify localized fields/metrics/units. User-entered notes retain their original text.
+- Backup/import/export returned to Settings. On iOS, three separate actual system Files export→empty store→import/merge→duplicate rejection tests passed: CSV (65.162 s), encrypted backup (75.583 s), JSON (63.004 s). Each had 27 synthetic records with real restored value; incorrect password rejected and HSET1 authenticated independently. Android performed the actual system export/delete/import/recovery path for encrypted backup, JSON and CSV, checks restored UUID, value, unit, timestamp and note, wrong password rejection, duplicate import skipped. Tests used isolated synthetic stores only.
+- Six-language website guide and translations updated, static website checks pass. No publication or physical-device installation performed for this revision.

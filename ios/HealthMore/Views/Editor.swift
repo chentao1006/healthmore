@@ -9,13 +9,17 @@ struct Editor: View {
   @Environment(\.modelContext) var db
   @Environment(\.dismiss) var dismiss
   @State var text = ""
+  @State private var secondText = ""
+  private var secondNumber: Double? {
+    Double(secondText.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: Locale.current.decimalSeparator ?? ".", with: "."))
+  }
   @State var unit = ""
   @State var note = ""
   @State private var mealContext = HealthMealContext.unspecified
   @State var date = Date()
   @State var failed = false
   @State var saving = false
-  private enum Field: Hashable { case primary, note, customUnit }
+  private enum Field: Hashable { case primary, secondary, note, customUnit }
   @FocusState private var focus: Field?
   @State private var initialized = false
   @State private var focusRequested = false
@@ -27,6 +31,9 @@ struct Editor: View {
   var valid: Bool {
     guard let metric else { return !input.isEmpty && !duplicateMetricName }
     guard let n = number else { return false }
+    if metric.fields != nil {
+      guard let secondNumber, metric.accepts(secondNumber,unit) else { return false }
+    }
     return metric.accepts(n, unit)
   }
   func save() {
@@ -34,6 +41,7 @@ struct Editor: View {
     saving = true
     if let m = metric, let n = number, let f = m.factors[unit] {
       if let r = existing {
+        r.secondary = secondNumber
         r.raw = n
         r.unit = unit
         r.value = n * f
@@ -43,6 +51,7 @@ struct Editor: View {
       } else {
         let row = Reading(m, n, unit, date, note)
         if canonicalMetricID(m.id) == "GLU" { row.mealContext = mealContext.rawValue }
+        row.secondary = secondNumber
         db.insert(row)
       }
     } else {
@@ -64,6 +73,7 @@ struct Editor: View {
         if let m = metric {
           Section {
             HStack {
+              if let first = m.fieldLabels.first { Text(first) }
               TextField(tr("数值", "數值", "Value"), text: $text).keyboardType(.decimalPad).focused($focus, equals: .primary)
               .font(.title2.bold()).accessibilityIdentifier("input")
               if m.factors.count > 1 {
@@ -74,7 +84,16 @@ struct Editor: View {
                 Text(metricDisplayUnit(unit, metric: m)).foregroundStyle(.secondary)
               }
             }
-            if !input.isEmpty && !valid {
+            if let second = m.fieldLabels.dropFirst().first {
+              HStack {
+                Text(second)
+                TextField(tr("数值", "數值", "Value"), text: $secondText)
+                  .keyboardType(.decimalPad).focused($focus, equals: .secondary)
+                  .font(.title2.bold()).accessibilityIdentifier("input-secondary")
+                Text(metricDisplayUnit(unit, metric: m)).foregroundStyle(.secondary)
+              }
+            }
+            if !input.isEmpty && !valid && (m.fields == nil || !secondText.isEmpty) {
               Text(tr("请输入有效数值", "請輸入有效數值", "Enter a valid number")).foregroundStyle(.red)
             }
             DatePicker(tr("时间", "時間", "Time"), selection: $date)
@@ -117,9 +136,19 @@ struct Editor: View {
           let saved = preferences.string(forKey: "unit." + m.id) ?? m.unit
           unit = existing?.unit ?? (m.factors[saved] != nil ? saved : m.unit)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        let args=ProcessInfo.processInfo.arguments
+        if args.contains("-uiTest"),args.contains("-labFixtures"),args.contains("-storeScreenshotFixtures"),
+           let flag=args.firstIndex(of:"-storeScreenshotRoute"),args.indices.contains(flag+1),
+           args[flag+1]=="quick-record",metric?.id=="UA",existing==nil {
+          text="386";date=Calendar.current.date(bySettingHour:8,minute:38,second:0,of:Date()) ?? Date()
+          focusRequested=true // Keep the real editor visible, without keyboard obscuration.
+        }
+        #endif
         if let r = existing {
           text = String(r.raw).replacingOccurrences(
             of: ".", with: Locale.current.decimalSeparator ?? ".")
+          secondText = r.secondary.map { String($0).replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".") } ?? ""
           note = r.note
           date = r.date
           mealContext = effectiveMealContext(for: r.key, explicit: r.mealContext) ?? .unspecified

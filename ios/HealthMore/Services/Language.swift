@@ -70,6 +70,7 @@ func metricDisplayUnit(_ unit: String, metric: Metric? = nil, localeTag: String 
 }
 
 func metricSearchAliases(_ metric: Metric) -> [String] {
+  if let aliases = metric.aliases { return aliases + (metric.fields ?? []) }
   if metric.id == "GLU" {
     return ["随机血糖", "隨機血糖", "Random glucose", "Blood sugar", "随時血糖", "무작위 혈당", "Gelegenheitsblutzucker", "空腹血糖", "餐后血糖", "餐後血糖", "FPG", "PPG", "Fasting glucose", "Postprandial glucose"]
   }

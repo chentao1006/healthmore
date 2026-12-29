@@ -32,13 +32,49 @@ struct HealthDatum: Identifiable, Sendable {
   let id, key, unit: String
   let value: Double
   let date: Date
+  var secondary: Double? = nil
   var daily = false
   var mealContext: HealthMealContext? = nil
+}
+
+/// A failed read is not authoritative evidence of deletion. Never preserve
+/// old values after a successful empty result, explicit denial or disconnect.
+struct HealthRefreshPiece:Sendable {
+  enum Status:Sendable {case updated,unavailable,temporaryFailure}
+  let keys:Set<String>
+  let rows:[HealthDatum]
+  let status:Status
+}
+struct HealthRefreshMerge:Sendable {
+  let rows:[HealthDatum]
+  let knownReadable:Set<String>
+  let stale:Set<String>
+  let failed:Bool
+  static func apply(previous:[HealthDatum],known:Set<String>,pieces:[HealthRefreshPiece])->Self {
+    var result:[HealthDatum]=[]
+    var readable=known.intersection(pieces.reduce(into:Set<String>()){$0.formUnion($1.keys)})
+    var stale=Set<String>(),failed=false
+    for piece in pieces {
+      switch piece.status {
+      case .updated:
+        let rows=piece.rows.filter{piece.keys.contains($0.key)}
+        result += rows;readable.formUnion(rows.map(\.key))
+      case .unavailable:
+        readable.subtract(piece.keys)
+      case .temporaryFailure:
+        let kept=previous.filter{piece.keys.contains($0.key)}
+        result += kept;stale.formUnion(kept.map(\.key));failed=true
+      }
+    }
+    var ids=Set<String>()
+    return .init(rows:result.filter{ids.insert($0.id).inserted}.sorted{$0.date == $1.date ? $0.id<$1.id:$0.date>$1.date},knownReadable:readable,stale:stale,failed:failed)
+  }
 }
 
 struct DisplayReading: Identifiable {
   let id, key, unit: String
   let raw, value: Double
+  let secondary: Double?
   let date: Date
   let note: String
   let mealContext: HealthMealContext?
@@ -49,6 +85,7 @@ struct DisplayReading: Identifiable {
     id = "local-" + row.id.uuidString
     key = canonicalMetricID(row.key); unit = row.unit; raw = row.raw; value = row.value; date = row.date
     note = row.note; mealContext = effectiveMealContext(for: row.key, explicit: row.mealContext)
+    secondary = row.secondary
     manual = row; daily = false
   }
 
@@ -56,6 +93,7 @@ struct DisplayReading: Identifiable {
     id = row.id; key = row.key; unit = row.unit; raw = row.value; value = row.value
     date = row.date
     note = ""; mealContext = row.mealContext
+    secondary = row.secondary
     manual = nil; daily = row.daily
   }
 
@@ -79,6 +117,9 @@ private struct HealthQuantitySpec {
 
 @MainActor final class HealthBridge: ObservableObject {
   @Published private(set) var values: [HealthDatum] = []
+  @Published private(set) var knownReadableMetricIDs=Set<String>()
+  @Published private(set) var staleMetricIDs=Set<String>()
+  var hasReadableHistory:Bool {!values.isEmpty || !knownReadableMetricIDs.isEmpty}
   @Published private(set) var loading = false
   @Published private(set) var failed = false
   @Published private(set) var refreshVersion = 0
@@ -101,6 +142,10 @@ private struct HealthQuantitySpec {
   private let mock = ProcessInfo.processInfo.arguments.contains("-uiHealthMock")
   private let mockEmpty = ProcessInfo.processInfo.arguments.contains("-uiHealthEmpty")
   private let mockFail = ProcessInfo.processInfo.arguments.contains("-uiHealthFailure")
+  #if DEBUG && targetEnvironment(simulator)
+  private let mockTransient=ProcessInfo.processInfo.arguments.contains("-uiHealthTransientRefresh")
+  private var mockRefreshCount=0
+  #endif
   var available: Bool { mock || mockEmpty || mockFail || (!test && HKHealthStore.isHealthDataAvailable()) }
 
   private lazy var specs: [HealthQuantitySpec] = {
@@ -255,6 +300,9 @@ private struct HealthQuantitySpec {
   var supportedTypeIDs: Set<String> { Set(readTypes.map(\.identifier)) }
   private(set) lazy var supportedMetricIDs: Set<String> = {
     var keys = Set(specs.filter { HKObjectType.quantityType(forIdentifier: $0.identifier) != nil }.map(\.key))
+    for (key, type) in correlationTypes where HKObjectType.correlationType(forIdentifier: type) != nil {
+      keys.insert(key)
+    }
     if HKObjectType.categoryType(forIdentifier: .sleepAnalysis) != nil {
       keys.formUnion(["sleep", "inBed", "coreSleep", "awakeSleep", "deep", "REM"])
     }
@@ -296,7 +344,10 @@ private struct HealthQuantitySpec {
   func clear() {
     refreshRequest = UUID()
     detailRequest = UUID()
-    values = []; failed = false; detailSnapshot = nil; requestedRead = false; loading = false
+    values = []; knownReadableMetricIDs=[]; staleMetricIDs=[]; failed = false; detailSnapshot = nil; requestedRead = false; loading = false
+    #if DEBUG && targetEnvironment(simulator)
+    mockRefreshCount=0
+    #endif
     refreshVersion += 1
   }
 
@@ -312,14 +363,16 @@ private struct HealthQuantitySpec {
       if token == refreshRequest {
         loading = false
         detailRequest = UUID()
-        detailSnapshot = nil
+        if let snapshot=detailSnapshot, staleMetricIDs.contains(snapshot.key) {
+          detailSnapshot=DetailSnapshot(key:snapshot.key,start:snapshot.start,end:snapshot.end,rows:snapshot.rows,loading:false,complete:false)
+        } else { detailSnapshot=nil }
         refreshVersion += 1
       }
     }
-    if mockFail { values = []; failed = true; return }
-    if mockEmpty { values = []; return }
+    if mockFail { publishRefresh([.init(keys:supportedMetricIDs,rows:[],status:.temporaryFailure)]);return }
+    if mockEmpty { publishRefresh([.init(keys:supportedMetricIDs,rows:[],status:.updated)]);return }
     if mock {
-      values = [
+      var sampleRows:[HealthDatum] = [
         .init(id: "test-health-weight", key: "weight", unit: "kg", value: 68.2, date: Date().addingTimeInterval(-3600)),
         .init(id: "test-health-steps", key: "steps", unit: "steps", value: 7342, date: Calendar.current.startOfDay(for: Date()), daily: true),
         .init(id: "test-health-hrv", key: "HRV_SDNN", unit: "ms", value: 42.5, date: Date().addingTimeInterval(-1800)),
@@ -327,69 +380,97 @@ private struct HealthQuantitySpec {
         .init(id: "test-health-glucose-old", key: "GLU", unit: "mmol/L", value: 6.8, date: Date().addingTimeInterval(-86400 * 30)),
         .init(id: "test-health-glucose-latest", key: "GLU", unit: "mmol/L", value: 4.7, date: Date().addingTimeInterval(-1200), mealContext: .beforeMeal)
       ]
+      #if DEBUG && targetEnvironment(simulator)
+      if mockTransient {
+        mockRefreshCount += 1
+        sampleRows.append(.init(id:"test-health-bp",key:"BP",unit:"mmHg",value:128,date:Date().addingTimeInterval(-3000),secondary:85))
+        if mockRefreshCount>1 {
+          let transient:Set<String>=["GLU","BP"]
+          publishRefresh([.init(keys:supportedMetricIDs.subtracting(transient),rows:sampleRows.filter{!transient.contains($0.key)},status:.updated),.init(keys:transient,rows:[],status:.temporaryFailure)])
+          return
+        }
+      }
+      #endif
+      publishRefresh([.init(keys:supportedMetricIDs,rows:sampleRows,status:.updated)])
       return
     }
     // Keep the roughly 120 supported types bounded instead of flooding the store all at once.
-    var allRows: [HealthDatum] = []
-    var hadError = false
-    for offset in stride(from: 0, to: specs.count, by: 8) {
+    var pieces:[HealthRefreshPiece]=[]
+    let componentIDs = Set(Metric.all.flatMap { $0.fields ?? [] })
+    let standalone = specs.filter { !componentIDs.contains($0.key) }
+    for offset in stride(from: 0, to: standalone.count, by: 8) {
       guard enabled, token == refreshRequest, !Task.isCancelled else { return }
-      let batch = Array(specs[offset..<min(offset + 8, specs.count)])
-      let chunk = await withTaskGroup(of: (rows: [HealthDatum], failed: Bool).self) { group in
+      let batch = Array(standalone[offset..<min(offset + 8, standalone.count)])
+      let chunk = await withTaskGroup(of:HealthRefreshPiece.self) { group in
         for spec in batch {
           group.addTask { @MainActor in
-            do { return (try await self.quantity(spec), false) }
-            catch { return ([], !Self.isUnavailableAccess(error)) }
+            do { return .init(keys:[spec.key],rows:try await self.quantity(spec),status:.updated) }
+            catch { return .init(keys:[spec.key],rows:[],status:Self.refreshStatus(error)) }
           }
         }
-        var rows: [HealthDatum] = []
-        var errors = false
-        for await outcome in group {
-          rows.append(contentsOf: outcome.rows)
-          errors = errors || outcome.failed
-        }
-        return (rows, errors)
+        var results:[HealthRefreshPiece]=[]
+        for await outcome in group{results.append(outcome)}
+        return results
       }
-      allRows.append(contentsOf: chunk.0)
-      hadError = hadError || chunk.1
+      pieces += chunk
     }
     guard enabled, token == refreshRequest, !Task.isCancelled else { return }
-    let categoryResults = await withTaskGroup(of: (rows: [HealthDatum], failed: Bool).self) { group in
+    for key in correlationTypes.keys {
+      guard enabled, token == refreshRequest, !Task.isCancelled else { return }
+      do { pieces.append(.init(keys:[key],rows:try await correlations(key,predicate:nil,limit:60),status:.updated)) }
+      catch { pieces.append(.init(keys:[key],rows:[],status:Self.refreshStatus(error))) }
+    }
+    let categoryResults = await withTaskGroup(of:HealthRefreshPiece.self) { group in
+      let sleepKeys:Set<String>=["sleep","inBed","coreSleep","awakeSleep","deep","REM"]
       group.addTask { @MainActor in
-        do { return (try await self.sleepRows(), false) }
-        catch { return ([], !Self.isUnavailableAccess(error)) }
+        do { return .init(keys:sleepKeys,rows:try await self.sleepRows(),status:.updated) }
+        catch { return .init(keys:sleepKeys,rows:[],status:Self.refreshStatus(error)) }
       }
-      for (id, key) in [(HKCategoryTypeIdentifier.mindfulSession, "mindfulness"), (.handwashingEvent, "handwashingDuration"), (.toothbrushingEvent, "toothbrushingDuration")] {
+      for (id, key) in [(HKCategoryTypeIdentifier.mindfulSession, "mindfulness"), (.handwashingEvent, "handwashingDuration"), (HKCategoryTypeIdentifier.toothbrushingEvent, "toothbrushingDuration")] {
         group.addTask { @MainActor in
-          do { return (try await self.durationRows(id, key: key), false) }
-          catch { return ([], !Self.isUnavailableAccess(error)) }
+          do { return .init(keys:[key],rows:try await self.durationRows(id,key:key),status:.updated) }
+          catch { return .init(keys:[key],rows:[],status:Self.refreshStatus(error)) }
         }
       }
       group.addTask { @MainActor in
-        do { return (try await self.standHourRows(), false) }
-        catch { return ([], !Self.isUnavailableAccess(error)) }
+        do { return .init(keys:["standHours"],rows:try await self.standHourRows(),status:.updated) }
+        catch { return .init(keys:["standHours"],rows:[],status:Self.refreshStatus(error)) }
       }
       group.addTask { @MainActor in
-        do { return (try await self.workoutRows(), false) }
-        catch { return ([], !Self.isUnavailableAccess(error)) }
+        do { return .init(keys:["workoutDuration"],rows:try await self.workoutRows(),status:.updated) }
+        catch { return .init(keys:["workoutDuration"],rows:[],status:Self.refreshStatus(error)) }
       }
-      var rows: [HealthDatum] = []
-      var failed = false
-      for await outcome in group { rows.append(contentsOf: outcome.rows); failed = failed || outcome.failed }
-      return (rows, failed)
+      var outcomes:[HealthRefreshPiece]=[]
+      for await outcome in group {outcomes.append(outcome)}
+      return outcomes
     }
     guard enabled, token == refreshRequest, !Task.isCancelled else { return }
-    allRows.append(contentsOf: categoryResults.0)
-    hadError = hadError || categoryResults.1
-    var ids = Set<String>()
-    values = allRows.filter { ids.insert($0.id).inserted }.sorted { $0.date > $1.date }
-    failed = hadError
+    pieces += categoryResults
+    publishRefresh(pieces)
+  }
+
+  private func publishRefresh(_ pieces:[HealthRefreshPiece]) {
+    let merged=HealthRefreshMerge.apply(previous:values,known:knownReadableMetricIDs,pieces:pieces)
+    knownReadableMetricIDs=merged.knownReadable
+    values=merged.rows
+    staleMetricIDs=merged.stale
+    failed=merged.failed
+  }
+
+  nonisolated static func refreshStatus(_ error:Error)->HealthRefreshPiece.Status {
+    let e=error as NSError
+    guard e.domain==HKErrorDomain,let code=HKError.Code(rawValue:e.code) else{return .temporaryFailure}
+    switch code {
+    case .errorNoData: return .updated
+    case .errorAuthorizationDenied,.errorAuthorizationNotDetermined,.errorHealthDataUnavailable,.errorHealthDataRestricted: return .unavailable
+    default:return .temporaryFailure
+    }
   }
 
   nonisolated private static func isUnavailableAccess(_ error: Error) -> Bool {
     let e = error as NSError
     guard e.domain == HKErrorDomain, let code = HKError.Code(rawValue: e.code) else { return false }
-    return code == .errorAuthorizationDenied || code == .errorAuthorizationNotDetermined || code == .errorNoData
+    return code == .errorAuthorizationDenied || code == .errorAuthorizationNotDetermined || code == .errorNoData || code == .errorHealthDataUnavailable || code == .errorHealthDataRestricted
   }
 
   private func samples(_ type: HKSampleType, predicate: NSPredicate? = nil, limit: Int) async throws -> [HKSample] {
@@ -403,6 +484,48 @@ private struct HealthQuantitySpec {
       store.execute(query)
     }
   }
+
+  private let correlationTypes: [String: HKCorrelationTypeIdentifier] = ["BP": .bloodPressure]
+
+  private func correlations(_ key: String, predicate: NSPredicate?, limit: Int) async throws -> [HealthDatum] {
+    guard let id = correlationTypes[key], let type = HKObjectType.correlationType(forIdentifier: id),
+          let metric = Metric.all.first(where: { $0.id == key }), let fields = metric.fields else { return [] }
+    let definitions = fields.compactMap { detailSpec($0) }
+    guard definitions.count == 2 else { return [] }
+    let records = try await samples(type, predicate: predicate, limit: limit)
+    return records.compactMap { sample in
+      guard let record = sample as? HKCorrelation else { return nil }
+      return Self.correlatedDatum(record, metric: metric, definitions: definitions)
+    }
+  }
+
+  private static func correlatedDatum(_ record: HKCorrelation, metric: Metric, definitions: [HealthQuantitySpec]) -> HealthDatum? {
+      let values = definitions.compactMap { spec -> Double? in
+        guard let quantity = HKObjectType.quantityType(forIdentifier: spec.identifier) else { return nil }
+        let objects = record.objects(for: quantity)
+        guard objects.count == 1, let field = objects.first as? HKQuantitySample,
+              field.quantity.is(compatibleWith: spec.sourceUnit) else { return nil }
+        let value = field.quantity.doubleValue(for: spec.sourceUnit) * spec.factor
+        return value.isFinite ? value : nil
+      }
+      guard values.count == definitions.count else { return nil }
+      return HealthDatum(id: "health-" + record.uuid.uuidString, key: metric.id, unit: metric.unit,
+                         value: values[0], date: record.endDate, secondary: values[1])
+  }
+
+  #if DEBUG && targetEnvironment(simulator)
+  func verifyCorrelation() {
+    let date = Date()
+    let metric = Metric.all.first { $0.id == "BP" }!
+    let defs = metric.fields!.compactMap { detailSpec($0) }
+    let parts = zip(defs, [128.0, 85.0]).map { spec, value in
+      HKQuantitySample(type: HKQuantityType(spec.identifier), quantity: HKQuantity(unit:spec.sourceUnit, doubleValue:value), start:date, end:date)
+    }
+    let record = HKCorrelation(type: HKCorrelationType(.bloodPressure), start:date, end:date, objects:Set<HKSample>(parts))
+    let row = Self.correlatedDatum(record,metric:metric,definitions:defs)
+    precondition(row?.value == 128 && row?.secondary == 85 && row?.date == date)
+  }
+  #endif
 
   private func quantity(_ spec: HealthQuantitySpec) async throws -> [HealthDatum] {
     guard let type = HKObjectType.quantityType(forIdentifier: spec.identifier),
@@ -472,7 +595,8 @@ private struct HealthQuantitySpec {
     detailSnapshot?.key == key && detailSnapshot?.loading == true
   }
   func detailCoverageComplete(for key: String, from start: Date? = nil, to end: Date? = nil) -> Bool {
-    guard enabled, requestedRead, available, !mock, !mockEmpty else { return true }
+    guard enabled, requestedRead, available else { return true }
+    if mock || mockEmpty {return !staleMetricIDs.contains(key)}
     guard supportedMetricIDs.contains(key) else { return true }
     guard let snapshot = detailSnapshot, snapshot.key == key, snapshot.complete else { return false }
     if let start, let end { return snapshot.start == start && snapshot.end == end }
@@ -488,12 +612,15 @@ private struct HealthQuantitySpec {
     let spec = detailSpec(key)
     guard supportedMetricIDs.contains(key) else { return }
     let token = UUID()
+    let prior=detailSnapshot.flatMap { snapshot in snapshot.key==key && snapshot.start==start && snapshot.end==end ? snapshot.rows:nil } ?? []
     detailRequest = token
-    detailSnapshot = DetailSnapshot(key: key, start: start, end: end, loading: true)
+    detailSnapshot = DetailSnapshot(key: key,start:start,end:end,rows:prior,loading:true)
     let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: [])
     do {
       var rows: [HealthDatum] = []
-      if key == "workoutDuration" {
+      if correlationTypes[key] != nil {
+        rows = try await correlations(key, predicate: predicate, limit: HKObjectQueryNoLimit)
+      } else if key == "workoutDuration" {
         rows = try await workoutRows(predicate: predicate, limit: HKObjectQueryNoLimit)
       } else if let spec, let type = HKObjectType.quantityType(forIdentifier: spec.identifier) {
         rows = spec.cumulative
@@ -509,14 +636,102 @@ private struct HealthQuantitySpec {
         rows = try await durationRows(identifier, key: key, interval: start..<end)
       }
       guard !Task.isCancelled, token == detailRequest else { return }
-      detailSnapshot = DetailSnapshot(key: key, start: start, end: end,
-        rows: rows.filter { $0.key == key && $0.date >= start && $0.date < end }, loading: false, complete: true)
+      let authoritativeRows=rows.filter { $0.key == key && $0.date >= start && $0.date < end }
+      detailSnapshot = DetailSnapshot(key:key,start:start,end:end,rows:authoritativeRows,loading:false,complete:true)
+      reconcileOverview(key:key,interval:start..<end,rows:authoritativeRows)
     } catch {
       guard !Task.isCancelled, token == detailRequest else { return }
       // Access not provided and no data are indistinguishable; no synthetic data is inserted.
-      detailSnapshot = DetailSnapshot(key: key, start: start, end: end, loading: false,
-        complete: Self.isUnavailableAccess(error))
+      let status=Self.refreshStatus(error)
+      switch status {
+      case .updated:
+        detailSnapshot=DetailSnapshot(key:key,start:start,end:end,rows:[],loading:false,complete:true)
+        reconcileOverview(key:key,interval:start..<end,rows:[])
+      case .unavailable:
+        detailSnapshot=DetailSnapshot(key:key,start:start,end:end,rows:[],loading:false,complete:true)
+        values.removeAll{$0.key==key};knownReadableMetricIDs.remove(key);staleMetricIDs.remove(key)
+      case .temporaryFailure:
+        detailSnapshot=DetailSnapshot(key:key,start:start,end:end,rows:prior,loading:false,complete:false)
+      }
     }
+  }
+
+  /// A successful detailed interval is authoritative for the same interval in
+  /// the overview. This prevents summary and detail from disagreeing after deletion.
+  private func reconcileOverview(key:String,interval:Range<Date>,rows:[HealthDatum]) {
+    var ids=Set<String>()
+    let candidates=(values.filter{$0.key==key && !interval.contains($0.date)}+rows)
+      .sorted{$0.date == $1.date ? $0.id<$1.id:$0.date>$1.date}.filter{ids.insert($0.id).inserted}
+    let limit=candidates.contains(where:{$0.daily}) ? 366:60
+    values=(values.filter{$0.key != key}+Array(candidates.prefix(limit))).sorted{$0.date>$1.date}
+    if !rows.isEmpty {knownReadableMetricIDs.insert(key)}
+    staleMetricIDs.remove(key)
+  }
+
+  /// Explicit export action, independent from the overview's bounded cache.
+  /// No permissions are requested here; unavailable access is reported to the caller.
+  func exportHistory(keys: Set<String>, from start: Date?, to end: Date) async throws -> (rows: [HealthDatum], unavailable: Int) {
+    guard enabled, requestedRead, available else { throw CancellationError() }
+    if mock || mockEmpty || mockFail {
+      if mockFail { return ([], keys.count) }
+      return (values.filter { keys.contains($0.key) && $0.date >= (start ?? .distantPast) && $0.date < end }, 0)
+    }
+    var result: [HealthDatum] = []
+    var unavailable = 0
+    for key in keys.sorted() where supportedMetricIDs.contains(key) {
+      try Task.checkCancellation()
+      guard enabled else { throw CancellationError() }
+      let spec = detailSpec(key)
+      let type: HKSampleType? = (correlationTypes[key].flatMap { HKObjectType.correlationType(forIdentifier: $0) } as HKSampleType?) ?? (spec.flatMap { HKObjectType.quantityType(forIdentifier: $0.identifier) } as HKSampleType?)
+      var begin = start
+      // For an unrestricted cumulative query, determine the earliest actual sample
+      // before enumerating calendar days instead of inventing a historical cutoff.
+      if begin == nil {
+        let category: HKSampleType? = ["sleep", "inBed", "coreSleep", "awakeSleep", "deep", "REM"].contains(key)
+          ? HKObjectType.categoryType(forIdentifier: .sleepAnalysis)
+          : key == "standHours" ? HKObjectType.categoryType(forIdentifier: .appleStandHour)
+          : key == "workoutDuration" ? HKObjectType.workoutType()
+          : ["mindfulness": HKCategoryTypeIdentifier.mindfulSession, "handwashingDuration": .handwashingEvent,
+             "toothbrushingDuration": .toothbrushingEvent][key].flatMap { HKObjectType.categoryType(forIdentifier: $0) }
+        if let sampleType = type ?? category {
+          do {
+            let oldest: Date? = try await withCheckedThrowingContinuation { (c: CheckedContinuation<Date?, Error>) in
+              let query = HKSampleQuery(sampleType: sampleType, predicate: nil, limit: 1,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)]) { _, samples, error in
+                if let error { c.resume(throwing: error) }
+                else { c.resume(returning: samples?.first?.startDate) }
+              }
+              store.execute(query)
+            }
+            guard let oldest else { continue }
+            begin = Calendar.current.startOfDay(for: oldest)
+          } catch { unavailable += 1; continue }
+        }
+      }
+      guard let begin, begin < end else { continue }
+      let predicate = HKQuery.predicateForSamples(withStart: begin, end: end, options: [])
+      do {
+        var rows: [HealthDatum] = []
+        if correlationTypes[key] != nil {
+          rows = try await correlations(key, predicate: predicate, limit: HKObjectQueryNoLimit)
+        } else if key == "workoutDuration" {
+          rows = try await workoutRows(predicate: predicate, limit: HKObjectQueryNoLimit)
+        } else if let spec, let type = HKObjectType.quantityType(forIdentifier: spec.identifier) {
+          rows = spec.cumulative ? try await dailyTotals(spec, type, interval: begin..<end)
+            : try await discreteRows(spec, type: type, predicate: predicate, limit: HKObjectQueryNoLimit)
+        } else if ["sleep", "inBed", "coreSleep", "awakeSleep", "deep", "REM"].contains(key) {
+          rows = try await sleepRows(interval: begin..<end)
+        } else if key == "standHours" {
+          rows = try await standHourRows(interval: begin..<end)
+        } else if let identifier = ["mindfulness": HKCategoryTypeIdentifier.mindfulSession,
+          "handwashingDuration": .handwashingEvent, "toothbrushingDuration": .toothbrushingEvent][key] {
+          rows = try await durationRows(identifier, key: key, interval: begin..<end)
+        }
+        result += rows.filter { $0.key == key && $0.date >= begin && $0.date < end }
+      } catch { unavailable += 1 }
+    }
+    try Task.checkCancellation()
+    return (result, unavailable)
   }
 
   private func dailyTotals(_ spec: HealthQuantitySpec, _ type: HKQuantityType, interval: Range<Date>? = nil) async throws -> [HealthDatum] {

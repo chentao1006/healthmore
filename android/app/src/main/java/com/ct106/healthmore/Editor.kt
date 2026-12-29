@@ -41,6 +41,12 @@ import androidx.compose.ui.platform.LocalFocusManager
     val decimal=java.text.DecimalFormatSymbols.getInstance().decimalSeparator
     var inputField by rememberSaveable(stateSaver=TextFieldValue.Saver) { mutableStateOf(TextFieldValue(existing?.raw?.toString()?.replace('.',decimal) ?: "")) }
     val input=inputField.text
+    val paired=m?.fields?.isNotEmpty()==true
+    var secondField by rememberSaveable(stateSaver=TextFieldValue.Saver) {
+        mutableStateOf(TextFieldValue(existing?.secondary?.toString()?.replace('.',decimal) ?: ""))
+    }
+    val secondary=secondField.text.trim().replace(decimal,'.').toDoubleOrNull()
+
     var unitField by rememberSaveable(stateSaver=TextFieldValue.Saver) { mutableStateOf(TextFieldValue(existing?.unit ?: m?.let {
         prefs.getString("unit."+it.id,it.unit)?.takeIf { u -> u in it.factors } ?: it.unit
     } ?: "")) }
@@ -58,8 +64,9 @@ import androidx.compose.ui.platform.LocalFocusManager
     val raw=input.trim().replace(decimal,'.').toDoubleOrNull()
     val value=raw?.let { it*(m?.factors?.get(unit) ?: 1.0) }
     val duplicate=m==null && normalizedMetricName(input) in duplicateNativeNames
-    val composing=inputField.composition!=null || unitField.composition!=null || noteField.composition!=null
-    val valid=input.isNotBlank() && !duplicate && (m==null || value?.isFinite()==true)
+    val composing=secondField.composition!=null || inputField.composition!=null || unitField.composition!=null || noteField.composition!=null
+    val primaryValid=input.isNotBlank() && !duplicate && (m==null || value?.isFinite()==true)
+    val valid=primaryValid && (!paired || secondary?.isFinite()==true)
     AlertDialog(onDismissRequest={if(!busy) close()},containerColor=MaterialTheme.colorScheme.surface,title={
         Text(when {
             m==null -> t("创建指标","建立指標","New metric")
@@ -70,9 +77,15 @@ import androidx.compose.ui.platform.LocalFocusManager
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(inputField,{inputField=it},singleLine=true,modifier=Modifier.focusRequester(focus),
                 keyboardOptions=KeyboardOptions(keyboardType=if(m==null) KeyboardType.Text else KeyboardType.Decimal),
-                isError=inputField.composition==null && input.isNotEmpty() && !valid,label={Text(if(m!=null && isGlucoseMetric(m.id))t("血糖","血糖","Blood glucose") else m?.title ?: t("名称","名稱","Name"))})
+                isError=inputField.composition==null && input.isNotEmpty() && !primaryValid,label={Text(if(m!=null && isGlucoseMetric(m.id))t("血糖","血糖","Blood glucose") else m?.fieldLabels?.firstOrNull() ?: m?.title ?: t("名称","名稱","Name"))})
+            if(paired && m!=null) {
+                OutlinedTextField(secondField,{secondField=it},singleLine=true,
+                    keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal),
+                    label={Text(m.fieldLabels.last())},
+                    isError=secondField.composition==null && secondField.text.isNotEmpty() && secondary?.isFinite()!=true)
+            }
             if(inputField.composition==null && duplicate) Text(androidx.compose.ui.res.stringResource(R.string.duplicate_native_metric),color=MaterialTheme.colorScheme.error)
-            else if(inputField.composition==null && input.isNotEmpty() && !valid) Text(t("请检查输入","請檢查輸入","Check input"),color=MaterialTheme.colorScheme.error)
+            else if(inputField.composition==null && input.isNotEmpty() && !primaryValid) Text(t("请检查输入","請檢查輸入","Check input"),color=MaterialTheme.colorScheme.error)
             if(m==null) OutlinedTextField(unitField,{unitField=it},singleLine=true,label={Text(t("单位（选填）","單位（選填）","Unit (optional)"))})
             else {
                 if(m.factors.size>1) Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -119,7 +132,7 @@ import androidx.compose.ui.platform.LocalFocusManager
                 try {
                     if(m==null) dao.create(Custom(UUID.randomUUID().toString(),input.trim(),unit.trim()))
                     else {
-                        val row=Reading(existing?.id ?: UUID.randomUUID().toString(),m.id,requireNotNull(raw),unit,requireNotNull(value),m.unit,time,note,if(isGlucoseMetric(m.id))mealContext else null)
+                        val row=Reading(existing?.id ?: UUID.randomUUID().toString(),m.id,requireNotNull(raw),unit,requireNotNull(value),m.unit,time,note,if(isGlucoseMetric(m.id))mealContext else null,secondary)
                         if(existing==null) dao.add(row) else dao.update(row)
                         prefs.edit().putString("unit."+displayMetricId(m.id),unit).apply()
                     }

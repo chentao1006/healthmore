@@ -1,0 +1,8 @@
+{
+  "BP": {
+    "fields": ["SBP", "DBP"],
+    "separator": "/",
+    "manual": true,
+    "aliases": ["血压", "血壓", "血圧", "혈압", "Blutdruck", "blood pressure", "高压", "高壓", "低压", "低壓", "收缩压", "收縮壓", "舒张压", "舒張壓", "systolic", "diastolic", "最高血圧", "最低血圧", "수축기 혈압", "이완기 혈압", "systolischer Blutdruck", "diastolischer Blutdruck"]
+  }
+}

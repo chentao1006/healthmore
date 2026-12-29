@@ -35,6 +35,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
 import org.json.JSONArray
 
 @Composable fun Spark(rows:List<Reading>,modifier:Modifier,selected:String?=null,ink:Color?=null) {
@@ -119,8 +121,47 @@ internal fun preferredTrendAnchor(samples:List<TrendSample>,period:Int,now:Long=
     val current=metricTrend(emptyList(),period,TrendPolicy.MEAN,now,zone)
     val valid=samples.filter{it.value.isFinite()}
     if(valid.any{it.time in current.start until current.end})return now
-    return valid.maxOfOrNull{it.time} ?: now
+    return valid.filter{it.time<=now}.maxOfOrNull{it.time} ?: now
 }
+/** Move one non-overlapping calendar page. Weeks keep their rolling seven-day
+ * alignment, months and six-month periods use calendar boundaries, never milliseconds. */
+internal fun pageTrendAnchor(anchor:Long,period:Int,direction:Int,
+                             now:Long=System.currentTimeMillis(),zone:ZoneId=ZoneId.systemDefault()):Long {
+    if(direction==0)return anchor
+    val p=normalizedDetailPeriod(period)
+    val present=metricTrend(emptyList(),p,TrendPolicy.MEAN,now,zone)
+    val current=metricTrend(emptyList(),p,TrendPolicy.MEAN,anchor,zone)
+    if(direction>0 && current.start>=present.start)return anchor
+    val delta=if(direction<0)-1L else 1L
+    val date=Instant.ofEpochMilli(anchor).atZone(zone).toLocalDate()
+    val candidate=when(p) {
+        1->date.plusDays(delta)
+        7->date.plusDays(delta*7)
+        30->date.withDayOfMonth(1).plusMonths(delta)
+        180->date.withDayOfMonth(1).plusMonths(delta*6)
+        else->date.withDayOfYear(1).plusYears(delta)
+    }.atStartOfDay(zone).toInstant().toEpochMilli()
+    val target=metricTrend(emptyList(),p,TrendPolicy.MEAN,candidate,zone)
+    return if(direction>0 && target.start>=present.start)now else candidate
+}
+
+/** Horizontal drag pages on release. Ordinary taps are independent and continue
+ * to select a plotted point; no vertical scroll gesture is consumed. */
+private fun Modifier.trendPagingGesture(start:Long,end:Long,page:(Int)->Unit):Modifier =
+    pointerInput(start,end) {
+        var distance=0f
+        detectHorizontalDragGestures(
+            onDragStart={distance=0f},
+            onDragCancel={distance=0f},
+            onDragEnd={
+                val threshold=maxOf(42.dp.toPx(),size.width*.13f)
+                if(abs(distance)>=threshold)page(if(distance>0f)-1 else 1)
+                distance=0f
+            },
+            onHorizontalDrag={change,amount->change.consume();distance+=amount}
+        )
+    }
+
 @Composable private fun policy(metric:Metric):TrendPolicy {
     val context=LocalContext.current
     return remember(metric.id) {
@@ -169,9 +210,9 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
     val valid=metricPreferredUnit(metric,unit)
     return metric.factors[valid]?.takeIf{it.isFinite()&&it>0.0}?.let{canonical/it} ?: canonical
 }
-@Composable private fun HealthPlot(trend:MetricTrend,period:Int,ink:Color,selected:Long?,select:(Long)->Unit) {
+@Composable private fun HealthPlot(trend:MetricTrend,period:Int,ink:Color,selected:Long?,other:MetricTrend?,rangeLabel:String,canMoveNewer:Boolean,page:(Int)->Unit,select:(Long)->Unit) {
     val data=trend.buckets
-    val lines=levels(data,trend.policy)
+    val lines=levels(data+other?.buckets.orEmpty(),trend.policy)
     val axis=MaterialTheme.colorScheme.onSurfaceVariant
     val paper=MaterialTheme.colorScheme.surface
     val span=trend.end-trend.start
@@ -185,19 +226,22 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
     val margin=with(androidx.compose.ui.platform.LocalDensity.current) {
         captions.maxOf{paint.measureText(it)}.toDp().coerceAtMost(90.dp)+8.dp
     }
+    val olderLabel=t("上一段时间","上一段時間","Previous period")
+    val newerLabel=t("下一段时间","下一段時間","Next period")
+    val chartLabel=t("历史趋势图","歷史趨勢圖","History chart")
+    val currentPage by rememberUpdatedState(page)
     Canvas(Modifier.fillMaxWidth().height(244.dp).padding(end=margin,bottom=24.dp)
-        .semantics { contentDescription=data.joinToString { timestamp(it.time)+" "+plotted(it.value) } }
+        .semantics {
+            contentDescription=chartLabel+" · "+rangeLabel+" · "+data.joinToString { timestamp(it.time)+" "+plotted(it.value) }
+            customActions=listOf(CustomAccessibilityAction(olderLabel){currentPage(-1);true})+
+                if(canMoveNewer)listOf(CustomAccessibilityAction(newerLabel){currentPage(1);true})else emptyList()
+        }
         .pointerInput(trend) {
             detectTapGestures { pt ->
                 val target=trend.start+span*(pt.x/size.width).coerceIn(0f,1f).toDouble()
                 select(data.minBy {abs(it.time-target)}.time)
             }
-        }.pointerInput(trend) {
-            detectHorizontalDragGestures { change,_ ->
-                val target=trend.start+span*(change.position.x/size.width).coerceIn(0f,1f).toDouble()
-                select(data.minBy {abs(it.time-target)}.time)
-            }
-        }) {
+        }.trendPagingGesture(trend.start,trend.end){currentPage(it)}) {
         val pad=3.dp.toPx()
         val grid=axis.copy(alpha=.23f)
         val right=size.width-pad
@@ -222,6 +266,16 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                 drawRoundRect(ink.copy(alpha=.86f),Offset(left+width*.12f,minOf(top,baseline)),
                     androidx.compose.ui.geometry.Size(width*.76f,h.coerceAtLeast(0f)),androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
             }
+        } else if(other!=null) {
+            val byTime=other.buckets.associateBy { it.time }
+            for(b in data) {
+                val second=byTime[b.time] ?: continue
+                val top=Offset(x(b.time),y(b.value))
+                val bottom=Offset(x(b.time),y(second.value))
+                drawLine(ink.copy(alpha=.45f),top,bottom,5.dp.toPx())
+                drawCircle(ink,3.dp.toPx(),top)
+                drawCircle(ink,3.dp.toPx(),bottom)
+            }
         } else {
             data.zipWithNext().forEach{(a,b)->if(a.series==b.series) drawLine(ink,Offset(x(a.time),y(a.value)),Offset(x(b.time),y(b.value)),2.dp.toPx())}
             data.forEach { b ->
@@ -244,6 +298,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
     var period by remember(metric.id) { mutableIntStateOf(readDetailPeriod(prefs)) }
     var selected by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
     var viewportAnchor by rememberSaveable(metric.id) { mutableStateOf<Long?>(null) }
+    var explicitPage by rememberSaveable(metric.id) { mutableStateOf(false) }
     val policy=policy(metric)
     val samples=remember(rows,selectedUnit){rows.map{TrendSample(it.time,metricConvertedValue(it.value,metric,selectedUnit),it.isHealthReading() && it.id.startsWith("health-connect:"+it.metric+":day:"))}}
     val usable=samples.any{it.value.isFinite()}
@@ -257,6 +312,15 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
         metricTrend(samples,period,policy,resolvedAnchor)
     }
     LaunchedEffect(metric.id,trend.start,trend.end) { onRangeRequested(trend.start,trend.end) }
+    val currentWindow=metricTrend(emptyList(),period,policy)
+    val canMoveNewer=trend.start<currentWindow.start
+    val page:(Int)->Unit={ direction->
+        val next=pageTrendAnchor(resolvedAnchor,period,direction)
+        if(next!=resolvedAnchor){viewportAnchor=next;explicitPage=true;selected=null}
+    }
+    val olderLabel=t("上一段时间","上一段時間","Previous period")
+    val newerLabel=t("下一段时间","下一段時間","Next period")
+    val chartLabel=t("历史趋势图","歷史趨勢圖","History chart")
     val requestedRangeCovered=healthRangeStart!=null && healthRangeEnd!=null && healthRangeStart<=trend.start && healthRangeEnd>=trend.end
     val muted=MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -269,7 +333,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                     .background(if(active) MaterialTheme.colorScheme.surface else Color.Transparent)
                     .selectable(active){
                         if(period!=p){period=p;writeDetailPeriod(prefs,p);selected=null
-                            viewportAnchor=if(usable)preferredTrendAnchor(samples,p) else null
+                            if(!explicitPage)viewportAnchor=if(usable)preferredTrendAnchor(samples,p) else null
                         }
                     },contentAlignment=Alignment.Center) {
                     Text(label,fontSize=13.sp,fontWeight=if(active) FontWeight.Bold else FontWeight.Medium)
@@ -280,6 +344,11 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
             Text(t("系统健康的可读取记录从此日期开始：","系統健康的可讀取記錄從此日期開始：","System health records are available from:")+" "+DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(healthHistoryStart)),
                  color=muted,fontSize=13.sp)
         }
+        val other=remember(rows,period,policy,resolvedAnchor) {
+            if(metric.fields.isEmpty()) null else metricTrend(rows.mapNotNull { row ->
+                row.secondary?.let { TrendSample(row.time,it) }
+            },period,policy,resolvedAnchor)
+        }
         val current=trend.buckets.firstOrNull{it.time==selected}
         val value=current?.value ?: trend.summary
         val format=DateFormat.getDateInstance(DateFormat.MEDIUM)
@@ -289,21 +358,27 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
             1 -> format.format(Date(trend.start))
             else -> format.format(Date(trend.start))+" – "+format.format(Date(trend.end-1))
         }
+        val emptyArea=Modifier.fillMaxWidth().height(245.dp).semantics {
+            contentDescription=chartLabel+" · "+rangeLabel
+            customActions=listOf(CustomAccessibilityAction(olderLabel){page(-1);true})+
+                if(canMoveNewer)listOf(CustomAccessibilityAction(newerLabel){page(1);true})else emptyList()
+        }.trendPagingGesture(trend.start,trend.end,page)
         if(healthRangeLoading && !requestedRangeCovered && healthHistoryStart!=null && trend.start<healthHistoryStart) {
-            Box(Modifier.fillMaxWidth().height(245.dp),contentAlignment=Alignment.Center) {CircularProgressIndicator()}
-        } else if(value==null) Column(Modifier.height(245.dp)) {
             Text(rangeLabel,color=muted,fontSize=14.sp)
-            Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) {Text(t("这段时间没有记录","這段時間沒有記錄","No records in this period"),color=muted)}
+            Box(emptyArea,contentAlignment=Alignment.Center) {CircularProgressIndicator()}
+        } else if(value==null) {
+            Text(rangeLabel,color=muted,fontSize=14.sp)
+            Box(emptyArea,contentAlignment=Alignment.Center) {Text(t("这段时间没有记录","這段時間沒有記錄","No records in this period"),color=muted)}
         } else {
             Column {
                 Text(when(policy){TrendPolicy.SUM->t("总计","總計","Total");TrendPolicy.LATEST->t("最新","最新","Latest");else->t("平均","平均","Average")},color=muted,fontWeight=FontWeight.Medium,fontSize=15.sp)
                 Row(verticalAlignment=Alignment.Bottom) {
-                    Text(metricDisplayValue(value,metric,selectedUnit),fontWeight=FontWeight.Bold,fontSize=37.sp,lineHeight=43.sp)
+                    Text(metric.readingText(value,other?.buckets?.firstOrNull{it.time==selected}?.value ?: other?.summary,selectedUnit),fontWeight=FontWeight.Bold,fontSize=37.sp,lineHeight=43.sp)
                     Text(" "+unit,Modifier.padding(bottom=5.dp),fontWeight=FontWeight.SemiBold,color=muted)
                 }
                 Text(current?.let{format.format(Date(it.time))} ?: rangeLabel,color=muted,fontSize=14.sp)
             }
-            HealthPlot(trend,period,ink,selected){ selected=it }
+            HealthPlot(trend,period,ink,selected,other,rangeLabel,canMoveNewer,page){ selected=it }
         }
     }
 }
@@ -371,7 +446,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                 rows.firstOrNull()?.let { latest ->
                     Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()) {
                         Text(t("最新","最新","Latest"),Modifier.weight(1f),fontWeight=FontWeight.Medium)
-                        Text(metricDisplayValue(metricConvertedValue(latest.value,m,selectedUnit),m,selectedUnit)+" "+displayUnit(selectedUnit,m),color=MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(m.readingText(metricConvertedValue(latest.value,m,selectedUnit),latest.secondary,selectedUnit)+" "+displayUnit(selectedUnit,m),color=MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -447,7 +522,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
         } else {
             if(rows.isEmpty()) item {Text(t("暂无记录","暫無記錄","No records"))}
             items(rows,key={it.id}) { r ->
-                ListItem(headlineContent={Text(metricDisplayValue(metricConvertedValue(r.value,m,selectedUnit),m,selectedUnit)+" "+displayUnit(selectedUnit,m),fontWeight=FontWeight.Bold)},
+                ListItem(headlineContent={Text(m.readingText(metricConvertedValue(r.value,m,selectedUnit),r.secondary,selectedUnit)+" "+displayUnit(selectedUnit,m),fontWeight=FontWeight.Bold)},
                     supportingContent={Column{
                         if(r.unit!=selectedUnit)Text(t("原始数值","原始數值","Original measurement")+": "+metricDisplayValue(r.raw,m,r.unit)+" "+displayUnit(r.unit,m))
                         mealContextText(context,r)?.let{Text(it)}
@@ -477,7 +552,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
         confirmButton={HealthTextButton(onClick={showUnits=false}){Text(t("取消","取消","Cancel"))}})
     rows.find { it.id==pending }?.let { row ->
         AlertDialog(onDismissRequest={pending=null},title={Text(t("删除这条记录？","刪除此記錄？","Delete this record?"))},
-            text={Text(metricDisplayValue(row.raw,m,row.unit)+" "+displayUnit(row.unit,m)+" · "+timestamp(row.time))},
+            text={Text(m.readingText(row.raw,row.secondary,row.unit)+" "+displayUnit(row.unit,m)+" · "+timestamp(row.time))},
             confirmButton={HealthTextButton(onClick={
                 pending=null
                 scope.launch { try {dao.remove(row)} catch(e:android.database.SQLException) {failed=true} }

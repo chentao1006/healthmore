@@ -33,6 +33,25 @@ struct MetricTrend {
     if valid.contains(where: { current.contains($0.date) }) { return now }
     return valid.map(\.date).max() ?? now
   }
+  /// Calendar-relative paging (not fixed seconds, so DST and varying months
+  /// keep the visible date interval correct). The latest page has no future page.
+  static func pageAnchor(from anchor:Date,period:Int,direction:Int,now:Date=Date(),calendar:Calendar = .current)->Date {
+    guard direction != 0 else{return anchor}
+    let step=direction>0 ? 1:-1
+    let unit:Calendar.Component,amount:Int
+    switch normalizedPeriod(period) {
+    case 1:unit = .day;amount=step
+    case 7:unit = .day;amount=step*7
+    case 30:unit = .month;amount=step
+    case 180:unit = .month;amount=step*6
+    default:unit = .year;amount=step
+    }
+    let current=MetricTrend(samples:[],period:period,policy:.mean,now:anchor,calendar:calendar).bounds
+    let latest=MetricTrend(samples:[],period:period,policy:.mean,now:now,calendar:calendar).bounds
+    if step>0 && current.lowerBound>=latest.lowerBound{return anchor}
+    guard let shifted=calendar.date(byAdding:unit,value:amount,to:anchor) else{return anchor}
+    return min(shifted,now)
+  }
   let calendar: Calendar
   let period: Int
   let bounds: Range<Date>
@@ -133,7 +152,7 @@ struct Detail: View {
   var onReviewHealth: () -> Void
   var onUnitChanged: () -> Void
   @AppStorage private var storedUnit: String
-  @AppStorage("showSystemHealth") private var showSystemHealth = false
+  @Binding var showSystemHealth: Bool
   @EnvironmentObject private var health: HealthBridge
   @Environment(\.colorScheme) private var appearance
   @Query(sort: \Reading.date, order: .reverse) var all: [Reading]
@@ -142,16 +161,22 @@ struct Detail: View {
   @State var pending: Reading?
   @State var edit: Reading?
   @State var selected: Date?
+  @State private var wideChart = false
+  @State private var expandedDetail = false
+  @Environment(\.dynamicTypeSize) private var detailTypeSize
+  private var chartHeight: CGFloat { wideChart ? 310 : 240 }
+  private var usesTwoPanes: Bool { expandedDetail && !detailTypeSize.isAccessibilitySize }
   @AppStorage(MetricTrend.periodPreferenceKey) private var storedPeriod = 30
   private var period: Int { MetricTrend.normalizedPeriod(storedPeriod) }
   private var periodSelection: Binding<Int> {
     Binding(get: { period }, set: { storedPeriod = MetricTrend.normalizedPeriod($0) })
   }
   @State private var viewportAnchor: Date?
+  @State private var browsedHistory=false
   init(metric: Metric, pins: Binding<String>, add: Binding<Metric?>, pinsCustomized: Binding<Bool>,
-       quickRecordIDs: Binding<String>, onReviewHealth: @escaping () -> Void = {}, onUnitChanged: @escaping () -> Void = {}) {
+       quickRecordIDs: Binding<String>, showSystemHealth: Binding<Bool>, onReviewHealth: @escaping () -> Void = {}, onUnitChanged: @escaping () -> Void = {}) {
     self.metric = metric
-    _pins = pins; _add = add; _pinsCustomized = pinsCustomized; _quickRecordIDs = quickRecordIDs
+    _pins = pins; _add = add; _pinsCustomized = pinsCustomized; _quickRecordIDs = quickRecordIDs; _showSystemHealth = showSystemHealth
     self.onReviewHealth = onReviewHealth
     self.onUnitChanged = onUnitChanged
     _storedUnit = AppStorage(wrappedValue: metric.unit, "unit." + metric.id)
@@ -173,6 +198,23 @@ struct Detail: View {
   }
   var rows: [DisplayReading] {
     DisplayReading.merged(all.filter { canonicalMetricID($0.key) == metric.id }, systemVisible ? health.detailValues(for: metric.id) : [])
+  }
+  private func pageHistory(_ direction:Int) {
+    let next=MetricTrend.pageAnchor(from:resolvedAnchor,period:period,direction:direction)
+    guard next != resolvedAnchor else{return}
+    selected=nil
+    let currentBounds=MetricTrend(samples:[],period:period,policy:policy).bounds
+    browsedHistory = !currentBounds.contains(next)
+    // Hold the intentionally chosen interval, even if it has no records.
+    withAnimation(.easeInOut(duration:0.18)){viewportAnchor=next}
+  }
+  private func finishHistoryDrag(_ value:DragGesture.Value) {
+    let x=value.translation.width,y=value.translation.height
+    guard abs(x)>max(28,abs(y)*1.25) else{return}
+    pageHistory(x>0 ? -1:1)
+  }
+  private var historySwipe:some Gesture {
+    DragGesture(minimumDistance:18).onEnded(finishHistoryDrag)
   }
   private var ink: Color { metric.color }
   private var policy: MetricTrend.Policy { MetricTrend.policies[metric.id] ?? .mean }
@@ -205,12 +247,17 @@ struct Detail: View {
     if period == 1 { return trend.bounds.lowerBound.formatted(date: .abbreviated, time: .omitted) }
     return (trend.bounds.lowerBound..<trend.bounds.upperBound.addingTimeInterval(-1)).formatted(date: .abbreviated, time: .omitted)
   }
-  private func plot(_ trend: MetricTrend, _ current: MetricTrend.Bucket?) -> some View {
-    let y = scale(trend.buckets)
+  private func plot(_ trend: MetricTrend, _ current: MetricTrend.Bucket?, _ other: MetricTrend?) -> some View {
+    let y = scale(trend.buckets + (other?.buckets ?? []))
     let x = trend.bounds.lowerBound...trend.bounds.upperBound
     return Chart {
       ForEach(trend.buckets) { r in
-        if policy == .sum {
+        if let second = other?.buckets.first(where: { $0.date == r.date }) {
+          RuleMark(x: .value("Date", r.date, unit: trend.component), yStart: .value(metric.unit,second.value), yEnd: .value(metric.unit,r.value))
+            .foregroundStyle(ink.opacity(0.45)).lineStyle(StrokeStyle(lineWidth: 5,lineCap: .round))
+          PointMark(x: .value("Date",r.date,unit:trend.component), y: .value(metric.unit,r.value)).foregroundStyle(ink)
+          PointMark(x: .value("Date",r.date,unit:trend.component), y: .value(metric.unit,second.value)).foregroundStyle(ink)
+        } else if policy == .sum {
           BarMark(x: .value("Date", r.date, unit: trend.component), y: .value(metric.unit, r.value))
             .foregroundStyle(ink.opacity(0.85)).cornerRadius(2)
         } else {
@@ -242,15 +289,16 @@ struct Detail: View {
     .chartXSelection(value: $selected)
     .chartGesture { proxy in
       SpatialTapGesture().onEnded { tap in proxy.selectXValue(at: tap.location.x) }
-        .simultaneously(with: DragGesture(minimumDistance: 8).onChanged { drag in
-          if abs(drag.translation.width) >= abs(drag.translation.height) {
-            proxy.selectXValue(at: min(max(0, drag.location.x), proxy.plotSize.width))
-          }
-        })
-    }.frame(height: 240).accessibilityIdentifier("metric-chart")
+        .simultaneously(with: historySwipe)
+    }.frame(height:chartHeight).accessibilityIdentifier("metric-chart")
+      .accessibilityAction(named:Text(tr("上一时间段","上一時段","Previous period"))){pageHistory(-1)}
+      .accessibilityAction(named:Text(tr("下一时间段","下一時段","Next period"))){pageHistory(1)}
   }
   func trend(_ readings: [DisplayReading]) -> some View {
     let trend = MetricTrend(samples: readings.map { .init(date: $0.date, value: displayValue($0.value), daily: $0.daily) }, period: period, policy: policy, now: resolvedAnchor)
+    let other = metric.fields == nil ? nil : MetricTrend(samples: readings.compactMap { row in
+      row.secondary.map { MetricTrend.Sample(date:row.date,value:$0,daily:false) }
+    },period:period,policy:policy,now:resolvedAnchor)
     let current = selected.flatMap { date in trend.buckets.min { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) } }
     return VStack(alignment: .leading, spacing: 14) {
       Picker(tr("时间范围", "時間範圍", "Period"), selection: periodSelection) {
@@ -261,27 +309,35 @@ struct Detail: View {
         Text(tr("年", "年", "Y")).tag(365)
       }.pickerStyle(.segmented).onChange(of: period) {
         selected = nil
-        viewportAnchor = overviewSamples.contains(where: { $0.value.isFinite })
-          ? MetricTrend.preferredAnchor(samples: overviewSamples, period: period) : nil
+        if !browsedHistory {
+          viewportAnchor = overviewSamples.contains(where: { $0.value.isFinite })
+            ? MetricTrend.preferredAnchor(samples: overviewSamples, period: period) : nil
+        }
       }
-      if systemVisible && health.detailLoading(for: metric.id) {
-        ProgressView().frame(maxWidth: .infinity, minHeight: 240)
-      } else if systemVisible && !health.detailCoverageComplete(for: metric.id, from: trend.bounds.lowerBound, to: trend.bounds.upperBound) {
-        ContentUnavailableView(tr("读取完整记录失败", "讀取完整記錄失敗", "Could not load complete records"), systemImage: "exclamationmark.circle")
-          .frame(maxWidth: .infinity, minHeight: 220)
+      let loading=systemVisible && health.detailLoading(for:metric.id)
+      let incomplete=systemVisible && !health.detailCoverageComplete(for:metric.id,from:trend.bounds.lowerBound,to:trend.bounds.upperBound)
+      if loading && trend.summary==nil {
+        ProgressView().frame(maxWidth:.infinity,minHeight:chartHeight).contentShape(Rectangle()).simultaneousGesture(historySwipe)
       } else if let value = current?.value ?? trend.summary {
-        VStack(alignment: .leading, spacing: 3) {
-          Text(policy == .sum ? tr("总计", "總計", "Total") : policy == .latest ? tr("最新", "最新", "Latest") : tr("平均", "平均", "Average")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-          Text(formatted(value)).font(.system(size: 38, weight: .bold, design: .default))
-            + Text(" " + plotUnit).font(.headline).foregroundColor(.secondary)
-          Text(current.map { $0.date.formatted(date: .abbreviated, time: .omitted) } ?? periodLabel(trend)).font(.subheadline).foregroundStyle(.secondary)
-        }.accessibilityIdentifier("metric-summary")
-        plot(trend, current)
+        VStack(alignment:.leading,spacing:3) {
+          VStack(alignment:.leading,spacing:3) {
+            Text(policy == .sum ? tr("总计", "總計", "Total") : policy == .latest ? tr("最新", "最新", "Latest") : tr("平均", "平均", "Average")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+            let second=current.flatMap{point in other?.buckets.first{$0.date==point.date}?.value} ?? other?.summary
+            Text(metric.readingText(value,second,unit:displayUnit)).font(.system(size:38,weight:.bold,design:.default)) + Text(" "+plotUnit).font(.headline).foregroundColor(.secondary)
+          }.accessibilityIdentifier("metric-summary")
+          Text(current.map{$0.date.formatted(date:.abbreviated,time:.omitted)} ?? periodLabel(trend)).font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("metric-period-label")
+        }
+        if incomplete || loading {
+          Text(tr("统计仅基于目前已读取的记录。", "統計僅基於目前已讀取的記錄。", "Statistics reflect only currently retrieved records.")).font(.caption).foregroundStyle(.secondary).accessibilityIdentifier("detail-partial-records")
+        }
+        plot(trend, current, other)
+      } else if incomplete {
+        ContentUnavailableView(tr("读取完整记录失败", "讀取完整記錄失敗", "Could not load complete records"),systemImage:"exclamationmark.circle").frame(maxWidth:.infinity,minHeight:220).contentShape(Rectangle()).simultaneousGesture(historySwipe)
       } else {
         VStack(alignment: .leading, spacing: 10) {
-          Text(periodLabel(trend)).font(.subheadline).foregroundStyle(.secondary)
+          Text(periodLabel(trend)).font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("metric-period-label")
           ContentUnavailableView(tr("这段时间没有记录", "這段時間沒有記錄", "No records in this period"), systemImage: metric.symbol)
-            .frame(maxWidth: .infinity, minHeight: 220)
+            .frame(maxWidth:.infinity,minHeight:220).contentShape(Rectangle()).simultaneousGesture(historySwipe).accessibilityIdentifier("metric-chart-empty")
         }
       }
     }
@@ -289,7 +345,7 @@ struct Detail: View {
   private func historyContent(_ r: DisplayReading) -> some View {
     HStack {
       VStack(alignment: .leading, spacing: 4) {
-        Text("\(formatted(displayValue(r.value))) \(plotUnit)").bold()
+        Text("\(metric.readingText(displayValue(r.value),r.secondary,unit:displayUnit)) \(plotUnit)").bold()
         if r.unit != displayUnit {
           Text(tr("原始数值", "原始數值", "Original measurement") + ": " + metricDisplayValue(r.raw, metric: metric, unit: r.unit) + " " + metricDisplayUnit(r.unit, metric: metric))
             .font(.caption).foregroundStyle(.secondary)
@@ -306,6 +362,8 @@ struct Detail: View {
       if r.manual != nil { Image(systemName: "pencil").foregroundStyle(.secondary) }
       else { Image(systemName: "heart.text.square").foregroundStyle(.secondary).accessibilityHidden(true) }
     }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .contentShape(Rectangle())
   }
   private var history: some View {
     List {
@@ -334,7 +392,7 @@ struct Detail: View {
         do { try db.save(); selected = nil } catch { db.rollback(); failed = true }
       }
       Button(tr("取消", "取消", "Cancel"), role: .cancel) {}
-    } message: { row in Text("\(row.raw.formatted()) \(metricDisplayUnit(row.unit, metric: metric)) · \(row.date.formatted())") }
+    } message: { row in Text("\(metric.readingText(row.raw,row.secondary,unit:row.unit)) \(metricDisplayUnit(row.unit, metric: metric)) · \(row.date.formatted())") }
   }
   private var sourceAccess: some View {
     let localCount = rows.filter { $0.manual != nil }.count
@@ -477,21 +535,30 @@ struct Detail: View {
   }
   var body: some View {
     ScrollView {
-      VStack(alignment: .leading, spacing: 0) {
+      let layout = usesTwoPanes
+        ? AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+        : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+      layout {
         VStack(alignment: .leading, spacing: 16) {
           trend(rows)
           if let latest = rows.first {
             HStack {
               Text(tr("最新", "最新", "Latest")).font(.subheadline.weight(.semibold))
               Spacer()
-              Text(formatted(displayValue(latest.value)) + " " + plotUnit).font(.subheadline).foregroundStyle(.secondary)
+              Text(metric.readingText(displayValue(latest.value),latest.secondary,unit:displayUnit) + " " + plotUnit).font(.subheadline).foregroundStyle(.secondary)
             }
           }
         }.padding(.horizontal,16).padding(.vertical,12)
+          .frame(maxWidth: .infinity, alignment: .leading)
           .background(Color(uiColor:.systemBackground))
-        options
+        options.frame(maxWidth: usesTwoPanes ? 335 : .infinity, alignment: .leading)
       }.frame(maxWidth:.infinity,alignment:.leading)
-    }.background(Color(uiColor:.systemBackground))
+    }
+    .onGeometryChange(for: Int.self) { Int($0.size.width) } action: { width in
+      wideChart = width >= 535
+      expandedDetail = width >= 790
+    }
+    .background(Color(uiColor:.systemBackground))
     .task(id: "\(period)-\(MetricTrend(samples: [], period: period, policy: policy, now: resolvedAnchor).bounds.lowerBound.timeIntervalSince1970)-\(health.refreshVersion)") {
       settleAnchorIfNeeded()
       let range = MetricTrend(samples: [], period: period, policy: policy, now: resolvedAnchor).bounds

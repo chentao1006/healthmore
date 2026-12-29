@@ -139,6 +139,43 @@ private struct BrowseCategory: Identifiable {
           color: metric.color, rank: metric.categoryKey == "Custom" ? 99 : 50)
   }
 }
+/// Match each card's actual width and the largest intrinsic height. Unlike
+/// LazyVGrid's top alignment, the background fills the complete shared height.
+private struct EqualHeightCardGrid:Layout {
+  let columns:Int
+  let horizontalSpacing:CGFloat
+  let verticalSpacing:CGFloat
+  private func measurements(_ width:CGFloat,subviews:Subviews)->(CGFloat,[CGFloat]) {
+    let count=max(columns,1)
+    let cellWidth=max(0,(width-CGFloat(count-1)*horizontalSpacing)/CGFloat(count))
+    let natural=subviews.map{$0.sizeThatFits(ProposedViewSize(width:cellWidth,height:nil)).height}
+    if count == 1 {return(cellWidth,natural)}
+    let maxHeight=natural.max() ?? 0
+    return(cellWidth,Array(repeating:maxHeight,count:(subviews.count+count-1)/count))
+  }
+  func sizeThatFits(proposal:ProposedViewSize,subviews:Subviews,cache:inout ())->CGSize {
+    let count=max(columns,1)
+    let fallback=(subviews.map{$0.sizeThatFits(.unspecified).width}.max() ?? 0)*CGFloat(count)+CGFloat(count-1)*horizontalSpacing
+    let width=proposal.width.flatMap{$0.isFinite ? $0:nil} ?? fallback
+    let (_,heights)=measurements(width,subviews:subviews)
+    return CGSize(width:width,height:heights.reduce(0,+)+CGFloat(max(0,heights.count-1))*verticalSpacing)
+  }
+  func placeSubviews(in bounds:CGRect,proposal:ProposedViewSize,subviews:Subviews,cache:inout ()) {
+    let count=max(columns,1)
+    let (width,heights)=measurements(bounds.width,subviews:subviews)
+    var y=bounds.minY
+    for (row,height) in heights.enumerated() {
+      for col in 0..<count {
+        let i=row*count+col
+        guard i<subviews.count else{break}
+        let x=bounds.minX+CGFloat(col)*(width+horizontalSpacing)
+        subviews[i].place(at:CGPoint(x:x,y:y),anchor:.topLeading,proposal:ProposedViewSize(width:width,height:height))
+      }
+      y+=height+verticalSpacing
+    }
+  }
+}
+
 struct Home: View {
   @Query(sort: \Reading.date, order: .reverse) var rows: [Reading]
   @Query var custom: [Custom]
@@ -162,16 +199,47 @@ struct Home: View {
   @State private var selectedTab = 0
   @StateObject private var health = HealthBridge()
   @Environment(\.scenePhase) private var scenePhase
+  // A transient inactive phase (system alert, keyboard/access UI) is not a
+  // trip to the background. Do not re-query HealthKit when an alert closes.
+  @State private var didEnterBackground = false
   @State private var showHealthIntro = false
   @State private var pendingHealthRequest = false
-  @AppStorage("showSystemHealth") var showSystemHealth = false
-  @AppStorage("systemHealthModeAsked") var systemHealthModeAsked = false
+  private let healthPreferenceStore:UserDefaults
+  @State private var showSystemHealth:Bool
+  @State private var systemHealthModeAsked:Bool
+  init(healthPreferenceStore:UserDefaults) {
+    self.healthPreferenceStore=healthPreferenceStore
+    _showSystemHealth=State(initialValue:healthPreferenceStore.bool(forKey:"showSystemHealth"))
+    _systemHealthModeAsked=State(initialValue:healthPreferenceStore.bool(forKey:"systemHealthModeAsked"))
+  }
+  /// Only the user's initial choice or the Settings switch can write this preference.
+  /// Health refresh, permission prompts, detail views and scene changes never write it.
+  private func chooseSystemHealth(_ enabled:Bool) {
+    healthPreferenceStore.set(enabled,forKey:"showSystemHealth")
+    healthPreferenceStore.set(true,forKey:"systemHealthModeAsked")
+    systemHealthModeAsked=true
+    showSystemHealth=enabled
+  }
+  private var systemHealthBinding:Binding<Bool> {Binding(get:{showSystemHealth},set:chooseSystemHealth)}
   @State private var showSystemHealthQuestion = false
   @State var query = ""
   @State private var searchDetailMetric: Metric?
   @State private var summaryDetailMetric: Metric?
   @State private var browseRevision = UUID()
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  // Use the actual content container, not device names or a fixed screen size.
+  // Duo's system navigation rail consumes space and folding can resize the scene.
+  @State private var summaryColumns = 2
+  @State private var browseColumns = 2
+  @State private var pinnedColumns = 1
+  private func compactGridColumns(_ width: CGFloat) -> Int {
+    width >= 760 ? 4 : width >= 530 ? 3 : 2
+  }
+  private func grid(_ count: Int) -> [GridItem] {
+    Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top),
+          count: dynamicTypeSize.isAccessibilitySize ? 1 : count)
+  }
+  private var widePins: Bool { !dynamicTypeSize.isAccessibilitySize && pinnedColumns > 1 }
   private enum MetricScope: String { case all, system, supplement, custom }
   @State private var metricScope = MetricScope.all
   @State var add: Metric?
@@ -200,11 +268,13 @@ struct Home: View {
       .filter { seen.insert($0).inserted }.compactMap { id in visibleMetrics.first { $0.id == id } }
   }
   private var visibleMetrics: [Metric] {
-    guard showSystemHealth else { return metrics.filter { $0.isCustom || $0.isSupplemental } }
+    let historicalFields = Set(Metric.all.flatMap { $0.fields ?? [] }).intersection(rows.map(\.key))
+    guard showSystemHealth else { return metrics.filter { $0.availableLocally || historicalFields.contains($0.id) } }
     let system = health.supportedMetricIDs
     let manual = Set(rows.map { canonicalMetricID($0.key) })
     return metrics.filter { m in
-      if m.isCustom || m.isSupplemental { return true }
+      if m.availableLocally || historicalFields.contains(m.id) { return true }
+      if Metric.componentIDs.contains(m.id) { return false }
       return showSystemHealth && system.contains(m.id) && (systemConnected || manual.contains(m.id))
     }
   }
@@ -217,7 +287,7 @@ struct Home: View {
   }
   private func sourceLabelText(_ reading: DisplayReading, metric: Metric) -> String {
     let display = valueAndUnit(reading, metric: metric)
-    return metricDisplayValue(display.0, metric: metric, unit: display.1) + " " + metricDisplayUnit(display.1, metric: metric)
+    return metric.readingText(display.0,reading.secondary,unit:display.1) + " " + metricDisplayUnit(display.1, metric: metric)
   }
   private var sourceLabel: String { tr("Apple 健康", "Apple 健康", "Apple Health") }
   private func decodeTypeIDs(_ stored: String) -> Set<String> {
@@ -287,7 +357,7 @@ struct Home: View {
   private var systemConnected: Bool {
     // Read authorization cannot be inspected on iOS. Only show system definitions after
     // the user requested a connection and HealthKit actually returned readable data.
-    showSystemHealth && healthConnectionChoice == "requested" && !health.values.isEmpty
+    showSystemHealth && healthConnectionChoice == "requested" && health.hasReadableHistory
   }
   private func browseCategory(_ metric: Metric) -> BrowseCategory {
     showSystemHealth && health.supportedMetricIDs.contains(metric.id)
@@ -307,7 +377,7 @@ struct Home: View {
     }
   }
   func destination(_ m: Metric) -> some View {
-    Detail(metric: m, pins: $pins, add: $add, pinsCustomized: $pinsCustomized, quickRecordIDs: $quickRecordIDs, onReviewHealth: { Task { await connectHealth() } }, onUnitChanged: { preferenceRevision += 1 }).environmentObject(health)
+    Detail(metric: m, pins: $pins, add: $add, pinsCustomized: $pinsCustomized, quickRecordIDs: $quickRecordIDs, showSystemHealth: $showSystemHealth, onReviewHealth: { Task { await connectHealth() } }, onUnitChanged: { preferenceRevision += 1 }).environmentObject(health)
   }
   func card(_ m: Metric, records: [DisplayReading]) -> some View {
     metricCard(m, records: records, identifier: "open-" + m.id) { summaryDetailMetric = m }
@@ -349,7 +419,7 @@ struct Home: View {
           }
         }
         Spacer(minLength: 0)
-      }.frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+      }.frame(maxWidth: .infinity, minHeight: 60, maxHeight: .infinity, alignment: .leading)
         .padding(12)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .contentShape(Rectangle())
@@ -377,7 +447,7 @@ struct Home: View {
     let selected = ids.compactMap { key in visible.first { $0.id == key } }
     let term = editQuery.trimmingCharacters(in: .whitespacesAndNewlines)
     let available = visible.filter { m in !ids.contains(m.id) &&
-      (term.isEmpty || (m.name + m.group + [m.id, m.title, browseCategory(m).title]).contains { $0.localizedCaseInsensitiveContains(term) })
+      (term.isEmpty || (m.name + m.group + [m.id, m.title, browseCategory(m).title] + metricSearchAliases(m)).contains { $0.localizedCaseInsensitiveContains(term) })
     }
     let groups = Dictionary(grouping: available, by: { browseCategory($0).title })
     return NavigationStack {
@@ -455,7 +525,7 @@ struct Home: View {
               editQuery = ""; editingList = .quick
             }.accessibilityIdentifier("choose-quick")
           } else {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
+            EqualHeightCardGrid(columns:dynamicTypeSize.isAccessibilitySize ? 1:summaryColumns,horizontalSpacing:10,verticalSpacing:10) {
               ForEach(quickRecord) { m in quickTile(m, latest: groups[m.id]?.first) }
             }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
           }
@@ -471,6 +541,21 @@ struct Home: View {
                 .buttonStyle(.bordered).accessibilityIdentifier("browse-metrics")
             }
           } header: { editHeader(.pinned) }
+        } else if widePins {
+          Section {
+            EqualHeightCardGrid(columns:pinnedColumns,horizontalSpacing:10,verticalSpacing:12) {
+              ForEach(pinned) { m in
+                Button { summaryDetailMetric = m } label: {
+                  metricCardContent(m, records: groups[m.id] ?? [], compactLayout: true)
+                    .frame(maxWidth: .infinity, minHeight: 96, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(14)
+                    .background(Color(uiColor: .secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 24))
+                }.buttonStyle(.plain).accessibilityIdentifier("open-" + m.id)
+              }
+            }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+          } header: { editHeader(.pinned) }
         } else {
           ForEach(Array(pinned.enumerated()), id: \.element.id) { index, m in
             Section { card(m, records: groups[m.id] ?? []) } header: {
@@ -481,7 +566,9 @@ struct Home: View {
         if showSystemHealth && health.available {
           if health.loading {
             HStack { ProgressView(); Text(tr("正在读取健康数据", "正在讀取健康資料", "Reading health data")) }.font(.subheadline)
-          } else if health.values.isEmpty || healthConnectionChoice != "requested" {
+          } else if health.failed && !health.staleMetricIDs.isEmpty {
+            Section { Text(tr("部分健康数据暂时无法读取，显示上次读取的数据。", "部分健康資料暫時無法讀取，顯示上次讀取的資料。", "Some health data is temporarily unavailable. Showing the last retrieved data.")).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("health-stale-notice") }
+          } else if !systemConnected {
             Section {
               Button { presentConnection() } label: {
                 Label(connectionTitle, systemImage: "heart.text.square")
@@ -512,7 +599,16 @@ struct Home: View {
             }
           } header: { primarySectionTitle(tr("最近记录", "最近記錄", "Recent")) }
         }
-      }.listSectionSpacing(14).navigationTitle(tr("摘要", "摘要", "Summary"))
+      }
+        .onGeometryChange(for: Int.self) { proxy in
+          Int(proxy.size.width)
+        } action: { width in
+          let count = compactGridColumns(CGFloat(width))
+          if summaryColumns != count { summaryColumns = count }
+          let pins = width >= 825 ? 3 : width >= 535 ? 2 : 1
+          if pinnedColumns != pins { pinnedColumns = pins }
+        }
+        .listSectionSpacing(14).navigationTitle(tr("摘要", "摘要", "Summary"))
         .navigationDestination(isPresented: Binding(get: { summaryDetailMetric != nil }, set: { if !$0 { summaryDetailMetric = nil } })) {
           if let summaryDetailMetric { destination(summaryDetailMetric) }
         }
@@ -548,27 +644,38 @@ struct Home: View {
       }
     }.accessibilityIdentifier("metric-" + m.id)
   }
-  private func metricCardContent(_ m: Metric, records: [DisplayReading], showsChevron: Bool = true) -> some View {
-      VStack(alignment: .leading, spacing: 9) {
+  private func metricCardContent(_ m: Metric, records: [DisplayReading], showsChevron: Bool = true, compactLayout: Bool = false) -> some View {
+      VStack(alignment: .leading, spacing: compactLayout ? 7 : (m.fields == nil ? 9 : 30)) {
         HStack(spacing: 4) {
-          Label(m.title, systemImage: m.symbol).foregroundStyle(m.color).font(.headline)
-          Spacer()
-          if let latest = records.first {
+          if compactLayout {
+            Label(m.title, systemImage:m.symbol).foregroundStyle(m.color).font(.headline)
+              .lineLimit(2,reservesSpace:true)
+              .frame(maxWidth:.infinity,alignment:.topLeading)
+          } else {
+            Label(m.title, systemImage:m.symbol).foregroundStyle(m.color).font(.headline)
+            Spacer()
+          }
+          if !compactLayout, let latest = records.first {
             Text(compactMetricDate(latest.date))
               .font(.caption).foregroundStyle(.secondary)
               .lineLimit(1).allowsTightening(true).minimumScaleFactor(0.8).layoutPriority(1)
           }
           if showsChevron { Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary) }
         }
+        if compactLayout {
+          Text(records.first.map{compactMetricDate($0.date)} ?? " ")
+            .font(.caption).foregroundStyle(.secondary)
+            .lineLimit(1).minimumScaleFactor(0.8).accessibilityHidden(records.isEmpty)
+        }
         if let latest = records.first {
           HStack(alignment: .bottom, spacing: 8) {
             let display = valueAndUnit(latest, metric: m)
-            Text(metricDisplayValue(display.0, metric: m, unit: display.1))
+            Text(m.readingText(display.0,latest.secondary,unit:display.1))
               .font(.system(.title, design: .rounded).bold()).foregroundStyle(.primary)
               + Text(" " + metricDisplayUnit(display.1, metric: m)).font(.subheadline).foregroundColor(.secondary)
             Spacer(minLength: 2)
             let recent = Array(records.prefix(14).reversed())
-            if Set(recent.map(\.date)).count > 1 {
+            if m.fields != nil { EmptyView() } else if Set(recent.map(\.date)).count > 1 {
               Chart(recent) { item in
                 LineMark(x: .value("Date", item.date), y: .value(m.unit, item.value))
                   .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
@@ -628,7 +735,7 @@ struct Home: View {
       Text(category.title).font(.headline).foregroundStyle(.primary)
         .fixedSize(horizontal: false, vertical: true)
     }
-    .frame(maxWidth: .infinity, minHeight: 74, alignment: .leading)
+    .frame(maxWidth: .infinity, minHeight: dynamicTypeSize.isAccessibilitySize ? 74 : 94, alignment: .leading)
     .padding(18)
     .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -683,7 +790,7 @@ struct Home: View {
                 let ordered = unique.sorted { a, b in
                   a.rank == b.rank ? a.title.localizedStandardCompare(b.title) == .orderedAscending : a.rank < b.rank
                 }
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
+                LazyVGrid(columns: grid(browseColumns), spacing: 10) {
                   ForEach(ordered) { category in
                     NavigationLink {
                       categoryPage(category)
@@ -694,7 +801,14 @@ struct Home: View {
               }
               if metricScope == .all || metricScope == .custom { createMetricLink }
             }.padding(.horizontal, 16).padding(.bottom, 12)
-          }.background(Color(uiColor: .systemGroupedBackground))
+          }
+          .onGeometryChange(for: Int.self) { proxy in
+            Int(proxy.size.width)
+          } action: { width in
+            let count = compactGridColumns(CGFloat(width))
+            if browseColumns != count { browseColumns = count }
+          }
+          .background(Color(uiColor: .systemGroupedBackground))
         }
       }.searchable(
         text: $query, placement: .navigationBarDrawer(displayMode: .always),
@@ -709,7 +823,7 @@ struct Home: View {
         if !connected && metricScope == .system { metricScope = .all }
       }
       .toolbar {
-        ToolbarItem(placement: .topBarLeading) {
+        ToolbarItem(placement: .topBarTrailing) {
           Menu {
             Picker(tr("指标来源", "指標來源", "Metric source"), selection: $metricScope) {
               Text(tr("全部", "全部", "All")).tag(MetricScope.all)
@@ -718,7 +832,7 @@ struct Home: View {
               Text(tr("自定义指标", "自訂指標", "Custom metrics")).tag(MetricScope.custom)
             }
           } label: {
-            Image(systemName: metricScope == .all ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+            Image(systemName: "line.3.horizontal.decrease")
           }.accessibilityLabel(tr("筛选指标", "篩選指標", "Filter metrics")).accessibilityIdentifier("browse-filter")
         }
       }
@@ -738,9 +852,38 @@ struct Home: View {
   }
   var body: some View {
     TabView(selection: $selectedTab) {
-      summary.tabItem { Label(tr("摘要", "摘要", "Summary"), systemImage: "heart.fill") }.tag(0)
-      browse.id(browseRevision).tabItem { Label(tr("浏览", "瀏覽", "Browse"), systemImage: "square.grid.2x2.fill") }.tag(1)
+      summary.tabItem {
+        Label(tr("摘要", "摘要", "Summary"), systemImage: "heart.fill").accessibilityIdentifier("tab-summary")
+      }.tag(0)
+      browse.id(browseRevision).tabItem {
+        Label(tr("浏览", "瀏覽", "Browse"), systemImage: "square.grid.2x2.fill").accessibilityIdentifier("tab-browse")
+      }.tag(1)
+      ReportView(health:health,systemConnected:systemConnected,pins:explicitPins,
+        hiddenSystemMetricIDs:Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))
+        .tabItem {Label(languageTag == "ja" ? "書き出す" : languageTag == "ko" ? "내보내기" : languageTag == "de" ? "Exportieren" : tr("导出","匯出","Export"),
+          systemImage:"square.and.arrow.up").accessibilityIdentifier("tab-export")}.tag(2)
     }
+    #if DEBUG && targetEnvironment(simulator)
+    .task {
+      // Native store-art screenshots render the same real views. An explicit
+      // isolated in-memory fixture is mandatory; never compiled on real devices.
+      let args=ProcessInfo.processInfo.arguments
+      guard args.contains("-uiTest"),args.contains("-labFixtures"),args.contains("-storeScreenshotFixtures"),
+            let flag=args.firstIndex(of:"-storeScreenshotRoute"),args.indices.contains(flag+1) else{return}
+      try? await Task.sleep(for:.milliseconds(450))
+      guard !Task.isCancelled else{return}
+      switch args[flag+1] {
+      case "summary":selectedTab=0
+      case "supplemental":selectedTab=1
+      case "trend":selectedTab=0;summaryDetailMetric=Metric.all.first{$0.id=="UA"}
+      case "quick-record":selectedTab=0;add=Metric.all.first{$0.id=="UA"}
+      case "search":selectedTab=1;query=Metric.all.first{$0.id=="UA"}?.groupTitle ?? "Kidney"
+      case "export":selectedTab=2
+      case "privacy":selectedTab=0;settings=true
+      default:break
+      }
+    }
+    #endif
     .onChange(of:desktopRouter.request?.id,initial:true) {routeFromDesktop()}
     .onChange(of:desktopItems,initial:true) { _,items in
       if preferences === UserDefaults.standard {DesktopStore.publish(items)}
@@ -762,18 +905,20 @@ struct Home: View {
     }
     .alert(tr("显示系统健康数据？", "顯示系統健康資料？", "Show system health data?"), isPresented: $showSystemHealthQuestion) {
       Button(tr("开启", "開啟", "Enable")) {
-        systemHealthModeAsked = true
-        showSystemHealth = true
+        chooseSystemHealth(true)
       }
       Button(tr("以后再说", "稍後再說", "Later"), role: .cancel) {
-        systemHealthModeAsked = true
-        showSystemHealth = false
+        chooseSystemHealth(false)
       }
     } message: {
       Text(tr("可选择连接 Apple 健康，在健康+中查看系统指标。不启用时，只显示补充和自定义指标。以后可在设置更改。", "可選擇連接 Apple 健康，在健康+中查看系統指標。未啟用時，只顯示補充和自訂指標。之後可在設定更改。", "Optionally connect to Apple Health to see system metrics. Otherwise, only additional and custom metrics are shown. You can change this later in Settings."))
     }
     .onChange(of: scenePhase) { _, state in
-      if state == .active && showSystemHealth && healthConnectionChoice == "requested" {
+      if state == .background {
+        didEnterBackground = true
+      } else if state == .active && didEnterBackground {
+        didEnterBackground = false
+        guard showSystemHealth && healthConnectionChoice == "requested" else { return }
         Task {
           if !showHealthIntro && !newTypeIDs.isEmpty { presentConnection(upgrade: true) }
           await health.refresh()
@@ -781,7 +926,6 @@ struct Home: View {
       }
     }
     .onChange(of: showSystemHealth) { _, enabled in
-      systemHealthModeAsked = true
       health.setEnabled(enabled)
       if !enabled {
         pendingHealthRequest = false
@@ -821,7 +965,7 @@ struct Home: View {
         NavigationStack {
           Form {
             Section {
-              Toggle(tr("显示系统健康数据", "顯示系統健康資料", "Show system health data"), isOn: $showSystemHealth)
+              Toggle(tr("显示系统健康数据", "顯示系統健康資料", "Show system health data"), isOn: systemHealthBinding)
                 .accessibilityIdentifier("show-system-health")
             } header: {
               primarySectionTitle(tr("摘要", "摘要", "Summary"))
@@ -850,13 +994,7 @@ struct Home: View {
               footer:{Text("Choose one metric per widget. Others may see local readings. App lock hides them.")}
             SecuritySettingsSection()
             Section {
-              NavigationLink {
-                TransferView(hiddenSystemMetricIDs: Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))
-              } label: {
-                Label(
-                  tr("导入与导出", "匯入與匯出", "Import & Export"), systemImage: "arrow.up.arrow.down.circle"
-                )
-              }.accessibilityIdentifier("transfer")
+              NavigationLink {TransferView(hiddenSystemMetricIDs:Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))} label:{Label(languageTag=="ja" ? "バックアップと復元":languageTag=="ko" ? "백업 및 복원":languageTag=="de" ? "Sicherung & Wiederherstellung":tr("备份与恢复","備份與還原","Backup & restore"),systemImage:"externaldrive.badge.timemachine")}.accessibilityIdentifier("transfer")
               Label(tr("本地存储", "本機儲存", "Local storage"), systemImage: "lock.shield")
               Text(
                 tr(

@@ -30,15 +30,15 @@ class HealthProjectionTest {
         val samples=records.flatMap(::recordSamples)
         val source="Health Connect · Read-only"
         val rows=projectHealthSamples(samples+samples.first(),metrics,source,"Daily total")
-        assertEquals(7,rows.size)
+        assertEquals(6,rows.size)
         assertTrue(rows.all{it.isHealthReading() && it.note==source && it.time==instant.toEpochMilli()})
         fun item(id:String)=rows.single{it.metric==id}
         assertEquals(62.59574706,item("weight").value,0.00001)
         assertEquals("kg",item("weight").unit)
         assertEquals(172.0,item("height").value,0.00001)
         assertEquals("cm",item("height").unit)
-        assertEquals(120.0,item("SBP").value,0.0)
-        assertEquals(80.0,item("DBP").value,0.0)
+        assertEquals(120.0,item("BP").value,0.0)
+        assertEquals(80.0,requireNotNull(item("BP").secondary),0.0)
         assertEquals(setOf(5.5,7.2),rows.filter{it.metric=="GLU"}.map{it.value}.toSet())
         assertEquals(setOf("fasting","after_meal"),rows.filter{it.metric=="GLU"}.map{it.mealContext}.toSet())
         assertFalse(rows.any{it.metric in setOf("FPG","PPG")})
@@ -163,7 +163,7 @@ class HealthProjectionTest {
         assertTrue(extras.any{it.id=="Fe"})
         assertFalse(extras.any{it.id==mockCustom.id})
         assertTrue(system.none{it.isCustom})
-        assertEquals(all.filter{it.isCustom || it.supplemental || it.id in supported},browseMetrics(all,0,supported,""))
+        assertEquals(all.filter{it.availableLocally || it.id in supported},browseMetrics(all,0,supported,""))
         assertEquals(listOf("weight"),browseMetrics(all,1,supported,"Weight").map{it.id})
         assertTrue(browseMetrics(all,1,emptySet(),"").isEmpty())
         assertEquals(metrics.filter{it.supplemental},browseMetrics(all,2,emptySet(),""))
@@ -332,10 +332,17 @@ class HealthProjectionTest {
         assertEquals(2,manual.size)
         assertEquals(3,pins.size)
         val visible=browseMetrics(metrics,0,emptySet(),"",false,ids,emptySet())
-        assertTrue(visible.none{it.id in ids})
-        assertTrue(visible.all{it.supplemental})
-        assertEquals(74,visible.size)
+        assertEquals(setOf("BP"),visible.filter{it.id in ids}.map{it.id}.toSet())
+        assertEquals(74,visible.count{it.supplemental})
+        assertEquals(75,visible.size)
         assertTrue(visible.any{it.id=="Cr"})
+    }
+    @Test fun pressureSearchWithoutSystemData() {
+        fun search(q:String)=browseMetrics(metrics,0,emptySet(),q,false).map{it.id}.toSet()
+        for(q in listOf("血压","血壓","blood pressure","血圧","혈압","Blutdruck"))
+            assertEquals(setOf("BP"),search(q))
+        assertEquals(setOf("BP"),search("高压"))
+        assertEquals(setOf("BP"),search("低压"))
     }
     @Test fun oldSelectedRangeOnlyReadsUncoveredPermittedPart() {
         assertEquals(100L to 300L,missingHealthRange(100,500,300,null,900))

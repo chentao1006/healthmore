@@ -22,9 +22,12 @@ extension Archive {
     for key in keys { units[key] = prefs.string(forKey: "unit." + key) }
     let storedPins = prefs.string(forKey: "pins") ?? ""
     let pins = !prefs.bool(forKey: "pinsCustomized") && storedPins == "weight,HR,FPG" ? "" : storedPins
-    let settings = Preferences(
+    var settings = Preferences(
       pins: pins.split(separator: ",").map(String.init),
       recent: prefs.object(forKey: "showRecent") as? Bool ?? true, units: units)
+    if let data=prefs.data(forKey:"reportPresets"),let presets=try? JSONDecoder().decode([ReportPreset].self,from:data),!presets.isEmpty {
+      settings.reportPresets=presets.map{Archive.ReportPresetArchive(preset:$0)}
+    }
     let records = try db.fetch(FetchDescriptor<Reading>(sortBy: [SortDescriptor(\.date)]))
     return Archive(
       custom: custom.map { Definition(id: $0.key, title: $0.title, unit: $0.unit) },
@@ -32,14 +35,14 @@ extension Archive {
         Sample(
           id: $0.id.uuidString.lowercased(), metric: $0.key, raw: $0.raw, unit: $0.unit,
           value: $0.value, base: $0.base,
-          time: Int64(($0.date.timeIntervalSince1970 * 1000).rounded()), note: $0.note, mealContext: $0.mealContext)
+          time: Int64(($0.date.timeIntervalSince1970 * 1000).rounded()), note: $0.note, mealContext: $0.mealContext, secondary: $0.secondary)
       }, settings: settings)
   }
   @MainActor func preview(_ local: Archive) throws -> Plan {
     try plan(
       local: local,
       catalog: Dictionary(uniqueKeysWithValues: Metric.all.map { ($0.id, $0.factors) }),
-      bases: Dictionary(uniqueKeysWithValues: Metric.all.map { ($0.id, $0.unit) }))
+      bases: Dictionary(uniqueKeysWithValues: Metric.all.map { ($0.id, $0.unit) }), pairedIDs: Set(Metric.all.filter { $0.fields != nil }.map(\.id)))
   }
   @MainActor func apply(_ db: ModelContext, _ prefs: UserDefaults, expected: Archive, restore: Bool)
     throws -> Plan
@@ -68,6 +71,7 @@ extension Archive {
           m, r.raw, r.unit, Date(timeIntervalSince1970: Double(r.time) / 1000), r.note)
         row.id = id
         row.mealContext = r.mealContext
+        row.secondary = r.secondary
         db.insert(row)
       }
       try db.save()
@@ -80,6 +84,15 @@ extension Archive {
       prefs.set(true, forKey: "pinsCustomized")
       prefs.set(s.recent, forKey: "showRecent")
       for (key, unit) in s.units { prefs.set(unit, forKey: "unit." + key) }
+      if let presets=s.reportPresets {
+        let restored=presets.compactMap{$0.preset()}
+        if restored.count==presets.count {
+          var existing=(try? JSONDecoder().decode([ReportPreset].self,from:prefs.data(forKey:"reportPresets") ?? Data())) ?? []
+          var names=Set(existing.map(\.name))
+          for preset in restored where names.insert(preset.name).inserted {existing.append(preset)}
+          prefs.set(try? JSONEncoder().encode(existing),forKey:"reportPresets")
+        }
+      }
     }
     return plan
   }
@@ -117,6 +130,15 @@ struct TransferView: View {
     case .md: return .plainText
     }
   }
+  private var exportName:String {
+    #if DEBUG && targetEnvironment(simulator)
+    let args=ProcessInfo.processInfo.arguments
+    if args.contains("-uiTest"),let i=args.firstIndex(of:"-transferUITestRun"),args.indices.contains(i+1),let id=UUID(uuidString:args[i+1]) {
+      return "HealthMore-"+id.uuidString+"."+kind.rawValue
+    }
+    #endif
+    return "HealthMore-\(Int(Date().timeIntervalSince1970)).\(kind.rawValue)"
+  }
   private var count: Int {
     rows.filter { matches($0.key, $0.date) }.count
   }
@@ -132,23 +154,23 @@ struct TransferView: View {
       if busy { ProgressView() }
       if let encrypted {
         Section(tr("解锁备份", "解鎖備份", "Unlock backup")) {
-          SecureField(tr("备份密码", "備份密碼", "Backup password"), text: $password)
+          SecureField(tr("备份密码", "備份密碼", "Backup password"), text: $password).accessibilityIdentifier("transfer-unlock-password")
           Button(tr("预览导入", "預覽匯入", "Preview import")) { load(encrypted) }.disabled(
-            password.isEmpty)
+            password.isEmpty).accessibilityIdentifier("transfer-preview-import")
           Button(tr("取消", "取消", "Cancel")) { reset() }
         }
       } else if let plan {
         Section(tr("导入预览", "匯入預覽", "Import preview")) {
           LabeledContent(tr("新增指标", "新增指標", "New metrics"), value: String(plan.custom.count))
-          LabeledContent(tr("新增记录", "新增記錄", "New records"), value: String(plan.records.count))
-          LabeledContent(tr("跳过重复", "略過重複", "Duplicates skipped"), value: String(plan.skipped))
+          LabeledContent(tr("新增记录", "新增記錄", "New records"), value: String(plan.records.count)).accessibilityIdentifier("transfer-new-records")
+          LabeledContent(tr("跳过重复", "略過重複", "Duplicates skipped"), value: String(plan.skipped)).accessibilityIdentifier("transfer-duplicates")
           LabeledContent(
             tr("冲突，保留本机", "衝突，保留本機", "Conflicts kept locally"), value: String(plan.conflicts))
           if plan.settings != nil {
             Toggle(tr("恢复置顶和单位偏好", "還原置頂和單位偏好", "Restore pins and preferences"), isOn: $restore)
           }
           Button(tr("确认合并", "確認合併", "Confirm merge")) { merge() }.disabled(
-            plan.records.isEmpty && plan.custom.isEmpty && !restore)
+            plan.records.isEmpty && plan.custom.isEmpty && !restore).accessibilityIdentifier("transfer-confirm-merge")
           Button(tr("取消", "取消", "Cancel")) { reset() }
         }
       } else {
@@ -182,8 +204,8 @@ struct TransferView: View {
           }
           if kind == .healthmore {
             SecureField(
-              tr("密码（至少 8 个字符）", "密碼（至少 8 個字元）", "Password (8+ characters)"), text: $password)
-            SecureField(tr("确认密码", "確認密碼", "Confirm password"), text: $confirm)
+              tr("密码（至少 8 个字符）", "密碼（至少 8 個字元）", "Password (8+ characters)"), text: $password).accessibilityIdentifier("transfer-backup-password")
+            SecureField(tr("确认密码", "確認密碼", "Confirm password"), text: $confirm).accessibilityIdentifier("transfer-backup-confirm")
             Text(
               tr(
                 "包含全部记录、自定义指标和偏好。忘记密码将无法恢复。", "包含全部記錄、自訂指標和偏好。忘記密碼將無法還原。",
@@ -212,6 +234,7 @@ struct TransferView: View {
           } label: {
             Label(tr("导出到文件", "匯出至檔案", "Export to file"), systemImage: "square.and.arrow.up")
           }
+          .accessibilityIdentifier("transfer-export")
           .disabled(
             kind == .healthmore
               ? (password.count < 8 || password != confirm)
@@ -251,7 +274,7 @@ struct TransferView: View {
     }
     .fileExporter(
       isPresented: $exporting, document: document, contentType: fileType,
-      defaultFilename: "HealthMore-\(Int(Date().timeIntervalSince1970)).\(kind.rawValue)"
+      defaultFilename: exportName
     ) { response in
       document = nil
       do {
@@ -351,5 +374,21 @@ struct TransferView: View {
       reset()
       fail(error)
     }
+  }
+}
+
+extension Archive.ReportPresetArchive {
+  private static func dateFormatter()->DateFormatter {
+    let f=DateFormatter();f.locale=Locale(identifier:"en_US_POSIX");f.calendar=Calendar(identifier:.gregorian);f.timeZone = .current;f.dateFormat="yyyy-MM-dd";f.isLenient=false;return f
+  }
+  init(preset:ReportPreset) {
+    let r=preset.rule;let f=Self.dateFormatter()
+    self.init(name:preset.name,config:.init(format:r.format.rawValue,range:r.range.rawValue,scope:r.scope,ids:r.ids.sorted(),from:f.string(from:r.from),to:f.string(from:r.to),includeSystem:r.includeSystem,notes:r.notes,language:r.language,units:r.units,template:r.template,aiPrompt:r.aiPrompt,wide:r.wide,local:r.includeLocal,prompt:r.prompt,statistics:r.statistics,trend:r.trend,dark:r.dark,square:r.square,compact:r.compact,retain:r.retain,paper:r.paper,wideInterval:r.wideInterval))
+  }
+  func preset()->ReportPreset? {
+    let f=Self.dateFormatter()
+    guard valid(),let format=ReportFormat(rawValue:config.format),let range=ReportRange(rawValue:config.range),
+          let from=f.date(from:config.from),let to=f.date(from:config.to),f.string(from:from)==config.from,f.string(from:to)==config.to else{return nil}
+    return ReportPreset(name:name,rule:.init(format:format,range:range,scope:config.scope,ids:Set(config.ids),from:from,to:to,includeSystem:false,includeLocal:config.local ?? true,notes:config.notes,language:config.language,units:config.units,template:config.template,aiPrompt:config.aiPrompt,wide:config.wide,prompt:config.prompt ?? "",statistics:config.statistics ?? true,trend:config.trend ?? true,dark:config.dark ?? false,square:config.square ?? false,compact:config.compact ?? false,retain:config.retain ?? true,paper:config.paper ?? "A4",wideInterval:config.wideInterval ?? "exact"))
   }
 }

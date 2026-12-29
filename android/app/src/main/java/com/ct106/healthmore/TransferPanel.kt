@@ -37,7 +37,7 @@ private fun Uri.readArchive(context:android.content.Context):ByteArray {
 }
 
 @Composable fun TransferPanel(dao:Records,catalog:List<Metric>,all:List<Metric>,rows:List<Reading>,
-    prefs:SharedPreferences,pins:Set<String>,recent:Boolean,selectableMetrics:List<Metric> = all,applySettings:(Preferences)->Unit) {
+    prefs:SharedPreferences,pins:Set<String>,recent:Boolean,selectableMetrics:List<Metric> = all,reportPresets:String?=null,applySettings:(Preferences)->Unit) {
     val context=LocalContext.current
     val scope=rememberCoroutineScope()
     var format by remember { mutableStateOf(FileKind.BACKUP) }
@@ -173,7 +173,7 @@ private fun Uri.readArchive(context:android.content.Context):ByteArray {
             Button(enabled=!busy && if(backup) passwordField.composition==null && confirmField.composition==null && password.length>=8 && password==confirm else !filtered || from<=to,onClick={
                 val choice=format
                 val pass=password
-                val options=Preferences(pins.toList(),recent,all.mapNotNull {m->prefs.getString("unit."+m.id,null)?.let{m.id to it}}.toMap())
+                val options=Preferences(pins.toList(),recent,all.mapNotNull {m->prefs.getString("unit."+m.id,null)?.let{m.id to it}}.toMap(),if(choice==FileKind.BACKUP)reportPresets else null)
                 task {
                     val data=dao.snapshot()
                     val archive=Archive(data.custom.filter{selected==null || selected?.id==it.id},data.records.filter(::included),
@@ -202,7 +202,7 @@ private fun Uri.readArchive(context:android.content.Context):ByteArray {
                 Text(t("冲突，保留本机","衝突，保留本機","Conflicts kept locally")+"  "+plan.conflicts)
                 if(plan.settings!=null) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
                     Checkbox(restore,{restore=it},enabled=!busy)
-                    Text(t("恢复置顶和单位偏好","還原置頂和單位偏好","Restore pins and preferences"))
+                    Text(t("恢复置顶、单位偏好和导出模板","還原置頂、單位偏好和匯出範本","Restore pins, units and export presets"))
                 }
             }
         },confirmButton={Button(enabled=!busy && (restore || plan.records.isNotEmpty() || plan.custom.isNotEmpty()),onClick={task{

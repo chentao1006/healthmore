@@ -54,6 +54,7 @@ private fun loadTranslations(context:Context) {
     languageTag=languageTag(context.resources.configuration.locales[0])
     translations=org.json.JSONObject(context.assets.open("translations.json").bufferedReader().use { it.readText() })
 }
+internal fun currentHealthMoreLanguage()=languageTag
 fun t(a:String,b:String,c:String):String = when(languageTag) {
     "zh-Hans" -> a
     "zh-Hant" -> b
@@ -63,25 +64,35 @@ fun importedSummary(records:Int,metrics:Int) =
     t("已导入 {n} 条记录，{m} 个自定义指标。","已匯入 {n} 筆記錄，{m} 個自訂指標。","Imported {n} records and {m} custom metrics.")
         .replace("{n}",records.toString()).replace("{m}",metrics.toString())
 data class Metric(val id:String,val title:String,val group:String,val unit:String,
-                  val factors:Map<String,Double>,val search:String,val aliases:Set<String> = emptySet(),val isCustom:Boolean=false,val groupKey:String=group,val supplemental:Boolean=false)
+                  val factors:Map<String,Double>,val search:String,val aliases:Set<String> = emptySet(),val isCustom:Boolean=false,val groupKey:String=group,val supplemental:Boolean=false,
+                  val fields:List<String> = emptyList(),val fieldLabels:List<String> = emptyList(),
+                  val separator:String=" ",val manual:Boolean=false,val aggregation:String="mean")
+
+internal val Metric.availableLocally get() = isCustom || supplemental || manual
+internal fun Metric.readingText(first:Double,second:Double?,unit:String):String =
+    listOfNotNull(first,second).joinToString(separator) { metricDisplayValue(it,this,unit) }
 
 fun catalog(context:Context):List<Metric> {
     loadTranslations(context)
     val data=JSONArray(context.assets.open("v1.json").bufferedReader().use { it.readText() })
-    return List(data.length()) {
+    val catalog=List(data.length()) {
         val row=data.getJSONObject(it)
         val f=row.getJSONObject("factors")
         val names=row.getJSONArray("name")
         val groups=row.getJSONArray("group")
         val title=t(names.getString(0),names.getString(1),names.getString(2))
         val group=t(groups.getString(0),groups.getString(1),groups.getString(2))
-        val aliases=(List(names.length()){names.getString(it)}+
+        fun strings(key:String):List<String> = row.optJSONArray(key)?.let { a -> List(a.length()){a.getString(it)} } ?: emptyList()
+        val aliases=(strings("aliases")+strings("fields")+List(names.length()){names.getString(it)}+
             listOf("ja","ko","de").map{translations.optJSONObject(it)?.optString(names.getString(2),names.getString(2)) ?: names.getString(2)}+
             if(row.getString("id")=="GLU")listOf("随机血糖","隨機血糖","Random glucose","空腹血糖","餐后血糖","餐後血糖","Fasting glucose","Postprandial glucose","FPG","PPG") else emptyList()).toSet()
         Metric(row.getString("id"),title,group,row.getString("unit"),
             f.keys().asSequence().associateWith { key -> f.getDouble(key) },
-            listOf(names,groups,title,group,row.getString("id"),aliases).joinToString(" "),aliases,groupKey=row.optString("groupKey",groups.getString(2)),supplemental=row.optBoolean("supplemental",false))
+            listOf(names,groups,title,group,row.getString("id"),aliases).joinToString(" "),aliases,groupKey=row.optString("groupKey",groups.getString(2)),supplemental=row.optBoolean("supplemental",false),
+            fields=strings("fields"),separator=row.optString("separator"," "),manual=row.optBoolean("manual"),aggregation=row.optString("aggregation","mean"))
     }
+    val lookup=catalog.associateBy { it.id }
+    return catalog.map { m -> if(m.fields.isEmpty()) m else m.copy(fieldLabels=m.fields.map {lookup.getValue(it).title}) }
 }
 class MainActivity:ComponentActivity() {
     private var desktop by mutableStateOf<DesktopRequest?>(null)
@@ -173,7 +184,8 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     var health by remember { mutableStateOf(HealthSnapshot()) }
     val connected=showSystemHealth && health.granted
     val nativeIds=remember{nativeMetricIds()}
-    val hiddenPlatformIds=remember(metrics){metrics.filter{!it.supplemental || it.id in legacyGlucoseIds}.map{it.id}.toSet()}
+    val componentIds=remember(metrics){metrics.flatMap{it.fields}.toSet()}
+    val hiddenPlatformIds=remember(metrics){metrics.filter{(!it.availableLocally && it.id !in componentIds) || it.id in legacyGlucoseIds}.map{it.id}.toSet()}
     var refresh by remember { mutableIntStateOf(0) }
     var loading by remember { mutableStateOf(false) }
     var expansionPrompt by rememberSaveable { mutableStateOf(false) }
@@ -247,7 +259,8 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     }
     fun displayRow(metric:Metric,row:Reading):String {
         val (value,unit)=displayReading(metric,row,unitChoices[metric.id])
-        return measurementText(metric,value,unit)
+        return if(row.secondary==null) measurementText(metric,value,unit)
+        else metric.readingText(value,row.secondary,unit)+" "+displayUnit(unit,metric)
     }
     fun setQuick(ids:List<String>) {
         quickIds=normalizedDisplayIds(ids);saveOrderedIds(prefs,QUICK_IDS,quickIds)
@@ -260,8 +273,8 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val historyByMetric=remember(rows){rows.groupBy{displayMetricId(it.metric)}}
     val latestByMetric=remember(historyByMetric){historyByMetric.mapValues{(_,values)->values.first()}}
     val nativeLabels=remember(context.resources.configuration.locales){nativeCategoryLabels(context)}
-    val localMetricIds=remember(manualRows,showSystemHealth){if(showSystemHealth)manualRows.map{displayMetricId(it.metric)}.toSet() else emptySet()}
-    val duplicateNativeNames=remember(metrics,hiddenPlatformIds){nativeMetricNames(metrics,hiddenPlatformIds)}
+    val localMetricIds=remember(manualRows,showSystemHealth){manualRows.map{displayMetricId(it.metric)}.filter{showSystemHealth || it in componentIds}.toSet()}
+    val duplicateNativeNames=remember(metrics,hiddenPlatformIds){nativeMetricNames(metrics,hiddenPlatformIds+componentIds+metrics.filter{it.manual}.map{it.id})}
     val listEligible=browseMetrics(all,0,health.systemMetrics,"",connected,nativeIds,localMetricIds,nativeLabels)
     val listEligibleIds=listEligible.map{it.id}.toSet()
     val editableMetrics=all.filter{it.id !in legacyGlucoseIds && (it.id in listEligibleIds || (showSystemHealth && (it.id in pins || it.id in quickIds)))}
@@ -270,6 +283,9 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     fun togglePin(id:String) {setPins(changeOrderedId(pinIds,id,id !in pins))}
     var settings by rememberSaveable { mutableStateOf(false) }
     var browse by rememberSaveable { mutableStateOf(false) }
+    var export by rememberSaveable { mutableStateOf(false) }
+    val reportState=remember { ReportPanelState(context) }
+    val reportScope=rememberCoroutineScope()
     var queryField by rememberSaveable(stateSaver=TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     val query=queryField.text
     var browseSegment by rememberSaveable { mutableIntStateOf(0) }
@@ -316,6 +332,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
         if(creating || editor!=null || orderedEdit!=null) return@LaunchedEffect
         settings=false
         browse=false
+        export=false
         browseCategory=null
         editId=null
         if(route.add) editor=target.id else detail=target.id
@@ -353,17 +370,18 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
         when {
             settings -> settings=false
             detail!=null -> detail=null
+            export -> if(reportState.config!=null)reportState.config=null else export=false
             browseCategory!=null -> browseCategory=null
             query.isNotEmpty() -> queryField=TextFieldValue()
             else -> browse=false
         }
     }
-    BackHandler(detail!=null || browse || settings) { back() }
+    BackHandler(detail!=null || browse || export || settings) { back() }
     Scaffold(bottomBar={
         if(!settings) NavigationBar(containerColor=MaterialTheme.colorScheme.surface) {
-            listOf(summary,library).forEachIndexed { i,label ->
-                NavigationBarItem(selected=browse==(i==1),onClick={detail=null;if(i==1 && browse)browseCategory=null;browse=i==1},
-                    icon={Icon(if(i==0) Icons.Default.Favorite else Icons.Default.List,null)},label={Text(label)})
+            listOf(summary,library,reportUiLabel("导出","匯出","Export")).forEachIndexed { i,label ->
+                NavigationBarItem(selected=if(i==2)export else !export && browse==(i==1),onClick={detail=null;if(i==1 && browse && !export)browseCategory=null;export=i==2;if(!export)browse=i==1},
+                    icon={Icon(when(i){0->Icons.Default.Favorite;1->Icons.Default.List;else->Icons.Default.Share},null)},label={Text(label)})
             }
         }
     }) { inset ->
@@ -409,17 +427,19 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                             }
                         }
                     }
+                    Card(colors=surfaceColor()) {
+                        ListItem(leadingContent={Icon(Icons.Default.Lock,null)},headlineContent={Text(t("本地存储","本機儲存","Local storage"))},
+                            supportingContent={Text(t("记录保存在此设备上。卸载应用会同时删除本地记录。","記錄儲存在此裝置上。解除安裝會一併刪除本機記錄。","Records are stored on this device. Uninstalling removes local records."))})
+                    }
+                    header(reportUiLabel("备份与恢复","備份與還原","Backup & restore"))
                     TransferPanel(dao,metrics,all,manualRows,prefs,pins,true,
-                        selectableMetrics=editableMetrics) { options ->
+                        selectableMetrics=editableMetrics,reportPresets=reportState.portablePresets()) { options ->
+                        reportState.restorePortable(options.reportPresets)
                         setPins(options.pins)
                         prefs.edit().apply {
                             options.units.forEach { (key,unit) -> putString("unit."+key,unit) }
                         }.apply()
                         unitRevision++
-                    }
-                    Card(colors=surfaceColor()) {
-                        ListItem(leadingContent={Icon(Icons.Default.Lock,null)},headlineContent={Text(t("本地存储","本機儲存","Local storage"))},
-                            supportingContent={Text(t("记录保存在此设备上。卸载应用会同时删除本地记录。","記錄儲存在此裝置上。解除安裝會一併刪除本機記錄。","Records are stored on this device. Uninstalling removes local records."))})
                     }
                     Text(stringResource(R.string.app_name)+" · 0.1",style=MaterialTheme.typography.bodySmall)
                 }
@@ -434,6 +454,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                     preferredUnit=unitChoices[m.id],onUnitChange={setUnit(m.id,it)},
                     showSystemHealth=showSystemHealth,systemMetric=m.id in health.systemMetrics,
                     onManageHealth={if(showSystemHealth)openHealthSettings(context)})
+                export -> ReportPanel(reportState,frame,dao,all,metrics,manualRows,health,connected,pins,prefs,unitChoices,reportScope)
                 else -> key(browse,browseCategory) {
                     val categoryState=rememberLazyListState()
                     val shown=browseMetrics(all,currentFilter,health.systemMetrics,query,connected,nativeIds,localMetricIds,nativeLabels)
@@ -445,7 +466,9 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                             Row(verticalAlignment=Alignment.CenterVertically) {
                                 if(browse && browseCategory!=null)
                                     action(Icons.Default.ArrowBack,t("返回","返回","Back")){browseCategory=null}
-                                else if(browse) Box {
+                                Text(if(browse) selectedCategory?.title ?: library else summary,Modifier.weight(1f),
+                                    style=if(browseCategory!=null && browse)MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+                                if(browse && browseCategory==null) Box {
                                     IconButton(onClick={filterOpen=true}) {
                                         Icon(painterResource(R.drawable.ic_filter_list),stringResource(R.string.browse_filter),
                                             tint=healthAccentText())
@@ -460,8 +483,6 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                         }
                                     }
                                 }
-                                Text(if(browse) selectedCategory?.title ?: library else summary,Modifier.weight(1f),
-                                    style=if(browseCategory!=null && browse)MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
                                 if(!browse) action(Icons.Default.Settings,config){settings=true}
                             }
                         }
@@ -502,8 +523,15 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                                     Icon(Icons.Default.KeyboardArrowRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
                                                 Row(verticalAlignment=Alignment.CenterVertically) {
-                                                    Text(displayRow(metric,latest),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-                                                    if(history.size>1) Spark(history.take(14),Modifier.width(92.dp).height(34.dp),ink=metricCategoryColor(metric))
+                                                    if(metric.fields.isNotEmpty()) {
+                                                        Row(Modifier.weight(1f).padding(top=22.dp),verticalAlignment=Alignment.Bottom) {
+                                                            Text(metric.readingText(latest.value,latest.secondary,metric.unit),
+                                                                style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+                                                            Text(displayUnit(metric.unit,metric),Modifier.padding(start=4.dp,bottom=3.dp),
+                                                                style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                                        }
+                                                    } else Text(displayRow(metric,latest),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+                                                    if(history.size>1 && metric.fields.isEmpty()) Spark(history.take(14),Modifier.width(92.dp).height(34.dp),ink=metricCategoryColor(metric))
                                                 }
                                                 mealContextText(context,latest)?.let{Text(it,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
                                             }

@@ -49,7 +49,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('如何反馈问题？', '通过开发者主页联系，并说明设备型号、系统版本、问题步骤。请勿发送真实健康数据或解密密码。')],
              'dev': '开发与构建',
              'test': '测试与数据约定',
-             'readme': '当前为开发版本，尚未在商店发布。应用可离线使用，不发起网络请求，不收集使用统计或上传健康记录。',
+             'readme': '1.0 首发版本准备发布，商店公开状态以实际审核结果为准。应用可离线使用，不发起网络请求，不收集使用统计或上传健康记录。',
              'contact': '开发者主页',
              'notice': '仅用于个人记录，不提供医学诊断或治疗建议。',
              'hero_privacy': ('数据只留在设备上', '无需账号，不上传健康记录；手动录入的数据可自行导出加密备份。', '指标摘要', '长期趋势')},
@@ -100,7 +100,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                      ('如何回報問題？', '透過開發者主頁聯絡，附上裝置型號、系統版本及重現步驟，請勿傳送真實健康資料或解密密碼。')],
              'dev': '開發與建置',
              'test': '測試與資料規約',
-             'readme': '目前為開發版本，尚未在商店發布。App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。',
+             'readme': '1.0 首發版本準備發布，商店公開狀態以實際審核結果為準。App 可離線使用，不發起網路請求、不收集使用統計或上傳健康記錄。',
              'contact': '開發者主頁',
              'notice': '僅供個人記錄，不提供醫學診斷或治療建議。',
              'hero_privacy': ('資料只留在裝置上', '無須帳號，不上傳健康記錄；手動輸入的資料可自行匯出加密備份。', '指標摘要', '長期趨勢')},
@@ -197,7 +197,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'steps to reproduce. Please do not send real health records or backup passwords.')],
         'dev': 'Development and builds',
         'test': 'Testing and data conventions',
-        'readme': 'In development; not yet released in app stores. The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.',
+        'readme': 'Version 1.0 is being prepared for release; store availability depends on review. The app works offline, makes no network requests, and collects no usage statistics and uploads no health records.',
         'contact': 'Developer homepage',
         'notice': 'For personal recording only. Not medical diagnosis or treatment advice.',
         'hero_privacy': ('Your health records stay on your device',
@@ -261,7 +261,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('不具合の報告方法は？', '開発者ホームページから、端末名、OS、再現手順をご連絡ください。実際の健康記録やバックアップのパスワードは送らないでください。')],
         'dev': '開発・ビルド',
         'test': 'テストとデータ仕様',
-        'readme': '開発中で、まだアプリストアには公開されていません。オフラインで利用でき、通信や利用統計の収集、健康記録の送信は行いません。',
+        'readme': 'バージョン1.0はリリース準備中です。ストアでの公開は審査結果によります。オフラインで利用でき、通信や利用統計の収集、健康記録の送信は行いません。',
         'contact': '開発者ホームページ',
         'notice': '個人記録用です。診断や治療の助言は行いません。',
         'hero_privacy': ('健康記録は端末内に保存', 'アカウント不要。健康記録を送信せず、手動記録の暗号化バックアップを自分で作成できます。', '検査値の概要', '長期的な推移')},
@@ -325,7 +325,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                 ('문제는 어떻게 신고하나요?', '개발자 홈페이지를 통해 기기 모델, OS 버전 및 재현 절차를 알려 주세요. 실제 건강 기록이나 암호는 보내지 마세요.')],
         'dev': '개발 및 빌드',
         'test': '테스트 및 데이터 규약',
-        'readme': '개발 버전이며 아직 앱 스토어에 출시되지 않았습니다. 오프라인에서 사용할 수 있으며 네트워크 요청, 사용 통계 수집 또는 건강 기록 업로드를 하지 않습니다.',
+        'readme': '버전 1.0 출시를 준비 중이며 스토어 공개 여부는 심사 결과에 따릅니다. 오프라인에서 사용할 수 있으며 네트워크 요청, 사용 통계 수집 또는 건강 기록 업로드를 하지 않습니다.',
         'contact': '개발자 홈페이지',
         'notice': '개인 기록용입니다. 의학적 진단이나 치료 조언을 제공하지 않습니다.',
         'hero_privacy': ('건강 기록은 기기에만 보관',
@@ -436,7 +436,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'Schritte zur Reproduktion. Sende keine echten Gesundheitsdaten oder Passwörter.')],
         'dev': 'Entwicklung und Build',
         'test': 'Tests und Datenkonventionen',
-        'readme': 'In Entwicklung; noch nicht in App-Stores veröffentlicht. Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.',
+        'readme': 'Version 1.0 wird zur Veröffentlichung vorbereitet; die Verfügbarkeit hängt von der Store-Prüfung ab. Die App funktioniert offline, stellt keine Netzwerkanfragen und erfasst keine Nutzungsstatistiken und lädt keine Gesundheitsdaten hoch.',
         'contact': 'Entwickler-Homepage',
         'notice': 'Nur zur persönlichen Aufzeichnung; keine Diagnose oder Behandlungsempfehlung.',
         'hero_privacy': ('Deine Gesundheitsdaten bleiben auf dem Gerät',
@@ -538,3 +538,79 @@ _LEGACY_BACKUP={'zh-Hans': '新备份扩展名为 .healthmore，仍可导入旧 
 for _locale,_content in L.items():
     _title,_description=_content["guide"][5]
     _content["guide"][5]=(_title,_description+" "+_LEGACY_BACKUP[_locale])
+
+_NATIVE_MEASUREMENTS = {
+    'zh-Hans': ('血压', '一次输入收缩压和舒张压，共用测量时间和备注。原有单项记录保留，不自动配对。系统数据只读。'),
+    'zh-Hant': ('血壓', '一次輸入收縮壓和舒張壓，共用測量時間和備註。原有單項紀錄保留，不自動配對。系統資料唯讀。'),
+    'en': ('Blood pressure', 'Enter systolic and diastolic pressure together with one timestamp and note. Older individual readings stay separate. System records are read-only.'),
+    'ja': ('血圧', '収縮期と拡張期の血圧を同じ測定日時とメモで記録します。過去の単独記録は統合されません。システムのデータは読み取り専用です。'),
+    'ko': ('혈압', '수축기와 이완기 혈압을 같은 측정 시간과 메모로 함께 기록합니다. 이전 개별 기록은 그대로 유지됩니다. 시스템 기록은 읽기 전용입니다.'),
+    'de': ('Blutdruck', 'Erfasse den systolischen und diastolischen Wert mit gemeinsamer Uhrzeit und Notiz. Frühere Einzelwerte bleiben getrennt. Systemdaten sind schreibgeschützt.'),
+}
+for _locale, _entry in _NATIVE_MEASUREMENTS.items():
+    L[_locale]["guide"].append(_entry)
+
+# The report workspace is distinct from recoverable local-data backups.
+_REPORT_EXPORT = {
+ 'zh-Hans': (
+  '独立数据导出', '按时间、指标和来源生成 PDF 健康报告、Markdown 分析文档、CSV、XLSX、JSON 或 PNG 分享卡，全部在本机处理。',
+  '导出报告', '打开底部「导出」，选择常用方案或文件格式，确认数据范围、单位和内容，再生成、预览、保存或分享。默认只包含本机记录；如需包含已授权的系统健康记录，须单独选择确认。备注默认不包含。',
+  '从摘要右上角打开「设置」，选择备份与恢复。创建加密 .healthmore 文件并设置密码；新设备选择文件导入，输入密码、预览并确认合并。旧 .healthset 文件仍可导入。',
+  '加密 .healthmore 完整备份使用 AES-256-GCM，密码由你保管且无法由开发者重置。迁移备份只包含应用自身的本机记录及需要恢复的配置，不包含系统健康原始记录或系统授权。普通报告默认仅本机记录，可在明确选择后包含获准读取的系统健康数据；备注默认排除。报告在设备上生成，可临时保存在受保护的本机应用目录，由你主动保存或分享；普通报告不是加密备份。若选择云盘等外部服务，其处理受该服务政策约束。',
+  '平台数据在设备内存中用于展示及用户明确请求的本地报告，不写入健康平台，不复制进应用本地数据库，不上传开发者服务器。'
+ ),
+ 'zh-Hant': (
+  '獨立資料匯出', '依時間、指標及來源產生 PDF 健康報告、Markdown 分析文件、CSV、XLSX、JSON 或 PNG 分享卡，全部在裝置上處理。',
+  '匯出報告', '開啟底部「匯出」，選擇常用方案或檔案格式，確認資料範圍、單位與內容，再產生、預覽、儲存或分享。預設只包含本機記錄；若要包含已授權的系統健康記錄，須另外選擇確認。備註預設不包含。',
+  '從摘要右上角開啟「設定」，選擇備份與還原。建立加密 .healthmore 檔案並設定密碼；新裝置選擇檔案匯入，輸入密碼、預覽並確認合併。仍可匯入舊 .healthset 檔案。',
+  '加密 .healthmore 完整備份使用 AES-256-GCM，密碼由你保管，開發者無法重設。遷移備份只包含應用程式自己的本機記錄及需復原的設定，不包含系統健康原始記錄或系統授權。一般報告預設只包含本機記錄，可在明確選擇後包含獲准讀取的系統健康資料；備註預設排除。報告於裝置上產生，可暫存在受保護的本機應用程式目錄，並由你主動儲存或分享。一般報告不是加密備份。外部儲存服務適用各自的政策。',
+  '平台資料在裝置記憶體中用於顯示及使用者明確要求的本機報告，不寫入健康平台、不複製至 App 本機資料庫，也不上傳開發者伺服器。'
+ ),
+ 'en': (
+  'Dedicated export workspace', 'Create PDF health reports, Markdown analysis documents, CSV, XLSX, JSON or PNG cards by date, metric and source, entirely on your device.',
+  'Export a report', 'Open Export in the main navigation. Choose a preset or file format, review the data range, units and contents, then create, preview, save or share the file. Only local records are included by default. Including readable system health records requires an explicit choice and confirmation. Notes are excluded by default.',
+  'Open Settings from Summary, then choose Backup & restore. Create an encrypted .healthmore file and set a password. On a new device, select the file, enter the password, review and confirm the merge. Existing .healthset backups can still be imported.',
+  'Encrypted .healthmore backups use AES-256-GCM; you keep the password and the developer cannot reset it. Migration backups include the app’s own local records and recoverable settings, not system health source records or permissions. Ordinary reports include local records by default and can include authorized system health records only when you explicitly choose them. Notes are excluded by default. Reports are generated on your device and may be temporarily retained in protected private app storage. You choose when and where to save or share them. Ordinary reports are not encrypted backups. External storage services are governed by their own policies.',
+  'Provider records are processed in memory for display and explicitly requested local reports: they are not written back to the provider, copied into the app database or uploaded to a developer server.'
+ ),
+ 'ja': (
+  'データの書き出し', '日付、項目、データの取得元を選び、PDF 健康レポート、Markdown 分析文書、CSV、XLSX、JSON、PNG カードを端末内で作成できます。',
+  'レポートの書き出し', 'メインナビゲーションの「エクスポート」を開き、テンプレートまたは形式を選び、範囲・単位・内容を確認して作成します。プレビュー、保存、共有ができます。初期設定では端末内の記録のみ対象とし、許可済みの健康データを含める場合は明示的な選択と確認が必要です。メモは初期設定で含めません。',
+  '概要から設定を開き、バックアップと復元を選びます。暗号化 .healthmore ファイルを作成してパスワードを設定し、新しい端末でファイルを選択、パスワードを入力して確認・統合します。従来の .healthset ファイルも読み込めます。',
+  '暗号化 .healthmore バックアップは AES-256-GCM を使用します。パスワードは自分で管理し、開発者は再設定できません。移行用バックアップにはアプリ独自の端末内記録と復元可能な設定のみを含め、システムの健康データや権限は含めません。通常のレポートは既定で端末内記録のみを含み、明示的に選んだ場合は読み取りが許可された健康データも含められます。メモは既定で含めません。レポートは端末内で作成し、保護されたアプリ専用領域に一時保存されることがあります。保存先や共有は利用者が選択します。通常レポートは暗号化バックアップではありません。外部ストレージには各サービスの規約が適用されます。',
+  '取得データは端末のメモリ上で表示および明示的に要求されたローカルレポートのために処理し、健康アプリへの書き込み、端末内データベースへの複製、開発者サーバーへの送信は行いません。'
+ ),
+ 'ko': (
+  '독립 내보내기', '시간, 지표 및 출처를 선택해 PDF 건강 보고서, Markdown 분석 문서, CSV, XLSX, JSON 또는 PNG 카드를 기기에서 생성할 수 있습니다.',
+  '보고서 내보내기', '기본 탐색의 내보내기를 열고 사전 설정 또는 파일 형식을 선택하세요. 데이터 범위, 단위 및 내용을 확인한 뒤 생성, 미리보기, 저장 또는 공유할 수 있습니다. 기본적으로 로컬 기록만 포함됩니다. 승인된 시스템 건강 데이터를 포함하려면 명시적으로 선택하고 확인해야 합니다. 메모는 기본적으로 제외됩니다.',
+  '요약에서 설정을 열고 백업 및 복원을 선택합니다. 암호화 .healthmore 파일과 암호를 만들고 새 기기에서 파일을 선택해 암호 입력, 미리보기 및 병합을 확인합니다. 기존 .healthset 파일도 가져올 수 있습니다.',
+  '암호화 .healthmore 백업은 AES-256-GCM을 사용합니다. 암호는 사용자가 보관하며 개발자는 재설정할 수 없습니다. 기기 변경용 백업에는 앱 자체의 로컬 기록과 복원 가능한 설정만 포함되며 시스템 건강 기록 및 권한은 제외됩니다. 일반 보고서에는 기본적으로 로컬 기록만 포함되며 명시적으로 선택한 경우 승인된 시스템 건강 데이터도 포함할 수 있습니다. 메모는 기본적으로 제외됩니다. 보고서는 기기에서 생성되며 보호된 앱 전용 저장소에 임시 보관될 수 있습니다. 저장 또는 공유 대상은 사용자가 결정합니다. 일반 보고서는 암호화 백업이 아닙니다. 외부 저장 서비스에는 각 서비스의 정책이 적용됩니다.',
+  '제공자 기록은 화면 표시 및 명시적으로 요청된 로컬 보고서를 위해 기기의 메모리에서 처리하며 원본 제공자에 기록하거나 앱 데이터베이스에 복사하거나 개발자 서버로 전송하지 않습니다.'
+ ),
+ 'de': (
+  'Eigener Exportbereich', 'Erstelle PDF-Gesundheitsberichte, Markdown-Analysedokumente, CSV-, XLSX-, JSON-Dateien oder PNG-Karten nach Zeitraum, Messgröße und Quelle – vollständig auf deinem Gerät.',
+  'Bericht exportieren', 'Öffne Export in der Hauptnavigation. Wähle eine Vorlage oder ein Dateiformat, prüfe den Datenbereich, Einheiten und Inhalt und erstelle, betrachte, speichere oder teile die Datei. Standardmäßig werden nur lokale Einträge berücksichtigt. Lesbare Systemgesundheitsdaten erfordern eine ausdrückliche Auswahl und Bestätigung. Notizen sind standardmäßig ausgeschlossen.',
+  'Öffne die Einstellungen in der Übersicht und wähle Sicherung & Wiederherstellung. Erstelle eine verschlüsselte .healthmore-Datei mit Passwort. Auf dem neuen Gerät wählst du die Datei aus, gibst das Passwort ein, prüfst und bestätigst das Zusammenführen. Bestehende .healthset-Dateien können weiterhin importiert werden.',
+  'Verschlüsselte .healthmore-Sicherungen verwenden AES-256-GCM. Du verwahrst dein Passwort; der Entwickler kann es nicht zurücksetzen. Sicherungen zur Migration enthalten nur eigene lokale App-Einträge und wiederherstellbare Einstellungen, keine Systemgesundheitsdaten oder Berechtigungen. Normale Berichte enthalten standardmäßig lokale Einträge; ausdrücklich ausgewählte, lesbare Systemgesundheitsdaten können einbezogen werden. Notizen sind standardmäßig ausgeschlossen. Berichte entstehen auf dem Gerät und können vorübergehend im geschützten privaten App-Speicher verbleiben. Du entscheidest, wann und wohin du sie speicherst oder teilst. Normale Berichte sind keine verschlüsselten Sicherungen. Für externe Speicherdienste gelten deren eigene Richtlinien.',
+  'Anbieterdaten werden im Gerätespeicher zur Anzeige und für ausdrücklich angeforderte lokale Berichte verarbeitet; sie werden nicht an den Anbieter zurückgeschrieben, in die App-Datenbank kopiert oder an einen Entwicklerserver übertragen.'
+ )
+}
+for _locale,_copy in _REPORT_EXPORT.items():
+    _content=L[_locale]
+    _feature,_feature_text,_title,_guide,_backup,_privacy,_system=_copy
+    _content['features'].append((_feature,_feature_text))
+    _content['guide'].insert(5,(_title,_guide))
+    _content['guide'][6]=(_content['guide'][6][0],_backup)
+    _p_title,_p_data=_content['privacy'][3]
+    _system_replacements={
+        'zh-Hans': ('平台数据仅在设备内存中用于展示，不写入健康平台，不复制进应用本地数据库，不上传开发者服务器。',),
+        'zh-Hant': ('平台資料僅在裝置記憶體中用於顯示，不寫入健康平台、不複製至 App 本機資料庫，也不上傳開發者伺服器。',),
+        'en': ('Provider records are displayed in memory on your device: they are not written back to the provider, copied into the app database or uploaded to a developer server.',),
+        'ja': ('取得データは端末のメモリ上で表示するだけで、健康アプリへの書き込み、端末内データベースへの複製、開発者サーバーへの送信は行いません。',),
+        'ko': ('플랫폼의 기존 기록은 기기 메모리에서 표시하는 데에만 사용하며, 원래 플랫폼에 쓰거나 앱 데이터베이스에 복사하거나 개발자 서버에 업로드하지 않습니다.',),
+        'de': ('Diese Daten werden nur im Gerätespeicher angezeigt, nicht in den Anbieter zurückgeschrieben, in die App-Datenbank kopiert oder an Entwickler-Server gesendet.',)
+    }
+    for _old in _system_replacements.get(_locale,()):
+        if _old in _p_data: _p_data=_p_data.replace(_old,_system)
+    _content['privacy'][3]=(_p_title,_p_data)
+    _content['privacy'][4]=(_content['privacy'][4][0],_privacy)
