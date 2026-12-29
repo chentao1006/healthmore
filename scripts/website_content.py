@@ -678,3 +678,17 @@ for _locale, (_old_policy, _policy, _old_readme, _readme, _update_title, _update
     _d['faq'].append((_update_title, _update_help))
     _d['distribution_privacy'] = _policy
     _d['distribution_help'] = _update_help
+
+# Website-only Cloudflare Web Analytics; native apps still collect no usage statistics.
+_WEB_ANALYTICS_POLICY = {
+ 'zh-Hans': ('官网', '官网使用 Cloudflare Web Analytics 统计网页访问量、来源和页面性能等汇总信息，以改善网站。本站不要求输入健康资料；这项网站统计不会读取或传输应用中的健康记录，也不用于应用使用统计。托管及统计服务可能依其政策处理必要的网络请求信息。'),
+ 'zh-Hant': ('官網', '官網使用 Cloudflare Web Analytics 統計網頁造訪量、來源和頁面效能等彙總資訊，以改善網站。本站不要求輸入健康資料；這項網站統計不會讀取或傳輸 App 中的健康記錄，也不用於 App 使用統計。託管及統計服務可能依其政策處理必要的網路請求資訊。'),
+ 'en': ('Website', 'The website uses Cloudflare Web Analytics to measure aggregate page visits, referrers and page performance to improve the site. The website does not request health data. Website measurement does not access or transmit any health records from the app, and is not used for in-app usage analytics. Hosting and analytics services may process necessary network request information under their own policies.'),
+ 'ja': ('ウェブサイト', '公式サイトでは、改善のため Cloudflare Web Analytics を使用してページの閲覧数、参照元、表示性能などの集計情報を測定します。健康情報の入力を求めることはなく、アプリ内の健康記録の読み取り・送信やアプリの利用統計には使用しません。ホスティングおよび解析サービスは各自の方針に従い必要な通信情報を処理することがあります。'),
+ 'ko': ('웹사이트', '공식 웹사이트는 사이트 개선을 위해 Cloudflare Web Analytics로 페이지 방문수, 유입 경로, 페이지 성능 등의 집계 정보를 측정합니다. 건강 정보 입력을 요구하지 않으며 앱 내 건강 기록을 읽거나 전송하지 않고 앱 사용 통계에도 사용하지 않습니다. 호스팅 및 분석 서비스는 자체 정책에 따라 필요한 통신 정보를 처리할 수 있습니다.'),
+ 'de': ('Website', 'Die Website nutzt Cloudflare Web Analytics, um aggregierte Seitenaufrufe, Verweisquellen und Seitenleistung zur Verbesserung der Website zu messen. Die Website fragt keine Gesundheitsdaten ab. Dabei werden keine Gesundheitsdaten der App gelesen oder übertragen und keine App-Nutzungsstatistiken erhoben. Hosting- und Analysedienste können notwendige Netzwerk-Anfragedaten nach eigenen Richtlinien verarbeiten.')
+}
+for _locale, (_section, _policy) in _WEB_ANALYTICS_POLICY.items():
+    _entries = L[_locale]['privacy']
+    _i = next(i for i, (title, _) in enumerate(_entries) if title == _section)
+    _entries[_i] = (_section, _policy)

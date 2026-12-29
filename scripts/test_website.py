@@ -70,8 +70,9 @@ for f in pages:
    assert p.meta['description'] not in descriptions,(f,descriptions.get(p.meta['description']))
    titles[title]=f;descriptions[p.meta['description']]=f
  assert p.meta['og:site_name']=='HealthMore' and 'https://healthset.ct106.com' not in s,f
- assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s and 'cloudflareinsights' not in s,f
- if idx==2:assert 'com.ct106.healthmore' in s and 'update_android.json' in s,f
+ assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s,f
+ assert s.count('https://static.cloudflareinsights.com/beacon.min.js')==1 and s.count('b5dd93110d1040ba8a8855440dcf1df1')==1,f
+ if idx==2:assert 'com.ct106.healthmore' in s and 'update_android.json' in s and 'Cloudflare Web Analytics' in s,f
  if idx==1:assert '.healthmore' in s and '.healthset' in s,f
  assert 'location.replace' not in s or root,f
  assert p.meta['og:image']==BASE+'/assets/social/'+p.lang+'.jpg'
