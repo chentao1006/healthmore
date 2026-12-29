@@ -23,7 +23,9 @@ def main():
         parser.error('Choose --all or exact changed canonical sitemap URLs')
     key=(ROOT/'indexnow-key.txt').read_text().strip()
     assert re.fullmatch(r'[a-f0-9]{32}',key)
-    with urlopen(KEY_URL,timeout=20) as response:
+    # Some public Cloudflare sites reject urllib's default Python UA. Verify the
+    # normal HTTPS browser representation; the IndexNow service independently verifies.
+    with urlopen(Request(KEY_URL,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as response:
         assert response.status==200 and response.geturl()==KEY_URL
         assert response.read().decode('utf-8').strip()==key,'Deployed verification key does not match'
     payload={'host':HOST,'key':key,'keyLocation':KEY_URL,'urlList':urls}
