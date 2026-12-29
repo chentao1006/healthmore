@@ -37,12 +37,12 @@ def store_badges(prefix):
             f'<a href="{PLAY}"><img src="{prefix}assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a>')
 
 def website_links(locale, prefix):
-    title, status, label = STORE_STATUS[locale]
+    title, _, label = STORE_STATUS[locale]
     release = direct_release()
     download = (f'<a class="apk-download" href="{prefix}download/healthmore.apk?v={release["versionCode"]}" download>'
                 f'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{escape(label)}</a>') if release else ""
     return (f'<div class="distribution"><p class="download-title">{escape(title)}</p><div class="download-buttons">'
-            f'{store_badges(prefix)}{download}</div><p class="download-status">{escape(status)}</p></div>')
+            f'{store_badges(prefix)}{download}</div></div>')
 
 def readme_links(locale):
     title, status, label = STORE_STATUS[locale]

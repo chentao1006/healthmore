@@ -30,7 +30,7 @@ REMEMBER='''<script>document.querySelectorAll('[data-language]').forEach(a=>a.ad
 def cards(items, cls='cards'):
  return '<div class="'+cls+'">'+''.join(f'<article><h3>{E(t)}</h3><p>{E(b)}</p></article>' for t,b in items)+'</div>'
 def page(locale,i,root=False,alias=False):
- d=L[locale]; name=d['name']; title=(d['headline'] if i==0 else d['nav'][i])+' | '+name+' HealthMore' if name!='HealthMore' else (d['headline'] if i==0 else d['nav'][i])+' | HealthMore'; desc=d['intro'] if i==0 else d['nav'][i]+' · '+d['intro']; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
+ d=L[locale]; name=d['name']; title=STORE_NAMES.get(locale,'HealthMore')+' | '+(d['headline'] if i==0 else d['nav'][i]); desc=d['intro'] if i==0 else d['nav'][i]+' · '+d['intro']; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
  href=lambda lang,j: prefix+lang+'/'+PAGES[j]
  canon=BASE+'/' if root else BASE+'/'+locale+'/'+PAGES[i]
  alternates=''.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{PAGES[i]}">' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{BASE}/{"" if i==0 else "en/"+PAGES[i]}">'

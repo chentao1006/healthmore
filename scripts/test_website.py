@@ -3,7 +3,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 import re, hashlib
-from distribution_links import APPLE, PLAY, APK, STORE_STATUS, direct_release
+from distribution_links import APPLE, PLAY, APK, STORE_STATUS, STORE_NAMES, direct_release
+from website_content import L
 ROOT=Path(__file__).resolve().parent.parent; SITE=ROOT
 class Parser(HTMLParser):
  def __init__(self):super().__init__();self.refs=[];self.links=[];self.lang='';self.h1=0
@@ -22,6 +23,13 @@ pages=[SITE/'index.html',SITE/'privacy.html']+[SITE/l/p/'index.html' for l in lo
 for f in pages:
  p=Parser(); s=f.read_text();p.feed(s);assert p.h1==1 and p.lang in locales,f
  assert '<meta name="description"' in s and 'og:image' in s,f
+ from html import unescape
+ title=unescape(re.search(r'<title>([^<]*)</title>',s).group(1))
+ expected_prefix=STORE_NAMES.get(p.lang,'HealthMore')+' | '
+ assert title.startswith(expected_prefix),(f,title)
+ for name in ('property="og:title"','name="twitter:title"'):
+  assert unescape(re.search(r'<meta '+name+r' content="([^"]*)"',s).group(1))==title,(f,name)
+
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
  assert len([l for l in p.links if l.get('rel')=='alternate'])==7,f
  assert len([l for l in p.links if l.get('rel')=='canonical'])==1,f
@@ -49,7 +57,7 @@ for f in pages:
   assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
   assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
   assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
-  assert STORE_STATUS[p.lang][1] in s,f
+  assert STORE_STATUS[p.lang][1] not in s and 'download-status' not in s,f
   release=direct_release()
   links=[r for r in p.refs if 'download/healthmore.apk' in r]
   assert len(links)==(1 if release else 0),f
@@ -72,4 +80,4 @@ for k in locales:
  assert s.count(APPLE)==1 and s.count(PLAY)==1,f
  assert 'update_android.json' in s and STORE_STATUS[k][1] in s,f
  assert (APK in s)==bool(direct_release()),f
-print('PASS: 26 HTML pages, all local links, 7 alternates, canonical/metadata, root-only language redirect, 25 sitemap entries, six README files; 24 distinct locale-matched native screenshots; verified store destinations, localized status, conditional direct APK, no trackers.')
+print('PASS: 26 HTML pages, all local links, 7 alternates, canonical/metadata, root-only language redirect, 25 sitemap entries, six README files; 24 distinct locale-matched native screenshots; verified store destinations, no website review status, product-first titles, conditional direct APK, no trackers.')
