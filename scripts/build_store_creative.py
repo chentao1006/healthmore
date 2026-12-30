@@ -50,8 +50,8 @@ body{{background:linear-gradient(125deg,#fff9f2 10%,#ffe9d2 54%,#ece8ff 100%);co
 .ambient img{{width:100%;height:auto;display:block;}}
 .aura{{position:absolute;left:-{int(h*.36)}px;bottom:-{int(h*.4)}px;width:{int(h*1.2)}px;height:{int(h*1.2)}px;border:4px solid #fff6;border-radius:100%;background:radial-gradient(circle at 65% 20%,#ffd9b83b,transparent 70%);}}
 .safe{{position:absolute;left:{sx}px;top:{sy}px;width:{sw}px;height:{sh}px;display:flex;align-items:center;justify-content:flex-start;gap:45px}}
-.r{{position:absolute;left:{int(sw*.69)}px;top:{int((sh-box)/2)}px;width:{box}px;height:{box}px;background:white;border-radius:{int(box*.217)}px;box-shadow:0 {int(box*.081)}px {int(box*.157)}px #654e6328;overflow:hidden;transform:rotate(-5deg) scale(.96)}}
-.r img{{position:absolute;width:154%;height:154%;left:-44%;top:-7%;display:block;}}
+.r{{position:absolute;left:{int(sw*.69)}px;top:{int((sh-box)/2)}px;width:{box}px;height:{box}px;background:white;border-radius:{int(box*.217)}px;box-shadow:0 {int(box*.081)}px {int(box*.157)}px #654e6328;overflow:hidden;transform:scale(.96)}}
+.r img{{position:absolute;width:100%;height:100%;left:0;top:0;display:block;object-fit:contain;}}
 .text{{position:relative;z-index:3;flex:0 0 {tw}px;min-width:0;width:{tw}px;}}
 .brand{{font-size:{brand}px;font-weight:800;letter-spacing:-.04em;color:#b34b00;margin-bottom:{int(sh*.035)}px;}}
 h1{{font-size:{fs}px;line-height:1.12;margin:0;letter-spacing:-.035em;font-weight:800;white-space:nowrap}}
@@ -59,7 +59,8 @@ h1 strong{{color:#b34b00}}
 .sub{{margin-top:{int(sh*.032)}px;font-size:{subfs}px;font-weight:650;color:#454253;line-height:1.35;white-space:nowrap}}
 .line{{height:{int(sh*.008)}px;width:{int(sh*.12)}px;background:#ff9500;border-radius:9px;margin-top:{int(sh*.035)}px;}}
 '''
-        shot=REPO/'assets/store/raw/ios/iphone-air'/locale/'03-trend.png'
+        shot=REPO/'assets/store/raw/ios/iphone-18-pro-max'/locale/'03-trend.png'
+        if not shot.exists(): shot=REPO/'assets/store/raw/ios/iphone-air'/locale/'03-trend.png'
         body=f'<div class="orb"></div><div class="orb2"></div><div class="aura"></div><div class="ambient"><img src="{data(shot)}"></div><div class="safe"><div class="text"><h1><span>{e(a)}</span><br><strong>{e(b)}</strong></h1><div class="line"></div><div class="sub">{e(sub)}</div></div><div class="r"><img src="{data(ICON)}"></div></div><script>const t=document.querySelector("h1"),s=document.querySelector(".sub"),b=document.querySelector(".text"); for(let j=0;j<100 && Math.max(...[...t.children].map(c=>c.getBoundingClientRect().width))>b.clientWidth;j++)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)-2)+"px";for(let j=0;j<100 && s.scrollWidth>s.clientWidth;j++)s.style.fontSize=(parseFloat(getComputedStyle(s).fontSize)-1)+"px";</script>'
         out=OUT/locale/'submission'/'creative'/f'{kind}-{w}x{h}.png'
         render(base(w,h,locale,style,body),out,w,h)
