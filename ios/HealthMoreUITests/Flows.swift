@@ -284,7 +284,7 @@ import XCTest
     XCTAssertTrue(picker.waitForExistence(timeout:5));picker.tap()
     let chinese=app.buttons.matching(NSPredicate(format:"label CONTAINS %@", "简体")).firstMatch
     XCTAssertTrue(chinese.waitForExistence(timeout:5));chinese.tap()
-    renderExpect("健康+",shotName:"report-selected-zh")
+    renderExpect("健康益",shotName:"report-selected-zh")
     for _ in 0..<4 where !picker.isHittable{app.swipeUp()}
     picker.tap();let follow=app.buttons["Follow system"].firstMatch
     XCTAssertTrue(follow.waitForExistence(timeout:5));follow.tap()

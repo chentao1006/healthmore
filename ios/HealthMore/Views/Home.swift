@@ -326,8 +326,8 @@ struct Home: View {
   }
   private var connectionTitle: String { tr("连接 Apple 健康", "連接 Apple 健康", "Connect Apple Health") }
   private var connectionDescription: String {
-    tr("在健康+中查看健康应用已有的身体测量、生命体征、运动和睡眠等数据。只读取你允许的项目，不会修改健康数据。",
-       "在健康+中查看健康 App 已有的身體測量、生命徵象、運動和睡眠等資料。只讀取你允許的項目，不會修改健康資料。",
+    tr("在健康益中查看健康应用已有的身体测量、生命体征、运动和睡眠等数据。只读取你允许的项目，不会修改健康数据。",
+       "在健康益中查看健康 App 已有的身體測量、生命徵象、運動和睡眠等資料。只讀取你允許的項目，不會修改健康資料。",
        "See existing body measurements, vitals, activity, and sleep from Apple Health. Only data you allow is read; your Health data is not changed.")
   }
   private var healthIntro: some View {
@@ -337,8 +337,8 @@ struct Home: View {
       Text(isScopeUpgrade ? tr("连接新的健康指标", "連接新的健康指標", "Connect new health metrics") : connectionTitle)
         .font(.title2.bold()).multilineTextAlignment(.center)
       Text(isScopeUpgrade
-           ? tr("健康+现在支持更多健康指标。选择要连接的新项目，之前的权限不受影响。",
-                "健康+現在支援更多健康指標。選擇要連接的新項目，先前的權限不受影響。",
+           ? tr("健康益现在支持更多健康指标。选择要连接的新项目，之前的权限不受影响。",
+                "健康益現在支援更多健康指標。選擇要連接的新項目，先前的權限不受影響。",
                 "HealthMore now supports more health metrics. Choose which new types to connect; existing access is unchanged.")
            : connectionDescription).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
       Button {
@@ -573,7 +573,7 @@ struct Home: View {
               Button { presentConnection() } label: {
                 Label(connectionTitle, systemImage: "heart.text.square")
               }.accessibilityIdentifier("connect-health-empty")
-              Text(tr("选择你想在健康+中查看的健康数据。", "選擇你想在健康+中查看的健康資料。", "Choose the health data you want to view in HealthMore."))
+              Text(tr("选择你想在健康益中查看的健康数据。", "選擇你想在健康益中查看的健康資料。", "Choose the health data you want to view in HealthMore."))
                 .font(.footnote).foregroundStyle(.secondary)
             }
           }
@@ -911,7 +911,7 @@ struct Home: View {
         chooseSystemHealth(false)
       }
     } message: {
-      Text(tr("可选择连接 Apple 健康，在健康+中查看系统指标。不启用时，只显示补充和自定义指标。以后可在设置更改。", "可選擇連接 Apple 健康，在健康+中查看系統指標。未啟用時，只顯示補充和自訂指標。之後可在設定更改。", "Optionally connect to Apple Health to see system metrics. Otherwise, only additional and custom metrics are shown. You can change this later in Settings."))
+      Text(tr("可选择连接 Apple 健康，在健康益中查看系统指标。不启用时，只显示补充和自定义指标。以后可在设置更改。", "可選擇連接 Apple 健康，在健康益中查看系統指標。未啟用時，只顯示補充和自訂指標。之後可在設定更改。", "Optionally connect to Apple Health to see system metrics. Otherwise, only additional and custom metrics are shown. You can change this later in Settings."))
     }
     .onChange(of: scenePhase) { _, state in
       if state == .background {

@@ -9,7 +9,7 @@ PLAY = "https://play.google.com/store/apps/details?id=com.ct106.healthmore"
 APK = "https://healthmore.ct106.com/download/healthmore.apk"
 # Store URLs are assigned but not publicly available until the stores approve.
 # Localized product display titles for this source checkout; changing these does not update store listing metadata.
-STORE_NAMES = {"zh-Hans": "健益：补充健康指标", "zh-Hant": "健益：補充健康指標"}
+STORE_NAMES = {"zh-Hans": "健康益 - 补充健康指标", "zh-Hant": "健康益 - 補充健康指標"}
 STORE_STATUS = {
     "zh-Hans": ("免费下载", "App Store 审核中 · Google Play 尚未发布", "下载 Android APK"),
     "zh-Hant": ("免費下載", "App Store 審核中 · Google Play 尚未發布", "下載 Android APK"),

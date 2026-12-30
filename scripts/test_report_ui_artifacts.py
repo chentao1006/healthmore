@@ -80,8 +80,8 @@ def locales(folder):
     """The renderer fixture uses explicit report languages, independent of OS language."""
     base=pathlib.Path(folder)
     expected={
-      'zh-Hans': ('健康+', '健康记录报告', '总览', '测量记录'),
-      'zh-Hant': ('健康+', '健康記錄報告', '總覽', '測量記錄'),
+      'zh-Hans': ('健康益', '健康记录报告', '总览', '测量记录'),
+      'zh-Hant': ('健康益', '健康記錄報告', '總覽', '測量記錄'),
       'en': ('HealthMore','Health records report','Overview','Measurements'),
       'ja': ('HealthMore','健康記録レポート','概要','測定記録'),
       'ko': ('HealthMore','건강 기록 보고서','개요','측정 기록'),

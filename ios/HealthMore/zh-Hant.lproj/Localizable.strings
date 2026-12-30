@@ -14,11 +14,11 @@
 "Start date" = "開始日期";
 "End date" = "結束日期";
 "Check metric, unit, value and dates" = "請檢查指標、單位、數值與日期";
-"Open HealthMore. Shortcuts cannot access locked data." = "請開啟健康+。捷徑無法存取已鎖定的資料。";
+"Open HealthMore. Shortcuts cannot access locked data." = "請開啟健康益。捷徑無法存取已鎖定的資料。";
 "No local measurements" = "尚無本機記錄";
-"Open HealthMore" = "開啟健康+";
-"HealthMore" = "健康+";
-"Open HealthMore to set up your widget" = "開啟健康+設定小工具";
+"Open HealthMore" = "開啟健康益";
+"HealthMore" = "健康益";
+"Open HealthMore to set up your widget" = "開啟健康益設定小工具";
 "Quick record and recent local measurements" = "快速記錄與近期本機測量值";
 
 "Second value" = "第二個數值";

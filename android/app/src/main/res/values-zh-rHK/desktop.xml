@@ -6,6 +6,6 @@
     <string name="desktop_log">快速記錄</string>
     <string name="desktop_open">開啟指標詳細資訊</string>
     <string name="desktop_empty">尚無本機記錄</string>
-    <string name="desktop_setup">開啟健康+設定小工具</string>
+    <string name="desktop_setup">開啟健康益設定小工具</string>
     <string name="desktop_description">快速記錄與近期本機測量值</string>
 </resources>

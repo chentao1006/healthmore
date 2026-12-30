@@ -74,7 +74,7 @@ for f in pages:
  assert '健康+' not in unescape(s),f
  assert p.meta['og:site_name']=='HealthMore',f
  if p.lang.startswith('zh'):
-  assert '健益' in unescape(s),f
+  assert '健康益' in unescape(s),f
 
  assert 'AppStats' not in s and 'cc.ct106.healthset' not in s and 'com.ct106.healthset' not in s,f
  assert s.count('https://static.cloudflareinsights.com/beacon.min.js')==1 and s.count('b5dd93110d1040ba8a8855440dcf1df1')==1,f

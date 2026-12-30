@@ -6,6 +6,6 @@
     <string name="desktop_log">快速记录</string>
     <string name="desktop_open">打开指标详情</string>
     <string name="desktop_empty">暂无本地记录</string>
-    <string name="desktop_setup">打开健康+设置小组件</string>
+    <string name="desktop_setup">打开健康益设置小组件</string>
     <string name="desktop_description">快速记录和近期本地测量值</string>
 </resources>

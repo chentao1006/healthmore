@@ -5,7 +5,7 @@
     <string name="security_desc">開啟 App 或從背景返回時，使用系統生物辨識或裝置鎖定畫面密碼驗證身分。</string>
     <string name="security_verify">驗證身分</string>
     <string name="security_prompt">驗證身分以保護你的健康資料。</string>
-    <string name="security_locked">健康+已鎖定</string>
+    <string name="security_locked">健康益已鎖定</string>
     <string name="security_failed">未完成身分驗證，請重試。</string>
     <string name="security_unavailable">無法驗證身分。請在系統設定中設定裝置鎖定畫面密碼後重試。</string>
     <string name="security_privacy">啟用後將阻止螢幕截圖及 App 切換預覽，以保護健康資料。</string>

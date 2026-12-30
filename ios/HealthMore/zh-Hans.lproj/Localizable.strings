@@ -14,11 +14,11 @@
 "Start date" = "开始日期";
 "End date" = "结束日期";
 "Check metric, unit, value and dates" = "请检查指标、单位、数值和日期";
-"Open HealthMore. Shortcuts cannot access locked data." = "请打开健康+。快捷指令无法访问锁定的数据。";
+"Open HealthMore. Shortcuts cannot access locked data." = "请打开健康益。快捷指令无法访问锁定的数据。";
 "No local measurements" = "暂无本地记录";
-"Open HealthMore" = "打开健康+";
-"HealthMore" = "健康+";
-"Open HealthMore to set up your widget" = "打开健康+设置小组件";
+"Open HealthMore" = "打开健康益";
+"HealthMore" = "健康益";
+"Open HealthMore to set up your widget" = "打开健康益设置小组件";
 "Quick record and recent local measurements" = "快速记录和近期本地测量值";
 
 "Second value" = "第二个数值";

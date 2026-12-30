@@ -186,7 +186,7 @@ struct TransferView: View {
         } footer: {
           Text(
             tr(
-              "支持健康+备份、JSON 和健康+格式的 CSV。先预览，再合并。", "支援健康+備份、JSON 和健康+格式的 CSV。先預覽再合併。",
+              "支持健康益备份、JSON 和健康益格式的 CSV。先预览，再合并。", "支援健康益備份、JSON 和健康益格式的 CSV。先預覽再合併。",
               "Preview and merge HealthMore backups, JSON or HealthMore CSV."))
         }
         Section(tr("导出数据", "匯出資料", "Export data")) {

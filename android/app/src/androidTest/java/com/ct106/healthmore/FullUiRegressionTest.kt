@@ -306,7 +306,7 @@ class FullUiRegressionTest {
   try{
    waitNode{it.text?.toString()=="Summary"};tap("Export",true);seek("Markdown");tap("Markdown");tap("Generate")
    waitNode{it.text?.toString()=="Share"};val en=latestReport("md").readText();assertTrue(en.startsWith("# HealthMore"));assertTrue(en.contains("Measured at (UTC)"));assertFalse(en.contains("测量时间"));assertTrue(en.contains("Uric acid"));assertTrue(en.contains("μmol/L"));capture("06-default-english-markdown.png");tap("Close")
-   seekWithSystemSwipe("App language");tap("简体中文");tap("Generate");waitNode{it.text?.toString()=="Share"};val zh=latestReport("md").readText();assertTrue(zh.startsWith("# 健康+"));assertTrue(zh.contains("测量时间"));assertTrue(zh.contains("尿酸"));capture("07-chinese-markdown.png");tap("Close")
+   seekWithSystemSwipe("App language");tap("简体中文");tap("Generate");waitNode{it.text?.toString()=="Share"};val zh=latestReport("md").readText();assertTrue(zh.startsWith("# 健康益"));assertTrue(zh.contains("测量时间"));assertTrue(zh.contains("尿酸"));capture("07-chinese-markdown.png");tap("Close")
    tap("App language");tap("Generate");waitNode{it.text?.toString()=="Share"};assertTrue(latestReport("md").readText().startsWith("# HealthMore"));capture("08-restored-english-markdown.png")
   }finally{
    inst.runOnMainSync{activity.finishAndRemoveTask();localeManager.applicationLocales=previous}

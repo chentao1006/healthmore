@@ -137,8 +137,8 @@ struct ReportSnapshot: Encodable, Sendable {
   enum CodingKeys: String,CodingKey { case format,schema_version,exported_at,locale,timezone,metrics,measurements,range_start,range_end,unavailable_system_metrics,system_data_included,notes_included }
 }
 func reportAppName(locale:String)->String {
-  // CFBundleDisplayName in each actual InfoPlist.strings: Chinese uses 健康+.
-  locale=="zh-Hans" || locale=="zh-Hant" ? "健康+" : "HealthMore"
+  // CFBundleDisplayName in each actual InfoPlist.strings: Chinese uses 健康益.
+  locale=="zh-Hans" || locale=="zh-Hant" ? "健康益" : "HealthMore"
 }
 struct ReportDefinitions:Sendable {
   let locale:String
