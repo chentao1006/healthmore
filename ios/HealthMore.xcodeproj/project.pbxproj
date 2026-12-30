@@ -455,7 +455,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -510,7 +510,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -552,7 +552,7 @@
 				"INFOPLIST_FILE[sdk=macosx*]" = HealthMore/Info-Mac.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=macosx*]" = NO;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -589,7 +589,7 @@
 				"INFOPLIST_FILE[sdk=macosx*]" = HealthMore/Info-Mac.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=macosx*]" = NO;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -664,7 +664,7 @@
 				CODE_SIGN_ENTITLEMENTS = HealthMoreWidget/Widget.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = HealthMoreWidget/WidgetMac.entitlements;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthMoreWidget/Info.plist;
@@ -689,7 +689,7 @@
 				CODE_SIGN_ENTITLEMENTS = HealthMoreWidget/Widget.entitlements;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = HealthMoreWidget/WidgetMac.entitlements;
 				"CODE_SIGN_STYLE[sdk=macosx*]" = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HealthMoreWidget/Info.plist;

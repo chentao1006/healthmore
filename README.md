@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **免费下载**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=8"><img src="assets/badges/android-apk.svg" alt="下载 Android APK" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=9"><img src="assets/badges/android-apk.svg" alt="下载 Android APK" width="135" height="40"></a>
 
 App Store 审核中 · Google Play 尚未发布
 
@@ -15,7 +15,7 @@ App Store 审核中 · Google Play 尚未发布
 
 iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在设置中主动检查更新，点击下载后由系统浏览器下载。此操作仅获取版本信息。不同渠道的 APK 签名可能不同，请沿用原安装渠道更新；不要为了切换渠道卸载应用，以免丢失本地记录，先做好加密备份。
 
-当前官网下载版 1.0（构建 8）包含 100 项补充指标。在受支持的系统指标录入页面，用户可明确选择保存到 Apple 健康或 Health Connect，并在系统权限提示中授权该类型写入。系统存储这条记录，应用不另存一份；编辑、删除已有系统记录请在来源健康应用操作。某些结构化记录需单独授权读取、依系统支持在本机查看。不会自动写入或联网。
+当前官网下载版 1.0（构建 9）包含 100 项补充指标。在受支持的系统指标录入页面，用户可明确选择保存到 Apple 健康或 Health Connect，并在系统权限提示中授权该类型写入。系统存储这条记录，应用不另存一份；编辑、删除已有系统记录请在来源健康应用操作。某些结构化记录需单独授权读取、依系统支持在本机查看。不会自动写入或联网。
 <!-- distribution-links:end -->
 
 

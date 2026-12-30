@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
+  "versionCode": 9,
   "versionName": "1.0",
   "downloadUrl": "https://healthmore.ct106.com/download/healthmore.apk",
-  "releaseNotes": "中文品牌名称更新为衡记（繁体：衡記）。其他语言名称不变。 Updated Chinese brand name."
+  "releaseNotes": "优化深浅色图标的玻璃通透度，中文名称统一为衡记（繁体：衡記）。 Refined light and dark app icons."
 }

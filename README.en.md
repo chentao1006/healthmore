@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **Free download**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=8"><img src="assets/badges/android-apk.svg" alt="Download Android APK" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=9"><img src="assets/badges/android-apk.svg" alt="Download Android APK" width="135" height="40"></a>
 
 App Store under review · Google Play not yet available
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ HealthMore collects no usage statistics and sends no health records or device id
 
 Update iOS and Google Play versions through their respective stores. In the direct Android APK version, you can manually check for updates in Settings; selecting a download opens the system browser. The check retrieves version information only. APK signing keys may differ between distribution channels, so continue updating through your original channel. Do not uninstall just to switch channels, because that may delete local records. Make an encrypted backup first.
 
-The direct website APK 1.0 (build 8) includes 100 supplemental metrics. For supported system metrics, explicitly choose to save a new reading to Apple Health or Health Connect and grant write access for that type in the system permission prompt. The provider stores the new record without a duplicate app database entry. Edit or delete existing system records in the source health app. Supported structured record types require separate read authorization and are viewed on-device. There is no automatic write or network transmission.
+The direct website APK 1.0 (build 9) includes 100 supplemental metrics. For supported system metrics, explicitly choose to save a new reading to Apple Health or Health Connect and grant write access for that type in the system permission prompt. The provider stores the new record without a duplicate app database entry. Edit or delete existing system records in the source health app. Supported structured record types require separate read authorization and are viewed on-device. There is no automatic write or network transmission.
 
 Track the health metrics your system app misses. Manually log uric acid, creatinine, liver markers and blood lipids from lab reports. Optionally connect Apple Health or Health Connect to review supported existing measurements alongside your own records and long-term trends.
 

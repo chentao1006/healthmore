@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **Descarga gratuita**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=8"><img src="assets/badges/android-apk.svg" alt="Descargar APK de Android" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=9"><img src="assets/badges/android-apk.svg" alt="Descargar APK de Android" width="135" height="40"></a>
 
 App Store en revisión · Google Play aún no disponible
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ HealthMore no recopila estadísticas de uso ni envía registros de salud o ident
 
 Actualiza las versiones de iOS y Google Play mediante sus respectivas tiendas. En el APK directo de Android, puedes comprobar manualmente si hay actualizaciones en Ajustes; al seleccionar una descarga, se abre el navegador del sistema. La comprobación solo recupera información de la versión. Las claves de firma del APK pueden variar según el canal de distribución; sigue actualizando mediante el canal original. No desinstales la app para cambiar de canal, pues podrías perder tus registros locales. Haz primero una copia cifrada.
 
-El APK 1.0 (compilación 8) del sitio web incluye 100 indicadores complementarios. Para los indicadores del sistema compatibles, elige expresamente guardar una nueva medición en Salud de Apple o Health Connect y concede el permiso de escritura para ese tipo cuando lo solicite el sistema. El proveedor guarda el nuevo registro sin duplicarlo en la base de datos de la app. Edita o elimina registros existentes del sistema desde la app de salud de origen. Los tipos de registros estructurados compatibles requieren permiso de lectura independiente y se consultan en el dispositivo. No hay escrituras automáticas ni transmisión por red.
+El APK 1.0 (compilación 9) del sitio web incluye 100 indicadores complementarios. Para los indicadores del sistema compatibles, elige expresamente guardar una nueva medición en Salud de Apple o Health Connect y concede el permiso de escritura para ese tipo cuando lo solicite el sistema. El proveedor guarda el nuevo registro sin duplicarlo en la base de datos de la app. Edita o elimina registros existentes del sistema desde la app de salud de origen. Los tipos de registros estructurados compatibles requieren permiso de lectura independiente y se consultan en el dispositivo. No hay escrituras automáticas ni transmisión por red.
 
 Completa tu registro de salud. Registra manualmente ácido úrico, creatinina, marcadores hepáticos y lípidos en sangre de tus análisis. Conecta opcionalmente Salud de Apple o Health Connect para consultar las mediciones existentes compatibles junto a tus propios registros y su evolución a largo plazo.
 
