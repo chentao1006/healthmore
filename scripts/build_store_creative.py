@@ -28,8 +28,9 @@ def render(doc,out,w,h):
     hdr=out.read_bytes()[:26];assert struct.unpack('>II',hdr[16:24])==(w,h) and hdr[24:26]==b'\x08\x02'
 # Reuse the original feature graphic's visual language, fonts, colors, crop, and brand.
 # Independent Apple header and search-safe templates avoid one overly small universal layout.
+# Do not typeset the product name onto promotional artwork: the icon and feature copy survive a rename.
 for locale in L:
-    l=L[locale].copy(); l['brand']='健康益' if locale in ['zh-Hans','zh-Hant'] else 'HealthMore'
+    l=L[locale].copy()
     a,b,sub=l['feature']
     sub={'zh-Hans':'化验指标 · 趋势 · 隐私','zh-Hant':'檢驗指標 · 趨勢 · 隱私','en':'Lab results · Trends · Privacy','ja':'検査値・推移・プライバシー','ko':'검사 수치 · 추세 · 개인정보','de':'Laborwerte · Verläufe · Privat'}[locale]
     for kind,w,h,sx,sy,sw,sh in [('header',3840,1646,1097,493,1646,661),('search',3840,2560,836,765,2168,1030)]:
@@ -56,7 +57,7 @@ h1 strong{{color:#b34b00}}
 .line{{height:{int(sh*.008)}px;width:{int(sh*.12)}px;background:#ff9500;border-radius:9px;margin-top:{int(sh*.035)}px;}}
 '''
         shot=REPO/'assets/store/raw/ios/iphone-air'/locale/'03-trend.png'
-        body=f'<div class="orb"></div><div class="orb2"></div><div class="aura"></div><div class="ambient"><img src="{data(shot)}"></div><div class="safe"><div class="text"><div class="brand">{e(l["brand"])}</div><h1><span>{e(a)}</span><br><strong>{e(b)}</strong></h1><div class="line"></div><div class="sub">{e(sub)}</div></div><div class="r"><img src="{data(ICON)}"></div></div><script>const t=document.querySelector("h1"),s=document.querySelector(".sub"),b=document.querySelector(".text"); for(let j=0;j<100 && Math.max(...[...t.children].map(c=>c.getBoundingClientRect().width))>b.clientWidth;j++)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)-2)+"px";for(let j=0;j<100 && s.scrollWidth>s.clientWidth;j++)s.style.fontSize=(parseFloat(getComputedStyle(s).fontSize)-1)+"px";</script>'
+        body=f'<div class="orb"></div><div class="orb2"></div><div class="aura"></div><div class="ambient"><img src="{data(shot)}"></div><div class="safe"><div class="text"><h1><span>{e(a)}</span><br><strong>{e(b)}</strong></h1><div class="line"></div><div class="sub">{e(sub)}</div></div><div class="r"><img src="{data(ICON)}"></div></div><script>const t=document.querySelector("h1"),s=document.querySelector(".sub"),b=document.querySelector(".text"); for(let j=0;j<100 && Math.max(...[...t.children].map(c=>c.getBoundingClientRect().width))>b.clientWidth;j++)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)-2)+"px";for(let j=0;j<100 && s.scrollWidth>s.clientWidth;j++)s.style.fontSize=(parseFloat(getComputedStyle(s).fontSize)-1)+"px";</script>'
         out=OUT/locale/'submission'/'creative'/f'{kind}-{w}x{h}.png'
         render(base(w,h,locale,style,body),out,w,h)
         print(out,flush=True)
