@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import re, hashlib, json, subprocess, struct
 from distribution_links import APPLE, PLAY, APK, STORE_STATUS, STORE_NAMES, direct_release
 from website_content import L, REMINDERS, PUBLIC_SUPPLEMENT_COUNT, SOURCE_SUPPLEMENT_COUNT
-from seo_content import SEO, LAB
+from seo_content import SEO, LAB, SOCIAL
 from submission_health_policy import HEALTH_POLICY
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -38,7 +38,10 @@ assert all(f'Disallow: /{p}/' in robots for p in ('ios','android','shared','scri
 assert 'Disallow: /assets' not in robots and 'Disallow: /download' not in robots
 pages=[SITE/'index.html',SITE/'privacy.html']+[SITE/l/p/'index.html' for l in LOCALES for p in ROUTES]
 canonical_pages={}; clusters={}; titles={}; descriptions={}; release=direct_release()
-assert set(SEO)==set(LAB)==set(LOCALES)
+assert set(SEO)==set(LAB)==set(SOCIAL)==set(LOCALES)
+icon_source=ROOT/'ios/HealthMore/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png'
+share_path='assets/social/app-icon-'+hashlib.sha256(icon_source.read_bytes()).hexdigest()[:12]+'.png'
+share_url=BASE+'/'+share_path
 for f in pages:
  p=Parser();s=f.read_text();p.feed(s)
  assert p.h1==1 and p.lang in LOCALES,f
@@ -46,10 +49,13 @@ for f in pages:
  route='' if root or f.parent.name in LOCALES else ('privacy' if alias else f.parent.name)
  idx=ROUTES.index(route); path=(route+'/' if route else '')
  title=unescape(re.search(r'<title>([^<]*)</title>',s).group(1))
- assert title==STORE_NAMES.get(p.lang,'HealthMore')+' | '+SEO[p.lang][idx][0],(f,title)
+ assert title==L[p.lang]['name']+' | '+SEO[p.lang][idx][0],(f,title)
  assert p.meta['description']==SEO[p.lang][idx][1],f
- assert p.meta['og:title']==p.meta['twitter:title']==title,f
- assert p.meta['og:description']==p.meta['twitter:description']==p.meta['description'],f
+ home_title,icon_label,summaries=SOCIAL[p.lang]
+ expected_share_title=home_title if idx==0 else L[p.lang]['name']+' - '+(L[p.lang]['nav'][idx] if idx<4 else SEO[p.lang][idx][2])
+ assert p.meta['og:title']==p.meta['twitter:title']==expected_share_title,f
+ assert p.meta['og:description']==p.meta['twitter:description']==summaries[idx],f
+ assert len(summaries[idx])<=160,f
  assert 'index,follow' in p.meta['robots'],f
  assert '<h1>'+SEO[p.lang][idx][2]+'</h1>' in s,f
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
@@ -91,15 +97,18 @@ for f in pages:
   assert title_reminder in s and guide_reminder in unescape(s),f
 
  assert 'location.replace' not in s or root,f
- assert p.meta['og:image']==BASE+'/assets/social/'+p.lang+'.jpg'
- assert p.meta['og:image']==p.meta['twitter:image'] and p.meta['og:image:alt']==LAB[p.lang]['image_alt']
- assert p.meta['og:image:width']=='1200' and p.meta['og:image:height']=='630' and p.meta['twitter:card']=='summary_large_image'
+ assert p.meta['og:image']==p.meta['og:image:secure_url']==p.meta['twitter:image']==share_url,f
+ assert p.meta['og:image:alt']==p.meta['twitter:image:alt']==L[p.lang]['name']+' '+icon_label,f
+ assert p.meta['og:image:type']=='image/png' and p.meta['og:image:width']=='512' and p.meta['og:image:height']=='512' and p.meta['twitter:card']=='summary'
+ assert [x['href'] for x in p.links if x.get('rel')=='image_src']==[share_url],f
  schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s).group(1))
  graph=schema['@graph'];webpage=next(x for x in graph if x['@type']=='WebPage')
  assert webpage['url']==canon and webpage['name']==title and webpage['description']==p.meta['description'] and webpage['inLanguage']==p.lang
+ assert webpage['primaryImageOfPage']['url']==share_url and webpage['primaryImageOfPage']['width']==webpage['primaryImageOfPage']['height']==512,f
  assert not any(k in s for k in ('"aggregateRating"','"reviewRating"','"ratingValue"')),f
  if idx==0:
   app=next(x for x in graph if 'SoftwareApplication' in x['@type'])
+  assert app['image']==share_url,f
   assert app['name']==STORE_NAMES.get(p.lang,'HealthMore') and app['applicationCategory']=='HealthApplication'
   assert app['operatingSystem']==['iOS 17 or later','iPadOS 17 or later','Android 10 or later'] and app['isAccessibleForFree'] is True
   title_reminder, feature_reminder, guide_reminder=REMINDERS[p.lang]
@@ -164,9 +173,7 @@ for l in LOCALES:
  for name in IMAGES:
   hashes={hashlib.sha256((SITE/f'assets/screenshots/{k}/{name}.png').read_bytes()).hexdigest() for k in LOCALES}
   assert len(hashes)==len(LOCALES),(name,'localized screenshots were reused')
- share=SITE/f'assets/social/{l}.jpg'
- dimensions=subprocess.check_output(['sips','-g','pixelWidth','-g','pixelHeight',str(share)],text=True)
- assert 'pixelWidth: 1200' in dimensions and 'pixelHeight: 630' in dimensions,l
+ assert (SITE/f'assets/social/{l}.jpg').is_file(),l # Preserve cached legacy URLs.
  f=ROOT/('README.md' if l=='zh-Hans' else f'README.{l}.md')
  s=f.read_text()
  assert 'docs/branding/icon-readme.png' in s and 'docs/branding/icon-dark.png' not in s and 'prefers-color-scheme' not in s.splitlines()[0],f
@@ -178,6 +185,11 @@ for l in LOCALES:
  if SOURCE_SUPPLEMENT_COUNT>PUBLIC_SUPPLEMENT_COUNT:assert str(SOURCE_SUPPLEMENT_COUNT) in s,f
  assert REMINDERS[l][0] in s and REMINDERS[l][2] in s,f
  assert HEALTH_POLICY[l]['guide'] in s,f
+
+share=SITE/share_path
+assert share.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n' and share.stat().st_size<500000
+dimensions=subprocess.check_output(['sips','-g','pixelWidth','-g','pixelHeight','-g','hasAlpha',str(share)],text=True)
+assert 'pixelWidth: 512' in dimensions and 'pixelHeight: 512' in dimensions and 'hasAlpha: no' in dimensions
 
 catalog=json.loads((SITE/'shared/metrics/v1.json').read_text())
 supplemental={x['id'] for x in catalog if x.get('supplemental')}

@@ -2,10 +2,10 @@
 from pathlib import Path
 from html import escape as E
 from xml.sax.saxutils import escape as X
-import shutil, os, json, subprocess, struct, tempfile
+import shutil, os, json, subprocess, struct, hashlib
 from website_content import L
 from distribution_links import website_links, STORE_NAMES, APK, direct_release
-from seo_content import SEO, LAB
+from seo_content import SEO, LAB, SOCIAL
 ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT; BASE=os.environ.get('HEALTHMORE_SITE_URL','https://healthmore.ct106.com').rstrip('/')
 PAGES=['','guide/','privacy/','support/','lab-results/']
@@ -15,8 +15,10 @@ def image_path(locale,plat,img):
  return f'assets/screenshots/{locale}/{plat}-{img}.webp'
 def png_path(locale,plat,img):
  return f'assets/screenshots/{locale}/{plat}-{img}.png'
-def share_path(locale):
- return f'assets/social/{locale}.jpg'
+# Use the real native icon, with a content-versioned path for share crawler caches.
+ICON_SOURCE=ROOT/'ios/HealthMore/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png'
+SHARE_PATH='assets/social/app-icon-'+hashlib.sha256(ICON_SOURCE.read_bytes()).hexdigest()[:12]+'.png'
+SHARE_SIZE=512
 def image_size(locale,plat,img):
  with (SITE/png_path(locale,plat,img)).open('rb') as f:
   assert f.read(8)==b'\x89PNG\r\n\x1a\n'; f.read(8);return struct.unpack('>II',f.read(8))
@@ -29,17 +31,15 @@ for locale in L:
   source=ROOT/'docs/website-screenshots'/locale/plat/(img+'.png')
   target=SITE/png_path(locale,plat,img)
   target.parent.mkdir(parents=True,exist_ok=True)
-  shutil.copy2(source,target)
+  updated=not target.exists() or source.read_bytes()!=target.read_bytes()
+  if updated:shutil.copy2(source,target)
   # Lossless WebP retains the original screenshot text and geometry. Keep PNG fallback.
   webp=SITE/image_path(locale,plat,img)
-  subprocess.run(['cwebp','-quiet','-lossless','-z','3',str(target),'-o',str(webp)],check=True)
- # Actual localized sample capture, cropped to a landscape sharing format; no generated UI.
- share=SITE/share_path(locale);share.parent.mkdir(parents=True,exist_ok=True)
- with tempfile.TemporaryDirectory() as tmp:
-  crop=Path(tmp)/'crop.png'
-  w,h=image_size(locale,'ios','08-summary'); ch=round(w*630/1200); offset=min(h-ch,round(h*0.33))
-  subprocess.run(['sips','--cropToHeightWidth',str(ch),str(w),'--cropOffset',str(offset),'0',str(SITE/png_path(locale,'ios','08-summary')),'--out',str(crop)],check=True,stdout=subprocess.DEVNULL)
-  subprocess.run(['sips','--resampleHeightWidth','630','1200','--setProperty','format','jpeg','--setProperty','formatOptions','85',str(crop),'--out',str(share)],check=True,stdout=subprocess.DEVNULL)
+  if updated or not webp.exists():subprocess.run(['cwebp','-quiet','-lossless','-z','3',str(target),'-o',str(webp)],check=True)
+
+# Keep legacy JPG URLs available to existing shares but stop using cropped screenshots.
+share=SITE/SHARE_PATH;share.parent.mkdir(parents=True,exist_ok=True)
+subprocess.run(['sips','--resampleHeightWidth',str(SHARE_SIZE),str(SHARE_SIZE),str(ICON_SOURCE),'--out',str(share)],check=True,stdout=subprocess.DEVNULL)
 
 # Preserve older direct image URLs for cached website/OG cards; the current pages never use these aliases.
 for plat,img in IMAGES:
@@ -53,7 +53,7 @@ REMEMBER='''<script>document.querySelectorAll('[data-language]').forEach(a=>a.ad
 def cards(items, cls='cards'):
  return '<div class="'+cls+'">'+''.join(f'<article><h3>{E(t)}</h3><p>{E(b)}</p></article>' for t,b in items)+'</div>'
 def page(locale,i,root=False,alias=False):
- d=L[locale]; name=d['name']; suffix,desc,heading=SEO[locale][i]; title=STORE_NAMES.get(locale,'HealthMore')+' | '+suffix; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
+ d=L[locale]; name=d['name']; suffix,desc,heading=SEO[locale][i]; title=name+' | '+suffix; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
  href=lambda lang,j: prefix+lang+'/'+PAGES[j]
  canon=BASE+'/' if root else BASE+'/'+locale+'/'+PAGES[i]
  alternates=''.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{PAGES[i]}">' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{BASE}/{"" if i==0 else "en/"+PAGES[i]}">'
@@ -68,14 +68,16 @@ def page(locale,i,root=False,alias=False):
   items=d[['','guide','privacy','faq'][i]]; content=f'<section class="article"><p class="eyebrow">{E(name)}</p><h1>{E(heading)}</h1>'+('' if i!=2 else '<p class="muted">2026-12-29 · v1.0</p>')+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in items)
   if i in (1,3):content+=f'<p class="context-link"><a href="{href(locale,4)}">{E(LAB[locale]["link"])} →</a></p>'
   content+='</section>'
- share_url=BASE+'/'+share_path(locale); image_alt=LAB[locale]['image_alt']
+ share_url=BASE+'/'+SHARE_PATH; home_title,icon_label,summaries=SOCIAL[locale]; image_alt=name+' '+icon_label
+ share_title=home_title if i==0 else name+' - '+(d['nav'][i] if i<4 else heading)
+ share_desc=summaries[i]
  og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE','fr':'fr_FR','es':'es_ES','it':'it_IT'}
- meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}">'
+ meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(share_title)}"><meta property="og:description" content="{E(share_desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:secure_url" content="{share_url}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{SHARE_SIZE}"><meta property="og:image:height" content="{SHARE_SIZE}"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(share_title)}"><meta name="twitter:description" content="{E(share_desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}"><link rel="image_src" href="{share_url}">'
  website={'@type':'WebSite','@id':BASE+'/#website','name':'HealthMore','alternateName':'衡记','url':BASE+'/'}
- webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':1200,'height':630,'caption':image_alt}}
+ webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':SHARE_SIZE,'height':SHARE_SIZE,'caption':image_alt}}
  graph=[website,webpage]
  if i==0:
-  app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '衡记','operatingSystem':['iOS 17 or later','iPadOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':BASE+'/'+image_path(locale,'ios','08-summary'),'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
+  app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '衡记','operatingSystem':['iOS 17 or later','iPadOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':share_url,'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
   if direct_release():app.update({'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','url':APK},'downloadUrl':APK})
   webpage['mainEntity']={'@id':app['@id']};graph.append(app)
  else:
@@ -100,4 +102,4 @@ for l in L:
   rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+path)}</loc>'+sitemap_alternates(path)+images+'</url>')
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(rows)+'</urlset>')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /ios/\nDisallow: /android/\nDisallow: /shared/\nDisallow: /scripts/\nDisallow: /docs/\nSitemap: {BASE}/sitemap.xml\n')
-print(f'Generated {2+len(L)*len(PAGES)} HTML pages, {len(L)*len(IMAGES)} localized WebP/PNG screenshots, {len(L)} actual-capture share images, sitemap and robots.')
+print(f'Generated {2+len(L)*len(PAGES)} HTML pages, {len(L)*len(IMAGES)} localized WebP/PNG screenshots, one actual native icon for share cards, sitemap and robots.')
