@@ -46,6 +46,7 @@ class WidgetConfigurationActivity : ComponentActivity() {
                     var metrics by remember { mutableStateOf(emptyList<Metric>()) }
                     var search by rememberSaveable(stateSaver=TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
                     var saving by remember { mutableStateOf(false) }
+                    var showQuick by rememberSaveable { mutableStateOf(widgetShowsQuick(prefs,widgetId)) }
                     val allowed = desktopAllowed(prefs)
                     LaunchedEffect(allowed) {
                         if (allowed) metrics = widgetCatalog(this@WidgetConfigurationActivity)
@@ -64,18 +65,49 @@ class WidgetConfigurationActivity : ComponentActivity() {
                                 modifier=Modifier.fillMaxWidth(), placeholder={
                                     Text(t("名称、缩写或分类","名稱、縮寫或分類","Name, abbreviation or category"))
                                 })
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+                                Text(stringResource(R.string.widget_quick_button));Switch(checked=showQuick,onCheckedChange={showQuick=it})
+                            }
+                            // Reconfiguration can change only the button setting without reselecting the metric.
+                            val previous=widgetSelection(prefs,widgetId)?.takeIf {id->metrics.any{it.id==id}}
+                            if(previous!=null) Button(onClick={if(validWidget()&&desktopAllowed(prefs)){saving=true;save(previous,showQuick)}},enabled=!saving,modifier=Modifier.fillMaxWidth()) {
+                                Text(t("完成","完成","Done"))
+                            }
                             val matches = metrics.filter { it.search.contains(search.text.trim(),true) }
                             LazyColumn(Modifier.weight(1f)) {
-                                items(matches, key={ it.id }) { metric ->
-                                    ListItem(headlineContent={Text(metric.title)}, trailingContent={
+                                val orderedPins=normalizedDisplayIds(normalizedPinOrder(loadOrderedIds(prefs,PIN_ORDER),
+                                    prefs.getStringSet("pins",emptySet())!!.toSet(),metrics.map{it.id}))
+                                val pinned=orderedPins.mapNotNull{id->matches.firstOrNull{it.id==id}}
+                                val pinnedIds=pinned.map{it.id}.toSet()
+                                if(pinned.isNotEmpty()) {
+                                    item(key="header:pinned"){Text(t("置顶","置頂","Pinned"),modifier=Modifier.padding(top=12.dp,bottom=4.dp),style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+                                    items(pinned,key={it.id}){metric->
+                                        ListItem(headlineContent={MetricName(metric)},trailingContent={RadioButton(selected=widgetSelection(prefs,widgetId)==metric.id,onClick=null)},modifier=Modifier.clickable(enabled=!saving){
+                                            if(!validWidget()||!desktopAllowed(prefs))finish()
+                                            else {saving=true;save(metric.id,showQuick)}
+                                        })
+                                    }
+                                }
+                                val sources = browseSourceSections(matches.filter{it.id !in pinnedIds},0,true,
+                                    matches.filter { metricSource(it)==MetricSource.SYSTEM }.map { it.id }.toSet(),
+                                    nativeCategoryLabels(this@WidgetConfigurationActivity))
+                                for(section in sources) for(category in section.categories) {
+                                    item(key="header:"+section.route(category)) {
+                                        Text(stringResource(section.source.sectionRes) + if(section.source==MetricSource.CUSTOM) "" else " · " + category.title,
+                                            modifier=Modifier.padding(top=12.dp,bottom=4.dp),
+                                            style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    items(category.metrics, key={ it.id }) { metric ->
+                                    ListItem(headlineContent={MetricName(metric)}, trailingContent={
                                         RadioButton(selected=widgetSelection(prefs,widgetId)==metric.id,onClick=null)
                                     }, modifier=Modifier.clickable(enabled=!saving) {
                                         if (!validWidget() || !desktopAllowed(prefs)) { finish() }
                                         else {
                                             saving=true
-                                            save(metric.id)
+                                            save(metric.id,showQuick)
                                         }
                                     })
+                                    }
                                 }
                             }
                         }
@@ -90,8 +122,8 @@ class WidgetConfigurationActivity : ComponentActivity() {
         if (prefs.getBoolean(SECURITY_ENABLED,false)) finish()
     }
 
-    private fun save(metricId: String) {
-        prefs.edit().putString(widgetKey(widgetId),metricId).apply()
+    private fun save(metricId: String, showQuick:Boolean) {
+        prefs.edit().putString(widgetKey(widgetId),metricId).putBoolean(widgetQuickKey(widgetId),showQuick).apply()
         desktopRevision++
         lifecycleScope.launch {
             val glanceId = GlanceAppWidgetManager(this@WidgetConfigurationActivity).getGlanceIdBy(widgetId)

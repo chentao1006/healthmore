@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_icon">아이콘</string>
+    <string name="custom_icon_choose">아이콘 선택</string>
+    <string name="custom_icon_edit">아이콘 변경</string>
+    <string name="custom_icon_default">기본</string>
+    <string name="custom_icon_heart">하트</string>
+    <string name="custom_icon_drop">혈액</string>
+    <string name="custom_icon_flask">플라스크</string>
+    <string name="custom_icon_pills">약물</string>
+    <string name="custom_icon_leaf">잎</string>
+    <string name="custom_icon_bolt">에너지</string>
+    <string name="custom_icon_moon">달</string>
+    <string name="custom_icon_sun">태양</string>
+    <string name="custom_icon_figure">활동</string>
+    <string name="custom_icon_scale">체중계</string>
+    <string name="custom_icon_lungs">폐</string>
+    <string name="custom_icon_brain">뇌</string>
+    <string name="custom_icon_fork">식사</string>
+    <string name="custom_icon_water">물</string>
+    <string name="custom_icon_thermometer">온도</string>
+    <string name="custom_icon_clock">시간</string>
+    <string name="custom_icon_star">별</string>
+</resources>

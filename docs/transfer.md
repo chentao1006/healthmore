@@ -43,3 +43,13 @@ JSON 和 HSET1 加密备份可增加可选 `mealContext` 字段。CSV 不含任�
 ### 血压
 
 BP 一条本地记录共用 ID、时间和备注。raw 和 value 为收缩压，secondary 为舒张压，单位 mmHg。v1 的可选字段 secondary 对 BP 必填且必须有限。含双值的 CSV 在 mealContext 后追加第 12 列 secondary，仍接受旧版 10、11 列。旧版本无法识别 BP。SwiftData 新增可选属性，Room 2 → 3 增加可空列。既有 SBP、DBP 不推测配对。备份仅包含本地记录。
+
+### 系统健康记录与主动写入（开发版）
+
+系统健康已有记录及用户主动新增到 Apple 健康/Health Connect 的新系统记录由原平台保存，应用不在本地数据库另存副本，因此不纳入应用完整加密备份或迁移恢复；关闭或撤销权限不删除系统记录。普通报告仅在用户明确选择、授权且当前格式支持的情况下使用可读取的数据；结构化记录的读取授权独立。当前官网 Android 1.0 安装包仍只读连接，主动写入属于更新版本功能。
+
+### 自定义指标图标（v1 向后兼容扩展）
+
+自定义指标定义可选属性 `icon` 保存跨平台语义键（不是 SF Symbol 或 Android 资源 ID）。已存在的无此字段定义使用默认图标；新建、编辑图标不改变原指标 ID、名称、单位或任何测量记录。允许的键为 default、heart、drop、flask、pills、leaf、bolt、moon、sun、figure、scale、lungs、brain、fork、water、thermometer、clock、star；默认值省略，未知键安全降级为默认。
+
+JSON 及加密 HSET1 备份在 custom 元素中携带可选 icon。现有 CSV 表头、列数不变，仅在 `type=metric` 的定义行原本未使用的 note 列携带 `healthmore-icon:<key>`，旧读取器可忽略；绝不修改 `type=reading` 的原始用户备注。导入新定义时导入认可的键；定义 ID、名称和单位相同但图标不同的合并过程保留本机已有图标，不产生不必要的记录冲突。名称或单位实际冲突仍按原规则处理。

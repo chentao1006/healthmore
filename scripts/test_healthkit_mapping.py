@@ -17,3 +17,15 @@ assert all(key.startswith('dietary') for key,identifier in mapping if identifier
 assert dict(mapping)['GLU']=='bloodGlucose'
 assert all(key in catalog for key in ['GLU','PPG','sleep','deep','REM','coreSleep','inBed','awakeSleep','mindfulness','standHours','workoutDuration','handwashingDuration','toothbrushingDuration'])
 print(len(mapped),'public HealthKit quantity mappings audited;',len(catalog),'shared catalog metrics')
+# Structured adapters cover every nondeprecated public category and both correlations.
+structured=(root/'ios/HealthMore/Views/StructuredHealth.swift').read_text()
+category_declarations=re.findall(r'HK_EXTERN HKCategoryTypeIdentifier const HKCategoryTypeIdentifier(\w+)([^\n]*)',header)
+active_categories={identifier.lower() for identifier,line in category_declarations if 'API_DEPRECATED' not in line}
+category_adapters={identifier.lower() for identifier in re.findall(r'\.category\("([^"]+)"',structured)}
+assert category_adapters==active_categories,(sorted(active_categories-category_adapters),sorted(category_adapters-active_categories))
+correlations={identifier.lower() for identifier in re.findall(r'HK_EXTERN HKCorrelationTypeIdentifier const HKCorrelationTypeIdentifier(\w+)',header)}
+assert correlations=={'bloodpressure','food'}
+assert '.bloodPressure' in bridge and '.food' in structured and 'HKObjectType.workoutType()' in structured
+for kind in ('audiogram','stateOfMind','ecg','heartbeat','gad7','phq9'):
+    assert 'id:"'+kind+'"' in structured,kind
+print(f'{len(active_categories)} active public categories; {len(correlations)} correlations; 7 specialized structured types audited')

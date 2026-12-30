@@ -1,4 +1,4 @@
 "CFBundleDisplayName" = "健康益";
-"NSHealthShareUsageDescription" = "讀取你選擇的健康測量資料，並在健康益中顯示。";
+"NSHealthShareUsageDescription" = "讀取你選擇的健康測量和詳細記錄，並在健康益中顯示。";
 "NSFaceIDUsageDescription" = "驗證身分以保護你的健康資料。";
-"NSHealthUpdateUsageDescription" = "健康益 僅讀取你授權的健康記錄，不會向 Apple 健康寫入或修改資料。";
+"NSHealthUpdateUsageDescription" = "健康益 僅在你明確輸入系統指標並授權後，將該記錄儲存至 Apple 健康。";

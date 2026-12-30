@@ -66,9 +66,11 @@ fun importedSummary(records:Int,metrics:Int) =
 data class Metric(val id:String,val title:String,val group:String,val unit:String,
                   val factors:Map<String,Double>,val search:String,val aliases:Set<String> = emptySet(),val isCustom:Boolean=false,val groupKey:String=group,val supplemental:Boolean=false,
                   val fields:List<String> = emptyList(),val fieldLabels:List<String> = emptyList(),
-                  val separator:String=" ",val manual:Boolean=false,val aggregation:String="mean")
+                  val separator:String=" ",val manual:Boolean=false,val aggregation:String="mean",val customIcon:String?=null)
 
-internal val Metric.availableLocally get() = isCustom || supplemental || manual
+// Entry capability is not origin: BP supports manual entry, but is a system metric.
+internal val Metric.availableLocally get() = isCustom || supplemental
+internal fun hiddenSystemMetricIds(metrics:List<Metric>)=metrics.filter{metricSource(it)==MetricSource.SYSTEM}.map{it.id}.toSet()
 internal fun Metric.readingText(first:Double,second:Double?,unit:String):String =
     listOfNotNull(first,second).joinToString(separator) { metricDisplayValue(it,this,unit) }
 
@@ -105,6 +107,7 @@ class MainActivity:ComponentActivity() {
     private lateinit var appSecurity:AppSecurity
     override fun onResume() {
         super.onResume(); healthResume++
+        runCatching{RecordReminders.reconcile(this)}
         window.decorView.post { if(!isFinishing && !isDestroyed) appSecurity.foreground() }
     }
     override fun onStop() { appSecurity.background(); super.onStop() }
@@ -185,7 +188,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val connected=showSystemHealth && health.granted
     val nativeIds=remember{nativeMetricIds()}
     val componentIds=remember(metrics){metrics.flatMap{it.fields}.toSet()}
-    val hiddenPlatformIds=remember(metrics){metrics.filter{(!it.availableLocally && it.id !in componentIds) || it.id in legacyGlucoseIds}.map{it.id}.toSet()}
+    val hiddenPlatformIds=remember(metrics){hiddenSystemMetricIds(metrics)}
     var refresh by remember { mutableIntStateOf(0) }
     var loading by remember { mutableStateOf(false) }
     var expansionPrompt by rememberSaveable { mutableStateOf(false) }
@@ -241,7 +244,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val rows=remember(manualRows,health.rows,showSystemHealth,hiddenPlatformIds){visibleHealthRows(manualRows,health.rows,hiddenPlatformIds,showSystemHealth)}
     val custom by remember { dao.custom() }.collectAsState(emptyList())
     val all=remember(custom,metrics) {
-        custom.map { Metric(it.id,it.title,t("自定义","自訂","Custom"),it.unit,mapOf(it.unit to 1.0),it.title,isCustom=true,groupKey="Custom") }+metrics
+        custom.map { Metric(it.id,it.title,t("自定义","自訂","Custom"),it.unit,mapOf(it.unit to 1.0),it.title,isCustom=true,groupKey="Custom",customIcon=normalizedCustomIcon(it.icon)) }+metrics
     }
     var pinIds by remember { mutableStateOf(normalizedDisplayIds(normalizedPinOrder(loadOrderedIds(prefs,PIN_ORDER),
         prefs.getStringSet("pins",emptySet())!!.toSet(),metrics.map{it.id}))) }
@@ -273,16 +276,17 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val historyByMetric=remember(rows){rows.groupBy{displayMetricId(it.metric)}}
     val latestByMetric=remember(historyByMetric){historyByMetric.mapValues{(_,values)->values.first()}}
     val nativeLabels=remember(context.resources.configuration.locales){nativeCategoryLabels(context)}
-    val localMetricIds=remember(manualRows,showSystemHealth){manualRows.map{displayMetricId(it.metric)}.filter{showSystemHealth || it in componentIds}.toSet()}
+    val localMetricIds=remember(manualRows,showSystemHealth){manualRows.map{displayMetricId(it.metric)}.filter{showSystemHealth || it !in hiddenPlatformIds}.toSet()}
     val duplicateNativeNames=remember(metrics,hiddenPlatformIds){nativeMetricNames(metrics,hiddenPlatformIds+componentIds+metrics.filter{it.manual}.map{it.id})}
     val listEligible=browseMetrics(all,0,health.systemMetrics,"",connected,nativeIds,localMetricIds,nativeLabels)
     val listEligibleIds=listEligible.map{it.id}.toSet()
     val editableMetrics=all.filter{it.id !in legacyGlucoseIds && (it.id in listEligibleIds || (showSystemHealth && (it.id in pins || it.id in quickIds)))}
     val eligibleById=editableMetrics.associateBy{it.id}
-    val quickVisible=quickIds.mapNotNull{eligibleById[it]}
+    val quickVisible=quickIds.mapNotNull{eligibleById[it]}.filter{it.canCreateReading()}
     fun togglePin(id:String) {setPins(changeOrderedId(pinIds,id,id !in pins))}
     var settings by rememberSaveable { mutableStateOf(false) }
     var browse by rememberSaveable { mutableStateOf(false) }
+    var structuredOpen by rememberSaveable{mutableStateOf(false)}
     var export by rememberSaveable { mutableStateOf(false) }
     val reportState=remember { ReportPanelState(context) }
     val reportScope=rememberCoroutineScope()
@@ -294,6 +298,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val currentFilter=if(!connected && browseSegment==1)0 else browseSegment
     LaunchedEffect(showSystemHealth,connected,loading) {
         if(!loading && !connected && browseSegment==1) browseSegment=0
+        if(!loading && !connected && browseCategory?.startsWith("SYSTEM:")==true)browseCategory=null
     }
     var detail by rememberSaveable { mutableStateOf<String?>(null) }
     var editor by rememberSaveable { mutableStateOf<String?>(null) }
@@ -303,39 +308,40 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     val summaryRootState=rememberLazyListState()
     val configuration=LocalConfiguration.current
     val categoryColumns=if(configuration.screenWidthDp<360 || configuration.fontScale>=1.4f)1 else 2
+    val browseCategoryColumns=if(configuration.fontScale>=1.25f)1 else categoryColumns
     val summary=t("摘要","摘要","Summary")
     val library=t("浏览","瀏覽","Browse")
     val config=t("设置","設定","Settings")
     val add=t("添加数据","加入資料","Add data")
     LaunchedEffect(showSystemHealth) {
+        withContext(Dispatchers.IO){runCatching{RecordReminders.reconcile(context)}}
         if(!showSystemHealth) {
-            expansionPrompt=false;browseCategory=null
+            structuredOpen=false;expansionPrompt=false;browseCategory=null
             if(detail?.let(::displayMetricId) in hiddenPlatformIds)detail=null
             if(editor?.let(::displayMetricId) in hiddenPlatformIds){editor=null;editId=null}
         }
     }
-    var desktopEnabled by remember { mutableStateOf(prefs.getBoolean(DESKTOP_ENABLED,false)) }
-    LaunchedEffect(all,quickVisible,manualRows,unitChoices,desktopEnabled,security.state.enabled,showSystemHealth) {
+    LaunchedEffect(all,quickVisible,manualRows,health,unitChoices,security.state.enabled,showSystemHealth) {
         desktopRevision++
-        if(security.state.enabled) desktopEnabled=false
         withContext(Dispatchers.IO) {
+            WidgetHealthPreview.publish(context,health,showSystemHealth)
             runCatching { publishShortcuts(context,quickVisible) }
             HealthMoreWidget().updateAll(context)
         }
     }
-    LaunchedEffect(desktop,all,modeResolved,modePrompt,showSystemHealth) {
+    LaunchedEffect(desktop,all,modeResolved,modePrompt,showSystemHealth,creating,editor,orderedEdit) {
         val route=desktop ?: return@LaunchedEffect
         if(modePrompt || !modeResolved) return@LaunchedEffect
         val target=all.firstOrNull{it.id==route.metric} ?: return@LaunchedEffect
-        consume()
-        if(!showSystemHealth && target.id in hiddenPlatformIds) return@LaunchedEffect
+        if(!showSystemHealth && target.id in hiddenPlatformIds){consume();return@LaunchedEffect}
         if(creating || editor!=null || orderedEdit!=null) return@LaunchedEffect
+        consume()
         settings=false
         browse=false
         export=false
         browseCategory=null
         editId=null
-        if(route.add) editor=target.id else detail=target.id
+        if(route.add && target.canCreateReading()) {detail=target.id;editor=target.id} else detail=target.id
     }
     val m=all.find{it.id==detail && (showSystemHealth || displayMetricId(it.id) !in hiddenPlatformIds)}
     var rangeRequest by remember(detail) { mutableStateOf<Pair<Long,Long>?>(null) }
@@ -373,6 +379,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     fun back() {
         when {
             settings -> settings=false
+            structuredOpen -> structuredOpen=false
             detail!=null -> detail=null
             export -> if(reportState.config!=null)reportState.config=null else export=false
             browseCategory!=null -> browseCategory=null
@@ -380,11 +387,11 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
             else -> browse=false
         }
     }
-    BackHandler(detail!=null || browse || export || settings) { back() }
+    BackHandler(detail!=null || browse || export || settings || structuredOpen) { back() }
     Scaffold(bottomBar={
         if(!settings) NavigationBar(containerColor=MaterialTheme.colorScheme.surface) {
             listOf(summary,library,reportUiLabel("导出","匯出","Export")).forEachIndexed { i,label ->
-                NavigationBarItem(selected=if(i==2)export else !export && browse==(i==1),onClick={detail=null;if(i==1 && browse && !export)browseCategory=null;export=i==2;if(!export)browse=i==1},
+                NavigationBarItem(selected=if(i==2)export else !export && browse==(i==1),onClick={detail=null;structuredOpen=false;if(i==1 && browse && !export)browseCategory=null;export=i==2;if(!export)browse=i==1},
                     icon={Icon(when(i){0->Icons.Default.Favorite;1->Icons.Default.List;else->Icons.Default.Share},null)},label={Text(label)})
             }
         }
@@ -403,15 +410,6 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                 saveMode(value,requestConsent=true)
                             })
                         })
-                    }
-                    Card(colors=surfaceColor()) {
-                        ListItem(headlineContent={Text(stringResource(R.string.desktop_enable))},
-                            supportingContent={Text(stringResource(R.string.desktop_info))},
-                            trailingContent={Switch(checked=desktopEnabled && !security.state.enabled,
-                                enabled=!security.state.enabled,onCheckedChange={
-                                    prefs.edit().putBoolean(DESKTOP_ENABLED,it).apply()
-                                    desktopEnabled=it
-                                })})
                     }
                     SecuritySettingsSection(security)
                     header(t("数据与隐私","資料與隱私","Data and privacy"))
@@ -457,6 +455,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                     }
                     Text(stringResource(R.string.app_name)+" · "+appVersion,style=MaterialTheme.typography.bodySmall)
                 }
+                structuredOpen && connected -> StructuredRecordsPanel(frame,metrics){structuredOpen=false}
                 m!=null -> Detail(frame,m,historyRows,m.id in visiblePins,dao,
                     onBack={back()},onEdit={editId=it?.id;editor=it?.metric ?: m.id},onPin={
                         togglePin(m.id)
@@ -467,13 +466,13 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                     quickRecorded=m.id in quickIds,onToggleQuick={setQuick(changeOrderedId(quickIds,m.id,m.id !in quickIds))},
                     preferredUnit=unitChoices[m.id],onUnitChange={setUnit(m.id,it)},
                     showSystemHealth=showSystemHealth,systemMetric=m.id in health.systemMetrics,
-                    onManageHealth={if(showSystemHealth)openHealthSettings(context)})
-                export -> ReportPanel(reportState,frame,dao,all,metrics,manualRows,health,connected,pins,prefs,unitChoices,reportScope)
+                    onManageHealth={if(showSystemHealth)openHealthSettings(context)},reminderSystemOnly=m.id in hiddenPlatformIds)
+                export -> ReportPanel(reportState,frame,dao,all,metrics,manualRows,health,connected,visiblePins,prefs,unitChoices,reportScope,showSystemHealth)
                 else -> key(browse,browseCategory) {
                     val categoryState=rememberLazyListState()
-                    val shown=browseMetrics(all,currentFilter,health.systemMetrics,query,connected,nativeIds,localMetricIds,nativeLabels)
-                    val categories=browseCategories(shown,health.systemMetrics.takeIf{connected}.orEmpty(),nativeLabels)
-                    val selectedCategory=categories.find{it.key==browseCategory}
+                    val shown=visibleBrowseSourceMetrics(browseMetrics(all,currentFilter,health.systemMetrics,query,connected,nativeIds,localMetricIds,nativeLabels),connected)
+                    val sourceSections=browseSourceSections(shown,currentFilter,connected,health.systemMetrics,nativeLabels)
+                    val selectedCategory=sourceSections.firstNotNullOfOrNull{section->section.categories.firstOrNull{section.route(it)==browseCategory}}
                     LazyColumn(frame,state=when{!browse->summaryRootState;browseCategory!=null->categoryState;else->browseRootState},
                         contentPadding=PaddingValues(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                         item {
@@ -493,6 +492,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                             3 to stringResource(R.string.browse_custom))
                                         labels.filter{connected || it.first!=1}.forEach { (i,label) ->
                                             DropdownMenuItem(text={Text(label)},onClick={browseSegment=i;browseCategory=null;filterOpen=false},
+                                                leadingIcon=if(i==0)null else ({MetricSourceMark(when(i){1->MetricSource.SYSTEM;2->MetricSource.SUPPLEMENTAL;else->MetricSource.CUSTOM},size=16.dp,describe=false)}),
                                                 trailingIcon={if(currentFilter==i) Icon(Icons.Default.Check,null)})
                                         }
                                     }
@@ -517,8 +517,8 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                     },modifier=Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.extraLarge)
 
                             }
-                            if((browseCategory==null && shown.isEmpty()) || (browseCategory!=null && selectedCategory==null)) item {
-                                Text(if(currentFilter==3 && query.isBlank()) stringResource(R.string.browse_no_custom) else t("没有匹配的指标","沒有符合的指標","No matching metrics"))
+                            if((browseCategory==null && query.isNotBlank() && shown.isEmpty()) || (browseCategory!=null && selectedCategory==null)) item {
+                                Text(t("没有匹配的指标","沒有符合的指標","No matching metrics"))
                             }
                             if(browseCategory==null && query.trim().isNotEmpty()) {
                                 val (withData,withoutData)=shown.partition{latestByMetric.containsKey(it.id)}
@@ -532,7 +532,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                                 Row(verticalAlignment=Alignment.CenterVertically) {
                                                     MetricCategoryGlyph(metric,Modifier.size(20.dp))
                                                     Spacer(Modifier.width(6.dp))
-                                                    Text(metric.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=metricCategoryColor(metric),fontWeight=FontWeight.SemiBold)
+                                                    MetricName(metric,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=metricCategoryColor(metric),fontWeight=FontWeight.SemiBold)
                                                     Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(latest.time)),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                                                     Icon(Icons.Default.KeyboardArrowRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
                                                 }
@@ -545,7 +545,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                                                 style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
                                                         }
                                                     } else Text(displayRow(metric,latest),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-                                                    if(history.size>1 && metric.fields.isEmpty()) Spark(history.take(14),Modifier.width(92.dp).height(34.dp),ink=metricCategoryColor(metric))
+                                                    Spark(history.take(14),Modifier.width(92.dp).height(34.dp),ink=metricCategoryColor(metric),paired=metric.fields.isNotEmpty())
                                                 }
                                                 mealContextText(context,latest)?.let{Text(it,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
                                             }
@@ -557,39 +557,74 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                     items(withoutData,key={it.id}) { metric ->
                                         Card(Modifier.fillMaxWidth().clickable{detail=metric.id},colors=surfaceColor()) {
                                             Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically) {
-                                                Text(metric.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                                                if(metric.isCustom){CustomIconGlyph(metric.customIcon,Modifier.size(22.dp));Spacer(Modifier.width(8.dp))}
+                                                MetricName(metric,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
                                                 Icon(Icons.Default.KeyboardArrowRight,null)
                                             }
                                         }
                                     }
                                 }
                             } else if(browseCategory==null) {
-                                items(categories.chunked(categoryColumns),key={row->row.first().key}) { row ->
-                                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                                        row.forEach{category ->
-                                            CategoryTile(category,Modifier.weight(1f).fillMaxHeight()){browseCategory=category.key}
+                                sourceSections.forEach{section->
+                                    item(key="source-header:"+section.source.name){
+                                        Row(Modifier.fillMaxWidth().padding(top=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(7.dp)){
+                                            MetricSourceMark(section.source,size=16.dp,describe=false)
+                                            Text(stringResource(section.source.sectionRes),style=MaterialTheme.typography.titleLarge,
+                                                fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
                                         }
-                                        if(row.size<categoryColumns)Spacer(Modifier.weight(1f))
+                                    }
+                                    if(section.categories.isEmpty())item(key="source-empty:"+section.source.name){
+                                        Text(if(section.source==MetricSource.CUSTOM)stringResource(R.string.browse_no_custom)
+                                            else t("暂无指标","暫無指標","No metrics"),color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    if(section.source==MetricSource.SYSTEM && connected) item(key="native-structured-records"){
+                                        Card(Modifier.fillMaxWidth().clickable{structuredOpen=true},colors=surfaceColor()){
+                                            ListItem(headlineContent={Text(stringResource(R.string.structured_records))},
+                                                supportingContent={Text(stringResource(R.string.structured_browse_description))},
+                                                leadingContent={MetricSourceMark(MetricSource.SYSTEM,size=18.dp,describe=false)},
+                                                trailingContent={Icon(Icons.Default.KeyboardArrowRight,null)})
+                                        }
+                                    }
+                                    items(section.categories.chunked(browseCategoryColumns),key={row->section.route(row.first())}) { row ->
+                                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                                            row.forEach{category ->
+                                                CategoryTile(category,Modifier.weight(1f)){browseCategory=section.route(category)}
+                                            }
+                                            if(row.size<browseCategoryColumns)Spacer(Modifier.weight(1f))
+                                        }
                                     }
                                 }
                             } else {
                                 items(selectedCategory?.metrics ?: emptyList(),key={it.id}) { metric ->
                                     Card(Modifier.fillMaxWidth().clickable {detail=metric.id},colors=surfaceColor()) {
-                                        Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically) {
-                                            MetricCategoryGlyph(metric,Modifier.size(22.dp))
-                                            Spacer(Modifier.width(8.dp))
-                                            Text(metric.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-                                            val latest=latestByMetric[metric.id]
-                                            if(latest!=null) Text(displayRow(metric,latest),color=metricCategoryColor(metric))
-                                            else Text(displayUnit(metric.unit,metric),color=MaterialTheme.colorScheme.onSurfaceVariant)
-                                            Icon(Icons.Default.KeyboardArrowRight,null)
+                                        val history=historyByMetric[metric.id].orEmpty()
+                                        val latest=history.firstOrNull()
+                                        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                                            Row(verticalAlignment=Alignment.CenterVertically) {
+                                                MetricCategoryGlyph(metric,Modifier.size(22.dp))
+                                                Spacer(Modifier.width(8.dp))
+                                                MetricName(metric,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                                                if(latest!=null) Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(latest.time)),
+                                                    style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                                else Text(displayUnit(metric.unit,metric),color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Icon(Icons.Default.KeyboardArrowRight,null)
+                                            }
+                                            if(latest!=null) Row(verticalAlignment=Alignment.CenterVertically) {
+                                                Text(displayRow(metric,latest),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
+                                                Spark(history.take(14),Modifier.width(88.dp).height(32.dp),ink=metricCategoryColor(metric),paired=metric.fields.isNotEmpty())
+                                            }
                                         }
                                     }
                                 }
                             }
-                            if(query.isBlank() && ((browseCategory==null && currentFilter in setOf(0,3)) || browseCategory=="Custom")) item {
+                            if(query.isBlank() && ((browseCategory==null && currentFilter in setOf(0,3)) || browseCategory?.startsWith("CUSTOM:")==true)) item {
                                 Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center) {
-                                    HealthTextButton(onClick={creating=true}) {Text(t("创建指标","建立指標","New metric"))}
+                                    OutlinedButton(onClick={creating=true},modifier=Modifier.widthIn(min=180.dp).heightIn(min=48.dp),
+                                        shape=MaterialTheme.shapes.large,colors=ButtonDefaults.outlinedButtonColors(contentColor=healthAccentText())) {
+                                        Icon(Icons.Default.Add,null,Modifier.size(18.dp))
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(t("创建指标","建立指標","New metric"),fontWeight=FontWeight.SemiBold)
+                                    }
                                 }
                             }
                         } else {
@@ -617,12 +652,12 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                             if(visiblePins.isEmpty()) item {
                                 Text(stringResource(R.string.hc_pin_hint))
                                 HealthTextButton(onClick={browse=true}) { Text(library) }
-                                if(showSystemHealth && health.available && !loading && health.rows.isEmpty()) {
+                                if(showSystemHealth && health.available && !loading && !health.granted) {
                                     Text(stringResource(R.string.hc_connect_hint))
                                     HealthTextButton(onClick={connect()}) { Text(stringResource(R.string.hc_connect)) }
                                 }
                             }
-                            if(showSystemHealth && health.available && !loading && health.rows.isEmpty() && visiblePins.isNotEmpty()) item {
+                            if(showSystemHealth && health.available && !loading && !health.granted && visiblePins.isNotEmpty()) item {
                                 Card(colors=surfaceColor(),modifier=Modifier.fillMaxWidth()) {
                                     Column(Modifier.padding(16.dp)) {
                                         Text(stringResource(R.string.hc_connect_hint))
@@ -638,14 +673,14 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                         Row(verticalAlignment=Alignment.CenterVertically) {
                                             MetricCategoryGlyph(metric,Modifier.size(22.dp))
                                             Spacer(Modifier.width(8.dp))
-                                            Text(metric.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=metricCategoryColor(metric))
-                                            action(Icons.Default.AddCircle,add+" "+metric.title){editor=metric.id}
+                                            MetricName(metric,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=metricCategoryColor(metric))
+                                            if(metric.canCreateReading())action(Icons.Default.AddCircle,add+" "+metric.title){editor=metric.id}
                                         }
                                         if(latest==null) Text(t("暂无记录","暫無記錄","No records")+if(metric.unit.isBlank()) "" else "  ·  "+displayUnit(metric.unit,metric),color=MaterialTheme.colorScheme.onSurfaceVariant)
                                         else {
                                             Row(verticalAlignment=Alignment.CenterVertically) {
                                                 Text(displayRow(metric,latest),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
-                                                Spark(history.take(14),Modifier.width(88.dp).height(32.dp),ink=metricCategoryColor(metric))
+                                                Spark(history.take(14),Modifier.width(88.dp).height(32.dp),ink=metricCategoryColor(metric),paired=metric.fields.isNotEmpty())
                                             }
                                             Text(timestamp(latest.time)+(mealContextText(context,latest)?.let{" · "+it}?:""),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
@@ -658,7 +693,7 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
                                 items(rows.take(10),key={it.id}) { r ->
                                     all.find{it.id==displayMetricId(r.metric)}?.let { metric ->
                                         Card(Modifier.clickable {detail=metric.id},colors=surfaceColor()) {
-                                            ListItem(headlineContent={Text(metric.title)},supportingContent={Text(timestamp(r.time)+(mealContextText(context,r)?.let{" · "+it}?:""))},
+                                            ListItem(headlineContent={MetricName(metric)},supportingContent={Text(timestamp(r.time)+(mealContextText(context,r)?.let{" · "+it}?:""))},
                                                 trailingContent={Text(displayRow(metric,r),fontWeight=FontWeight.Bold)})
                                         }
                                     }
@@ -687,13 +722,13 @@ fun timestamp(time:Long):String = DateFormat.getDateTimeInstance(
     orderedEdit?.let{kind->
         OrderedMetricEditor(
             title=stringResource(if(kind=="quick")R.string.quick_edit else R.string.pin_edit),
-            ids=if(kind=="quick")quickIds else pinIds,eligible=editableMetrics,
+            ids=if(kind=="quick")quickIds else pinIds,eligible=if(kind=="quick")editableMetrics.filter{it.canCreateReading()}else editableMetrics,
             systemIds=health.systemMetrics.takeIf{connected}.orEmpty(),labels=nativeLabels,
             onChange={if(kind=="quick")setQuick(it) else setPins(it)},onDismiss={orderedEdit=null})
     }
     val selected=all.find{it.id==editor && (showSystemHealth || displayMetricId(it.id) !in hiddenPlatformIds)}
     val existing=manualRows.find{it.id==editId}
     if(creating || (selected!=null && (editId==null || existing!=null))) {
-        Editor(selected,existing,dao,prefs,duplicateNativeNames){creating=false; editor=null;editId=null;unitRevision++}
+        Editor(selected,existing,dao,prefs,duplicateNativeNames){if(selected?.let{metricSource(it)==MetricSource.SYSTEM}==true)refresh++;creating=false; editor=null;editId=null;unitRevision++}
     }
 }

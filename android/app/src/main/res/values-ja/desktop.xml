@@ -6,6 +6,7 @@
     <string name="desktop_log">クイック記録</string>
     <string name="desktop_open">指標を開く</string>
     <string name="desktop_empty">ローカル記録なし</string>
-    <string name="desktop_setup">HealthMoreでウィジェットを設定</string>
+    <string name="desktop_setup">アプリがロックされています</string>
     <string name="desktop_description">クイック記録と最近の測定値</string>
+    <string name="widget_quick_button">記録ボタンを表示</string>
 </resources>

@@ -6,6 +6,7 @@
     <string name="desktop_log">Schnelleintrag</string>
     <string name="desktop_open">Messgröße öffnen</string>
     <string name="desktop_empty">Keine lokalen Messwerte</string>
-    <string name="desktop_setup">Widget in HealthMore einrichten</string>
+    <string name="desktop_setup">App gesperrt</string>
     <string name="desktop_description">Schnelleintrag und lokale Messwerte</string>
+    <string name="widget_quick_button">Erfassungstaste anzeigen</string>
 </resources>

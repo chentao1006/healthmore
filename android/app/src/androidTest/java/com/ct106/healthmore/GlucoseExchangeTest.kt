@@ -45,6 +45,7 @@ class GlucoseExchangeTest {
                 db.execSQL("CREATE TABLE Reading (id TEXT NOT NULL, metric TEXT NOT NULL, raw REAL NOT NULL, unit TEXT NOT NULL, value REAL NOT NULL, base TEXT NOT NULL, time INTEGER NOT NULL, note TEXT NOT NULL, PRIMARY KEY(id))")
                 db.execSQL("CREATE INDEX index_Reading_metric_time ON Reading(metric,time)")
                 db.execSQL("CREATE TABLE Custom (id TEXT NOT NULL, title TEXT NOT NULL, unit TEXT NOT NULL, PRIMARY KEY(id))")
+                db.execSQL("INSERT INTO Custom(id,title,unit) VALUES(?,?,?)",arrayOf("legacy","Legacy iconless","count"))
                 db.execSQL("INSERT INTO Reading(id,metric,raw,unit,value,base,time,note) VALUES(?,?,?,?,?,?,?,?)",
                     arrayOf<Any>(legacy.id,legacy.metric,legacy.raw,legacy.unit,legacy.value,legacy.base,legacy.time,legacy.note))
             }
@@ -53,9 +54,11 @@ class GlucoseExchangeTest {
         val helper=FrameworkSQLiteOpenHelperFactory().create(SupportSQLiteOpenHelper.Configuration.builder(context).name(file).callback(callback).build())
         helper.writableDatabase
         helper.close()
-        val migrated=Room.databaseBuilder(context,Store::class.java,file).addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+        val migrated=Room.databaseBuilder(context,Store::class.java,file).addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build()
         try {
             assertEquals(listOf(legacy),migrated.records().allRows())
+            assertEquals(Custom("legacy","Legacy iconless","count"),migrated.records().allCustom().single())
+            migrated.records().setCustomIcon("legacy","heart");assertEquals("heart",migrated.records().allCustom().single().icon)
             assertEquals("fasting",readingMealContext(migrated.records().allRows().single()))
             migrated.records().update(legacy.copy(mealContext="before_meal"))
             assertEquals(legacy.copy(mealContext="before_meal"),migrated.records().allRows().single())

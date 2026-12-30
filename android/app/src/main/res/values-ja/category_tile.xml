@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_body">身体測定</string>
+    <string name="tile_cycle">周期記録</string>
+    <string name="tile_kidney">腎機能・尿酸</string>
+    <string name="tile_electrolytes">電解質・ミネラル</string>
+    <string name="tile_hormones">生殖ホルモン</string>
+    <string name="tile_lab_nutrients">ビタミン・微量元素</string>
+    <string name="tile_cardio">心血管マーカー</string>
+    <string name="tile_pancreas">膵酵素</string>
+    <string name="tile_inflammation">炎症マーカー</string>
+    <string name="tile_environment">環境曝露</string>
+</resources>

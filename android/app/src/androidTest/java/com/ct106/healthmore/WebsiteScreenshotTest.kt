@@ -27,15 +27,17 @@ class WebsiteScreenshotTest {
     private val context=inst.targetContext
     private val automation=inst.uiAutomation
     private data class LocaleCase(val tag:String,val summary:String,val browse:String,val settings:String,
-        val kidney:String,val creatinine:String,val export:String,val backup:String,val later:String,val exportTab:String)
+        val kidney:String,val export:String,val backup:String,val later:String,val exportTab:String)
     private val cases=listOf(
-        LocaleCase("zh-Hans","摘要","浏览","设置","肾功能","肌酐","导出数据","加密备份","稍后","导出"),
-        LocaleCase("zh-Hant","摘要","瀏覽","設定","腎功能","肌酐","匯出資料","加密備份","稍後","匯出"),
-        LocaleCase("en","Summary","Browse","Settings","Kidney","Creatinine","Export data","Encrypted backup","Later","Export"),
-        LocaleCase("ja","概要","ブラウズ","設定","腎機能","クレアチニン","データをエクスポート","暗号化バックアップ","後で","書き出し"),
-        LocaleCase("ko","요약","둘러보기","설정","신장 기능","크레아티닌","데이터 내보내기","암호화 백업","나중에","내보내기"),
-        LocaleCase("de","Zusammenfassung","Übersicht","Einstellungen","Nierenfunktion","Kreatinin","Daten exportieren","Verschlüsseltes Backup","Später","Export")
+        LocaleCase("zh-Hans","摘要","浏览","设置","肾功能","导出数据","加密备份","稍后","导出"),
+        LocaleCase("zh-Hant","摘要","瀏覽","設定","腎功能","匯出資料","加密備份","稍後","匯出"),
+        LocaleCase("en","Summary","Browse","Settings","Kidney","Export data","Encrypted backup","Later","Export"),
+        LocaleCase("ja","概要","ブラウズ","設定","腎機能","データをエクスポート","暗号化バックアップ","後で","書き出し"),
+        LocaleCase("ko","요약","둘러보기","설정","신장 기능","데이터 내보내기","암호화 백업","나중에","내보내기"),
+        LocaleCase("de","Zusammenfassung","Übersicht","Einstellungen","Nierenfunktion","Daten exportieren","Verschlüsseltes Backup","Später","Export")
     )
+    private fun creatinineTitle(c:LocaleCase):String =
+        localizedReportMetrics(context,listOf(catalog(context).first{it.id=="Cr"}),java.util.Locale.forLanguageTag(c.tag)).single().title
     private fun nodes():List<AccessibilityNodeInfo> {
         val root=automation.rootInActiveWindow ?: return emptyList()
         fun descend(n:AccessibilityNodeInfo):List<AccessibilityNodeInfo> = listOf(n)+(0 until n.childCount).flatMap { n.getChild(it)?.let(::descend) ?: emptyList() }
@@ -108,7 +110,7 @@ class WebsiteScreenshotTest {
             Reading("website-demo-alt","ALT",25.0,"U/L",25.0,"U/L",System.currentTimeMillis(),"")
         )
         // Refuse to capture any existing records. Only this test creates and removes its named fixtures.
-        val fixtureDb=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+        val fixtureDb=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build()
         runBlocking {
             check(fixtureDb.records().allRows().isEmpty() && fixtureDb.records().allCustom().isEmpty()) { "Screenshot run requires a clean disposable emulator" }
             fixtureDb.records().insertRows(fixtureRows)
@@ -143,7 +145,7 @@ class WebsiteScreenshotTest {
                 val args=Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,c.kidney) }
                 assertTrue("Native localized search ${c.tag}",search.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,args))
                 waitFor(c.kidney)
-                waitForMetric(c.creatinine)
+                waitForMetric(creatinineTitle(c))
                 SystemClock.sleep(600)
                 screenshot(output,c.tag,"13-browse")
                 tap(c.summary,true)
@@ -162,7 +164,7 @@ class WebsiteScreenshotTest {
             }
         } finally {
             inst.runOnMainSync { localeManager.applicationLocales=previous }
-            val cleanup=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+            val cleanup=Room.databaseBuilder(context,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build()
             try { runBlocking { fixtureRows.forEach { cleanup.records().remove(it) } } } finally { cleanup.close() }
         }
     }
@@ -220,7 +222,7 @@ class WebsiteScreenshotTest {
                     if(foldMode=="square")continue
                     val search=nodes().first{it.isEditable&&it.isVisibleToUser}
                     assertTrue(search.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,Bundle().apply{putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,c.kidney)}))
-                    waitForMetric(c.creatinine);if(foldMode!="wide")storeShot(c.tag,"05-search")
+                    waitForMetric(creatinineTitle(c));if(foldMode!="wide")storeShot(c.tag,"05-search")
                     tap(ua);waitFor(t("添加数据","加入資料","Add data"));storeShot(c.tag,"03-trend")
                     if(foldMode=="wide")continue
                     if(!compact){tap(t("添加数据","加入資料","Add data"));SystemClock.sleep(700)

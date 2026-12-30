@@ -14,7 +14,7 @@ data class Reading(
 )
 
 @Entity
-data class Custom(@PrimaryKey val id:String, val title:String, val unit:String)
+data class Custom(@PrimaryKey val id:String, val title:String, val unit:String,val icon:String?=null)
 
 @Dao interface Records {
     @Query("SELECT * FROM Reading WHERE metric IN (:ids) ORDER BY time DESC LIMIT 14")
@@ -23,6 +23,7 @@ data class Custom(@PrimaryKey val id:String, val title:String, val unit:String)
     @Query("SELECT * FROM Custom ORDER BY title") fun custom():Flow<List<Custom>>
     @Insert suspend fun add(row:Reading)
     @Insert suspend fun create(row:Custom)
+    @Query("UPDATE Custom SET icon=:icon WHERE id=:id") suspend fun setCustomIcon(id:String,icon:String?)
     @Update suspend fun update(row:Reading)
     @Delete suspend fun remove(row:Reading)
     @Query("SELECT * FROM Reading ORDER BY time,id") suspend fun allRows():List<Reading>
@@ -49,5 +50,9 @@ internal val STORE_MIGRATION_2_3=object:Migration(2,3) {
     }
 }
 
-@Database(entities=[Reading::class, Custom::class],version=3,exportSchema=false)
+internal val STORE_MIGRATION_3_4=object:Migration(3,4){
+    override fun migrate(db:SupportSQLiteDatabase){db.execSQL("ALTER TABLE Custom ADD COLUMN icon TEXT")}
+}
+
+@Database(entities=[Reading::class, Custom::class],version=4,exportSchema=false)
 abstract class Store:RoomDatabase() { abstract fun records():Records }

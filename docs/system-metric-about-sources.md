@@ -1,0 +1,29 @@
+# 系统指标 About 文案核验
+- 输入：shared/metrics/v1.json（249 项：149 个 system，100 个 supplemental）；只输出独立 ID 映射。所有条目 6 个语言均非空，894 段原创说明，无正常值、诊断或医疗建议。英文、日文、韩文、德文单独撰写；繁体使用 ICU Hans-Hant 并修订医疗术语。没有改项目文件、没有运行模拟器。
+- Apple SDK 公开头文件 HKObjectType.h（本机 iPhoneOS SDK）以及 Apple HKObjectType / HKQuantityType 官方文档，只提供类型 ID、单位兼容性、聚合样式、工厂方法等；未发现公开 API 返回系统健康 App 的本地化「关于」正文。Android Record / 数据类只提供结构化记录。因而 About 采用独立释义而非私有 API 或系统资源抓取。
+- 对照现有 iOS HealthBridge 与 Android HealthConnection：122 个 ID 可由 iOS HealthQuantitySpec 对照；54 个可由 Android AggregateBinding 对照（重叠不重复计数）。余下 BP、FPG/PPG、REM/awakeSleep/coreSleep/deep/inBed、handwashingDuration/toothbrushingDuration/standHours/workoutDuration、activityPower/activitySpeed/skinTempDelta/stepsCadence、basalMetabolicRate/bodyWaterMass/boneMass 均有对应类别、原始记录、复合或旧别名实现，非缺失。
+- 没有无法确认基本定义的 ID；但不推断记录算法或跨平台等价性。尤其睡眠总时长（HealthKit 仅睡眠阶段，Android 以 SleepSessionRecord 的会话汇总）；coreSleep（iOS core，Android light）；睡眠呼吸紊乱（Apple 公开是测量指标，不推断为临床呼吸暂停次数）；训练强度（用户评分/确认或设备估算分别记录）；FPG、PPG（旧 ID 为 GLU 餐食状态）；NikeFuel（活动积分并非千卡）；inhalerUsage（喷吸次数）；runningStrideLength（Apple 明确定义单步距离）；扁平化膳食项（各营养素摄入量，而非体内浓度）。
+## 公共官方来源
+- https://developer.apple.com/documentation/healthkit/data-types
+- https://developer.apple.com/documentation/healthkit/hkobjecttype
+- https://developer.apple.com/documentation/healthkit/hkquantitytype
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/physicaleffort
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/peripheralperfusionindex
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/runningstridelength
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/walkingdoublesupportpercentage
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/applewalkingsteadiness
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/cyclingfunctionalthresholdpower
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/inhalerusage
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/nikefuel
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/uvexposure
+- https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/dietaryfolate
+- https://developer.apple.com/documentation/healthkit/hkcategoryvalueapplestandhour
+- https://support.apple.com/en-euro/120031
+- https://support.apple.com/en-sg/guide/watch/apdd16e8761a/watchos
+- https://developer.android.com/health-and-fitness/health-connect/data-types
+- https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/package-summary
+- https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/NutritionRecord
+- https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SkinTemperatureRecord
+- https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/SleepSessionRecord
+- https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/BloodGlucoseRecord

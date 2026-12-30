@@ -4,6 +4,9 @@
 <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
 <uses-permission android:name="android.permission.INSTALL_PACKAGES" tools:node="remove"/>
 <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 <queries><package android:name="com.google.android.apps.healthdata"/></queries>
 <uses-permission android:name="android.permission.health.READ_HEIGHT"/>
 <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
@@ -38,6 +41,42 @@
 <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED"/>
 <uses-permission android:name="android.permission.health.READ_VO2_MAX"/>
 <uses-permission android:name="android.permission.health.READ_WHEELCHAIR_PUSHES"/>
+<uses-permission android:name="android.permission.health.WRITE_HEIGHT"/>
+<uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
+<uses-permission android:name="android.permission.health.WRITE_BODY_FAT"/>
+<uses-permission android:name="android.permission.health.WRITE_LEAN_BODY_MASS"/>
+<uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE"/>
+<uses-permission android:name="android.permission.health.WRITE_BLOOD_PRESSURE"/>
+<uses-permission android:name="android.permission.health.WRITE_BODY_TEMPERATURE"/>
+<uses-permission android:name="android.permission.health.WRITE_OXYGEN_SATURATION"/>
+<uses-permission android:name="android.permission.health.WRITE_RESPIRATORY_RATE"/>
+<uses-permission android:name="android.permission.health.WRITE_BLOOD_GLUCOSE"/>
+<uses-permission android:name="android.permission.health.WRITE_BASAL_BODY_TEMPERATURE"/>
+<uses-permission android:name="android.permission.health.WRITE_BASAL_METABOLIC_RATE"/>
+<uses-permission android:name="android.permission.health.WRITE_BODY_WATER_MASS"/>
+<uses-permission android:name="android.permission.health.WRITE_BONE_MASS"/>
+<uses-permission android:name="android.permission.health.WRITE_HEART_RATE_VARIABILITY"/>
+<uses-permission android:name="android.permission.health.WRITE_VO2_MAX"/>
+<uses-permission android:name="android.permission.health.WRITE_STEPS"/>
+<uses-permission android:name="android.permission.health.WRITE_DISTANCE"/>
+<uses-permission android:name="android.permission.health.WRITE_ACTIVE_CALORIES_BURNED"/>
+<uses-permission android:name="android.permission.health.WRITE_TOTAL_CALORIES_BURNED"/>
+<uses-permission android:name="android.permission.health.WRITE_ELEVATION_GAINED"/>
+<uses-permission android:name="android.permission.health.WRITE_FLOORS_CLIMBED"/>
+<uses-permission android:name="android.permission.health.WRITE_WHEELCHAIR_PUSHES"/>
+<uses-permission android:name="android.permission.health.WRITE_HYDRATION"/>
+<uses-permission android:name="android.permission.health.WRITE_HEART_RATE"/>
+<uses-permission android:name="android.permission.health.WRITE_EXERCISE"/>
+<uses-permission android:name="android.permission.health.WRITE_SPEED"/>
+<uses-permission android:name="android.permission.health.WRITE_POWER"/>
+<uses-permission android:name="android.permission.health.WRITE_SKIN_TEMPERATURE"/>
+<uses-permission android:name="android.permission.health.WRITE_NUTRITION"/>
+<uses-permission android:name="android.permission.health.READ_PLANNED_EXERCISE"/>
+<uses-permission android:name="android.permission.health.READ_MENSTRUATION"/>
+<uses-permission android:name="android.permission.health.READ_CERVICAL_MUCUS"/>
+<uses-permission android:name="android.permission.health.READ_INTERMENSTRUAL_BLEEDING"/>
+<uses-permission android:name="android.permission.health.READ_OVULATION_TEST"/>
+<uses-permission android:name="android.permission.health.READ_SEXUAL_ACTIVITY"/>
 <application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:localeConfig="@xml/locales_config" android:label="@string/app_name" android:allowBackup="false" android:theme="@style/HealthMore">
 <activity android:name=".MainActivity" android:exported="true">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -55,5 +94,14 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/health_widget"/>
         </receiver>
+    <receiver android:name=".RecordReminderReceiver" android:exported="false">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            <action android:name="android.intent.action.TIME_SET"/>
+            <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
+        </intent-filter>
+    </receiver>
     <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.reports" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/report_paths"/></provider>
     </application></manifest>

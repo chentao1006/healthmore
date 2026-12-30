@@ -120,9 +120,11 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
   trailingContent=if(disclosure){{Icon(Icons.Default.KeyboardArrowRight,null,tint=colors.onSurfaceVariant)}}else null,
   colors=ListItemDefaults.colors(containerColor=colors.surface,headlineColor=colors.onSurface,supportingColor=colors.onSurfaceVariant))
 }
-@Composable internal fun ReportPanel(state:ReportPanelState,frame:Modifier,dao:Records,all:List<Metric>,catalog:List<Metric>,manual:List<Reading>,health:HealthSnapshot,connected:Boolean,pins:Set<String>,prefs:SharedPreferences,units:Map<String,String>,scope:CoroutineScope) {
+@Composable internal fun ReportPanel(state:ReportPanelState,frame:Modifier,dao:Records,all:List<Metric>,catalog:List<Metric>,manual:List<Reading>,health:HealthSnapshot,connected:Boolean,pins:Set<String>,prefs:SharedPreferences,units:Map<String,String>,scope:CoroutineScope,showSystemHealth:Boolean) {
  val ctx=LocalContext.current
  val cfg=state.config
+ val visibleDefinitions=all.filter{showSystemHealth || it.availableLocally}
+ val permittedIds=visibleDefinitions.map{it.id}.toSet()
   var confirmSystem by remember {mutableStateOf(false)}
  var deletePreset by remember {mutableStateOf<String?>(null)}
  var presetDialog by remember {mutableStateOf(false)}
@@ -150,7 +152,7 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  fun generate(c:ReportConfig){if(state.busy)return;state.busy=true;state.message="";state.result=null;state.preview=false
  scope.launch{try{
  val snapshot=withContext(Dispatchers.IO){
- val local=if(c.local)dao.snapshot().records else emptyList()
+ val local=if(c.local)dao.snapshot().records.filter{displayMetricId(it.metric) in permittedIds} else emptyList()
  val systemSnapshot=if(c.system && connected)loadHealth(ctx,catalog) else HealthSnapshot()
  val current=systemSnapshot.rows
  val zone=ZoneId.systemDefault()
@@ -167,7 +169,7 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  }
  }
  val locale=selectedReportLocale(ctx,c)
- reportSnapshot(local+current+older,localizedReportMetrics(ctx,all,locale),c,zone,locale,coverage).copy(preferredUnits=units)
+ reportSnapshot(local+current+older,localizedReportMetrics(ctx,visibleDefinitions,locale),c,zone,locale,coverage).copy(preferredUnits=units)
  }
  if(snapshot.rows.isEmpty()){state.message=label("所选范围内没有记录","所選範圍內沒有記錄","No records in selected range");return@launch}
  val target=withContext(Dispatchers.IO){val d=if(c.retain)state.dir else state.cache;val f=File(d,"${reportAppName(snapshot)}-${LocalDate.now()}-${UUID.randomUUID().toString().take(8)}.${c.kind.ext}");try{generateReport(snapshot,f);f}catch(e:Exception){f.delete();throw e}}
@@ -245,10 +247,10 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  Row{TextButton(onClick={update(cfg.copy(ids=emptySet()))}){Text(label("全部","全部","All"))};TextButton(onClick={if(pins.isNotEmpty())update(cfg.copy(ids=pins))}){Text(label("置顶","置頂","Pinned"))}}
  OutlinedTextField(state.search,{state.search=it},label={Text(label("搜索指标","搜尋指標","Search metrics"))},modifier=Modifier.fillMaxWidth(),singleLine=true)
  val localIDs by produceState(emptySet<String>(),manual){value=withContext(Dispatchers.Default){manual.mapTo(mutableSetOf()){displayMetricId(it.metric)}}}
- val eligible=all.filter{it.id !in legacyGlucoseIds && (it.availableLocally || (connected && it.id in health.systemMetrics) || it.id in localIDs)}
+ val eligible=visibleDefinitions.filter{it.id !in legacyGlucoseIds && (it.availableLocally || (connected && it.id in health.systemMetrics) || it.id in localIDs)}
  val visible=eligible.filter{it.search.contains(state.search.text,true)}
- TextButton(onClick={scope.launch{val ids=withContext(Dispatchers.Default){reportSnapshot(manual+(if(connected)health.rows else emptyList()),all,cfg.copy(ids=emptySet())).metrics.map{it.id}.toSet()};if(ids.isNotEmpty()&&state.config==cfg)update(cfg.copy(ids=ids))}},enabled=!cfg.to.isBefore(cfg.from)){Text(label("当前有数据的指标","目前有資料的指標","Metrics with available data"))}
- visible.groupBy{it.group}.forEach{(group,ms)->var open by remember(group){mutableStateOf(false)};TextButton(onClick={open=!open},colors=ButtonDefaults.textButtonColors(contentColor=MaterialTheme.colorScheme.onSurface)){Text("$group (${ms.size})")};if(open || state.search.text.isNotBlank()){ms.forEach{m->Row{Checkbox(cfg.ids.isEmpty()||m.id in cfg.ids,{on->val current=if(cfg.ids.isEmpty())eligible.map{it.id}.toSet()else cfg.ids;val next=if(on)current+m.id else current-m.id;if(next.isNotEmpty())update(cfg.copy(ids=next))});Text(m.title,Modifier.padding(top=12.dp))}}}}
+ TextButton(onClick={scope.launch{val ids=withContext(Dispatchers.Default){reportSnapshot(manual.filter{displayMetricId(it.metric) in permittedIds}+(if(connected)health.rows else emptyList()),visibleDefinitions,cfg.copy(ids=emptySet())).metrics.map{it.id}.toSet()};if(ids.isNotEmpty()&&state.config==cfg)update(cfg.copy(ids=ids))}},enabled=!cfg.to.isBefore(cfg.from)){Text(label("当前有数据的指标","目前有資料的指標","Metrics with available data"))}
+ visible.groupBy{it.group}.forEach{(group,ms)->var open by remember(group){mutableStateOf(false)};TextButton(onClick={open=!open},colors=ButtonDefaults.textButtonColors(contentColor=MaterialTheme.colorScheme.onSurface)){Text("$group (${ms.size})")};if(open || state.search.text.isNotBlank()){ms.forEach{m->Row{Checkbox(cfg.ids.isEmpty()||m.id in cfg.ids,{on->val current=if(cfg.ids.isEmpty())eligible.map{it.id}.toSet()else cfg.ids;val next=if(on)current+m.id else current-m.id;if(next.isNotEmpty())update(cfg.copy(ids=next))});MetricName(m,Modifier.padding(top=12.dp))}}}}
  header(label("数据来源","資料來源","Data sources"))
  ReportToggle(label("本地记录","本機記錄","Local records"),cfg.local){update(cfg.copy(local=it))}
  if(connected)ReportToggle(label("系统健康数据","系統健康資料","System health data"),cfg.system){if(it)confirmSystem=true else update(cfg.copy(system=false))}

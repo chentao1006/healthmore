@@ -22,6 +22,33 @@ class ExchangeTest {
             Reading("ea421288-a6c7-494f-b4cb-a8578acc4d04",key,7.5,"分",7.5,"分",1730622600222L,"'test")
         ),Preferences(listOf(key,"weight"),false,mapOf("weight" to "lb"))
     )
+    @Test fun customIconPortableAndMergePreservesLocal()=runBlocking {
+        val chosen=source.custom.single().copy(icon="moon")
+        val withIcon=source.copy(custom=listOf(chosen))
+        val metrics=catalog(context)
+        val empty=Archive(emptyList(),emptyList())
+        for(kind in listOf(FileKind.JSON,FileKind.CSV,FileKind.BACKUP)){
+            val restored=Archive.decode(withIcon.encode(kind,password),password)
+            assertEquals("moon",restored.custom.single().icon)
+            val db=Room.inMemoryDatabaseBuilder(context,Store::class.java).build()
+            try{
+                val dao=db.records();dao.merge(empty,restored.plan(empty,metrics));assertEquals(chosen,dao.allCustom().single())
+                dao.setCustomIcon(chosen.id,"heart")
+                assertEquals("heart",dao.allCustom().single().icon)
+                val local=dao.snapshot();val next=restored.plan(local,metrics)
+                assertTrue(next.custom.isEmpty());assertEquals(2,next.skipped)
+                dao.merge(local,next);assertEquals("heart",dao.allCustom().single().icon)
+                val oldArchive=source.copy(settings=null)
+                assertNull(oldArchive.custom.single().icon)
+                val oldPlan=oldArchive.plan(dao.snapshot(),metrics)
+                assertTrue(oldPlan.custom.isEmpty())
+                assertEquals(withIcon.records,dao.allRows())
+            }finally{db.close()}
+        }
+        assertNull(normalizedCustomIcon("invalid"));assertNull(normalizedCustomIcon("default"))
+        assertEquals("default",customIcon(null).key)
+        assertEquals(18,customIcons.size);assertEquals(18,customIcons.map{it.drawable}.distinct().size)
+    }
     @Test fun nativePairRoundTrip() = runBlocking {
         val metrics=catalog(context)
         val row=Reading(metric="BP",raw=128.0,value=128.0,unit="mmHg",base="mmHg",time=1730622600123L,note=note,secondary=85.0)

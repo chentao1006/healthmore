@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="native_write_destination">僅存入 Health Connect。此指標不支援備註。</string>
+  <string name="native_write_unsupported">此系統指標暫不支援在這裡輸入。</string>
+  <string name="native_write_denied">需要 Health Connect 讀寫權限，未儲存記錄。</string>
+  <string name="native_write_unavailable">Health Connect 無法使用，未儲存記錄。</string>
+  <string name="native_write_failed">無法儲存記錄，請再試一次。</string>
+  <string name="native_invalid_value">請檢查測量值和單位，未儲存記錄。</string>
+  <string name="native_source_access">以上為目前已讀取的記錄。系統記錄在 Health Connect 中管理，此處僅可編輯本機記錄。</string>
+  <string name="native_show_all_data">顯示所有資料</string>
+  <string name="native_all_data">所有已記錄的資料</string>
+  <string name="native_history_edit">編輯</string>
+  <string name="native_history_done">完成</string>
+  <string name="native_history_unavailable">此指標沒有可直接讀取的原始記錄，或尚未授權。</string>
+  <string name="native_history_since">可讀取記錄起始日期</string>
+  <string name="native_history_error">無法讀取全部系統記錄。</string>
+  <string name="native_history_retry">重試</string>
+  <string name="native_history_more">載入更多</string>
+  <string name="native_history_source">來源</string>
+  <string name="native_history_read_only">系統記錄 · 唯讀，請在 Health Connect 中管理。</string>
+  <string name="native_interval_start">開始時間</string>
+  <string name="native_interval_sample_start">取樣時間 / 開始時間</string>
+  <string name="native_interval_end">結束時間</string>
+  <string name="native_interval_choose">選擇日期和時間</string>
+  <string name="native_interval_required">請選擇實際的開始和結束時間，結束須晚於開始且不得在未來。</string>
+</resources>

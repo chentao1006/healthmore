@@ -1,9 +1,19 @@
-import Charts
 import SwiftData
 import SwiftUI
 
 /// Compact cards show month/day for this calendar year, and include the year for older records.
-func compactMetricDate(_ date: Date, now: Date = Date(), calendar: Calendar = .autoupdatingCurrent, locale: Locale = .autoupdatingCurrent) -> String {
+func compactMetricDate(_ date: Date, now: Date = Date(), calendar: Calendar = .autoupdatingCurrent, locale: Locale = .autoupdatingCurrent, daily:Bool=false,showTodayTime:Bool=false) -> String {
+  if showTodayTime && daily && calendar.isDate(date,inSameDayAs:now) {
+    return ["ja":"今日","ko":"오늘","de":"Heute"][languageTag] ?? tr("今天","今天","Today")
+  }
+  if showTodayTime && calendar.isDate(date,inSameDayAs:calendar.date(byAdding:.day,value:-1,to:now) ?? now) {
+    return ["ja":"昨日","ko":"어제","de":"Gestern"][languageTag] ?? tr("昨天","昨天","Yesterday")
+  }
+  if showTodayTime && !daily && calendar.isDate(date,inSameDayAs:now) {
+    var time=Date.FormatStyle(date:.omitted,time:.shortened).locale(locale)
+    time.calendar=calendar;time.timeZone=calendar.timeZone
+    return date.formatted(time)
+  }
   var style = Date.FormatStyle().locale(locale).month(.abbreviated).day()
   style.calendar = calendar
   style.timeZone = calendar.timeZone
@@ -29,6 +39,8 @@ extension Metric {
     case "Environment": return "sun.max.fill"
     case "Wellbeing": return "heart.text.square.fill"
     case "CBC": return "drop.fill"
+    case "Coagulation": return "drop.circle.fill"
+    case "Pancreas": return "cross.vial.fill"
     case "Lipids": return "circle.hexagongrid.fill"
     case "Liver": return "cross.vial.fill"
     case "Kidney": return "cross.case.fill"
@@ -37,63 +49,15 @@ extension Metric {
     case "Thyroid": return "waveform.path"
     case "Hormones": return "circle.grid.cross.fill"
     case "Inflammation": return "flame.fill"
-    case "Custom": return "star.fill"
+    case "Custom": return CustomMetricIcon.symbol(icon)
     default: return "testtube.2"
     }
   }
-  private func adaptive(_ light: (Double, Double, Double), _ dark: (Double, Double, Double)) -> Color {
-    Color(uiColor: UIColor { trait in
-      let rgb = trait.userInterfaceStyle == .dark ? dark : light
-      return UIColor(red: rgb.0, green: rgb.1, blue: rgb.2, alpha: 1)
-    })
-  }
-  private func contrastColor(_ light: UInt32, _ dark: UInt32) -> Color {
-    func rgb(_ code: UInt32) -> (Double, Double, Double) {
-      (Double((code >> 16) & 255) / 255, Double((code >> 8) & 255) / 255, Double(code & 255) / 255)
-    }
-    return adaptive(rgb(light), rgb(dark))
-  }
-  var color: Color {
-    if isSupplemental {
-      // Distinct, semantic palettes with >=4.9:1 light / >=6.9:1 dark against grouped surfaces.
-      switch categoryKey {
-      case "CBC": return contrastColor(0xB3263C, 0xFF9BAA)
-      case "Glucose": return contrastColor(0xAE4700, 0xFFAE65)
-      case "Lipids": return contrastColor(0x876300, 0xF6D16B)
-      case "Kidney": return contrastColor(0x1D5FB8, 0x91BFFF)
-      case "Urinalysis": return contrastColor(0x00718A, 0x81D5E8)
-      case "Electrolytes": return contrastColor(0x08746B, 0x6DDCCB)
-      case "Thyroid": return contrastColor(0x4B50A7, 0xB4B8FF)
-      case "Hormones": return contrastColor(0x7B419C, 0xD8A8F1)
-      case "Nutrition": return contrastColor(0x226C3A, 0x95D5A7)
-      case "Cardiovascular": return contrastColor(0xA02F72, 0xF5A1CD)
-      case "Inflammation": return contrastColor(0xA94732, 0xFFAB95)
-      case "Liver": return contrastColor(0x5F681B, 0xD7E28A)
-      default: break
-      }
-    }
-    switch categoryKey {
-    case "Body", "Respiratory": return .teal
-    case "Sleep", "Custom", "Thyroid": return .indigo
-    case "Activity", "Nutrition", "Dietary intake", "Mobility": return .green
-    case "Environment", "Glucose": return .orange
-    case "Wellbeing": return .mint
-    case "CBC": return .red
-    case "Lipids": return adaptive((0.72,0.40,0.04),(1.0,0.72,0.18))
-    case "Liver": return adaptive((0.36,0.49,0.08),(0.70,0.80,0.28))
-    case "Kidney": return .blue
-    case "Urinalysis": return adaptive((0.04,0.48,0.68),(0.26,0.78,0.92))
-    case "Electrolytes": return adaptive((0.02,0.52,0.46),(0.22,0.84,0.69))
-    case "Hormones": return .purple
-    case "Cardiovascular": return .pink
-    case "Inflammation": return adaptive((0.84,0.27,0.16),(1.0,0.43,0.30))
-    default: return .pink
-    }
-  }
+  var color: Color { DesktopMetricPalette.color(categoryKey:categoryKey,isSupplemental:isSupplemental) }
 }
 /// Apple Health's public identifiers have no category-title metadata. Keep this
 /// presentation-only taxonomy separate from stable persisted metric IDs and manual lab groups.
-private struct BrowseCategory: Identifiable {
+struct BrowseCategory: Identifiable {
   let id: String
   let title: String
   let symbol: String
@@ -135,7 +99,7 @@ private struct BrowseCategory: Identifiable {
     return make("other", tr("其他数据", "其他資料", "Other Data"), "cross.case.fill", .blue, 9)
   }
   static func manual(_ metric: Metric) -> Self {
-    .init(id: "manual-" + metric.categoryKey, title: metric.groupTitle, symbol: metric.symbol,
+    .init(id: "manual-" + metric.categoryKey, title: metric.groupTitle, symbol: metric.isCustom ? "star.fill":metric.symbol,
           color: metric.color, rank: metric.categoryKey == "Custom" ? 99 : 50)
   }
 }
@@ -183,7 +147,9 @@ struct Home: View {
   @AppStorage("quickRecordIDs") private var quickRecordIDs = ""
   @Environment(\.healthPreferences) private var preferences
   @ObservedObject private var desktopRouter = DesktopRouter.shared
-  @AppStorage("desktopEnabled") private var desktopEnabled=false
+  @ObservedObject private var reminderRouter = ReminderRouter.shared
+  @EnvironmentObject private var reminders: ReminderStore
+  @State private var unavailableReminder = false
   @AppStorage("identityVerificationEnabled") private var desktopLocked=false
   @State private var preferenceRevision = 0
   private enum SummaryList: String, Identifiable { case quick, pinned; var id: String { rawValue } }
@@ -209,13 +175,18 @@ struct Home: View {
   @State private var systemHealthModeAsked:Bool
   init(healthPreferenceStore:UserDefaults) {
     self.healthPreferenceStore=healthPreferenceStore
-    _showSystemHealth=State(initialValue:healthPreferenceStore.bool(forKey:"showSystemHealth"))
+    #if targetEnvironment(macCatalyst)
+    _showSystemHealth=State(initialValue:false)
+    #else
+    _showSystemHealth=State(initialValue:!ProcessInfo.processInfo.isiOSAppOnMac && healthPreferenceStore.bool(forKey:"showSystemHealth"))
+    #endif
     _systemHealthModeAsked=State(initialValue:healthPreferenceStore.bool(forKey:"systemHealthModeAsked"))
   }
   /// Only the user's initial choice or the Settings switch can write this preference.
   /// Health refresh, permission prompts, detail views and scene changes never write it.
   private func chooseSystemHealth(_ enabled:Bool) {
     healthPreferenceStore.set(enabled,forKey:"showSystemHealth")
+    if !enabled {healthPreferenceStore.set([String](),forKey:DesktopStore.visibleSystemIDsPreference)}
     healthPreferenceStore.set(true,forKey:"systemHealthModeAsked")
     systemHealthModeAsked=true
     showSystemHealth=enabled
@@ -265,17 +236,21 @@ struct Home: View {
   private var quickRecord: [Metric] {
     var seen = Set<String>()
     return quickRecordIDs.split(separator: ",").map { canonicalMetricID(String($0)) }
-      .filter { seen.insert($0).inserted }.compactMap { id in visibleMetrics.first { $0.id == id } }
+      .filter { seen.insert($0).inserted }.compactMap { id in visibleMetrics.first { $0.id == id && HealthBridge.canRecord($0) } }
   }
   private var visibleMetrics: [Metric] {
-    let historicalFields = Set(Metric.all.flatMap { $0.fields ?? [] }).intersection(rows.map(\.key))
-    guard showSystemHealth else { return metrics.filter { $0.availableLocally || historicalFields.contains($0.id) } }
-    let system = health.supportedMetricIDs
-    let manual = Set(rows.map { canonicalMetricID($0.key) })
+    // "manual" describes whether a definition can accept local input. It is
+    // not a source type. In particular BP is still a system definition even
+    // though users can enter a pair manually, and even when there are no local
+    // measurements. Use one source policy for every UI projection.
+    guard systemConnected else {return metrics.filter{$0.sourceKind != .system}}
+    let system=health.supportedMetricIDs
     return metrics.filter { m in
-      if m.availableLocally || historicalFields.contains(m.id) { return true }
-      if Metric.componentIDs.contains(m.id) { return false }
-      return showSystemHealth && system.contains(m.id) && (systemConnected || manual.contains(m.id))
+      if m.sourceKind != .system {return true}
+      // Native composite BP is the only visible blood-pressure definition.
+      // Preserve unpaired legacy component records in the full backup; never
+      // fabricate pairs or surface duplicate SBP/DBP rows in normal browsing.
+      return !Metric.componentIDs.contains(m.id) && system.contains(m.id)
     }
   }
   private func valueAndUnit(_ reading: DisplayReading, metric: Metric) -> (Double, String) {
@@ -319,16 +294,20 @@ struct Home: View {
       guard showSystemHealth else { return }
       healthRequestedTypeIDs = encodeTypeIDs(prior.union(offered))
       healthConnectionChoice = "requested"
-      await health.refresh()
+      await health.refresh(force:true)
     } else if healthConnectionChoice.isEmpty {
       healthConnectionChoice = "skipped"
     }
   }
   private var connectionTitle: String { tr("连接 Apple 健康", "連接 Apple 健康", "Connect Apple Health") }
   private var connectionDescription: String {
-    tr("在健康益中查看健康应用已有的身体测量、生命体征、运动和睡眠等数据。只读取你允许的项目，不会修改健康数据。",
-       "在健康益中查看健康 App 已有的身體測量、生命徵象、運動和睡眠等資料。只讀取你允許的項目，不會修改健康資料。",
-       "See existing body measurements, vitals, activity, and sleep from Apple Health. Only data you allow is read; your Health data is not changed.")
+    let text=[
+      "zh-Hans":"在健康益中查看健康应用已有的身体测量、生命体征、运动和睡眠等数据。只读取你允许的项目。主动录入系统指标时，需单独授权写入。",
+      "zh-Hant":"在健康益中查看健康 App 已有的身體測量、生命徵象、運動和睡眠等資料。只讀取你允許的項目。主動輸入系統指標時，需另行授權寫入。",
+      "ja":"Apple ヘルスケアの身体測定、バイタル、運動、睡眠などを確認できます。許可された項目のみ読み取り、システム項目の記録には別途書き込み許可が必要です。",
+      "ko":"Apple 건강의 신체 측정, 활력 징후, 활동 및 수면 데이터를 확인하세요. 허용된 항목만 읽으며 시스템 지표 기록에는 별도의 쓰기 허용이 필요합니다.",
+      "de":"Zeige Körpermesswerte, Vitalwerte, Aktivität und Schlaf aus Apple Health an. Es werden nur freigegebene Daten gelesen. Das Erfassen von Systemmesswerten erfordert eine separate Schreibfreigabe."]
+    return text[languageTag] ?? "See existing body measurements, vitals, activity, and sleep from Apple Health. Only data you allow is read. Recording system metrics requires separate write access."
   }
   private var healthIntro: some View {
     VStack(spacing: 16) {
@@ -368,6 +347,9 @@ struct Home: View {
     let systemIDs = showSystemHealth ? health.supportedMetricIDs : []
     let scope = !systemConnected && metricScope == .system ? MetricScope.all : metricScope
     return visibleMetrics.filter { m in
+      // Disconnected browsing/search must show only supplementary/custom
+      // definitions. Existing local history and pins remain untouched.
+      guard systemConnected || m.sourceKind != .system else {return false}
       let included = scope == .all
         || (scope == .system && systemIDs.contains(m.id))
         || (scope == .supplement && m.isSupplemental)
@@ -377,7 +359,7 @@ struct Home: View {
     }
   }
   func destination(_ m: Metric) -> some View {
-    Detail(metric: m, pins: $pins, add: $add, pinsCustomized: $pinsCustomized, quickRecordIDs: $quickRecordIDs, showSystemHealth: $showSystemHealth, onReviewHealth: { Task { await connectHealth() } }, onUnitChanged: { preferenceRevision += 1 }).environmentObject(health)
+    Detail(metric: m, pins: $pins, add: $add, pinsCustomized: $pinsCustomized, quickRecordIDs: $quickRecordIDs, showSystemHealth: $showSystemHealth, onReviewHealth: { Task { let types=health.readTypeIDs(for:m.id);await connectHealth(types.isEmpty ? nil:types) } }, onUnitChanged: { preferenceRevision += 1 }).environmentObject(health)
   }
   func card(_ m: Metric, records: [DisplayReading]) -> some View {
     metricCard(m, records: records, identifier: "open-" + m.id) { summaryDetailMetric = m }
@@ -401,17 +383,19 @@ struct Home: View {
   }
   private func quickTile(_ m: Metric, latest: DisplayReading?) -> some View {
     Button { add = m } label: {
-      HStack(alignment: .center, spacing: 10) {
+      HStack(alignment: .center, spacing: 8) {
         Image(systemName: m.symbol)
-          .font(.system(size: 26, weight: .semibold))
+          .font(.system(size: 22, weight: .semibold))
           .foregroundStyle(m.color)
-          .frame(width: 34)
+          .frame(width: 28)
           .accessibilityHidden(true)
-        VStack(alignment: .leading, spacing: 4) {
-          Text(m.title).font(.headline).foregroundStyle(.primary)
-            .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 2) {
+          MetricTitle(metric:m).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil:1)
+            .minimumScaleFactor(0.72).allowsTightening(true)
+            .fixedSize(horizontal:false,vertical:true)
           if let latest {
-            Text(compactMetricDate(latest.date))
+            Text(compactMetricDate(latest.date,daily:latest.daily,showTodayTime:true))
               .font(.caption).foregroundStyle(.secondary)
               .lineLimit(1).allowsTightening(true).minimumScaleFactor(0.8).layoutPriority(1)
           } else {
@@ -419,8 +403,8 @@ struct Home: View {
           }
         }
         Spacer(minLength: 0)
-      }.frame(maxWidth: .infinity, minHeight: 60, maxHeight: .infinity, alignment: .leading)
-        .padding(12)
+      }.frame(maxWidth: .infinity, minHeight: 36, maxHeight: .infinity, alignment: .leading)
+        .padding(.horizontal,10).padding(.vertical,8)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .contentShape(Rectangle())
     }.buttonStyle(.plain).accessibilityIdentifier("quick-" + m.id)
@@ -442,7 +426,7 @@ struct Home: View {
     else { pinsCustomized = true; pins = stored }
   }
   private func editSummaryList(_ kind: SummaryList) -> some View {
-    let visible = visibleMetrics
+    let visible = visibleMetrics.filter {kind != .quick || HealthBridge.canRecord($0)}
     let ids = listIDs(kind)
     let selected = ids.compactMap { key in visible.first { $0.id == key } }
     let term = editQuery.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -475,7 +459,7 @@ struct Home: View {
               }.buttonStyle(.borderless).accessibilityLabel(tr("移除", "移除", "Remove") + " " + m.title)
                 .accessibilityIdentifier("remove-list-" + m.id)
               Image(systemName: m.symbol).foregroundStyle(m.color).frame(width: 25)
-              Text(m.title).foregroundStyle(.primary)
+              MetricTitle(metric:m).foregroundStyle(.primary)
             }
           }.onMove { from, to in
             var order = selected.map(\.id)
@@ -491,7 +475,7 @@ struct Home: View {
               } label: {
                 HStack(spacing: 12) {
                   Image(systemName: m.symbol).foregroundStyle(m.color).frame(width: 25)
-                  Text(m.title).foregroundStyle(.primary)
+                  MetricTitle(metric:m).foregroundStyle(.primary)
                   Spacer()
                   Image(systemName: "plus.circle.fill").foregroundStyle(.green)
                 }.contentShape(Rectangle())
@@ -525,9 +509,12 @@ struct Home: View {
               editQuery = ""; editingList = .quick
             }.accessibilityIdentifier("choose-quick")
           } else {
-            EqualHeightCardGrid(columns:dynamicTypeSize.isAccessibilitySize ? 1:summaryColumns,horizontalSpacing:10,verticalSpacing:10) {
+            EqualHeightCardGrid(columns:dynamicTypeSize.isAccessibilitySize ? 1:summaryColumns,horizontalSpacing:summaryColumns>2 ? 16:10,verticalSpacing:summaryColumns>2 ? 16:10) {
               ForEach(quickRecord) { m in quickTile(m, latest: groups[m.id]?.first) }
-            }.listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+            // Inset the transparent List row just enough to avoid the
+            // enclosing grouped section clipping the four outside cards.
+            }.listRowInsets(EdgeInsets(top:4,leading:4,bottom:4,trailing:4))
+              .listRowBackground(Color.clear).listRowSeparator(.hidden)
           }
         } header: { editHeader(.quick) }
         if pinned.isEmpty {
@@ -543,11 +530,11 @@ struct Home: View {
           } header: { editHeader(.pinned) }
         } else if widePins {
           Section {
-            EqualHeightCardGrid(columns:pinnedColumns,horizontalSpacing:10,verticalSpacing:12) {
+            EqualHeightCardGrid(columns:pinnedColumns,horizontalSpacing:16,verticalSpacing:16) {
               ForEach(pinned) { m in
                 Button { summaryDetailMetric = m } label: {
                   metricCardContent(m, records: groups[m.id] ?? [], compactLayout: true)
-                    .frame(maxWidth: .infinity, minHeight: 96, maxHeight: .infinity, alignment: .topLeading)
+                    .frame(maxWidth: .infinity, minHeight: 86, maxHeight: .infinity, alignment: .topLeading)
                     .padding(14)
                     .background(Color(uiColor: .secondarySystemGroupedBackground),
                                 in: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -562,6 +549,17 @@ struct Home: View {
               if index == 0 { editHeader(.pinned) }
             }
           }
+        }
+        Section {
+          NavigationLink {
+            allHealthData
+          } label: {
+            Label {
+              Text(allDataLabel).foregroundStyle(.primary)
+            } icon: {
+              Image(systemName:"heart.text.square").foregroundStyle(.secondary)
+            }
+          }.accessibilityIdentifier("show-all-health-data")
         }
         if showSystemHealth && health.available {
           if health.loading {
@@ -587,7 +585,7 @@ struct Home: View {
                 } label: {
                   HStack {
                     VStack(alignment: .leading) {
-                      Text(m.title)
+                      MetricTitle(metric:m)
                       Text(r.daily ? r.date.formatted(date: .abbreviated, time: .omitted) : r.date.formatted()).font(.caption).foregroundStyle(.secondary)
                       if r.manual == nil { Text(sourceLabel).font(.caption2).foregroundStyle(.secondary) }
                     }
@@ -610,7 +608,7 @@ struct Home: View {
         }
         .listSectionSpacing(14).navigationTitle(tr("摘要", "摘要", "Summary"))
         .navigationDestination(isPresented: Binding(get: { summaryDetailMetric != nil }, set: { if !$0 { summaryDetailMetric = nil } })) {
-          if let summaryDetailMetric { destination(summaryDetailMetric) }
+          if let summaryDetailMetric { destination(summaryDetailMetric).id(summaryDetailMetric.id) }
         }
         .refreshable {
           if showSystemHealth && healthConnectionChoice == "requested" { await health.refresh() }
@@ -624,13 +622,78 @@ struct Home: View {
         }
     }
   }
+  private var allDataLabel:String {
+    ["ja":"すべてのヘルスケアデータを表示","ko":"모든 건강 데이터 보기","de":"Alle Gesundheitsdaten anzeigen"][languageTag] ?? tr("显示所有健康数据","顯示所有健康資料","Show All Health Data")
+  }
+  private var allDataTitle:String {
+    ["ja":"すべてのヘルスケアデータ","ko":"모든 건강 데이터","de":"Alle Gesundheitsdaten"][languageTag] ?? tr("所有健康数据","所有健康資料","All Health Data")
+  }
+  private enum HealthRecency: Int, CaseIterable {
+    case today, week, month, older
+    static func bucket(_ date:Date,now:Date=Date(),calendar:Calendar = .autoupdatingCurrent)->Self {
+      let age=calendar.dateComponents([.day],from:calendar.startOfDay(for:date),to:calendar.startOfDay(for:now)).day ?? 0
+      return age <= 0 ? .today : age <= 7 ? .week : age <= 30 ? .month : .older
+    }
+    var title:String {
+      switch self {
+      case .today:return ["ja":"今日","ko":"오늘","de":"Heute"][languageTag] ?? tr("今天","今天","Today")
+      case .week:return ["ja":"過去7日間","ko":"지난 7일","de":"Letzte 7 Tage"][languageTag] ?? tr("过去7天","過去7天","Past 7 Days")
+      case .month:return ["ja":"過去30日間","ko":"지난 30일","de":"Letzte 30 Tage"][languageTag] ?? tr("过去30天","過去30天","Past 30 Days")
+      case .older:return ["ja":"以前","ko":"이전","de":"Älter"][languageTag] ?? tr("更早","更早","Earlier")
+      }
+    }
+  }
+  private var allHealthData: some View {
+    // One card per visible metric, ordered by the most recent actual reading.
+    // Reuse the same authorized projection, units and trend rendering as Summary.
+    let byMetric=Dictionary(grouping:displayRows,by:\.key)
+    let entries=visibleMetrics.compactMap { metric -> (Metric,Date)? in
+      guard let latest=byMetric[metric.id]?.first else{return nil}
+      return (metric,latest.date)
+    }.sorted { a,b in a.1 == b.1 ? a.0.id < b.0.id : a.1 > b.1 }
+    let grouped=Dictionary(grouping:entries,by:{HealthRecency.bucket($0.1)})
+    return ScrollView {
+      LazyVStack(alignment:.leading,spacing:24) {
+        if entries.isEmpty {
+          ContentUnavailableView(tr("暂无记录","暫無記錄","No records"),systemImage:"heart.text.square")
+        }
+        ForEach(HealthRecency.allCases,id:\.rawValue) { bucket in
+          if let members=grouped[bucket],!members.isEmpty {
+            VStack(alignment:.leading,spacing:12) {
+              Text(bucket.title).font(.title2.bold()).foregroundStyle(.primary)
+                .padding(.horizontal,14).accessibilityIdentifier("all-health-group-"+String(bucket.rawValue))
+              EqualHeightCardGrid(columns:widePins ? pinnedColumns:1,horizontalSpacing:16,verticalSpacing:12) {
+                ForEach(members.map{ $0.0 }) { metric in
+                  NavigationLink {
+                    destination(metric)
+                  } label: {
+                    metricCardContent(metric,records:byMetric[metric.id] ?? [],compactLayout:true)
+                      .frame(maxWidth:.infinity,minHeight:86,maxHeight:.infinity,alignment:.topLeading)
+                      .padding(14)
+                      .background(Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:24,style:.continuous))
+                      .contentShape(RoundedRectangle(cornerRadius:24))
+                  }.buttonStyle(.plain).accessibilityIdentifier("all-health-"+metric.id)
+                }
+              }
+            }
+          }
+        }
+      }.padding(.horizontal,16).padding(.vertical,12)
+    }
+    .background(Color(uiColor:.systemGroupedBackground))
+    .navigationTitle(allDataTitle)
+    .onGeometryChange(for:Int.self){Int($0.size.width)} action:{width in
+      let count=width>=825 ? 3:width>=535 ? 2:1
+      if pinnedColumns != count {pinnedColumns=count}
+    }
+  }
   private func plainMetricRow(_ m: Metric, recent: DisplayReading?) -> some View {
     NavigationLink {
       destination(m)
     } label: {
       HStack {
         Image(systemName: m.symbol).foregroundStyle(m.color).frame(width: 24)
-        Text(m.title)
+        MetricTitle(metric:m)
         Spacer()
         if let recent {
           VStack(alignment: .trailing, spacing: 2) {
@@ -645,44 +708,35 @@ struct Home: View {
     }.accessibilityIdentifier("metric-" + m.id)
   }
   private func metricCardContent(_ m: Metric, records: [DisplayReading], showsChevron: Bool = true, compactLayout: Bool = false) -> some View {
-      VStack(alignment: .leading, spacing: compactLayout ? 7 : (m.fields == nil ? 9 : 30)) {
-        HStack(spacing: 4) {
-          if compactLayout {
-            Label(m.title, systemImage:m.symbol).foregroundStyle(m.color).font(.headline)
-              .lineLimit(2,reservesSpace:true)
-              .frame(maxWidth:.infinity,alignment:.topLeading)
-          } else {
-            Label(m.title, systemImage:m.symbol).foregroundStyle(m.color).font(.headline)
-            Spacer()
-          }
-          if !compactLayout, let latest = records.first {
-            Text(compactMetricDate(latest.date))
+      VStack(alignment: .leading, spacing: compactLayout ? 7 : 9) {
+        // Align the semantic glyph to the visual center of the title, not its
+        // text baseline (SF Symbols and Chinese text have different ascenders).
+        HStack(alignment:.center,spacing:4) {
+          HStack(alignment:.center,spacing:5) {
+            Image(systemName:m.symbol).foregroundStyle(m.color).accessibilityHidden(true)
+            MetricTitle(metric:m).foregroundStyle(m.color)
+              .lineLimit(2).fixedSize(horizontal:false,vertical:true)
+          }.font(.headline)
+          Spacer(minLength:4)
+          if let latest=records.first {
+            Text(compactMetricDate(latest.date,daily:latest.daily,showTodayTime:true))
               .font(.caption).foregroundStyle(.secondary)
-              .lineLimit(1).allowsTightening(true).minimumScaleFactor(0.8).layoutPriority(1)
+              .lineLimit(1).allowsTightening(true).minimumScaleFactor(0.75).layoutPriority(1)
           }
-          if showsChevron { Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary) }
+          if showsChevron {Image(systemName:"chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)}
         }
-        if compactLayout {
-          Text(records.first.map{compactMetricDate($0.date)} ?? " ")
-            .font(.caption).foregroundStyle(.secondary)
-            .lineLimit(1).minimumScaleFactor(0.8).accessibilityHidden(records.isEmpty)
-        }
+        if compactLayout {Spacer(minLength:6)}
         if let latest = records.first {
           HStack(alignment: .bottom, spacing: 8) {
             let display = valueAndUnit(latest, metric: m)
-            Text(m.readingText(display.0,latest.secondary,unit:display.1))
+            (Text(m.readingText(display.0,latest.secondary,unit:display.1))
               .font(.system(.title, design: .rounded).bold()).foregroundStyle(.primary)
-              + Text(" " + metricDisplayUnit(display.1, metric: m)).font(.subheadline).foregroundColor(.secondary)
-            Spacer(minLength: 2)
-            let recent = Array(records.prefix(14).reversed())
-            if m.fields != nil { EmptyView() } else if Set(recent.map(\.date)).count > 1 {
-              Chart(recent) { item in
-                LineMark(x: .value("Date", item.date), y: .value(m.unit, item.value))
-                  .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
-              }.chartXAxis(.hidden).chartYAxis(.hidden).chartYScale(domain: .automatic(includesZero: false))
-                .foregroundStyle(m.color).frame(width: 76, height: 30).accessibilityHidden(true)
-            } else {
-              Circle().fill(m.color).frame(width: 7, height: 7).frame(width: 76, height: 30).accessibilityHidden(true)
+              + Text(" " + metricDisplayUnit(display.1, metric: m)).font(.subheadline).foregroundColor(.secondary))
+              .lineLimit(1).minimumScaleFactor(0.75).layoutPriority(1)
+            Spacer(minLength: 8)
+            if CardMiniTrend.isVisible(id:m.id,categoryKey:m.categoryKey,paired:m.fields != nil) {
+              CardMiniChart(data:metricCardTrend(m,records:records),color:m.color)
+                .frame(width:compactLayout ? 76:86,height:34)
             }
           }
         } else {
@@ -698,13 +752,30 @@ struct Home: View {
     metricCard(m, records: records, identifier: "metric-" + m.id) { searchDetailMetric = m }
   }
   private var createMetricLink: some View {
-    Button(tr("创建指标", "建立指標", "New metric")) { create = true }
-      .font(.subheadline).frame(maxWidth: .infinity).padding(.vertical, 12)
-      .buttonStyle(.plain).foregroundStyle(.tint).accessibilityIdentifier("create")
+    Button { create = true } label: {
+      Label(tr("创建指标", "建立指標", "New metric"),systemImage:"plus")
+        .font(.headline).frame(maxWidth:.infinity).padding(.vertical,4)
+    }
+    .buttonStyle(.bordered).controlSize(.large).tint(Color(uiColor:.label))
+    .accessibilityIdentifier("create")
   }
-  private func categoryPage(_ category: BrowseCategory) -> some View {
+  private func structuredGroups(categoryID:String)->Set<StructuredGroup> {
+    switch categoryID {
+    case "system-sleep":[.sleep]
+    case "system-hearing":[.hearing]
+    case "system-heartlungs":[.heart]
+    case "system-mental":[.mind]
+    case "system-nutrition":[.nutrition]
+    case "system-movement":[.activity]
+    case "system-cycle":[.cycle]
+    case "system-symptoms":[.symptoms]
+    case "system-other":[.other]
+    default:[]
+    }
+  }
+  private func categoryPage(_ category: BrowseCategory,source:MetricSourceKind) -> some View {
     let byKey = Dictionary(grouping: displayRows, by: \.key)
-    let entries = results.filter { browseCategory($0).id == category.id }
+    let entries = results.filter { $0.sourceKind == source && browseCategory($0).id == category.id }
     return List {
       let populated = entries.filter { !(byKey[$0.id] ?? []).isEmpty }
       let empty = entries.filter { (byKey[$0.id] ?? []).isEmpty }
@@ -722,35 +793,94 @@ struct Home: View {
           ForEach(empty) { m in plainMetricRow(m, recent: nil) }
         } header: { primarySectionTitle(tr("无数据", "無資料", "No data")) }
       }
-      if category.id == "manual-Custom" { createMetricLink }
+      if source == .system && systemConnected {
+        let kinds=StructuredKind.supported.filter{structuredGroups(categoryID:category.id).contains($0.group)}
+        if !kinds.isEmpty {
+          Section {
+            ForEach(kinds){kind in
+              NavigationLink {StructuredRecordHistory(kind:kind,health:health)} label:{StructuredKindRow(kind:kind)}
+                .accessibilityIdentifier("structured-category-"+kind.id)
+            }
+          } header:{primarySectionTitle(StructuredWords.title)}
+        }
+      }
+      if category.id == "manual-Custom" { createMetricLink.listRowBackground(Color.clear) }
     }
     .navigationTitle(category.title).navigationBarTitleDisplayMode(.large)
   }
+  /// Short names belong only to the tile. Full category names remain in the
+  /// destination title, search and VoiceOver label.
+  private func categoryTileTitle(_ category: BrowseCategory) -> String {
+    let names: [String:[String]] = [
+      "manual-Kidney":["肾功能与尿酸","腎功能與尿酸","Kidney & uric acid","腎機能・尿酸","신장·요산","Niere & Harnsäure"],
+      "manual-Electrolytes":["电解质与矿物质","電解質與礦物質","Electrolytes / minerals","電解質・ミネラル","전해질·무기질","Elektrolyte & Mineralien"],
+      "manual-Hormones":["生殖激素","生殖激素","Sex hormones","性ホルモン","생식 호르몬","Sexualhormone"],
+      "manual-Nutrition":["维生素与微量元素","維生素與微量元素","Vitamins & minerals","ビタミン・微量元素","비타민·미량 원소","Vitamine & Mineralien"],
+      "manual-Cardiovascular":["心血管标志物","心血管標誌物","Cardiac markers","心血管マーカー","심혈관 표지자","Herzmarker"],
+      "manual-Pancreas":["胰腺酶","胰腺酶","Pancreatic enzymes","膵酵素","췌장 효소","Pankreasenzyme"]
+    ]
+    let index=["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:languageTag) ?? 2
+    return names[category.id]?[index] ?? category.title
+  }
+  private var browseSingleColumn:Bool { dynamicTypeSize >= .xxLarge }
   private func categoryTile(_ category: BrowseCategory) -> some View {
     VStack(alignment: .leading, spacing: 10) {
       Image(systemName: category.symbol)
         .symbolRenderingMode(.hierarchical)
-        .font(.system(size: 34, weight: .medium)).foregroundStyle(category.color)
+        .font(.system(size: 32, weight: .medium)).foregroundStyle(category.color)
+        .frame(width:40,height:36,alignment:.leading)
         .accessibilityHidden(true)
-      Text(category.title).font(.headline).foregroundStyle(.primary)
-        .fixedSize(horizontal: false, vertical: true)
+      Text(browseSingleColumn ? category.title : categoryTileTitle(category))
+        .font(.headline).foregroundStyle(.primary)
+        .lineLimit(browseSingleColumn ? nil:1)
+        .allowsTightening(true).minimumScaleFactor(browseSingleColumn ? 1:0.68)
+        .frame(maxWidth:.infinity, alignment:.leading)
+        .fixedSize(horizontal:false,vertical:true)
+        .frame(height:browseSingleColumn ? nil:23,alignment:.center)
     }
-    .frame(maxWidth: .infinity, minHeight: dynamicTypeSize.isAccessibilitySize ? 74 : 94, alignment: .leading)
-    .padding(18)
-    .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-    .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    .padding(.horizontal,20).padding(.top,16).padding(.bottom,14)
+    .frame(maxWidth:.infinity,alignment:.topLeading)
+    .frame(minHeight:browseSingleColumn ? 99:nil,alignment:.topLeading)
+    .frame(height:browseSingleColumn ? nil:99,alignment:.topLeading)
+    .background(Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:20,style:.continuous))
+    .contentShape(RoundedRectangle(cornerRadius:20,style:.continuous))
+    .accessibilityLabel(category.title)
+  }
+  private var browseSources:[MetricSourceKind] {
+    let scope = !systemConnected && metricScope == .system ? MetricScope.all : metricScope
+    return MetricSourceKind.allCases.filter{ source in
+      switch source {
+      case .system:systemConnected && (scope == .all || scope == .system)
+      case .supplement:scope == .all || scope == .supplement
+      case .custom:scope == .all || scope == .custom
+      }
+    }
+  }
+  private func sourceCategories(_ metrics:[Metric],source:MetricSourceKind)->[BrowseCategory] {
+    var unique=metrics.reduce(into:[BrowseCategory]()){ values,metric in
+      let category=browseCategory(metric)
+      if !values.contains(where:{$0.id==category.id}){values.append(category)}
+    }
+    if source == .system && systemConnected {
+      for (group,id,rank) in [(StructuredGroup.cycle,"system-cycle",10),(.symptoms,"system-symptoms",11)] where StructuredKind.supported.contains(where:{$0.group==group}) {
+        if !unique.contains(where:{$0.id==id}) {unique.append(.init(id:id,title:group.title,symbol:group.icon,color:group.color,rank:rank))}
+      }
+    }
+    return unique.sorted{a,b in a.rank==b.rank ? a.title.localizedStandardCompare(b.title) == .orderedAscending:a.rank<b.rank}
   }
   var browse: some View {
     let byKey = Dictionary(grouping: displayRows, by: \.key)
     let filtered = results
     let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    let structuredMatches=systemConnected && (metricScope == .all || metricScope == .system) && searching
+      ? StructuredKind.supported.filter {kind in (kind.names+[kind.id,kind.title]).contains{$0.localizedCaseInsensitiveContains(query.trimmingCharacters(in:.whitespacesAndNewlines))}}:[]
     let withData = filtered.filter { !(byKey[$0.id] ?? []).isEmpty }
     let withoutData = filtered.filter { (byKey[$0.id] ?? []).isEmpty }
     return NavigationStack {
       Group {
         if searching {
           List {
-            if filtered.isEmpty {
+            if filtered.isEmpty && structuredMatches.isEmpty {
               ContentUnavailableView(
                 tr("没有匹配的指标", "沒有符合的指標", "No matching metrics"), systemImage: "magnifyingglass",
                 description: Text(tr("试试其他名称或缩写。", "試試其他名稱或縮寫。", "Try a different name or abbreviation.")))
@@ -759,6 +889,14 @@ struct Home: View {
               Section {
                 ForEach(withData) { m in searchMetricCard(m, records: byKey[m.id] ?? []) }
               } header: { primarySectionTitle(tr("数据", "資料", "Data")) }
+            }
+            if !structuredMatches.isEmpty {
+              Section {
+                ForEach(structuredMatches){kind in
+                  NavigationLink {StructuredRecordHistory(kind:kind,health:health)} label:{StructuredKindRow(kind:kind)}
+                    .accessibilityIdentifier("structured-search-"+kind.id)
+                }
+              } header:{primarySectionTitle(StructuredWords.title)}
             }
             if !withoutData.isEmpty {
               Section {
@@ -775,29 +913,54 @@ struct Home: View {
                     .frame(maxWidth: .infinity, alignment: .leading).padding(16)
                     .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
                 }.buttonStyle(.plain).foregroundStyle(.tint).accessibilityIdentifier("browse-connect-health")
+                // A connection may return no numeric readings while structured
+                // records exist. Offer their explicit type-by-type permission
+                // chooser, without claiming a numeric or system read grant.
+                if healthConnectionChoice=="requested" && health.structuredAccessEnabled {
+                  NavigationLink {
+                    StructuredRecordsHub(health:health)
+                  } label: {
+                    Label(StructuredWords.title, systemImage:"heart.text.square")
+                      .frame(maxWidth:.infinity,alignment:.leading).padding(16)
+                      .background(Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:20))
+                  }.buttonStyle(.plain).foregroundStyle(.primary).accessibilityIdentifier("structured-records")
+                }
               }
-              if filtered.isEmpty {
-                ContentUnavailableView(
-                  tr("还没有自定义指标", "尚無自訂指標", "No custom metrics"), systemImage: "star",
-                  description: Text(tr("创建自己需要的健康指标。", "建立自己需要的健康指標。", "Create a metric you need.")))
-              } else {
-                Text(tr("健康类别", "健康類別", "Health categories"))
-                  .font(.title2.bold()).foregroundStyle(Color(uiColor: .label)).padding(.horizontal, 4)
-                let unique = filtered.reduce(into: [BrowseCategory]()) { values, metric in
-                  let category = browseCategory(metric)
-                  if !values.contains(where: { $0.id == category.id }) { values.append(category) }
-                }
-                let ordered = unique.sorted { a, b in
-                  a.rank == b.rank ? a.title.localizedStandardCompare(b.title) == .orderedAscending : a.rank < b.rank
-                }
-                LazyVGrid(columns: grid(browseColumns), spacing: 10) {
-                  ForEach(ordered) { category in
-                    NavigationLink {
-                      categoryPage(category)
-                    } label: { categoryTile(category) }
-                    .buttonStyle(.plain).accessibilityIdentifier("category-" + category.id)
+              ForEach(browseSources,id:\.self) { source in
+                let entries=filtered.filter{$0.sourceKind==source}
+                VStack(alignment:.leading,spacing:10) {
+                  HStack(spacing:8) {
+                    Image(systemName:source.symbol)
+                      .font(.title2.weight(.semibold)).foregroundStyle(source.color)
+                      .accessibilityHidden(true)
+                    Text(source.sectionTitle)
+                      .font(.title2.bold()).foregroundStyle(Color(uiColor:.label))
+                      .accessibilityIdentifier("browse-section-"+source.identifier)
+                  }.padding(.horizontal,4)
+                  if entries.isEmpty && source == .custom {
+                    Text(tr("还没有自定义指标", "尚無自訂指標", "No custom metrics"))
+                      .font(.subheadline).foregroundStyle(.secondary)
+                      .padding(.horizontal,4).padding(.vertical,6)
+                  } else {
+                    let ordered=sourceCategories(entries,source:source)
+                    LazyVGrid(columns:grid(browseSingleColumn ? 1:browseColumns),spacing:10) {
+                      ForEach(ordered) { category in
+                        NavigationLink {
+                          categoryPage(category,source:source)
+                        } label:{categoryTile(category)}
+                        .buttonStyle(.plain).accessibilityIdentifier("category-"+category.id)
+                      }
+                      if source == .system {
+                        NavigationLink {
+                          StructuredRecordsHub(health:health)
+                        } label:{
+                          categoryTile(.init(id:"structured-records",title:StructuredWords.title,
+                            symbol:"heart.text.square",color:.red,rank:100))
+                        }.buttonStyle(.plain).accessibilityIdentifier("structured-records")
+                      }
+                    }
                   }
-                }
+                }.padding(.top,4)
               }
               if metricScope == .all || metricScope == .custom { createMetricLink }
             }.padding(.horizontal, 16).padding(.bottom, 12)
@@ -827,9 +990,9 @@ struct Home: View {
           Menu {
             Picker(tr("指标来源", "指標來源", "Metric source"), selection: $metricScope) {
               Text(tr("全部", "全部", "All")).tag(MetricScope.all)
-              if systemConnected { Text(tr("系统健康", "系統健康", "System health")).tag(MetricScope.system) }
-              Text(tr("补充指标", "補充指標", "Additional")).tag(MetricScope.supplement)
-              Text(tr("自定义指标", "自訂指標", "Custom metrics")).tag(MetricScope.custom)
+              if systemConnected { Label(MetricSourceKind.system.title,systemImage:MetricSourceKind.system.symbol).tag(MetricScope.system) }
+              Label(MetricSourceKind.supplement.title,systemImage:MetricSourceKind.supplement.symbol).tag(MetricScope.supplement)
+              Label(MetricSourceKind.custom.title,systemImage:MetricSourceKind.custom.symbol).tag(MetricScope.custom)
             }
           } label: {
             Image(systemName: "line.3.horizontal.decrease")
@@ -838,10 +1001,16 @@ struct Home: View {
       }
     }
   }
+  private var canPublishDesktopPreview:Bool {
+    #if DEBUG && targetEnvironment(simulator)
+    if ProcessInfo.processInfo.arguments.contains("-uiTest") && ProcessInfo.processInfo.arguments.contains("-widgetTrendQA") { return true }
+    #endif
+    return preferences === UserDefaults.standard
+  }
   private var desktopItems:[DesktopItem] {
     _ = preferenceRevision
-    guard desktopEnabled && !desktopLocked else { return [] }
-    return DesktopStore.items(visibleMetrics,rows:rows,prefs:preferences)
+    guard !desktopLocked else { return [] }
+    return DesktopStore.items(visibleMetrics,rows:rows,health:showSystemHealth && systemConnected ? health.values : [],prefs:preferences)
   }
   private func routeFromDesktop() {
     guard let request=desktopRouter.request else {return}
@@ -850,19 +1019,65 @@ struct Home: View {
     guard let metric=visibleMetrics.first(where:{$0.id==request.metric}) else {return}
     if request.add {add=metric} else {summaryDetailMetric=metric}
   }
-  var body: some View {
-    TabView(selection: $selectedTab) {
-      summary.tabItem {
-        Label(tr("摘要", "摘要", "Summary"), systemImage: "heart.fill").accessibilityIdentifier("tab-summary")
-      }.tag(0)
-      browse.id(browseRevision).tabItem {
-        Label(tr("浏览", "瀏覽", "Browse"), systemImage: "square.grid.2x2.fill").accessibilityIdentifier("tab-browse")
-      }.tag(1)
-      ReportView(health:health,systemConnected:systemConnected,pins:explicitPins,
-        hiddenSystemMetricIDs:Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))
-        .tabItem {Label(languageTag == "ja" ? "書き出す" : languageTag == "ko" ? "내보내기" : languageTag == "de" ? "Exportieren" : tr("导出","匯出","Export"),
-          systemImage:"square.and.arrow.up").accessibilityIdentifier("tab-export")}.tag(2)
+  // Existing system reminders are paused only by disabling system health, not
+  // by transient read errors. A removed custom metric is excluded immediately.
+  private var reminderEligibleIDs:Set<String> {
+    var ids=Set(visibleMetrics.map(\.id))
+    if showSystemHealth && healthConnectionChoice=="requested" {
+      ids.formUnion(health.supportedMetricIDs.subtracting(Metric.componentIDs))
     }
+    return ids
+  }
+  private func routeFromReminder() {
+    guard let id=reminderRouter.request else {return}
+    guard let item=reminders.rows.first(where:{$0.id==id && $0.enabled}) else {
+      reminderRouter.request=nil;unavailableReminder=true;return
+    }
+    guard let metric=visibleMetrics.first(where:{$0.id==item.metric}) else {
+      // A cold notification launch can arrive before HealthKit's first
+      // authorized read. Never bypass visibility; wait for that result.
+      if showSystemHealth && healthConnectionChoice=="requested" && health.available &&
+         health.supportedMetricIDs.contains(item.metric) && (health.loading || health.refreshVersion==0) {return}
+      reminderRouter.request=nil;unavailableReminder=true;return
+    }
+    reminderRouter.request=nil
+    selectedTab=0
+    settings=false;create=false;editingList=nil;add=nil
+    summaryDetailMetric=metric
+  }
+  private var exportTitle:String {
+    languageTag == "ja" ? "書き出す" : languageTag == "ko" ? "내보내기" : languageTag == "de" ? "Exportieren" : tr("导出","匯出","Export")
+  }
+  private var exportDestination:some View {
+    ReportView(health:health,systemConnected:systemConnected,pins:explicitPins,
+      hiddenSystemMetricIDs:Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))
+  }
+  // An actual iPad gets the platform's adaptable tab bar/sidebar. The branch is
+  // stable for that device; resizing or rotating the window never recreates
+  // Home, its navigation destinations, or its active editing/IME state.
+  @ViewBuilder private var navigationTabs:some View {
+    if #available(iOS 18.0,*), (UIDevice.current.userInterfaceIdiom == .pad || UIDevice.current.userInterfaceIdiom == .mac) {
+      TabView(selection:$selectedTab) {
+        Tab(tr("摘要","摘要","Summary"),systemImage:"heart.fill",value:0) {summary}
+        Tab(tr("浏览","瀏覽","Browse"),systemImage:"square.grid.2x2.fill",value:1) {browse.id(browseRevision)}
+        Tab(exportTitle,systemImage:"square.and.arrow.up",value:2) {exportDestination}
+      }.tabViewStyle(.sidebarAdaptable)
+    } else {
+      TabView(selection: $selectedTab) {
+        summary.tabItem {
+          Label(tr("摘要", "摘要", "Summary"), systemImage: "heart.fill").accessibilityIdentifier("tab-summary")
+        }.tag(0)
+        browse.id(browseRevision).tabItem {
+          Label(tr("浏览", "瀏覽", "Browse"), systemImage: "square.grid.2x2.fill").accessibilityIdentifier("tab-browse")
+        }.tag(1)
+        exportDestination.tabItem {
+          Label(exportTitle,systemImage:"square.and.arrow.up").accessibilityIdentifier("tab-export")
+        }.tag(2)
+      }
+    }
+  }
+  var body: some View {
+    navigationTabs
     #if DEBUG && targetEnvironment(simulator)
     .task {
       // Native store-art screenshots render the same real views. An explicit
@@ -884,9 +1099,35 @@ struct Home: View {
       }
     }
     #endif
+    .task(id: reminderEligibleIDs) { await reminders.setAllowed(reminderEligibleIDs) }
+    .onChange(of:reminderRouter.request,initial:true) {routeFromReminder()}
+    .onChange(of:health.refreshVersion) {routeFromReminder()}
+    .onChange(of:showSystemHealth) {routeFromReminder()}
+    .onChange(of:Set(visibleMetrics.filter{$0.sourceKind == .system}.map(\.id)),initial:true) {_,ids in
+      // Shortcuts and widgets use exactly the same verified visible IDs.
+      preferences.set(ids.sorted(),forKey:DesktopStore.visibleSystemIDsPreference)
+      preferenceRevision += 1
+    }
+    .onChange(of:systemConnected,initial:true) {_,connected in
+      if !connected {
+        if summaryDetailMetric?.sourceKind == .system {summaryDetailMetric=nil}
+        if searchDetailMetric?.sourceKind == .system {searchDetailMetric=nil}
+        if add?.sourceKind == .system {add=nil}
+      }
+    }
+    .onChange(of:scenePhase) { _, phase in
+      if phase == .active {
+        if canPublishDesktopPreview { DesktopStore.publish(desktopItems) }
+        Task {await reminders.refresh()}
+      }
+    }
+    .alert(ReminderText.missingMetric.text,isPresented:$unavailableReminder) {Button(ReminderText.cancel.text,role:.cancel){}}
+    #if HEALTHMORE_ICLOUD_SYNC
+    .onReceive(NotificationCenter.default.publisher(for:CloudSyncPreferences.changed)) {_ in preferenceRevision += 1}
+    #endif
     .onChange(of:desktopRouter.request?.id,initial:true) {routeFromDesktop()}
     .onChange(of:desktopItems,initial:true) { _,items in
-      if preferences === UserDefaults.standard {DesktopStore.publish(items)}
+      if canPublishDesktopPreview {DesktopStore.publish(items)}
     }
     .task {
       health.setEnabled(showSystemHealth)
@@ -935,7 +1176,8 @@ struct Home: View {
         query = ""
         searchDetailMetric = nil
         browseRevision = UUID()
-        if let current = summaryDetailMetric, health.supportedMetricIDs.contains(canonicalMetricID(current.id)) { summaryDetailMetric = nil }
+        if summaryDetailMetric?.sourceKind == .system {summaryDetailMetric=nil}
+        if add?.sourceKind == .system {add=nil}
       } else {
         Task {
           if healthConnectionChoice == "requested" { await health.refresh() }
@@ -956,7 +1198,7 @@ struct Home: View {
       } else if healthConnectionChoice.isEmpty { healthConnectionChoice = "skipped" }
     }) { healthIntro }
     .sheet(item: $editingList) { editSummaryList($0) }
-    .sheet(item: $add, onDismiss: { preferenceRevision += 1 }) { Editor(metric: $0) }.sheet(isPresented: $create) { Editor(metric: nil, reservedNames: reservedMetricNames()) }
+    .sheet(item: $add, onDismiss: { preferenceRevision += 1 }) { Editor(metric: $0,health:health) }.sheet(isPresented: $create) { Editor(metric: nil, reservedNames: reservedMetricNames()) }
       .sheet(isPresented: $settings, onDismiss: {
         guard showSystemHealth, health.available else { return }
         if healthConnectionChoice.isEmpty { presentConnection() }
@@ -964,14 +1206,14 @@ struct Home: View {
       }) {
         NavigationStack {
           Form {
-            Section {
+            if HealthBridge.platformSupportsSystemHealth { Section {
               Toggle(tr("显示系统健康数据", "顯示系統健康資料", "Show system health data"), isOn: systemHealthBinding)
                 .accessibilityIdentifier("show-system-health")
             } header: {
               primarySectionTitle(tr("摘要", "摘要", "Summary"))
             } footer: {
               Text(tr("关闭后只显示补充和自定义指标，不会删除已有记录或撤销健康权限。", "關閉後只顯示補充和自訂指標，不會刪除已有記錄或撤銷健康權限。", "When off, only additional and custom metrics are shown. Existing records and Health permissions are preserved."))
-            }
+            } }
             if showSystemHealth && health.available {
               Section {
                 Button(healthConnectionChoice == "requested"
@@ -982,18 +1224,16 @@ struct Home: View {
                   Button(tr("刷新健康数据", "重新整理健康資料", "Refresh health data")) { Task { await health.refresh() } }
                     .disabled(health.loading).accessibilityIdentifier("refresh-health")
                 }
-                Text(tr("健康数据只读，保留在此设备上。", "健康資料唯讀，保留在此裝置上。", "Health data is read-only and stays on this device."))
+                Text(NativeWriteText.target.text)
                 Text(tr("可在健康 App 的个人头像 → App 与服务中更改权限。", "可在健康 App 的個人頭像 → App 與服務中更改權限。", "Change permissions in the Health app under your profile, Apps and Services."))
                 Text(tr("摘要显示近期预览；打开指标查看所选时段的完整测量。每日汇总显示近一年，若更早才有数据也显示最近的汇总。", "摘要顯示近期預覽；開啟指標查看所選時段的完整測量。每日彙總顯示近一年，若更早才有資料亦顯示最近的彙總。", "Summary shows recent previews. Open a metric to view complete measurements for the selected period. Daily totals cover the past year, or the latest older total if available."))
               } header: { primarySectionTitle(sourceLabel) }.font(.subheadline)
             }
-            Section {
-              Toggle("Show on Home Screen",isOn:$desktopEnabled)
-                .disabled(desktopLocked).accessibilityIdentifier("widget-enabled")
-            } header:{primarySectionTitle(String(localized: "Widgets and shortcuts"))}
-              footer:{Text("Choose one metric per widget. Others may see local readings. App lock hides them.")}
             SecuritySettingsSection()
             Section {
+              #if HEALTHMORE_ICLOUD_SYNC
+              CloudSyncSettingsRows()
+              #endif
               NavigationLink {TransferView(hiddenSystemMetricIDs:Set(Metric.all.map(\.id)).subtracting(visibleMetrics.map(\.id)))} label:{Label(languageTag=="ja" ? "バックアップと復元":languageTag=="ko" ? "백업 및 복원":languageTag=="de" ? "Sicherung & Wiederherstellung":tr("备份与恢复","備份與還原","Backup & restore"),systemImage:"externaldrive.badge.timemachine")}.accessibilityIdentifier("transfer")
               Label(tr("本地存储", "本機儲存", "Local storage"), systemImage: "lock.shield")
               Text(

@@ -55,14 +55,14 @@ class ImeCompositionTest {
                 inst.sendStringSync("iao")
                 val field=waitNode{it.isEditable && it.text?.toString()=="niao"}
                 assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,android.os.Bundle().apply {
-                    putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,"血压")
+                    putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,"尿酸")
                 }))
                 val names=catalog(context).associateBy{it.id}
-                for(id in listOf("BP")) {
+                for(id in listOf("UA")) {
                     val title=names.getValue(id).title
                     waitNode { it.isVisibleToUser && it.text?.toString()?.contains(title)==true }
                 }
-                waitNode { it.isEditable && it.isFocused && it.text?.toString()=="血压" }
+                waitNode { it.isEditable && it.isFocused && it.text?.toString()=="尿酸" }
             }
         } finally {
             prefs.edit().apply {

@@ -148,7 +148,7 @@ extension ReportSnapshot {
   @MainActor static func definitions(metrics:[Metric],rule:ReportRule)->ReportDefinitions {
     let locale = rule.language.isEmpty ? (["zh-Hans","zh-Hant","en","ja","ko","de"].contains(languageTag) ? languageTag:"en") : rule.language
     return .init(locale:locale,models:metrics.map {
-      ReportDefinition(id:$0.id,name:reportName($0.name,locale:locale),category:$0.categoryKey,canonical_unit:$0.unit,value_type:"decimal",fields:$0.fields,policy:reportAggregationPolicies[$0.id] ?? "latest",category_name:reportName($0.group,locale:locale))
+      ReportDefinition(id:$0.id,name:Metric.nativeDisplayTitles[$0.id]?[locale] ?? reportName($0.name,locale:locale),category:$0.categoryKey,canonical_unit:$0.unit,value_type:"decimal",fields:$0.fields,policy:reportAggregationPolicies[$0.id] ?? "latest",category_name:reportName($0.group,locale:locale))
     })
   }
   @MainActor static func localMeasurements(metrics:[Metric],rows:[Reading],rule:ReportRule,start:Date?,end:Date)->[ReportMeasurement]{

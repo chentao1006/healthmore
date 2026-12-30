@@ -45,8 +45,19 @@ struct ReportView: View {
   @State private var editingRuleID:UUID?
   @State private var renameReport:SavedReport?
   @State private var renameText=""
-  private var metrics:[Metric] {custom.map(\.metric)+Metric.all.filter{metric in canonicalMetricID(metric.id)==metric.id && (!Metric.componentIDs.contains(metric.id) || rows.contains(where:{$0.key == metric.id}))}}
+  @State private var reportWidth:CGFloat=0
+  @Environment(\.dynamicTypeSize) private var reportTypeSize
+  // Measure this window, not the physical display; Stage Manager and narrow
+  // split-screen windows remain compact and large accessibility text stays linear.
+  private var wideReport:Bool {reportWidth>=740 && !reportTypeSize.isAccessibilitySize}
+  private var reportColumns:[GridItem] {Array(repeating:GridItem(.flexible(),spacing:12),count:reportWidth>=1100 ? 3 : 2)}
+  private var metrics:[Metric] {custom.map(\.metric)+Metric.all.filter{metric in canonicalMetricID(metric.id)==metric.id && !hiddenSystemMetricIDs.contains(metric.id) && (!Metric.componentIDs.contains(metric.id) || rows.contains(where:{$0.key == metric.id}))}}
   private var root:URL {
+    #if DEBUG && targetEnvironment(macCatalyst)
+    if ProcessInfo.processInfo.arguments.contains("-macUITest") {
+      return URL.applicationSupportDirectory.appending(path:"ReportExportsMacUITest",directoryHint:.isDirectory)
+    }
+    #endif
     #if DEBUG && targetEnvironment(simulator)
     let args=ProcessInfo.processInfo.arguments
     if args.contains("-uiTest") {
@@ -65,17 +76,16 @@ struct ReportView: View {
     NavigationStack {
       List {
         Section(loc("快捷导出","快速匯出","Quick exports","クイック書き出し","빠른 내보내기","Schnellexport")) {
-          quick(loc("就医报告","就醫報告","Medical visit report","受診レポート","진료 보고서","Arztbericht"),"cross.case",.red,.pdf,.sixMonths,"medical")
-          quick(loc("AI 分析资料","AI 分析資料","AI analysis notes","AI 分析資料","AI 분석 자료","KI-Analyseunterlagen"),"text.bubble",.indigo,.md,.year,"medical",ai:true)
-          quick(loc("年度健康报告","年度健康報告","Annual health report","年間健康レポート","연간 건강 보고서","Jahresgesundheitsbericht"),"calendar",.green,.pdf,.thisYear,"yearly")
-          quick(loc("指标对比","指標比較","Metric comparison","指標比較","지표 비교","Messwertvergleich"),"chart.bar.xaxis",.blue,.xlsx,.all,"comparison")
+          if wideReport {
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:12),count:2),spacing:12){quickReports}
+              .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+          } else {quickReports}
         }
         Section(loc("导出格式","匯出格式","Formats","形式","파일 형식","Dateiformate")) {
-          ForEach(ReportFormat.allCases){format in
-            Button {selected=ReportRule(format:format,range:.all)} label:{
-              reportRow(format.title,icon:format.symbol,color:formatColor(format))
-            }.buttonStyle(.plain).accessibilityIdentifier("export-format-"+format.rawValue)
-          }
+          if wideReport {
+            LazyVGrid(columns:reportColumns,spacing:12){formatReports}
+              .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
+          } else {formatReports}
         }
         Section(loc("自定义预设","自訂預設","Custom presets","カスタムプリセット","사용자 프리셋","Eigene Vorlagen")) {
           ForEach(presets){preset in
@@ -102,7 +112,8 @@ struct ReportView: View {
           }
         }
         Section {} footer:{Text(loc("导出在设备本地完成。报告文件未加密，请谨慎分享。","匯出在裝置本機完成。報告檔案未加密，請謹慎分享。","Exports are generated on-device. Report files are unencrypted; share carefully.","端末内で書き出します。レポートは暗号化されていないため、共有に注意してください。","기기에서 내보냅니다. 보고서는 암호화되지 않으므로 공유에 유의하세요.","Exporte werden lokal erstellt. Berichte sind unverschlüsselt; teilen Sie sie vorsichtig."))}
-      }.navigationTitle(loc("导出","匯出","Export","書き出す","내보내기","Exportieren"))
+      }.onGeometryChange(for:Int.self){Int($0.size.width)}action:{reportWidth=CGFloat($0)}
+        .navigationTitle(loc("导出","匯出","Export","書き出す","내보내기","Exportieren"))
       .toolbar{EditButton()}
       .sheet(item: Binding(get:{selected.map{RuleItem(rule:$0)}},set:{if $0 == nil{selected=nil;editingRuleID=nil}})){item in
         ReportConfiguration(rule:item.rule,metrics:metrics,rows:rows,health:health,systemConnected:systemConnected,pins:pins,root:root,onGenerated:{report in
@@ -159,9 +170,33 @@ struct ReportView: View {
   private func reportIcon(_ icon:String,color:Color)->some View {
     Image(systemName:icon).font(.body.weight(.semibold)).foregroundStyle(color).frame(width:26).accessibilityHidden(true)
   }
-  private func reportRow(_ title:String,icon:String,color:Color)->some View {
-    HStack(spacing:12){reportIcon(icon,color:color);Text(title).foregroundColor(Color(uiColor:.label));Spacer(minLength:0)}
-      .contentShape(Rectangle())
+  @ViewBuilder private var quickReports:some View {
+    quick(loc("就医报告","就醫報告","Medical visit report","受診レポート","진료 보고서","Arztbericht"),"cross.case",.red,.pdf,.sixMonths,"medical")
+    quick(loc("AI 分析资料","AI 分析資料","AI analysis notes","AI 分析資料","AI 분석 자료","KI-Analyseunterlagen"),"text.bubble",.indigo,.md,.year,"medical",ai:true)
+    quick(loc("年度健康报告","年度健康報告","Annual health report","年間健康レポート","연간 건강 보고서","Jahresgesundheitsbericht"),"calendar",.green,.pdf,.thisYear,"yearly")
+    quick(loc("指标对比","指標比較","Metric comparison","指標比較","지표 비교","Messwertvergleich"),"chart.bar.xaxis",.blue,.xlsx,.all,"comparison")
+  }
+  private var formatReports:some View {
+    ForEach(ReportFormat.allCases){format in
+      Button {selected=ReportRule(format:format,range:.all)} label:{
+        reportRow(format.title,icon:format.symbol,color:formatColor(format))
+      }.buttonStyle(.plain).accessibilityIdentifier("export-format-"+format.rawValue)
+    }
+  }
+  @ViewBuilder private func reportRow(_ title:String,icon:String,color:Color)->some View {
+    if wideReport {
+      VStack(alignment:.leading,spacing:10) {
+        Image(systemName:icon).font(.title2.weight(.semibold)).foregroundStyle(color).accessibilityHidden(true)
+        Text(title).foregroundColor(Color(uiColor:.label)).font(.headline)
+          .lineLimit(2,reservesSpace:true)
+          .frame(maxWidth:.infinity,alignment:.leading)
+      }.frame(minHeight:85,alignment:.topLeading).padding(16)
+        .background(Color(uiColor:.secondarySystemGroupedBackground),in:RoundedRectangle(cornerRadius:20,style:.continuous))
+        .contentShape(RoundedRectangle(cornerRadius:20,style:.continuous))
+    } else {
+      HStack(spacing:12){reportIcon(icon,color:color);Text(title).foregroundColor(Color(uiColor:.label));Spacer(minLength:0)}
+        .contentShape(Rectangle())
+    }
   }
   private func quick(_ title:String,_ icon:String,_ color:Color,_ format:ReportFormat,_ range:ReportRange,_ template:String,ai:Bool=false)->some View {
     Button{selected=ReportRule(format:format,range:range,template:template,aiPrompt:ai)}label:{reportRow(title,icon:icon,color:color)}.buttonStyle(.plain)
@@ -208,7 +243,8 @@ private struct ReportConfiguration:View {
     switch languageTag{case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:en}
   }
   private var available:[Metric] {
-    // Local data is always exportable, even where its system counterpart is hidden.
+    // Only currently visible metric definitions are supplied to this report
+    // configuration. Complete encrypted backups preserve all local records.
     let keys=rule.includeLocal ? Set(rows.map{canonicalMetricID($0.key)}):[]
     return metrics.filter{keys.contains($0.id)||(rule.includeSystem && systemConnected && health.supportedMetricIDs.contains($0.id))}
   }
@@ -294,7 +330,7 @@ private struct ReportConfiguration:View {
                       Toggle(available.first(where:{$0.categoryKey==cat})?.groupTitle ?? cat,isOn:selectionBinding(cat))
                     } else {
                       ForEach(available.filter{$0.categoryKey==cat}){metric in
-                        Toggle(metric.title,isOn:selectionBinding(metric.id)).accessibilityIdentifier("report-metric-"+metric.id)
+                        Toggle(isOn:selectionBinding(metric.id)){MetricTitle(metric:metric)}.accessibilityIdentifier("report-metric-"+metric.id)
                       }
                     }
                   }
@@ -313,7 +349,7 @@ private struct ReportConfiguration:View {
           Toggle(l("包含备注","包含備註","Include notes","メモを含める","메모 포함","Notizen einbeziehen"),isOn:$rule.notes).accessibilityIdentifier("report-notes")
           LabeledContent(l("本地记录","本機記錄","Local records","ローカル記録","로컬 기록","Lokale Datensätze"),value:String(localCount))
           LabeledContent(l("所选指标","所選指標","Selected metrics","選択した指標","선택한 지표","Ausgewählte Messwerte"),value:String(selected.count))
-        } header:{Text(l("数据范围","資料範圍","Data scope","データ範囲","데이터 범위","Datenumfang"))} footer:{Text(l("系统数据在生成时查询。无法区分未授权与无数据。","系統資料在產生時查詢。無法區分未授權與無資料。","System records are queried at generation. Missing permissions cannot be distinguished from no data.","生成時にシステム記録を照会します。権限なしとデータなしは区別できません。","생성 시 시스템 기록을 조회합니다. 권한 없음과 데이터 없음을 구분할 수 없습니다.","Systemdaten werden bei Erstellung abgefragt. Fehlende Rechte und fehlende Daten sind nicht unterscheidbar."))}
+        } header:{Text(l("数据范围","資料範圍","Data scope","データ範囲","데이터 범위","Datenumfang"))} footer:{if HealthBridge.platformSupportsSystemHealth {Text(l("系统数据在生成时查询。无法区分未授权与无数据。","系統資料在產生時查詢。無法區分未授權與無資料。","System records are queried at generation. Missing permissions cannot be distinguished from no data.","生成時にシステム記録を照会します。権限なしとデータなしは区別できません。","생성 시 시스템 기록을 조회합니다. 권한 없음과 데이터 없음을 구분할 수 없습니다.","Systemdaten werden bei Erstellung abgefragt. Fehlende Rechte und fehlende Daten sind nicht unterscheidbar."))}}
   }
   @ViewBuilder private var optionsSection: some View {
         Section(l("报告选项","報告選項","Report options","レポート設定","보고서 옵션","Berichtoptionen")){
@@ -476,11 +512,38 @@ private struct ReportPreview: View {
         ToolbarItem(placement:.cancellationAction){Button(tr("关闭","關閉","Close")){dismiss()}.accessibilityIdentifier("close-report-preview")}
         ToolbarItemGroup(placement:.primaryAction){
           if report.rule.format == .md{Button{UIPasteboard.general.string=try? String(contentsOf:url,encoding:.utf8)}label:{Image(systemName:"doc.on.doc").accessibilityLabel(tr("复制","複製","Copy"))}}
-          if report.rule.format == .pdf {Button{let c=UIPrintInteractionController.shared;c.printingItem=url;c.present(animated:true)}label:{Image(systemName:"printer").accessibilityLabel(tr("打印","列印","Print"))}}
+          if report.rule.format == .pdf {
+            if UIDevice.current.userInterfaceIdiom == .pad {ReportPadPrintButton(url:url).frame(width:44,height:44)}
+            else {Button{let c=UIPrintInteractionController.shared;c.printingItem=url;c.present(animated:true)}label:{Image(systemName:"printer").accessibilityLabel(tr("打印","列印","Print"))}}
+          }
           Button{save=true}label:{Image(systemName:"folder").accessibilityLabel(tr("存储文件","儲存檔案","Save file"))}.accessibilityIdentifier("report-save-all")
           ShareLink(items:urls){Image(systemName:"square.and.arrow.up").accessibilityLabel(tr("分享","分享","Share"))}.accessibilityIdentifier("report-share-all")
         }
       }.sheet(isPresented:$save){ReportFilePicker(urls:urls)}
+  }
+}
+// UIKit printing on iPad uses an anchored popover. The toolbar button itself
+// supplies that anchor, even when the scene is resized or in Stage Manager.
+private struct ReportPadPrintButton:UIViewRepresentable {
+  let url:URL
+  func makeCoordinator()->Coordinator {Coordinator(url:url)}
+  func makeUIView(context:Context)->UIButton {
+    let button=UIButton(type:.system)
+    button.setImage(UIImage(systemName:"printer"),for:.normal)
+    button.accessibilityLabel=tr("打印","列印","Print")
+    button.accessibilityIdentifier="report-print"
+    button.addTarget(context.coordinator,action:#selector(Coordinator.present(_:)),for:.touchUpInside)
+    return button
+  }
+  func updateUIView(_ button:UIButton,context:Context){context.coordinator.url=url}
+  final class Coordinator:NSObject {
+    var url:URL
+    init(url:URL){self.url=url}
+    @objc func present(_ sender:UIButton) {
+      let controller=UIPrintInteractionController.shared
+      controller.printingItem=url
+      controller.present(from:sender.bounds,in:sender,animated:true,completionHandler:nil)
+    }
   }
 }
 private struct PNGSetPreview:View {

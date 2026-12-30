@@ -13,10 +13,40 @@ extension EnvironmentValues {
 }
 
 @main struct HealthMore: App {
+  @UIApplicationDelegateAdaptor(ReminderAppDelegate.self) private var reminderDelegate
   let container: ModelContainer
   var testScheme: ColorScheme?
   var preferences = UserDefaults.standard
   init() {
+    #if DEBUG && targetEnvironment(macCatalyst)
+    if ProcessInfo.processInfo.arguments.contains("-macUITest") {
+      // Isolated Mac UI fixtures: no personal database, preferences, widget output or cloud transport.
+      let suite="HealthMoreMacTests-"+UUID().uuidString
+      preferences=UserDefaults(suiteName:suite)!
+      preferences.set(false,forKey:"showSystemHealth")
+      preferences.set(true,forKey:"systemHealthModeAsked")
+      preferences.set("UA,ALT,Cr",forKey:"pins")
+      preferences.set(true,forKey:"pinsCustomized")
+      preferences.set("UA",forKey:"quickRecordIDs")
+      container=try! ModelContainer(for:Reading.self,Custom.self,configurations:ModelConfiguration(isStoredInMemoryOnly:true,cloudKitDatabase:.none))
+      let db=container.mainContext
+      for (key,values) in [("UA",[368.0,390,382]),("ALT",[25.0,28,24]),("Cr",[81.0,79,86])] {
+        let metric=Metric.all.first{$0.id==key}!
+        for (i,value) in values.enumerated() {
+          db.insert(Reading(metric,value,metric.unit,Date().addingTimeInterval(Double(i-2)*86400),""))
+        }
+      }
+      try! db.save()
+      DesktopStore.container=container;DesktopStore.preferences=preferences
+      return
+    }
+    #endif
+    #if HEALTHMORE_ICLOUD_SYNC && DEBUG
+    if CloudSyncTransportCheck.requested {
+      container=try! ModelContainer(for:Reading.self,Custom.self,configurations:ModelConfiguration(isStoredInMemoryOnly:true,cloudKitDatabase:.none))
+      return
+    }
+    #endif
     for key in ["usageAnalyticsEnabled", "usageAnalytics.queue.debug.v1", "usageAnalytics.queue.release.v1"] {
       UserDefaults.standard.removeObject(forKey: key)
     }
@@ -41,6 +71,11 @@ extension EnvironmentValues {
           preferences.removePersistentDomain(forName:suite)
           if let preservedPeriod{preferences.set(preservedPeriod,forKey:"detailPeriod")}
         }
+        if args.contains("-uiHealthDistantHistory") {
+          preferences.set("GLU",forKey:"pins")
+          preferences.set(true,forKey:"pinsCustomized")
+          preferences.set(365,forKey:"detailPeriod")
+        }
         if args.contains("-uiHealthTransientRefresh") {
           preferences.set("GLU,BP",forKey:"pins")
           preferences.set(true,forKey:"pinsCustomized")
@@ -61,6 +96,20 @@ extension EnvironmentValues {
         }
         if ProcessInfo.processInfo.arguments.contains("-fixtures") {
           preferences.set(true, forKey: "showSystemHealth")
+          preferences.set("requested",forKey:"healthConnectionChoice")
+          preferences.set(HealthBridge().supportedTypeIDs.sorted().joined(separator:"|"),forKey:"healthRequestedTypeIDs")
+        }
+        if args.contains("-uiSystemVisibilityFixture") && !preferences.bool(forKey:"systemVisibilityFixtureSeeded") {
+          preferences.set(true,forKey:"showSystemHealth")
+          preferences.set("",forKey:"healthConnectionChoice")
+          preferences.set("BP,GLU,UA",forKey:"pins")
+          preferences.set(true,forKey:"pinsCustomized")
+          preferences.set("BP,GLU,UA",forKey:"quickRecordIDs")
+        }
+        if args.contains("-uiMiniTrendPaired") {
+          preferences.set(true,forKey:"showSystemHealth");preferences.set("requested",forKey:"healthConnectionChoice")
+          preferences.set(HealthBridge().supportedTypeIDs.sorted().joined(separator:"|"),forKey:"healthRequestedTypeIDs")
+          preferences.set("BP,GLU",forKey:"pins");preferences.set(true,forKey:"pinsCustomized");preferences.set("BP,GLU",forKey:"quickRecordIDs")
         }
         Self.migrateSystemHealthChoice(preferences)
         let config:ModelConfiguration
@@ -70,6 +119,9 @@ extension EnvironmentValues {
           config=ModelConfiguration(url:folder.appending(path:"HealthMore.store"),cloudKitDatabase:.none)
         } else {config=ModelConfiguration(isStoredInMemoryOnly:true,cloudKitDatabase:.none)}
         container=try! ModelContainer(for: Reading.self,Custom.self,configurations:config)
+        #if HEALTHMORE_ICLOUD_SYNC
+        if args.contains("-cloudSyncCheck") { CloudSyncLocalCheck.run(container); return }
+        #endif
         if ProcessInfo.processInfo.arguments.contains("-reportExportCheck") {
           ReportExportCheck.run()
         } else if ProcessInfo.processInfo.arguments.contains("-exchangeCheck") {
@@ -100,6 +152,18 @@ extension EnvironmentValues {
               }
             }
           }
+          if args.contains("-uiChartScaleAudit") {
+            // A sparse 12-year simulated record set, with opposite extremes
+            // entering the visible year one at a time as a finger pans left.
+            preferences.set(365,forKey:"detailPeriod")
+            let m=Metric.all.first{$0.id=="UA"}!
+            let cal=Calendar.current
+            let yearStart=cal.dateInterval(of:.year,for:Date())!.start
+            for (offset,value) in [(-144,395.0),(-2,48.0),(-1,1350.0)] {
+              let date=cal.date(byAdding:.month,value:offset,to:yearStart)!
+              db.insert(Reading(m,value,m.unit,date,""))
+            }
+          }
           // Website-only annual timeline: fictitious lab values at distinct dates, plus the recent samples below.
           if ProcessInfo.processInfo.arguments.contains("-annualLabFixtures") {
             let m = Metric.all.first { $0.id == "UA" }!
@@ -126,11 +190,23 @@ extension EnvironmentValues {
           preferences.set("weight,HR,FPG", forKey: "pins")
           preferences.set(true, forKey: "pinsCustomized")
           let db = container.mainContext
+          if args.contains("-weightStyleFixture") {
+            preferences.set(365,forKey:"detailPeriod")
+            let m=Metric.all.first{$0.id=="weight"}!
+            let cal=Calendar.current,start=cal.dateInterval(of:.year,for:Date())!.start
+            // Synthetic 67.43 kg mean with missing months and a known prior
+            // reading. Reproduce the comparison geometry without real health data.
+            for (offset,value) in [(-1,67.1),(0,67.0),(2,67.5),(4,68.9),(6,66.7),(7,67.3),(9,67.2),(11,67.4)] {
+              let day=cal.date(byAdding:.month,value:offset,to:start)!
+              db.insert(Reading(m,value,m.unit,day.addingTimeInterval(10*86400),""))
+            }
+          }
           for (key, values) in [
             ("weight", [63.8, 63.5, 63.7, 63.2, 63.4, 63.1, 62.8, 63.0, 62.6]),
             ("HR", [72, 68, 71, 67, 70, 69, 72, 66, 68]),
             ("FPG", [5.1, 5.3, 5.0, 5.2, 5.1, 4.9, 5.0, 5.2, 5.1]),
           ] {
+            if key=="weight" && args.contains("-weightStyleFixture"){continue}
             let m = Metric.all.first { $0.id == key }!
             for (i, v) in values.enumerated() {
               let day = Calendar.current.date(byAdding: .day, value: (i - 8) * 2, to: Date())!
@@ -141,6 +217,19 @@ extension EnvironmentValues {
             }
           }
           try! db.save()
+        }
+        if args.contains("-uiSystemVisibilityFixture") && !preferences.bool(forKey:"systemVisibilityFixtureSeeded") {
+          let db=container.mainContext
+          let ua=Metric.all.first{$0.id=="UA"}!
+          db.insert(Reading(ua,382,ua.unit,Date().addingTimeInterval(-600),""))
+          if args.contains("-uiSystemVisibilityLocal") {
+            let pair=Metric.all.first{$0.id=="BP"}!
+            let glucose=Metric.all.first{$0.id=="GLU"}!
+            let r=Reading(pair,132,pair.unit,Date().addingTimeInterval(-600),"");r.secondary=82
+            db.insert(r);db.insert(Reading(glucose,5.2,glucose.unit,Date().addingTimeInterval(-600),""))
+          }
+          try! db.save()
+          preferences.set(true,forKey:"systemVisibilityFixtureSeeded")
         }
         return
       }
@@ -161,10 +250,34 @@ extension EnvironmentValues {
   }
   var body: some Scene {
     WindowGroup {
-      SecurityRoot(preferences: preferences) { Home(healthPreferenceStore:preferences) }
+      #if HEALTHMORE_ICLOUD_SYNC && DEBUG
+      if CloudSyncTransportCheck.requested {
+        Text("CloudKit QA").task {await CloudSyncTransportCheck.run()}
+      } else { normalRoot }
+      #else
+      normalRoot
+      #endif
+    }.modelContainer(container)
+  }
+  private var normalRoot:some View {
+      ReminderRoot(preferences:preferences) {
+        SecurityRoot(preferences: preferences) {
+          #if HEALTHMORE_ICLOUD_SYNC
+          CloudSyncRoot(preferences:preferences) { Home(healthPreferenceStore:preferences) }
+          #else
+          Home(healthPreferenceStore:preferences)
+          #endif
+        }
+      }
         .environment(\.healthPreferences, preferences).defaultAppStorage(preferences)
         .preferredColorScheme(testScheme).tint(Color(uiColor: .systemOrange))
-    }
-    .modelContainer(container)
+        #if targetEnvironment(macCatalyst)
+        .onAppear {
+          // Use the native resizable window, keeping space for keyboard and sidebar navigation.
+          for scene in UIApplication.shared.connectedScenes.compactMap({$0 as? UIWindowScene}) {
+            scene.sizeRestrictions?.minimumSize=CGSize(width:700,height:480)
+          }
+        }
+        #endif
   }
 }

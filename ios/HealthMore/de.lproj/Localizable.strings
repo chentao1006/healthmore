@@ -1,6 +1,6 @@
 "Widgets and shortcuts" = "Widgets und Kurzbefehle";
 "Show on Home Screen" = "Auf dem Startbildschirm anzeigen";
-"Edit the widget to choose a metric" = "Widget bearbeiten und Messgröße wählen";
+"Edit the widget to choose a metric" = "Gedrückt halten und Widget bearbeiten";
 "Choose one metric per widget. Others may see local readings. App lock hides them." = "Wähle pro Widget eine Messgröße. Andere können Werte sehen. Die App-Sperre blendet sie aus.";
 "Quick record" = "Schnelleintrag";
 "Open metric" = "Messgröße öffnen";
@@ -19,6 +19,19 @@
 "Open HealthMore" = "HealthMore öffnen";
 "HealthMore" = "HealthMore";
 "Open HealthMore to set up your widget" = "Widget in HealthMore einrichten";
-"Quick record and recent local measurements" = "Schnelleintrag und lokale Messwerte";
+"Recent readings and trends" = "Letzte Messwerte und Verlauf";
 
 "Second value" = "Zweiter Wert";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "Öffne zuerst HealthMore und erlaube den Schreibzugriff auf Apple Health.";
+"Record this metric in HealthMore or Apple Health." = "Erfasse den Messwert in HealthMore oder Apple Health.";
+
+"Open HealthMore to view this metric" = "Messgröße in HealthMore anzeigen";
+
+"Widget system metrics" = "Systemmesswerte";
+"Widget supplemental metrics" = "Ergänzungen";
+"Widget custom metrics" = "Eigene Messwerte";
+
+"Show record button" = "Erfassungstaste anzeigen";
+
+"Widget pinned metrics" = "Angeheftet";

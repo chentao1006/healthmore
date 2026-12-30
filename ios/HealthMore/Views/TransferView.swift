@@ -30,7 +30,7 @@ extension Archive {
     }
     let records = try db.fetch(FetchDescriptor<Reading>(sortBy: [SortDescriptor(\.date)]))
     return Archive(
-      custom: custom.map { Definition(id: $0.key, title: $0.title, unit: $0.unit) },
+      custom: custom.map { Definition(id: $0.key, title: $0.title, unit: $0.unit,icon:CustomIconKey.normalized($0.icon)) },
       records: records.map {
         Sample(
           id: $0.id.uuidString.lowercased(), metric: $0.key, raw: $0.raw, unit: $0.unit,
@@ -54,12 +54,12 @@ extension Archive {
     for d in local.custom + plan.custom {
       metrics[d.id] = Metric(
         id: d.id, name: [d.title, d.title, d.title], group: ["自定义", "自訂", "Custom"], unit: d.unit,
-        factors: [d.unit: 1])
+        factors: [d.unit: 1],icon:CustomIconKey.normalized(d.icon))
     }
     guard !db.hasChanges else { throw ExchangeError.conflict }
     do {
       for d in plan.custom {
-        let m = Custom(d.title, d.unit)
+        let m = Custom(d.title, d.unit,icon:d.icon)
         m.key = d.id
         db.insert(m)
       }
@@ -143,7 +143,11 @@ struct TransferView: View {
     rows.filter { matches($0.key, $0.date) }.count
   }
   private func matches(_ key: String, _ date: Date) -> Bool {
+    // Complete encrypted backup always preserves all local records. Plain
+    // scope/count/file follow the same hidden-system metric policy as reports.
+    if kind == .healthmore {return true}
     let cal = Calendar.current
+    guard !hiddenSystemMetricIDs.contains(canonicalMetricID(key)) else {return false}
     return (scope.isEmpty || canonicalMetricID(key) == scope)
       && (!filtered
         || (date >= cal.startOfDay(for: from)
@@ -321,7 +325,8 @@ struct TransferView: View {
     busy = true
     do {
       var data = try Archive.snapshot(db, prefs)
-      if !scope.isEmpty || filtered {
+      let omitsHiddenRecords=data.records.contains{hiddenSystemMetricIDs.contains(canonicalMetricID($0.metric))}
+      if kind != .healthmore && (!scope.isEmpty || filtered || omitsHiddenRecords) {
         data.settings = nil
         data.custom.removeAll { !scope.isEmpty && $0.id != scope }
         data.records.removeAll {

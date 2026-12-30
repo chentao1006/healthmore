@@ -1,0 +1,216 @@
+{
+  "AMY": {
+    "canonical_unit": "U/L",
+    "category": "Pancreas",
+    "references": [
+      "https://medlineplus.gov/lab-tests/amylase-test/"
+    ],
+    "specimen": "blood/serum"
+  },
+  "BASO-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/Overview/42120"
+    ],
+    "specimen": "whole blood"
+  },
+  "CPEP": {
+    "canonical_unit": "ng/mL",
+    "category": "Glucose",
+    "references": [
+      "https://medlineplus.gov/lab-tests/c-peptide-test/",
+      "https://www.mayocliniclabs.com/test-catalog/overview/8804"
+    ],
+    "specimen": "blood/serum"
+  },
+  "D-Dimer-DDU": {
+    "canonical_unit": "ng/mL(DDU)",
+    "category": "Coagulation",
+    "references": [
+      "https://loinc.org/48066-5",
+      "https://loinc.org/kb/users-guide/loinc-technical-briefs/d-dimer-revisions-in-loinc"
+    ],
+    "specimen": "plasma"
+  },
+  "D-Dimer-FEU": {
+    "canonical_unit": "ng/mL(FEU)",
+    "category": "Coagulation",
+    "references": [
+      "https://loinc.org/48065-7",
+      "https://loinc.org/kb/users-guide/loinc-technical-briefs/d-dimer-revisions-in-loinc"
+    ],
+    "specimen": "plasma"
+  },
+  "EOS-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/Overview/42120"
+    ],
+    "specimen": "whole blood"
+  },
+  "FIB-Clauss": {
+    "canonical_unit": "g/L",
+    "category": "Coagulation",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/602173",
+      "https://www.mayocliniclabs.com/test-catalog/overview/603308"
+    ],
+    "specimen": "plasma"
+  },
+  "INR": {
+    "canonical_unit": "",
+    "category": "Coagulation",
+    "references": [
+      "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+    ],
+    "specimen": "plasma"
+  },
+  "LIP": {
+    "canonical_unit": "U/L",
+    "category": "Pancreas",
+    "references": [
+      "https://medlineplus.gov/lab-tests/lipase-tests/"
+    ],
+    "specimen": "blood/serum"
+  },
+  "LYMPH-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/Overview/42120"
+    ],
+    "specimen": "whole blood"
+  },
+  "MONO-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/Overview/42120"
+    ],
+    "specimen": "whole blood"
+  },
+  "NEUT-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/Overview/42120"
+    ],
+    "specimen": "whole blood"
+  },
+  "NT-proBNP": {
+    "canonical_unit": "pg/mL",
+    "category": "Cardiovascular",
+    "references": [
+      "https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/"
+    ],
+    "specimen": "blood/serum"
+  },
+  "P4": {
+    "canonical_unit": "ng/mL",
+    "category": "Hormones",
+    "references": [
+      "https://medlineplus.gov/lab-tests/progesterone-test/"
+    ],
+    "specimen": "blood/serum"
+  },
+  "PT": {
+    "canonical_unit": "s",
+    "category": "Coagulation",
+    "references": [
+      "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+    ],
+    "specimen": "plasma"
+  },
+  "RDW-SD": {
+    "canonical_unit": "fL",
+    "category": "CBC",
+    "references": [
+      "https://loinc.org/115742-9",
+      "https://loinc.org/21000-5"
+    ],
+    "specimen": "whole blood"
+  },
+  "RET-ABS": {
+    "canonical_unit": "10⁹/L",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/616856"
+    ],
+    "specimen": "whole blood"
+  },
+  "RET-PCT": {
+    "canonical_unit": "%",
+    "category": "CBC",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/616856"
+    ],
+    "specimen": "whole blood"
+  },
+  "TCO2": {
+    "canonical_unit": "mmol/L",
+    "category": "Electrolytes",
+    "references": [
+      "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/"
+    ],
+    "specimen": "serum"
+  },
+  "TIBC": {
+    "canonical_unit": "μmol/L",
+    "category": "Nutrition",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/621385"
+    ],
+    "specimen": "serum"
+  },
+  "TPOAb": {
+    "canonical_unit": "IU/mL",
+    "category": "Thyroid",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/82041"
+    ],
+    "specimen": "serum"
+  },
+  "TRF": {
+    "canonical_unit": "g/L",
+    "category": "Nutrition",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/800154"
+    ],
+    "specimen": "serum"
+  },
+  "TSAT": {
+    "canonical_unit": "%",
+    "category": "Nutrition",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/621385"
+    ],
+    "specimen": "serum"
+  },
+  "TT": {
+    "canonical_unit": "s",
+    "category": "Coagulation",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/603308"
+    ],
+    "specimen": "plasma"
+  },
+  "TgAb": {
+    "canonical_unit": "IU/mL",
+    "category": "Thyroid",
+    "references": [
+      "https://www.mayocliniclabs.com/test-catalog/overview/82041"
+    ],
+    "specimen": "serum"
+  },
+  "aPTT": {
+    "canonical_unit": "s",
+    "category": "Coagulation",
+    "references": [
+      "https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/",
+      "https://www.mayocliniclabs.com/test-catalog/overview/603308"
+    ],
+    "specimen": "plasma"
+  }
+}

@@ -21,8 +21,8 @@ class LocalizationTest {
             val config=Configuration(context.resources.configuration)
             config.setLocales(LocaleList(Locale.forLanguageTag(language)))
             val rows=catalog(context.createConfigurationContext(config))
-            assertEquals(223,rows.size)
-            assertEquals(74,rows.count { it.supplemental })
+            assertEquals(249,rows.size)
+            assertEquals(100,rows.count { it.supplemental })
             assertTrue(rows.filter { it.supplemental }.all { !metricAbout(it).isNullOrBlank() })
             assertNull(metricAbout(rows.single { it.id == "weight" }))
             assertEquals(weight,rows.single { it.id=="weight" }.title)
@@ -36,6 +36,12 @@ class LocalizationTest {
             config.setLocales(LocaleList(Locale.forLanguageTag(language)))
             val rows=catalog(context.createConfigurationContext(config))
             assertTrue(rows.filter { it.supplemental }.all { !metricAbout(it).isNullOrBlank() })
+            assertEquals(249,rows.size)
+            assertEquals(100,rows.count{it.supplemental})
+            for(id in listOf("D-Dimer-FEU","D-Dimer-DDU","CPEP","TPOAb","TgAb","AMY","LIP","PT","INR")){
+                val m=rows.single{it.id==id}
+                assertTrue(id,m.supplemental && m.availableLocally && !metricAbout(m).isNullOrBlank())
+            }
             val localized=context.createConfigurationContext(config)
             assertEquals(if(language.startsWith("zh"))"健康益" else "HealthMore",localized.getString(R.string.app_name))
         }

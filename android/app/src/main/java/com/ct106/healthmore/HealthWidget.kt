@@ -22,12 +22,62 @@ import androidx.glance.layout.*
 import androidx.glance.text.*
 import androidx.glance.color.ColorProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.room.Room
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
 internal fun widgetKey(id: Int) = "widget.metric.$id"
+internal fun widgetQuickKey(id: Int) = "widget.quick.$id"
+internal fun widgetShowsQuick(prefs:SharedPreferences,id:Int)=prefs.getBoolean(widgetQuickKey(id),true)
+// Bounded display-only cache in private non-backed-up storage, never Room.
+internal object WidgetHealthPreview {
+    private const val name="widget-health-preview.json"
+    private fun file(context:Context)=android.util.AtomicFile(java.io.File(context.noBackupFilesDir,name))
+    @Synchronized fun clear(context:Context){file(context).delete()}
+    @Synchronized fun publish(context:Context,health:HealthSnapshot,enabled:Boolean) {
+        val prefs=context.getSharedPreferences("settings",Context.MODE_PRIVATE)
+        if(!enabled || !desktopAllowed(prefs) || !health.granted){clear(context);return}
+        val obj=org.json.JSONObject()
+        obj.put("ids",org.json.JSONArray(health.systemMetrics.sorted()))
+        val rows=org.json.JSONObject()
+        health.rows.filter {it.isHealthReading() && it.value.isFinite() && it.secondary?.isFinite()!=false}
+            .groupBy {it.metric}.forEach { (id,values)->
+                rows.put(id,org.json.JSONArray(values.sortedByDescending{it.time}.take(14).map {r->
+                    org.json.JSONObject().put("value",r.value).put("time",r.time).put("unit",r.unit).apply {
+                        r.secondary?.let{put("secondary",it)}
+                    }
+                }))
+            }
+        obj.put("rows",rows)
+        val target=file(context)
+        var stream:java.io.FileOutputStream?=null
+        try {stream=target.startWrite();stream.write(obj.toString().toByteArray());target.finishWrite(stream)}
+        catch(_:Exception){stream?.let{target.failWrite(it)};target.delete()}
+    }
+    @Synchronized private fun read(context:Context):org.json.JSONObject? {
+        val prefs=context.getSharedPreferences("settings",Context.MODE_PRIVATE)
+        if(!desktopAllowed(prefs) || !prefs.getBoolean("show_system_health",false))return null
+        return runCatching{org.json.JSONObject(String(file(context).readFully()))}.getOrNull()
+    }
+    fun ids(context:Context):Set<String> {
+        val ids=read(context)?.optJSONArray("ids")?:return emptySet()
+        return (0 until ids.length()).map{ids.getString(it)}.toSet()
+    }
+    fun rows(context:Context,id:String):List<Reading> {
+        val array=read(context)?.optJSONObject("rows")?.optJSONArray(id)?:return emptyList()
+        return (0 until array.length()).mapNotNull {i-> runCatching {
+            val r=array.getJSONObject(i);val value=r.getDouble("value");val unit=r.getString("unit")
+            Reading("health-connect:widget:$id:$i",id,value,unit,value,unit,r.getLong("time"),"",secondary=r.optDouble("secondary").takeIf{it.isFinite()})
+        }.getOrNull() }
+    }
+}
 internal fun widgetSelection(prefs: SharedPreferences, id: Int): String? =
     if (desktopAllowed(prefs)) prefs.getString(widgetKey(id), null) else null
 
@@ -39,7 +89,7 @@ internal object HealthDatabase {
     @Volatile private var store:Store?=null
     fun get(context:Context):Store=store ?: synchronized(this) {
         store ?: Room.databaseBuilder(context.applicationContext,Store::class.java,"healthmore.db")
-            .addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build().also {store=it}
+            .addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build().also {store=it}
     }
 }
 
@@ -58,7 +108,7 @@ internal fun desktopIntent(context:Context,key:String,add:Boolean):Intent =
     }
 
 internal fun desktopAllowed(prefs:SharedPreferences)=
-    prefs.getBoolean(DESKTOP_ENABLED,false) && !prefs.getBoolean(SECURITY_ENABLED,false)
+    !prefs.getBoolean(SECURITY_ENABLED,false)
 
 internal fun publishShortcuts(context:Context,metrics:List<Metric>) {
     val service=context.getSystemService(ShortcutManager::class.java) ?: return
@@ -85,18 +135,18 @@ internal fun publishShortcuts(context:Context,metrics:List<Metric>) {
     if(existing!=shortcuts.map{it.id to it.shortLabel.toString()}) service.setDynamicShortcuts(shortcuts)
 }
 
-internal data class DesktopRow(val key:String,val name:String,val text:String,val unit:String,val time:String,val points:List<Reading>)
+internal data class DesktopRow(val key:String,val name:String,val text:String,val unit:String,val time:String,val points:List<Reading>,val customIcon:String?=null,val custom:Boolean=false,val colorKey:String="",val canRecord:Boolean=true,val paired:Boolean=false)
 
 internal suspend fun widgetCatalog(context: Context): List<Metric> = withContext(Dispatchers.IO) {
     val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     if (!desktopAllowed(prefs)) return@withContext emptyList()
     val custom = HealthDatabase.get(context).records().allCustom().map {
-        Metric(it.id,it.title,"",it.unit,mapOf(it.unit to 1.0),it.title,isCustom=true)
+        Metric(it.id,it.title,"",it.unit,mapOf(it.unit to 1.0),it.title,isCustom=true,customIcon=normalizedCustomIcon(it.icon))
     }
-    val system = prefs.getBoolean("show_system_health",false)
+    val system = WidgetHealthPreview.ids(context)
     val definitions=catalog(context)
     val componentIds=definitions.flatMap{it.fields}.toSet()
-    custom + definitions.filter { it.id !in legacyGlucoseIds && ((system || it.availableLocally) && it.id !in componentIds) }
+    custom + definitions.filter { it.id !in legacyGlucoseIds && ((it.id in system || it.availableLocally) && it.id !in componentIds) }
 }
 
 private suspend fun desktopRow(context: Context, id: Int): DesktopRow? = withContext(Dispatchers.IO) {
@@ -105,40 +155,35 @@ private suspend fun desktopRow(context: Context, id: Int): DesktopRow? = withCon
     val m = widgetCatalog(context).firstOrNull { it.id == key } ?: return@withContext null
     val dao = HealthDatabase.get(context).records()
     val ids=if(m.id=="GLU") listOf("GLU","FPG","PPG") else listOf(m.id)
-    val points=dao.desktopHistory(ids)
+    val native = if(metricSource(m)==MetricSource.SYSTEM && canReadWidgetMetric(context,m.id)) WidgetHealthPreview.rows(context,m.id) else emptyList()
+    val points=mergeHealthReadings(dao.desktopHistory(ids),native).take(14)
     val latest=points.firstOrNull()
     val (text,unit)=latest?.let {
         val (v,u)=displayReading(m,it,prefs.getString("unit."+m.id,null))
         m.readingText(v,it.secondary,u) to displayUnit(u,m)
     } ?: (context.getString(R.string.desktop_empty) to "")
     if (widgetSelection(prefs,id) == key)
-        DesktopRow(m.id,m.title,text,unit,latest?.let{timestamp(it.time)} ?: "",points)
+        DesktopRow(m.id,m.title,text,unit,latest?.let{timestamp(it.time)} ?: "",points,m.customIcon,m.isCustom,metricGlyphKey(m),m.canCreateReading(),m.fields.isNotEmpty())
     else null
 }
 
-internal fun miniChart(rows:List<Reading>):Bitmap {
-    val image=Bitmap.createBitmap(360,94,Bitmap.Config.ARGB_8888)
-    if(rows.isEmpty()) return image
-    val canvas=Canvas(image)
-    val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply {color=0xffeb8500.toInt();strokeWidth=6f;strokeCap=Paint.Cap.ROUND}
-    val start=rows.minOf{it.time}
-    val end=rows.maxOf{it.time}
-    val values=rows.flatMap { listOfNotNull(it.value,it.secondary) }
-    val low=values.min()
-    val high=values.max()
-    var previous:Pair<Float,Float>?=null
-    for(r in rows) {
-        val x=if(start==end)180f else 9f+342f*((r.time-start).toDouble()/(end-start)).toFloat()
-        val y=if(high==low)47f else 85f-76f*((r.value-low)/(high-low)).toFloat()
-        if(r.secondary!=null) {
-            val bottom=if(high==low)47f else 85f-76f*((r.secondary-low)/(high-low)).toFloat()
-            canvas.drawLine(x,y,x,bottom,paint)
-            canvas.drawCircle(x,bottom,7f,paint)
-        } else previous?.let {canvas.drawLine(it.first,it.second,x,y,paint)}
-        canvas.drawCircle(x,y,7f,paint)
-        previous=x to y
+internal fun miniChart(rows:List<Reading>,ink:Color,subtle:Color,paired:Boolean,widthDp:Float,heightDp:Float,density:Float):Bitmap {
+    val width=(widthDp*density).toInt().coerceAtLeast(1)
+    val height=(heightDp*density).toInt().coerceAtLeast(1)
+    val image=ImageBitmap(width,height)
+    val points=cardTrendPoints(rows,paired)
+    CanvasDrawScope().draw(Density(density),LayoutDirection.Ltr,androidx.compose.ui.graphics.Canvas(image),Size(width.toFloat(),height.toFloat())) {
+        drawCardTrend(points,ink,subtle)
     }
-    return image
+    return image.asAndroidBitmap()
+}
+
+internal fun widgetCategoryGlyph(key:String,ink:Long):Bitmap {
+    val image=ImageBitmap(96,96)
+    CanvasDrawScope().draw(Density(1f),LayoutDirection.Ltr,androidx.compose.ui.graphics.Canvas(image),Size(96f,96f)) {
+        drawCategoryGlyph(key,Color(ink))
+    }
+    return image.asAndroidBitmap()
 }
 
 internal var desktopRevision by mutableIntStateOf(0)
@@ -163,7 +208,7 @@ class HealthWidgetReceiver:GlanceAppWidgetReceiver() {
     override val glanceAppWidget=HealthMoreWidget()
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         val editor = context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit()
-        appWidgetIds.forEach { editor.remove(widgetKey(it)) }
+        appWidgetIds.forEach { editor.remove(widgetKey(it)).remove(widgetQuickKey(it)) }
         editor.apply()
         super.onDeleted(context, appWidgetIds)
     }
@@ -195,18 +240,23 @@ class HealthWidgetReceiver:GlanceAppWidgetReceiver() {
                 .setIdentifier("widget.$widgetId") else Intent(context,MainActivity::class.java)
             Column(GlanceModifier.fillMaxSize().clickable(actionStartActivity(target)),
                 verticalAlignment=Alignment.CenterVertically) {
-                Text(context.getString(R.string.app_name),style=TextStyle(color=accent,fontSize=18.sp,fontWeight=FontWeight.Bold))
+                Row(verticalAlignment=Alignment.CenterVertically) {
+                    Image(ImageProvider(R.mipmap.ic_launcher),null,modifier=GlanceModifier.size(29.dp).padding(end=5.dp))
+                    Text(context.getString(R.string.app_name),style=TextStyle(color=main,fontSize=16.sp,fontWeight=FontWeight.Bold))
+                }
                 Text(context.getString(if(enabled) R.string.widget_metrics else R.string.desktop_setup),style=TextStyle(color=main,fontSize=13.sp))
             }
         } else {
             val compact = size.width < 240.dp
+            val palette = categoryColorPair(r.colorKey)
+            val ink = ColorProvider(day=Color(palette.first),night=Color(palette.second))
+            val night = (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES
             val open = actionStartActivity(desktopIntent(context,r.key,false))
             Row(GlanceModifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                if(r.custom)Image(ImageProvider(customIcon(r.customIcon).drawable),null,modifier=GlanceModifier.size(20.dp).padding(end=3.dp).clickable(open),colorFilter=ColorFilter.tint(ink))
+                else Image(ImageProvider(widgetCategoryGlyph(r.colorKey,if(night)palette.second else palette.first)),null,modifier=GlanceModifier.size(20.dp).padding(end=3.dp).clickable(open))
                 Text(r.name,modifier=GlanceModifier.defaultWeight().clickable(open),
-                    style=TextStyle(color=main,fontWeight=FontWeight.Bold,fontSize=15.sp),maxLines=2)
-                Image(ImageProvider(android.R.drawable.ic_input_add),context.getString(R.string.desktop_log)+" "+r.name,
-                    modifier=GlanceModifier.size(32.dp).clickable(actionStartActivity(desktopIntent(context,r.key,true))).padding(4.dp),
-                    colorFilter=ColorFilter.tint(accent))
+                    style=TextStyle(color=main,fontWeight=FontWeight.Bold,fontSize=if(compact)14.sp else 15.sp),maxLines=2)
             }
             Column(GlanceModifier.fillMaxWidth().defaultWeight().clickable(open)) {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment=Alignment.Bottom) {
@@ -218,10 +268,19 @@ class HealthWidgetReceiver:GlanceAppWidgetReceiver() {
                                 fontWeight=FontWeight.Normal),maxLines=2)
                     }
                 }
-                if(r.time.isNotEmpty()) Text(r.time,style=TextStyle(color=subtle,fontSize=11.sp),maxLines=2)
-                if(size.height>=136.dp && r.points.isNotEmpty()) {
-                    Image(ImageProvider(miniChart(r.points)),r.name,
-                        modifier=GlanceModifier.fillMaxWidth().defaultWeight())
+                if(size.height>=136.dp && r.points.isNotEmpty() && !r.paired) {
+                    Box(GlanceModifier.fillMaxWidth().defaultWeight(),contentAlignment=Alignment.Center) {
+                        Image(ImageProvider(miniChart(r.points,Color(if(night)palette.second else palette.first),Color(if(night)0xffc2c2c8 else 0xff4a4a52),r.paired,(size.width.value-24).coerceAtLeast(1f),34f,context.resources.displayMetrics.density)),r.name,
+                            modifier=GlanceModifier.fillMaxWidth().height(34.dp))
+                    }
+                }
+            }
+            Row(GlanceModifier.fillMaxWidth().height(28.dp),verticalAlignment=Alignment.CenterVertically) {
+                if(r.time.isNotEmpty())Text(r.time,modifier=GlanceModifier.defaultWeight(),style=TextStyle(color=subtle,fontSize=10.sp),maxLines=1)
+                else Spacer(GlanceModifier.defaultWeight())
+                if(r.canRecord && widgetShowsQuick(context.getSharedPreferences("settings",Context.MODE_PRIVATE),widgetId)) {
+                    Image(ImageProvider(android.R.drawable.ic_input_add),context.getString(R.string.desktop_log)+" "+r.name,
+                        modifier=GlanceModifier.size(28.dp).clickable(actionStartActivity(desktopIntent(context,r.key,true))).padding(2.dp),colorFilter=ColorFilter.tint(ink))
                 }
             }
         }

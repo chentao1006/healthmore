@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **免费下载**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=1"><img src="assets/badges/android-apk.svg" alt="下载 Android APK" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=6"><img src="assets/badges/android-apk.svg" alt="下载 Android APK" width="135" height="40"></a>
 
 App Store 审核中 · Google Play 尚未发布
 
@@ -15,14 +15,14 @@ App Store 审核中 · Google Play 尚未发布
 
 iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在设置中主动检查更新，点击下载后由系统浏览器下载。此操作仅获取版本信息。不同渠道的 APK 签名可能不同，请沿用原安装渠道更新；不要为了切换渠道卸载应用，以免丢失本地记录，先做好加密备份。
 
-当前官网下载版 1.0 支持只读连接（74 项补充指标）。本次送审新版扩展至 100 项；在受支持的系统指标录入页面，用户可明确选择保存到 Apple 健康或 Health Connect，并在系统权限提示中授权该类型写入。系统存储这条记录，应用不另存一份；编辑、删除已有系统记录请在来源健康应用操作。某些结构化记录需单独授权读取、依系统支持在本机查看。不会自动写入或联网。
+当前官网下载版 1.0（构建 6）包含 100 项补充指标。在受支持的系统指标录入页面，用户可明确选择保存到 Apple 健康或 Health Connect，并在系统权限提示中授权该类型写入。系统存储这条记录，应用不另存一份；编辑、删除已有系统记录请在来源健康应用操作。某些结构化记录需单独授权读取、依系统支持在本机查看。不会自动写入或联网。
 <!-- distribution-links:end -->
 
 
 
 补充系统健康未覆盖或不便录入的化验指标 · Lab & Health Metrics
 
-提供 74 项补充化验指标，涵盖血常规、肝肾功能、血脂、炎症等 12 类报告项目，集中查看长期趋势，也可创建自定义指标。健康益是系统健康应用的补充，不替代医学诊断。系统健康数据显示默认关闭，首次启动可选择开启，随后可选连接 Apple 健康（iOS）或 Health Connect（Android），经授权只读支持的既有记录，与手动记录一起查看。关闭后仅显示补充及自定义指标，不查询系统健康、不提示连接；本机记录、置顶和系统权限均保留，设置中可重新开启。平台数据仅在设备内存中用于展示和用户明确要求的本地报告，不写入源平台、不上传，不进入应用数据库或完整迁移备份。应用的健康记录功能可完全离线使用，不收集使用统计，也不向服务器发送健康记录或设备标识。用户选择的文件存储服务及系统备份由相应服务独立管理。
+提供 100 项补充化验指标，涵盖血常规、肝肾功能、血脂、炎症等 14 类报告项目，集中查看长期趋势，也可创建自定义指标。健康益是系统健康应用的补充，不替代医学诊断。系统健康数据显示默认关闭，首次启动可选择开启，随后可选连接 Apple 健康（iOS / iPadOS）或 Health Connect（Android），经授权只读支持的既有记录，与手动记录一起查看。关闭后仅显示补充及自定义指标，不查询系统健康、不提示连接；本机记录、置顶和系统权限均保留，设置中可重新开启。平台数据仅在设备内存中用于展示和用户明确要求的本地报告，仅在用户明确保存并得到授权时写入来源平台，不上传，不进入应用数据库或完整迁移备份。应用的健康记录功能可完全离线使用，不收集使用统计，也不向服务器发送健康记录或设备标识。用户选择的文件存储服务及系统备份由相应服务独立管理。
 
 1.0 首发版本准备发布，商店公开状态以实际审核结果为准。支持简体中文、繁体中文、英文、日语、韩语、德语，随系统/应用语言切换；所有内置指标及界面均已提供对应译文。支持按分类浏览、搜索、快速记录、置顶、创建数值指标、记录数值与备注、查看历史和趋势、编辑记录、确认删除、设置摘要显示内容。手动记录保存在本地数据库；已授权的系统健康数据仅在设备内存中展示。支持手动记录的离线加密备份和双端合并导入，不提供跨平台自动同步。详见[手动备份与换机](docs/transfer.md)。
 
@@ -38,7 +38,7 @@ iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在�
 
 ## 本地开发
 
-- iOS 17+ · 用 Xcode 打开 `ios/HealthMore.xcodeproj`，选择 HealthMore 和 iPhone 模拟器。
+- iOS / iPadOS 17+ · 用 Xcode 打开 `ios/HealthMore.xcodeproj`，选择 HealthMore 和 iPhone 或 iPad 模拟器。
 - Android 10+ · 用 Android Studio 打开 `android/`，或在该目录执行 `./gradlew assembleDebug`。使用 JDK 17 和 Android SDK 36。
 - 共享指标 · 修改 `shared/catalog.txt` 后在仓库根目录执行 `swift scripts/generate.swift`，再运行 `python3 scripts/test_catalog.py` 和 `python3 scripts/test_localizations.py`。发布后保留既有 ID 和标准单位。其他语言的界面、指标和分类译文放在共享的 `shared/metrics/translations.json`，不改变指标 ID 或数据格式。繁体术语由转换生成，仍须校对。
 
@@ -53,7 +53,7 @@ iOS 与 Google Play 版通过各自商店更新。官网 Android APK 版可在�
 ## 界面与回归测试
 
 - [双端截图图册](docs/screenshots/index.html) 直接用浏览器打开。原始 PNG 在同目录的 ios 和 android 子目录。更换截图后在仓库根目录运行 `python3 scripts/gallery.py`。
-- iOS 在 Xcode 中选择 HealthMore 和 iPhone 模拟器，按 ⌘U。测试通过内存数据库和独立偏好设置运行，截图保存在测试附件中。
+- iOS 在 Xcode 中选择 HealthMore 和 iPhone 或 iPad 模拟器，按 ⌘U。测试通过内存数据库和独立偏好设置运行，截图保存在测试附件中。
 - Android 在一次性模拟器上运行 `cd android && ./gradlew connectedDebugAndroidTest`。数据库回归测试使用内存库。截图用例需显式指定 instrumentation 参数 `fixtures=yes`，仅在空记录的模拟器中使用，会写入 27 条演示记录并设置置顶项。
 
 ## 官网与声明
@@ -68,7 +68,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 小组件与快捷指令
 
-每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。每个小组件可独立关闭「显示记录按钮」。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康益，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。
+每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康益，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。
 
 添加小组件后，他人可能看到所选指标名称、本地读数和时间。小组件可显示已连接且获授权的系统健康读数，仅在本机保留有限的显示预览，不写入本地记录库。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。
 

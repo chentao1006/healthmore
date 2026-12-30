@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="native_write_destination">Saved only in Health Connect. This measurement does not support notes.</string>
+  <string name="native_write_unsupported">This system measurement cannot be entered here.</string>
+  <string name="native_write_denied">Health Connect read and write access is required. No record was saved.</string>
+  <string name="native_write_unavailable">Health Connect is unavailable. No record was saved.</string>
+  <string name="native_write_failed">Could not save the record. Try again.</string>
+  <string name="native_invalid_value">Check the measurement and its unit. Nothing was saved.</string>
+  <string name="native_source_access">Counts reflect records currently loaded. Manage system records in Health Connect. Only local records can be edited here.</string>
+  <string name="native_show_all_data">Show All Data</string>
+  <string name="native_all_data">All Recorded Data</string>
+  <string name="native_history_edit">Edit</string>
+  <string name="native_history_done">Done</string>
+  <string name="native_history_unavailable">Raw records are unavailable for this metric or permission has not been granted.</string>
+  <string name="native_history_since">Accessible records since</string>
+  <string name="native_history_error">Could not read all system records.</string>
+  <string name="native_history_retry">Retry</string>
+  <string name="native_history_more">Load more</string>
+  <string name="native_history_source">Source</string>
+  <string name="native_history_read_only">System record · read-only. Manage in Health Connect.</string>
+  <string name="native_interval_start">Start time</string>
+  <string name="native_interval_sample_start">Sample / start time</string>
+  <string name="native_interval_end">End time</string>
+  <string name="native_interval_choose">Choose date and time</string>
+  <string name="native_interval_required">Select both actual endpoints. End must be after start and not in the future.</string>
+</resources>

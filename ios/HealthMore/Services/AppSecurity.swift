@@ -52,6 +52,14 @@ import UIKit
 private enum LockCopy: String {
   case security, requireAuth, description, prompt, locked, unlock, failed, unavailable, privacy
   private var strings: [String] {
+    #if targetEnvironment(macCatalyst)
+    switch self {
+    case .description:return ["使用 Touch ID 或 Mac 登录密码验证身份。","使用 Touch ID 或 Mac 登入密碼驗證身分。","Authenticate with Touch ID or your Mac login password.","Touch ID または Mac のログインパスワードで認証します。","Touch ID 또는 Mac 로그인 암호로 인증합니다.","Mit Touch ID oder dem Mac-Anmeldepasswort authentifizieren."]
+    case .unavailable:return ["无法验证身份。请检查 Mac 登录密码与 Touch ID 设置。","無法驗證身分。請檢查 Mac 登入密碼與 Touch ID 設定。","Authentication is unavailable. Check your Mac login password and Touch ID settings.","認証できません。Mac のログインパスワードと Touch ID の設定を確認してください。","인증할 수 없습니다. Mac 로그인 암호와 Touch ID 설정을 확인하세요.","Authentifizierung nicht verfügbar. Prüfen Sie Mac-Anmeldepasswort und Touch-ID-Einstellungen."]
+    case .privacy:return ["启用后在应用锁定时隐藏健康数据。","啟用後在 App 鎖定時隱藏健康資料。","Hides health data when the app is locked.","アプリのロック中は健康データを非表示にします。","앱이 잠겨 있는 동안 건강 데이터를 숨깁니다.","Blendet Gesundheitsdaten aus, solange die App gesperrt ist."]
+    default:break
+    }
+    #endif
     switch self {
     // zh-Hans, zh-Hant, en, ja, ko, de
     case .security: return ["安全", "安全", "Security", "セキュリティ", "보안", "Sicherheit"]
@@ -92,7 +100,6 @@ private enum LockCopy: String {
     if success {
       preferences.set(state.enabled, forKey: Self.preference)
       if state.enabled && preferences === UserDefaults.standard {
-        preferences.set(false,forKey:"desktopEnabled")
         DesktopStore.publish([])
       }
       message = nil

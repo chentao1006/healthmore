@@ -1,6 +1,6 @@
 "Widgets and shortcuts" = "위젯 및 단축어";
 "Show on Home Screen" = "홈 화면에 표시";
-"Edit the widget to choose a metric" = "위젯을 편집해 항목을 선택하세요";
+"Edit the widget to choose a metric" = "길게 눌러 위젯 편집";
 "Choose one metric per widget. Others may see local readings. App lock hides them." = "위젯마다 항목 하나를 선택하세요. 다른 사람에게 보일 수 있으며 앱 잠금 시 숨겨집니다.";
 "Quick record" = "빠른 기록";
 "Open metric" = "지표 열기";
@@ -19,6 +19,19 @@
 "Open HealthMore" = "HealthMore 열기";
 "HealthMore" = "HealthMore";
 "Open HealthMore to set up your widget" = "HealthMore에서 위젯 설정";
-"Quick record and recent local measurements" = "빠른 기록과 최근 기기 측정값";
+"Recent readings and trends" = "최근 측정값과 추세";
 
 "Second value" = "두 번째 값";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "이 단축어를 사용하기 전에 HealthMore를 열고 Apple 건강 쓰기 권한을 허용하세요.";
+"Record this metric in HealthMore or Apple Health." = "HealthMore 또는 Apple 건강에서 이 지표를 기록하세요.";
+
+"Open HealthMore to view this metric" = "HealthMore에서 이 항목 보기";
+
+"Widget system metrics" = "시스템 지표";
+"Widget supplemental metrics" = "보충 지표";
+"Widget custom metrics" = "사용자 지정 지표";
+
+"Show record button" = "기록 버튼 표시";
+
+"Widget pinned metrics" = "고정";

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_icon">图标</string>
+    <string name="custom_icon_choose">选择图标</string>
+    <string name="custom_icon_edit">修改图标</string>
+    <string name="custom_icon_default">默认</string>
+    <string name="custom_icon_heart">心形</string>
+    <string name="custom_icon_drop">血滴</string>
+    <string name="custom_icon_flask">试剂瓶</string>
+    <string name="custom_icon_pills">药物</string>
+    <string name="custom_icon_leaf">叶子</string>
+    <string name="custom_icon_bolt">能量</string>
+    <string name="custom_icon_moon">月亮</string>
+    <string name="custom_icon_sun">太阳</string>
+    <string name="custom_icon_figure">活动</string>
+    <string name="custom_icon_scale">体重秤</string>
+    <string name="custom_icon_lungs">肺</string>
+    <string name="custom_icon_brain">大脑</string>
+    <string name="custom_icon_fork">饮食</string>
+    <string name="custom_icon_water">饮水</string>
+    <string name="custom_icon_thermometer">温度</string>
+    <string name="custom_icon_clock">时间</string>
+    <string name="custom_icon_star">星形</string>
+</resources>

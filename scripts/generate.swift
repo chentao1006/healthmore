@@ -16,6 +16,7 @@ let aboutData = try Data(contentsOf: URL(fileURLWithPath:"shared/metrics/about.j
 let about = try JSONDecoder().decode([String:[String:String]].self, from: aboutData)
 let aboutLocales: Set<String> = ["zh-Hans", "zh-Hant", "en", "ja", "ko", "de"]
 let nativeRecords = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath:"shared/native-records.json"))) as! [String:[String:Any]]
+let legacyNames = try JSONDecoder().decode([String:[String]].self,from:Data(contentsOf:URL(fileURLWithPath:"shared/metric-aliases.json")))
 var rows = [[String:Any]]()
 var category = [String]()
 var categoryKey = ""
@@ -38,19 +39,25 @@ for line in try String(contentsOfFile:"shared/catalog.txt",encoding:.utf8).compo
  case "FPG","PPG","GLU": factors["mg/dL"]=1/18.018
  case "TC","LDL-C","HDL-C": factors["mg/dL"]=1/38.67
  case "TG": factors["mg/dL"]=1/88.57
+ // Same analyte and same assay only: exact mass/volume rescalings.
+ // FEU and DDU are distinct stable metrics; never convert between them.
+ case "D-Dimer-FEU": factors.merge(["μg/L(FEU)":1,"mg/L(FEU)":1000,"μg/mL(FEU)":1000]){$1}
+ case "D-Dimer-DDU": factors.merge(["μg/L(DDU)":1,"mg/L(DDU)":1000,"μg/mL(DDU)":1000]){$1}
+ case "FIB-Clauss","TRF": factors.merge(["mg/dL":0.01,"g/dL":10]){$1}
+ // Iron-binding capacity expressed as elemental iron, molar mass 55.845 g/mol.
+ case "TIBC": factors["μg/dL"]=10/55.845
  default: if unit=="g/L" { factors["g/dL"]=10 }
  }
  let aggregation = logarithmic.contains(id) ? "latest" : (cumulative.contains(id) || id.hasPrefix("dietary") ? "sum" : "mean")
  let supplemental = p.count > 4 && p[4] == "supplemental"
  var row: [String:Any] = ["id":id,"name":names(p[1],p[2]),"group":category,"groupKey":categoryKey,"supplemental":supplemental,"unit":unit,"factors":factors,"aggregation":aggregation]
- if supplemental {
-   guard let text = about[id], Set(text.keys) == aboutLocales,
-      text.values.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
-     fatalError("Missing localized metric information for \(id)")
-   }
-   row["about"] = text
- } else { precondition(about[id] == nil, "Unexpected information for non-supplemental metric \(id)") }
+ guard let text = about[id], Set(text.keys) == aboutLocales,
+    text.values.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+   fatalError("Missing localized metric information for \(id)")
+ }
+ row["about"] = text
  if let definition = nativeRecords[id] { row.merge(definition) { _, value in value } }
+ if let aliases=legacyNames[id] {row["aliases"]=aliases}
  rows.append(row)
 }
 for (key, definition) in nativeRecords {

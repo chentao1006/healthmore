@@ -1,6 +1,6 @@
 "Widgets and shortcuts" = "ウィジェットとショートカット";
 "Show on Home Screen" = "ホーム画面に表示";
-"Edit the widget to choose a metric" = "ウィジェットを編集して項目を選択";
+"Edit the widget to choose a metric" = "長押ししてウィジェットを編集";
 "Choose one metric per widget. Others may see local readings. App lock hides them." = "ウィジェットごとに1項目を選択します。他の人に見える可能性があります。アプリロックで非表示になります。";
 "Quick record" = "クイック記録";
 "Open metric" = "指標を開く";
@@ -19,6 +19,19 @@
 "Open HealthMore" = "HealthMoreを開く";
 "HealthMore" = "HealthMore";
 "Open HealthMore to set up your widget" = "HealthMoreでウィジェットを設定";
-"Quick record and recent local measurements" = "クイック記録と最近の測定値";
+"Recent readings and trends" = "最近の測定値と推移";
 
 "Second value" = "2つ目の値";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "このショートカットを使う前に HealthMore を開き、ヘルスケアへの書き込みを許可してください。";
+"Record this metric in HealthMore or Apple Health." = "HealthMore または Apple ヘルスケアでこの項目を記録してください。";
+
+"Open HealthMore to view this metric" = "HealthMoreでこの項目を表示";
+
+"Widget system metrics" = "システム指標";
+"Widget supplemental metrics" = "補足指標";
+"Widget custom metrics" = "カスタム指標";
+
+"Show record button" = "記録ボタンを表示";
+
+"Widget pinned metrics" = "ピン留め";

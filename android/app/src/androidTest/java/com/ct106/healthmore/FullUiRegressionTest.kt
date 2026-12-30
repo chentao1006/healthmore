@@ -22,6 +22,7 @@ class FullUiRegressionTest {
  private val inst=InstrumentationRegistry.getInstrumentation()
  private val ctx=inst.targetContext
  private val ui=inst.uiAutomation
+ private val uricLabel get()=catalog(ctx).first{it.id=="UA"}.title
  private fun nodes():List<AccessibilityNodeInfo>{
   fun walk(n:AccessibilityNodeInfo):List<AccessibilityNodeInfo> = listOf(n)+(0 until n.childCount).flatMap{n.getChild(it)?.let(::walk).orEmpty()}
   return ui.rootInActiveWindow?.let(::walk).orEmpty()
@@ -76,11 +77,589 @@ class FullUiRegressionTest {
   error("Could not scroll to $s; visible: "+nodes().mapNotNull{it.text?.toString()?:it.contentDescription?.toString()}.take(24))
  }
  private fun hideKeyboard(){val root=ui.rootInActiveWindow; if(root?.packageName?.toString()?.contains("inputmethod")==true || nodes().any{it.isEditable && it.isFocused}) {ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);SystemClock.sleep(400)}}
+ @Test fun realMetricSourceIconsAcrossNativeScreens(){
+  if(InstrumentationRegistry.getArguments().getString("sourceUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val db=HealthDatabase.get(ctx);val dao=db.records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Use only a clean disposable emulator"}
+  val customId=java.util.UUID.randomUUID().toString()
+  val metrics=catalog(ctx).associateBy{it.id}
+  val supplement=metrics.getValue("UA");val system=metrics.getValue("weight")
+  val custom=Custom(customId,"Synthetic custom","count")
+  val rows=listOf(
+   Reading(metric=supplement.id,raw=320.0,unit=supplement.unit,value=320.0,base=supplement.unit,time=System.currentTimeMillis(),note=""),
+   Reading(metric=system.id,raw=65.0,unit=system.unit,value=65.0,base=system.unit,time=System.currentTimeMillis(),note=""),
+   Reading(metric=custom.id,raw=3.0,unit=custom.unit,value=3.0,base=custom.unit,time=System.currentTimeMillis(),note="")
+  )
+  val ids=listOf(supplement.id,system.id,custom.id)
+  runBlocking{dao.create(custom);dao.insertRows(rows)}
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true)
+   .putBoolean("health_scope_v2_seen",true).putStringSet("pins",ids.toSet())
+   .putString(PIN_ORDER,org.json.JSONArray(ids).toString()).putString(QUICK_IDS,org.json.JSONArray(ids).toString()).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   val extra=ctx.getString(R.string.browse_extra);val customLabel=ctx.getString(R.string.browse_custom);val sys=ctx.getString(R.string.browse_system)
+   fun assertMark(label:String){
+    ui.clearCache()
+    waitNode{it.contentDescription?.toString()?.contains(label)==true}
+   }
+   waitNode{it.text?.toString()==supplement.title}
+   assertMark(extra);assertMark(customLabel)
+   capture("source-summary")
+   tap("Browse",true);input(supplement.id)
+   waitNode{it.text?.toString()==supplement.title};assertMark(extra);capture("source-supplement")
+   tap(supplement.title);assertMark(extra);capture("source-detail")
+   tap("Add data");assertMark(extra);capture("source-editor");tap("Cancel")
+   tap("Browse",true);input(system.title)
+   val connected=runBlocking(kotlinx.coroutines.Dispatchers.IO){loadHealth(ctx,metrics.values.toList()).granted}
+   if(InstrumentationRegistry.getArguments().getString("sourceUiConnected")=="yes")assertTrue("Health Connect fixture grant required",connected)
+   if(connected){waitNode{it.text?.toString()==system.title};ui.clearCache();assertTrue(nodes().none{it.isVisibleToUser && it.contentDescription?.toString()?.contains(sys)==true});capture("source-system")}
+   else {SystemClock.sleep(700);ui.clearCache();assertTrue(matches(system.title).isEmpty())}
+   tap("Browse",true);input(custom.title);waitNode{it.text?.toString()==custom.title};assertMark(customLabel);capture("source-custom")
+   tap("Browse",true);tap("Filter metrics");waitNode{it.text?.toString()==extra};capture("source-filter");tap(extra)
+   if(matches("Clear").isNotEmpty())tap("Clear")
+   seek(supplement.group);tap(supplement.group)
+   seek(supplement.title);assertMark(extra);capture("source-category")
+  } finally {
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking(kotlinx.coroutines.Dispatchers.IO){
+    rows.forEach{dao.remove(it)}
+    db.openHelper.writableDatabase.execSQL("DELETE FROM Custom WHERE id=?",arrayOf(custom.id))
+   }
+   val edit=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen","pins",PIN_ORDER,QUICK_IDS)){
+    when(val value=old[key]){
+      is Boolean->edit.putBoolean(key,value)
+      is String->edit.putString(key,value)
+      is Set<*>->edit.putStringSet(key,value.filterIsInstance<String>().toSet())
+      else->edit.remove(key)
+    }
+   }
+   edit.commit()
+  }
+ }
+ @Test fun clinicalSupplementalGroupsAndVariantEntryUseActualLocalCatalog(){
+  if(InstrumentationRegistry.getArguments().getString("clinicalUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records();check(runBlocking{dao.allRows().isEmpty()})
+  val metrics=catalog(ctx).associateBy{it.id}
+  val feu=metrics.getValue("D-Dimer-FEU");val ddu=metrics.getValue("D-Dimer-DDU");val amy=metrics.getValue("AMY")
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   tap("Browse",true);seek(feu.group);capture("clinical-new-groups.png");tap(feu.group)
+   seek(feu.title);seek(ddu.title);capture("clinical-coagulation.png");tap(feu.title)
+   tap("Add data");input("0.4");tap("mg/L(FEU)")
+   assertTrue(matches("mg/L(DDU)").isEmpty());capture("clinical-feu-entry.png")
+   tap("Save")
+   val row=runBlocking{dao.allRows().single()}
+   assertEquals(feu.id,row.metric);assertEquals("mg/L(FEU)",row.unit);assertEquals("ng/mL(FEU)",row.base)
+   assertEquals(0.4,row.raw,1e-9);assertEquals(400.0,row.value,1e-9)
+   seek("Show All Data");tap("Show All Data");waitNode{it.text?.toString()=="0.4"};capture("clinical-feu-saved.png")
+   tap("Browse",true);tap("Browse",true);seek(amy.group);tap(amy.group)
+   seek(amy.title);capture("clinical-pancreas.png");tap(amy.title);tap("Add data");input("75");tap("Save")
+   assertTrue(runBlocking{dao.allRows().any{it.metric==amy.id && it.unit=="U/L" && it.value==75.0}})
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{dao.allRows().filter{it.metric in setOf(feu.id,amy.id)}.forEach{dao.remove(it)}}
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","unit."+feu.id,"unit."+amy.id)){
+    when(val value=old[key]){is Boolean->e.putBoolean(key,value);is String->e.putString(key,value);else->e.remove(key)}
+   }
+   e.commit()
+  }
+ }
+ @Test fun nativeStructuredRecordsUiReadsActualMealAndWorkout(){
+  if(InstrumentationRegistry.getArguments().getString("structuredUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records();check(runBlocking{dao.allRows().isEmpty()})
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).putBoolean("health_scope_v2_seen",true).commit()
+  val client=androidx.health.connect.client.HealthConnectClient.getOrCreate(ctx)
+  val a=java.time.Instant.now().minusSeconds(3600);val b=a.plusSeconds(300)
+  val z=java.time.ZoneOffset.UTC
+  val key1="synthetic-ui-meal:"+java.util.UUID.randomUUID();val key2="synthetic-ui-workout:"+java.util.UUID.randomUUID()
+  runBlocking{
+   client.insertRecords(listOf(
+    androidx.health.connect.client.records.NutritionRecord(a,z,b,z,androidx.health.connect.client.records.metadata.Metadata.manualEntry(key1),name="Synthetic lunch",mealType=androidx.health.connect.client.records.MealType.MEAL_TYPE_LUNCH,
+     protein=androidx.health.connect.client.units.Mass.grams(16.0),energy=androidx.health.connect.client.units.Energy.kilocalories(230.0)),
+    androidx.health.connect.client.records.ExerciseSessionRecord(a,z,b,z,androidx.health.connect.client.records.metadata.Metadata.manualEntry(key2),androidx.health.connect.client.records.ExerciseSessionRecord.EXERCISE_TYPE_WALKING,title="Synthetic walk",laps=listOf(androidx.health.connect.client.records.ExerciseLap(a,b,androidx.health.connect.client.units.Length.meters(425.0))))))
+  }
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   tap("Browse",true);waitNode{it.text?.toString()==ctx.getString(R.string.browse_section_system)};seek("System records",up=false);tap("System records")
+   waitNode{it.text?.toString()=="Nutrition records"};capture("structured-categories.png")
+   tap("Nutrition records");waitNode{it.text?.toString()=="Synthetic lunch"};tap("Synthetic lunch")
+   waitNode{it.text?.toString()?.contains("16")==true};waitNode{it.text?.toString()?.contains("230")==true}
+   capture("structured-meal-detail.png")
+   tap("Back");tap("Back");tap("Exercise sessions");tap("Synthetic walk")
+   waitNode{it.text?.toString()?.contains("425")==true};capture("structured-workout-detail.png")
+   tap("Back");tap("Back");seek("Ovulation tests");tap("Ovulation tests")
+   waitNode{it.text?.toString()=="Allow read access"};capture("structured-permission.png")
+   assertFalse(runBlocking{structuredPermissions(ctx).contains(StructuredKind.OVULATION.permission)})
+   assertTrue(runBlocking{dao.allRows().isEmpty()})
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{
+    client.deleteRecords(androidx.health.connect.client.records.NutritionRecord::class,emptyList(),listOf(key1))
+    client.deleteRecords(androidx.health.connect.client.records.ExerciseSessionRecord::class,emptyList(),listOf(key2))
+   }
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen")){
+    val value=old[key];if(value is Boolean)e.putBoolean(key,value)else e.remove(key)
+   }
+   e.commit()
+  }
+ }
+ @Test fun nativeIntervalEditorRequiresBothRealEndpoints(){
+  if(InstrumentationRegistry.getArguments().getString("nativeIntervalUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records();check(runBlocking{dao.allRows().isEmpty()})
+  val steps=catalog(ctx).single{it.id=="steps"}
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).putBoolean("health_scope_v2_seen",true)
+   .putStringSet("pins",setOf(steps.id)).putString(PIN_ORDER,org.json.JSONArray(listOf(steps.id)).toString())
+   .remove(QUICK_IDS).commit()
+  val client=androidx.health.connect.client.HealthConnectClient.getOrCreate(ctx)
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  val day=java.time.LocalDate.now().minusDays(1)
+  val zone=java.time.ZoneId.systemDefault()
+  val start=day.atTime(10,0).atZone(zone).toInstant()
+  val end=day.atTime(10,5).atZone(zone).toInstant()
+  val range=androidx.health.connect.client.time.TimeRangeFilter.between(start.minusSeconds(10),end.plusSeconds(10))
+  try{
+   waitNode{it.text?.toString()==steps.title};tap(steps.title);tap("Add data")
+   input("20")
+   fun saveEnabled():Boolean{
+    val node=waitNode{it.text?.toString()=="Save"};return generateSequence(node){it.parent}.firstOrNull{it.isClickable}?.isEnabled ?: node.isEnabled
+   }
+   assertFalse("Cannot save without actual endpoints",saveEnabled())
+   capture("interval-required.png")
+   fun chooseEndpoint(minute:String){
+    tap("Choose date and time")
+    // Date picker starts on today's month. Pick the actual prior date.
+    if(day.monthValue!=java.time.LocalDate.now().monthValue)tap("Previous month")
+    val dayNode=waitNode{it.text?.toString()==day.dayOfMonth.toString() && it.isClickable}
+    assertTrue(dayNode.performAction(AccessibilityNodeInfo.ACTION_CLICK));SystemClock.sleep(300)
+    tap("OK")
+    val mode=waitNode{it.contentDescription?.toString()?.contains("text input",true)==true}
+    assertTrue(mode.performAction(AccessibilityNodeInfo.ACTION_CLICK));SystemClock.sleep(300)
+    input("10",0);input(minute,1)
+    if(matches("AM").isNotEmpty() || matches("PM").isNotEmpty()){
+     tap(if(matches("AM").isNotEmpty())"AM" else "PM")
+     if(matches("OK").isEmpty())tap("AM")
+    }
+    tap("OK")
+   }
+   chooseEndpoint("00");assertFalse("Both endpoints required",saveEnabled())
+   chooseEndpoint("05");assertTrue("Valid actual interval enables save",saveEnabled())
+   capture("interval-complete.png")
+   tap("Save");waitNode{it.text?.toString()?.contains("20")==true}
+   val records=runBlocking{client.readRecords(androidx.health.connect.client.request.ReadRecordsRequest<androidx.health.connect.client.records.StepsRecord>(range)).records}
+   val saved=records.single{it.metadata.dataOrigin.packageName==ctx.packageName && it.metadata.clientRecordId?.startsWith(NATIVE_ENTRY_PREFIX)==true}
+   assertEquals(20L,saved.count)
+   assertEquals(start,saved.startTime);assertEquals(end,saved.endTime)
+   assertTrue(runBlocking{dao.allRows().isEmpty()})
+   seek("Show All Data");tap("Show All Data");waitNode{it.text?.toString()=="20"};capture("interval-raw-record.png")
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{
+    val records=client.readRecords(androidx.health.connect.client.request.ReadRecordsRequest<androidx.health.connect.client.records.StepsRecord>(range)).records
+    val idsToDelete=records.filter{it.metadata.dataOrigin.packageName==ctx.packageName && it.metadata.clientRecordId?.startsWith(NATIVE_ENTRY_PREFIX)==true}.map{it.metadata.id}
+    if(idsToDelete.isNotEmpty())client.deleteRecords(androidx.health.connect.client.records.StepsRecord::class,idsToDelete,emptyList())
+   }
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen","pins",PIN_ORDER,QUICK_IDS,"unit.steps")){
+    when(val value=old[key]){
+     is Boolean->e.putBoolean(key,value)
+     is String->e.putString(key,value)
+     is Set<*>->e.putStringSet(key,value.filterIsInstance<String>().toSet())
+     else->e.remove(key)
+    }
+   }
+   e.commit()
+  }
+ }
+ @Test fun nativeBloodPressureEditorWritesOnlyHealthConnectAndLocalHistoryStaysConditional(){
+  if(InstrumentationRegistry.getArguments().getString("nativeWriteUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Isolated clean emulator required"}
+  val metrics=catalog(ctx).associateBy{it.id};val bp=metrics.getValue("BP");val ua=metrics.getValue("UA")
+  val ids=listOf("BP","UA")
+  val marker=Reading(metric=ua.id,raw=330.0,value=330.0,unit=ua.unit,base=ua.unit,time=System.currentTimeMillis()-600_000,note="Synthetic local")
+  runBlocking{dao.add(marker)}
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).putBoolean("health_scope_v2_seen",true)
+   .putStringSet("pins",ids.toSet()).putString(PIN_ORDER,org.json.JSONArray(ids).toString())
+   .putString(QUICK_IDS,org.json.JSONArray(ids).toString()).commit()
+  val client=androidx.health.connect.client.HealthConnectClient.getOrCreate(ctx)
+  val start=java.time.Instant.now().minusSeconds(60)
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   waitNode{it.text?.toString()==bp.title};capture("native-quick-cards.png")
+   tap(bp.title,true);waitNode{it.contentDescription?.toString()=="Add data"}
+   seek("Show All Data");ui.clearCache();assertTrue(matches("Show All Data").isNotEmpty())
+   repeat(10){if(matches("Add data").isEmpty())swipe(false)}
+   tap("Add data");input("123",0);input("78",1)
+   waitNode{it.text?.toString()?.contains("Saved only in Health Connect")==true};capture("native-bp-editor.png")
+   tap("Save");waitNode{it.text?.toString()?.contains("123/78")==true}
+   assertEquals(listOf(marker.id),runBlocking{dao.allRows().map{it.id}})
+   val provider=runBlocking{client.readRecords(androidx.health.connect.client.request.ReadRecordsRequest<androidx.health.connect.client.records.BloodPressureRecord>(androidx.health.connect.client.time.TimeRangeFilter.between(start,java.time.Instant.now()))).records}
+   assertTrue(provider.any{it.metadata.dataOrigin.packageName==ctx.packageName && it.metadata.clientRecordId?.startsWith(NATIVE_ENTRY_PREFIX)==true && it.systolic.inMillimetersOfMercury==123.0 && it.diastolic.inMillimetersOfMercury==78.0})
+   seek("Show All Data");tap("Show All Data");waitNode{it.text?.toString()=="123/78"}
+   ui.clearCache();assertTrue(matches("Edit").isEmpty());assertTrue(matches("Delete").isEmpty())
+   capture("native-bp-all-data-read-only.png")
+   tap("Summary",true);seek(ua.title);tap(ua.title,true);seek("Show All Data");tap("Show All Data")
+   waitNode{it.text?.toString()=="All Recorded Data"};capture("local-all-recorded-data.png")
+   tap("Edit");waitNode{it.contentDescription?.toString()=="Delete"};capture("local-data-edit.png")
+   tap("Delete");waitNode{it.text?.toString()=="Delete this record?"};tap("Delete",true)
+   assertTrue(runBlocking{dao.allRows().isEmpty()})
+   seek("Data Sources & Access");assertTrue(matches("Show All Data").isEmpty())
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{
+    if(dao.allRows().any{it.id==marker.id})dao.remove(marker)
+    val fixture=client.readRecords(androidx.health.connect.client.request.ReadRecordsRequest<androidx.health.connect.client.records.BloodPressureRecord>(androidx.health.connect.client.time.TimeRangeFilter.between(start,java.time.Instant.now()))).records
+    client.deleteRecords(androidx.health.connect.client.records.BloodPressureRecord::class,fixture.filter{it.metadata.dataOrigin.packageName==ctx.packageName && it.metadata.clientRecordId?.startsWith(NATIVE_ENTRY_PREFIX)==true}.map{it.metadata.id},emptyList())
+   }
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen","pins",PIN_ORDER,QUICK_IDS,"unit.BP")){
+    when(val value=old[key]){
+     is Boolean->e.putBoolean(key,value)
+     is String->e.putString(key,value)
+     is Set<*>->e.putStringSet(key,value.filterIsInstance<String>().toSet())
+     else->e.remove(key)
+    }
+   }
+   e.commit()
+  }
+ }
+ @Test fun systemModeOffHidesEmptyBloodPressureAndGlucosePinsAndQuickRecords(){
+  if(InstrumentationRegistry.getArguments().getString("sourceUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Isolated clean emulator required"}
+  val metrics=catalog(ctx).associateBy{it.id}
+  val ids=listOf("BP","GLU","UA")
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).putBoolean("health_scope_v2_seen",true)
+   .putStringSet("pins",ids.toSet()).putString(PIN_ORDER,org.json.JSONArray(ids).toString())
+   .putString(QUICK_IDS,org.json.JSONArray(ids).toString()).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   val bp=metrics.getValue("BP").title;val glu=metrics.getValue("GLU").title;val ua=metrics.getValue("UA").title
+   waitNode{it.text?.toString()==bp};seek(glu)
+   capture("empty-pressure-glucose-on")
+   tap("Settings")
+   val label=ctx.getString(R.string.hc_show_system)
+   val header=waitNode{it.text?.toString()==label}
+   fun children(n:AccessibilityNodeInfo):List<AccessibilityNodeInfo> = listOf(n)+(0 until n.childCount).flatMap{n.getChild(it)?.let(::children).orEmpty()}
+   val toggle=generateSequence(header){it.parent}.take(5).mapNotNull{n->children(n).firstOrNull{it.isCheckable && it.isChecked}}.firstOrNull()?:error("Health visibility switch not found")
+   val bounds=bounds(toggle);touch(bounds.centerX().toFloat(),bounds.centerY().toFloat())
+   assertFalse("System visibility preference must be off",prefs.getBoolean("show_system_health",true))
+   ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+   waitNode{it.text?.toString()==ua}
+   repeat(3){ui.clearCache();assertTrue(matches(bp).isEmpty());assertTrue(matches(glu).isEmpty());swipe(true)}
+   capture("empty-pressure-glucose-off")
+   assertEquals(ids.toSet(),prefs.getStringSet("pins",emptySet()))
+   assertEquals(ids,loadOrderedIds(prefs,QUICK_IDS))
+   assertTrue(runBlocking{dao.allRows().isEmpty()})
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   val edit=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen","pins",PIN_ORDER,QUICK_IDS)){
+    when(val value=old[key]){
+     is Boolean->edit.putBoolean(key,value)
+     is String->edit.putString(key,value)
+     is Set<*>->edit.putStringSet(key,value.filterIsInstance<String>().toSet())
+     else->edit.remove(key)
+    }
+   }
+   edit.commit()
+  }
+ }
+ @Test fun realEqualCategoryCardsAcrossLocales(){
+  if(InstrumentationRegistry.getArguments().getString("categoryLocaleUi")!="yes")return
+  require(Build.HARDWARE=="ranchu" && Build.VERSION.SDK_INT>=33)
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  check(runBlocking{HealthDatabase.get(ctx).records().allRows().isEmpty()})
+  val localeManager=ctx.getSystemService(android.app.LocaleManager::class.java)
+  val previous=localeManager.applicationLocales
+  val font=shell("settings get system font_scale").trim()
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+  fun scenario(tag:String,browseLabel:String,large:Boolean=false){
+   inst.runOnMainSync{localeManager.applicationLocales=android.os.LocaleList.forLanguageTags(tag)}
+   SystemClock.sleep(700)
+   val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+   try{
+    SystemClock.sleep(900)
+    tap(browseLabel,true)
+    val cfg=android.content.res.Configuration(activity.resources.configuration).apply{setLocales(android.os.LocaleList.forLanguageTags(tag))}
+    val localized=activity.createConfigurationContext(cfg)
+    val definitions=catalog(localized)
+    fun rect(key:String):Rect{
+     val label=definitions.first{it.groupKey==key&&it.supplemental}.group
+     seek(label)
+     val node=waitNode{it.text?.toString()==label||it.contentDescription?.toString()==label}
+     val card=generateSequence(node){it.parent}.firstOrNull{it.isClickable}?:error("No category card: $key $tag")
+     return bounds(card)
+    }
+    val cbc=rect("CBC")
+    val glu=rect("Glucose")
+    val kidney=rect("Kidney")
+    val electrolyte=rect("Electrolytes")
+    if(!large){
+     val heights=listOf(cbc,glu,kidney,electrolyte).map{it.height()}
+     assertTrue("$tag normal card heights: $heights",heights.distinct().size==1)
+     assertEquals(76.0,cbc.height()/activity.resources.displayMetrics.density.toDouble(),0.6)
+     assertNotEquals("$tag has two columns",cbc.left,glu.left)
+    }else{
+     assertEquals("Large font one column",cbc.left,glu.left)
+     assertEquals(cbc.width(),glu.width())
+     assertTrue("Large font uses uncropped taller row",cbc.height()/activity.resources.displayMetrics.density>=80)
+    }
+    capture("category-equal-${tag}${if(large)"-large"else""}")
+   }finally{inst.runOnMainSync{activity.finishAndRemoveTask()}}
+  }
+  try{
+   shell("settings put system font_scale 1.0")
+   for((tag,browse) in listOf("zh-CN" to "浏览","zh-TW" to "瀏覽","en" to "Browse","ja" to "ブラウズ","ko" to "둘러보기","de" to "Übersicht","zh-HK" to "瀏覽"))scenario(tag,browse)
+   shell("settings put system font_scale 1.5");SystemClock.sleep(800);scenario("en","Browse",true)
+  }finally{
+   if(font=="null"||font.isBlank())shell("settings delete system font_scale")else shell("settings put system font_scale $font")
+   inst.runOnMainSync{localeManager.applicationLocales=previous}
+   val e=prefs.edit()
+   for(k in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen")){val v=old[k];if(v is Boolean)e.putBoolean(k,v)else e.remove(k)};e.commit()
+  }
+ }
+ @Test fun realBrowseSourceSections(){
+  if(InstrumentationRegistry.getArguments().getString("sourceUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Isolated test emulator required"}
+  prefs.edit().putBoolean("show_system_health",true).putBoolean("health_mode_prompt_seen",true)
+   .putBoolean("health_prompt_seen",true).putBoolean("health_scope_v2_seen",true).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   val connected=runBlocking(kotlinx.coroutines.Dispatchers.IO){loadHealth(ctx,catalog(ctx)).granted}
+   val system=ctx.getString(R.string.browse_section_system)
+   val supplemental=ctx.getString(R.string.browse_section_supplemental)
+   val custom=ctx.getString(R.string.browse_custom)
+   tap("Browse",true)
+   if(connected){waitNode{it.text?.toString()==system};capture("browse-system-section")}
+   else{
+    waitNode{it.text?.toString()==supplemental};ui.clearCache();assertTrue(matches(system).isEmpty())
+   }
+   seek(supplemental)
+   val firstCategory=catalog(ctx).first{it.groupKey=="CBC"}.group
+   val firstTile=waitNode{it.text?.toString()==firstCategory}
+   val clickableTile=generateSequence(firstTile){it.parent}.firstOrNull{it.isClickable}?:error("No category card")
+   val heightDp=bounds(clickableTile).height()/ctx.resources.displayMetrics.density
+   assertTrue("Single-line compact card must remain tappable but not oversized: ${heightDp}dp",heightDp in 48f..90f)
+   if(!connected && ctx.resources.configuration.fontScale<1.25f){
+    // Compare actual short and previously wrapping category rows, using full
+    // accessible titles even though display-only labels are concise.
+    val heights=listOf("CBC","Kidney","Electrolytes","Hormones").map{key->
+     val fullTitle=catalog(ctx).first{it.groupKey==key}.group
+     seek(fullTitle)
+     val tile=waitNode{it.text?.toString()==fullTitle||it.contentDescription?.toString()==fullTitle}
+     val card=generateSequence(tile){it.parent}.firstOrNull{it.isClickable}?:error("No category card: $key")
+     bounds(card).height()
+    }
+    assertTrue("All normal supplemental category tiles must have equal height: $heights",heights.distinct().size==1)
+   }
+   capture("browse-supplemental-section")
+   seek(custom);waitNode{it.text?.toString()==ctx.getString(R.string.browse_no_custom)}
+   seek("New metric");capture("browse-custom-empty")
+   repeat(16){if(matches("Filter metrics").isEmpty())swipe(false)}
+   tap("Filter metrics")
+   if(connected){
+    tap(ctx.getString(R.string.browse_system));waitNode{it.text?.toString()==system};assertTrue(matches(supplemental).isEmpty())
+    capture("browse-system-filter")
+    tap("Filter metrics")
+   }else assertTrue(matches(ctx.getString(R.string.browse_system)).isEmpty())
+   tap(custom);waitNode{it.text?.toString()==ctx.getString(R.string.browse_no_custom)}
+   assertTrue(matches(supplemental).isEmpty());assertTrue(matches(system).isEmpty())
+   seek("New metric");tap("New metric");waitNode{it.text?.toString()=="Save"};tap("Cancel")
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","health_scope_v2_seen")){
+    val v=old[key];if(v is Boolean)e.putBoolean(key,v)else e.remove(key)
+   }
+   e.commit()
+  }
+ }
+ @Test fun realReminderDetailEditor(){
+  if(InstrumentationRegistry.getArguments().getString("reminderUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0)
+  val old=prefs.all
+  check(RecordReminders.all(ctx).isEmpty()){"Use an isolated emulator with no reminders"}
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   tap("Browse",true);input("UA");tap(uricLabel)
+   seek("Reminders");tap("Reminders")
+   tap("Add reminder")
+   tap("Weekly")
+   // The full editor is scrollable; save an actual recurring schedule.
+   tap("Save")
+   val first=RecordReminders.all(ctx).single()
+   assertEquals("UA",first.metricId);assertEquals(ReminderRepeat.WEEKLY,first.repeat);assertTrue(first.enabled)
+   tap("Add reminder");tap("Save")
+   assertEquals(2,RecordReminders.all(ctx).size)
+   tap("Edit reminder");tap("Daily");tap("Save")
+   assertTrue(RecordReminders.all(ctx).any{it.repeat==ReminderRepeat.DAILY})
+   tap("Pause reminder")
+   SystemClock.sleep(350)
+   assertTrue(RecordReminders.all(ctx).any{!it.enabled && it.scheduledAt==null})
+   tap("Delete reminder")
+   waitNode{it.text?.toString()=="Delete this reminder?"}
+   tap("Delete reminder",true)
+   assertEquals(1,RecordReminders.all(ctx).size)
+   capture("reminder-detail")
+  }finally {
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   RecordReminders.all(ctx).forEach{RecordReminders.delete(ctx,it.id)}
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen")){
+    val v=old[key];if(v is Boolean)e.putBoolean(key,v)else e.remove(key)
+   }
+   e.commit()
+  }
+ }
+ @Test fun realReminderCustomMonthlyEditor(){
+  if(InstrumentationRegistry.getArguments().getString("reminderUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0)
+  val old=prefs.all
+  check(RecordReminders.all(ctx).isEmpty()){"Use isolated test emulator"}
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   tap("Browse",true);input("UA");tap(uricLabel);seek("Reminders");tap("Reminders")
+   tap("Add reminder");tap("Monthly")
+   // Exercise platform date and time picker dialogs, including their native confirmation.
+   val start=waitNode{it.text?.toString()?.startsWith("Start: ")==true}
+   tap(start.text.toString());waitNode{it.text?.toString()=="OK"};tap("OK")
+   val time=waitNode{it.text?.toString()?.startsWith("Time: ")==true}
+   tap(time.text.toString());waitNode{it.text?.toString()=="OK"};tap("OK")
+   fun descendants(n:AccessibilityNodeInfo):List<AccessibilityNodeInfo> = listOf(n)+(0 until n.childCount).flatMap{n.getChild(it)?.let(::descendants).orEmpty()}
+   fun field(label:String,value:String){
+    seek(label)
+    ui.clearCache()
+    val n=waitNode{it.text?.toString()==label||it.contentDescription?.toString()==label}
+    val target=generateSequence(n){it.parent}.take(5).flatMap{descendants(it).asSequence()}.firstOrNull{it.isEditable && it.isVisibleToUser && !bounds(it).isEmpty}
+      ?:error("No editable input for $label")
+    val bundle=Bundle().apply{putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value)}
+    if(!target.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,bundle)){
+     val b=bounds(target);touch(b.centerX().toFloat(),b.centerY().toFloat())
+     ui.clearCache()
+     val focused=waitNode{it.isEditable && it.isFocused}
+     assertTrue("Cannot input $label",focused.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,bundle))
+     ui.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+    }
+    SystemClock.sleep(300)
+   }
+   field("Repeat interval (1–365)","2")
+   field("Day of the month (1–31)","31")
+   seek("End date and time")
+   val endSwitch=waitNode{it.isCheckable && it.contentDescription?.toString()=="End date and time"}
+   assertTrue(endSwitch.performAction(AccessibilityNodeInfo.ACTION_CLICK));SystemClock.sleep(350)
+   swipe(true);ui.clearCache()
+   field("Optional reminder text","测试提醒")
+   capture("reminder-monthly-editor")
+   tap("Save")
+   val r=RecordReminders.all(ctx).single()
+   assertEquals(ReminderRepeat.MONTHLY,r.repeat);assertEquals(2,r.interval);assertEquals(31,r.monthDay)
+   assertEquals("测试提醒",r.message);assertNotNull(r.end);assertNotNull(r.scheduledAt)
+   capture("reminder-monthly-list")
+  }finally {
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   RecordReminders.all(ctx).forEach{RecordReminders.delete(ctx,it.id)}
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen")){
+    val v=old[key];if(v is Boolean)e.putBoolean(key,v)else e.remove(key)
+   }
+   e.commit()
+  }
+ }
+ @Test fun realCreateAndEditCustomIcon(){
+  if(InstrumentationRegistry.getArguments().getString("customIconUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()})
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try{
+   tap("Browse",true);seek("New metric");tap("New metric");input("Synthetic hydration score")
+   input("count",1);hideKeyboard();tap("Choose icon");waitNode{it.text?.toString()=="Moon"};capture("custom-icon-picker")
+   tap("Moon");waitNode{it.text?.toString()=="Save"};tap("Save");SystemClock.sleep(500)
+   val created=runBlocking{dao.allCustom().single()};assertEquals("moon",created.icon);assertEquals("Synthetic hydration score",created.title)
+   seek("Custom");tap("Custom");tap("Synthetic hydration score")
+   seek("Edit icon");tap("Edit icon");tap("Heart")
+   waitNode{it.text?.toString()=="Heart"};assertEquals("heart",runBlocking{dao.allCustom().single().icon});capture("custom-icon-updated")
+   seek("Add data",false);tap("Add data");input("3");hideKeyboard();tap("Save")
+   assertEquals(created.id,runBlocking{dao.allRows().single().metric})
+   capture("custom-icon-detail")
+  }finally{
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{dao.allRows().forEach{dao.remove(it)};dao.allCustom().forEach{HealthDatabase.get(ctx).openHelper.writableDatabase.execSQL("DELETE FROM Custom WHERE id=?",arrayOf(it.id))}}
+   val e=prefs.edit();for(k in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen")){val v=old[k];if(v is Boolean)e.putBoolean(k,v)else e.remove(k)};e.commit()
+  }
+ }
+ @Test fun realCompactCardTrendAndDetail(){
+  if(InstrumentationRegistry.getArguments().getString("cardTrendUi")!="yes")return
+  require(Build.HARDWARE=="ranchu")
+  val prefs=ctx.getSharedPreferences("settings",0);val old=prefs.all
+  val dao=HealthDatabase.get(ctx).records()
+  check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()})
+  val metrics=catalog(ctx).associateBy{it.id};val ua=metrics.getValue("UA");val cr=metrics.getValue("Cr")
+  val now=System.currentTimeMillis()
+  fun row(m:Metric,v:Double,days:Int)=Reading(metric=m.id,raw=v,unit=m.unit,value=v,base=m.unit,time=now-days*86400000L,note="")
+  val rows=listOf(row(ua,355.0,0),row(ua,368.0,3),row(ua,330.0,12),row(ua,365.0,16),row(cr,86.0,1))
+  val ids=listOf(ua.id,cr.id)
+  runBlocking{dao.insertRows(rows)}
+  prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true)
+   .putStringSet("pins",ids.toSet()).putString(PIN_ORDER,org.json.JSONArray(ids).toString()).commit()
+  val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+  try {
+   waitNode{it.text?.toString()==ua.title};waitNode{it.text?.toString()==cr.title}
+   capture("compact-trend-summary")
+   tap("Browse",true);input("UA")
+   waitNode{it.text?.toString()==ua.title};capture("compact-trend-search")
+   tap(ua.title)
+   waitNode{it.contentDescription?.toString()?.startsWith("History chart")==true}
+   capture("compact-trend-detail")
+   tap("Browse",true)
+   if(matches("Clear").isNotEmpty())tap("Clear")
+   seek(ua.group);tap(ua.group);seek(ua.title);capture("compact-trend-category")
+  } finally {
+   inst.runOnMainSync{activity.finishAndRemoveTask()}
+   runBlocking{rows.forEach{dao.remove(it)}}
+   val e=prefs.edit()
+   for(key in listOf("show_system_health","health_mode_prompt_seen","health_prompt_seen","pins",PIN_ORDER)){
+    when(val v=old[key]){is Boolean->e.putBoolean(key,v);is String->e.putString(key,v);is Set<*>->e.putStringSet(key,v.filterIsInstance<String>().toSet());else->e.remove(key)}
+   }
+   e.commit()
+  }
+ }
  @Test fun realChartFollowsFingerAndCoasts(){
   if(InstrumentationRegistry.getArguments().getString("fullUi")!="yes")return
   require(Build.HARDWARE=="ranchu")
   val prefs=ctx.getSharedPreferences("settings",0)
-  val db=Room.databaseBuilder(ctx,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+  val db=Room.databaseBuilder(ctx,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build()
   val dao=db.records()
   check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Requires clean isolated emulator"}
   val oldState=prefs.all
@@ -94,7 +673,7 @@ class FullUiRegressionTest {
   prefs.edit().putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).putInt("detailPeriod",1).commit()
   val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
   try {
-   tap("Browse",true);input("Uric acid");tap("Uric acid")
+   tap("Browse",true);input("UA");tap(uricLabel)
    fun chart()=waitNode{it.contentDescription?.toString()?.startsWith("History chart · ")==true}
    fun start():Long {
     ui.clearCache()
@@ -165,7 +744,7 @@ class FullUiRegressionTest {
   if(InstrumentationRegistry.getArguments().getString("fullUi")!="yes")return
   require(Build.FINGERPRINT.contains("generic")||Build.HARDWARE=="ranchu")
   val prefs=ctx.getSharedPreferences("settings",0)
-  val db=Room.databaseBuilder(ctx,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3).build()
+  val db=Room.databaseBuilder(ctx,Store::class.java,"healthmore.db").addMigrations(STORE_MIGRATION_1_2,STORE_MIGRATION_2_3,STORE_MIGRATION_3_4).build()
   val dao=db.records()
   check(runBlocking{dao.allRows().isEmpty()&&dao.allCustom().isEmpty()}){"Requires clean isolated emulator"}
   prefs.edit().remove(QUICK_IDS).remove(PIN_ORDER).remove("pins").remove("unit.UA").remove("detailPeriod").putBoolean("show_system_health",false).putBoolean("health_mode_prompt_seen",true).putBoolean("health_prompt_seen",true).commit()
@@ -174,9 +753,9 @@ class FullUiRegressionTest {
    waitNode{it.text?.toString()=="Summary"}
    tap("Browse",true)
    tap("Filter metrics");tap("Additional")
-   input("Uric acid")
-   waitNode{it.text?.toString()=="Uric acid"&&!it.isEditable}
-   tap("Uric acid")
+   input("UA")
+   waitNode{it.text?.toString()==uricLabel&&!it.isEditable}
+   tap(uricLabel)
    tap("Add data")
    input("382")
    tap("Save")
@@ -207,7 +786,7 @@ class FullUiRegressionTest {
    row=runBlocking{dao.allRows().single()};assertEquals(391.0,row.raw,0.0)
    tap("Summary",true)
    waitNode{it.text?.toString()=="Quick record"}
-   seek("Uric acid")
+   seek(uricLabel)
    tap("Export",true)
    tap("Medical report")
    seek("Keep recent files")
@@ -230,9 +809,9 @@ class FullUiRegressionTest {
    assertTrue(ctx.filesDir.resolve("reports").listFiles().orEmpty().none{it.extension=="pdf"})
    assertTrue(ctx.cacheDir.resolve("reports").listFiles().orEmpty().any{it.extension=="pdf"})
    tap("Browse",true)
-   input("Uric acid");tap("Uric acid")
+   input("UA");tap(uricLabel)
    seek("Show All Data");tap("Show All Data")
-   seek("Delete");tap("Delete")
+   tap("Edit");seek("Delete");tap("Delete")
    waitNode{it.text?.toString()=="Delete this record?"}
    tap("Delete",true)
    assertTrue(runBlocking{dao.allRows().isEmpty()})
@@ -305,8 +884,8 @@ class FullUiRegressionTest {
   val activity=inst.startActivitySync(Intent(ctx,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
   try{
    waitNode{it.text?.toString()=="Summary"};tap("Export",true);seek("Markdown");tap("Markdown");tap("Generate")
-   waitNode{it.text?.toString()=="Share"};val en=latestReport("md").readText();assertTrue(en.startsWith("# HealthMore"));assertTrue(en.contains("Measured at (UTC)"));assertFalse(en.contains("测量时间"));assertTrue(en.contains("Uric acid"));assertTrue(en.contains("μmol/L"));capture("06-default-english-markdown.png");tap("Close")
-   seekWithSystemSwipe("App language");tap("简体中文");tap("Generate");waitNode{it.text?.toString()=="Share"};val zh=latestReport("md").readText();assertTrue(zh.startsWith("# 健康益"));assertTrue(zh.contains("测量时间"));assertTrue(zh.contains("尿酸"));capture("07-chinese-markdown.png");tap("Close")
+   waitNode{it.text?.toString()=="Share"};val en=latestReport("md").readText();assertTrue(en.startsWith("# HealthMore"));assertTrue(en.contains("Measured at (UTC)"));assertFalse(en.contains("测量时间"));assertTrue(en.contains(localizedReportMetrics(ctx,listOf(catalog(ctx).first{it.id=="UA"}),java.util.Locale.ENGLISH).single().title));assertTrue(en.contains("μmol/L"));capture("06-default-english-markdown.png");tap("Close")
+   seekWithSystemSwipe("App language");tap("简体中文");tap("Generate");waitNode{it.text?.toString()=="Share"};val zh=latestReport("md").readText();assertTrue(zh.startsWith("# 健康益"));assertTrue(zh.contains("测量时间"));assertTrue(zh.contains("血尿酸"));capture("07-chinese-markdown.png");tap("Close")
    tap("App language");tap("Generate");waitNode{it.text?.toString()=="Share"};assertTrue(latestReport("md").readText().startsWith("# HealthMore"));capture("08-restored-english-markdown.png")
   }finally{
    inst.runOnMainSync{activity.finishAndRemoveTask();localeManager.applicationLocales=previous}

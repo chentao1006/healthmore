@@ -18,7 +18,7 @@ let annual = MetricTrend(samples: [
 ],period:365,policy:.mean,now:d(12,28),calendar:cal)
 precondition(annual.ticks.count==12 && annual.buckets.count==3)
 precondition(annual.buckets[0].value==76 && annual.summary==80)
-precondition(annual.buckets[0].series != annual.buckets[1].series, "No line across missing February")
+precondition(annual.buckets[0].series != annual.buckets[1].series, "Missing February has no invented bucket")
 let day = MetricTrend(samples:[.init(date:d(3,8,1),value:2,daily:false), .init(date:d(3,8,3),value:4,daily:false)],
  period:1,policy:.mean,now:d(3,8),calendar:cal)
 precondition(day.buckets.count==2 && day.bounds.upperBound.timeIntervalSince(day.bounds.lowerBound)==23*3600)
@@ -53,19 +53,34 @@ for option in [1,7,30,180,365] {
 }
 preferences.set(99,forKey:MetricTrend.periodPreferenceKey)
 precondition(MetricTrend.normalizedPeriod(preferences.integer(forKey:MetricTrend.periodPreferenceKey))==30)
-// Page with calendar arithmetic: November -> December, back with no future,
-// leap day, fall/spring DST and year/six-month boundaries.
-let dec=d(12,28);let nov=MetricTrend.pageAnchor(from:dec,period:30,direction:-1,now:dec,calendar:cal)
-precondition(cal.component(.month,from:nov)==11)
-precondition(MetricTrend.pageAnchor(from:nov,period:30,direction:1,now:dec,calendar:cal)==dec)
-precondition(MetricTrend.pageAnchor(from:dec,period:30,direction:1,now:dec,calendar:cal)==dec)
-let prior=MetricTrend.pageAnchor(from:d(3,9),period:1,direction:-1,now:dec,calendar:cal)
-precondition(cal.component(.day,from:prior)==8 && MetricTrend(samples:[],period:1,policy:.mean,now:prior,calendar:cal).bounds.upperBound.timeIntervalSince(MetricTrend(samples:[],period:1,policy:.mean,now:prior,calendar:cal).bounds.lowerBound)==23*3600)
-let six=MetricTrend.pageAnchor(from:dec,period:180,direction:-1,now:dec,calendar:cal)
-precondition(cal.component(.month,from:six)==6)
-let yearBack=MetricTrend.pageAnchor(from:dec,period:365,direction:-1,now:dec,calendar:cal)
-precondition(cal.component(.year,from:yearBack)==2025)
-print("PASS: swiping day/week/month/six-month/year history uses calendar intervals and cannot move beyond latest page.")
+// Continuous panning moves by arbitrary partial-window offsets and never snaps
+// to a day/month/page boundary. Actual gesture tests live in Flows.swift.
+let earliest=cal.date(from:DateComponents(year:2014,month:1,day:1))!
+for period in [1,7,30,180,365] {
+ let initial=MetricTrend.currentBounds(period:period,anchor:reference,calendar:cal)
+ let duration=initial.upperBound.timeIntervalSince(initial.lowerBound)
+ let domain=earliest..<initial.upperBound
+ let offset=duration*0.137
+ let moved=MetricTrend.clampedStart(initial.lowerBound.addingTimeInterval(-offset),duration:duration,domain:domain)
+ precondition(abs(initial.lowerBound.timeIntervalSince(moved)-offset)<0.001)
+ let visible=MetricTrend.visibleRange(start:moved,duration:duration)
+ precondition(abs(visible.upperBound.timeIntervalSince(visible.lowerBound)-duration)<0.001)
+ let after=MetricTrend.clampedStart(initial.lowerBound.addingTimeInterval(offset),duration:duration,domain:domain)
+ precondition(after==initial.lowerBound)
+ let before=MetricTrend.clampedStart(earliest.addingTimeInterval(-duration),duration:duration,domain:domain)
+ precondition(before==earliest)
+ let query=MetricTrend.queryRange(visible:visible,period:period,calendar:cal)
+ precondition(query.lowerBound<=visible.lowerBound && query.upperBound>=visible.upperBound)
+}
+let prior=d(3,8)
+precondition(MetricTrend.currentBounds(period:1,anchor:prior,calendar:cal).upperBound.timeIntervalSince(MetricTrend.currentBounds(period:1,anchor:prior,calendar:cal).lowerBound)==23*3600)
+let emptyGrid=MetricTrend(samples:[],period:30,policy:.mean,now:reference,calendar:cal,explicitBounds:MetricTrend.visibleRange(start:d(11,14),duration:31*86400))
+precondition(emptyGrid.summary==nil && emptyGrid.buckets.isEmpty && !emptyGrid.ticks.isEmpty)
+let expanded=MetricTrend.expandedYTicks(prior:[60,65,70,75],values:[38,110],includeZero:false,fallback:[0,1])
+precondition(expanded.first!<=38 && expanded.last!>=110)
+let held=MetricTrend.expandedYTicks(prior:expanded,values:[67],includeZero:false,fallback:[0,1])
+precondition(held==expanded)
+print("PASS: arbitrary partial-window continuous pan on all five scales, 12-year bounds, no future overscroll, DST, empty grid, live y expansion.")
 print("PASS: detail granularity persists for all supported values and corrupt preferences normalize to month.")
 print("PASS: latest historical period fallback on all five granularities, current valid period preserved, no-data and nonfinite samples.")
 print("PASS: annual 12 calendar ticks; sparse months; weighted sample mean; DST day; cumulative day dedupe; logarithmic latest; missing data.")

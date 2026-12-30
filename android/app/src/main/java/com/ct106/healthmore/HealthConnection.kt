@@ -43,7 +43,7 @@ private val expandedTypes=setOf<KClass<out Record>>(
     SpeedRecord::class, StepsCadenceRecord::class, TotalCaloriesBurnedRecord::class,
     Vo2MaxRecord::class, WheelchairPushesRecord::class
 )
-private fun supportedTypes(client:HealthConnectClient):Set<KClass<out Record>> {
+internal fun supportedTypes(client:HealthConnectClient):Set<KClass<out Record>> {
     fun available(feature:Int)=runCatching {
         client.features.getFeatureStatus(feature)==HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
     }.getOrDefault(false)
@@ -218,7 +218,7 @@ internal fun aggregateSamples(bindings:List<AggregateBinding<*>>,result:Aggregat
     binding.value(result)?.let{sample(binding.id,time,it,id+":"+binding.id)}
 }
 
-private val directMetricIds:Map<KClass<out Record>,Set<String>> = mapOf(
+internal val directMetricIds:Map<KClass<out Record>,Set<String>> = mapOf(
     HeightRecord::class to setOf("height"), WeightRecord::class to setOf("weight"),
     BodyFatRecord::class to setOf("fat"), LeanBodyMassRecord::class to setOf("lean"),
     HeartRateRecord::class to setOf("HR"), RestingHeartRateRecord::class to setOf("RHR"),
@@ -347,6 +347,15 @@ suspend fun loadHealth(context:Context,metrics:List<Metric>):HealthSnapshot {
     val result=queryHealthSamples(client,types,granted,start,end)
     return HealthSnapshot(projectHealthSamples(result.samples,metrics,context.getString(R.string.hc_source),
         context.getString(R.string.hc_daily_total)),true,any,result.failed,expansionPermissions(readPermissions,granted),systemIds,start.toEpochMilli(),limited)
+}
+
+internal suspend fun canReadWidgetMetric(context:Context,id:String):Boolean {
+    if(!healthAccess(context))return false
+    return try {
+        val client=HealthConnectClient.getOrCreate(context)
+        val granted=client.permissionController.getGrantedPermissions()
+        supportedTypes(client).any{id in supportedMetricIds(setOf(it)) && HealthPermission.getReadPermission(it) in granted}
+    }catch(e:CancellationException){throw e}catch(_:Exception){false}
 }
 
 private data class HealthQueryResult(val samples:List<Sample>,val failed:Boolean)

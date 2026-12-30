@@ -16,4 +16,6 @@
   <string name="hc_category_sleep">Sleep</string>
   <string name="hc_category_vitals">Vitals</string>
   <string name="hc_category_wellness">Wellness</string>
+  <string name="browse_section_system">System metrics</string>
+  <string name="browse_section_supplemental">Supplemental metrics</string>
 </resources>

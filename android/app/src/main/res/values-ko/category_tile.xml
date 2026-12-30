@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_body">신체 측정</string>
+    <string name="tile_cycle">주기 추적</string>
+    <string name="tile_kidney">신장 기능·요산</string>
+    <string name="tile_electrolytes">전해질·무기질</string>
+    <string name="tile_hormones">생식 호르몬</string>
+    <string name="tile_lab_nutrients">비타민·미량 원소</string>
+    <string name="tile_cardio">심혈관 표지자</string>
+    <string name="tile_pancreas">췌장 효소</string>
+    <string name="tile_inflammation">염증 지표</string>
+    <string name="tile_environment">환경 노출</string>
+</resources>

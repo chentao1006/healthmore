@@ -116,3 +116,7 @@ Android API 35 的投影、交换、语言、输入法和图表等测试共 35 �
 - Report Markdown UI defaults to English for English app, switching explicitly to Chinese and back to app language works on both platforms; native generated files verify localized fields/metrics/units. User-entered notes retain their original text.
 - Backup/import/export returned to Settings. On iOS, three separate actual system Files export→empty store→import/merge→duplicate rejection tests passed: CSV (65.162 s), encrypted backup (75.583 s), JSON (63.004 s). Each had 27 synthetic records with real restored value; incorrect password rejected and HSET1 authenticated independently. Android performed the actual system export/delete/import/recovery path for encrypted backup, JSON and CSV, checks restored UUID, value, unit, timestamp and note, wrong password rejection, duplicate import skipped. Tests used isolated synthetic stores only.
 - Six-language website guide and translations updated, static website checks pass. No publication or physical-device installation performed for this revision.
+
+### 更新送审候选的系统健康验收边界
+
+当前开发实现中，系统健康默认关闭，已有系统记录保持只读。受支持的系统指标用户主动新增并确认保存时，按类型申请原生写入权限并仅写入 Apple 健康或 Health Connect，不另存应用数据库；关闭或拒绝权限不得继续写入。结构化系统记录需单独授权对应类型，按原结构只读展示，不冒充数值图表或复制成本地记录。此段描述实际代码的验收目标，具体签名版本及设备测试结果以原生团队测试记录为准。

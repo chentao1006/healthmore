@@ -101,7 +101,7 @@ for f in pages:
  if idx==0:
   app=next(x for x in graph if 'SoftwareApplication' in x['@type'])
   assert app['name']==STORE_NAMES.get(p.lang,'HealthMore') and app['applicationCategory']=='HealthApplication'
-  assert app['operatingSystem']==['iOS 17 or later','Android 10 or later'] and app['isAccessibleForFree'] is True
+  assert app['operatingSystem']==['iOS 17 or later','iPadOS 17 or later','Android 10 or later'] and app['isAccessibleForFree'] is True
   title_reminder, feature_reminder, guide_reminder=REMINDERS[p.lang]
   assert title_reminder in app['featureList'] and title_reminder in s and feature_reminder in unescape(s),f
 
@@ -182,6 +182,7 @@ for l in LOCALES:
 catalog=json.loads((SITE/'shared/metrics/v1.json').read_text())
 supplemental={x['id'] for x in catalog if x.get('supplemental')}
 assert len(supplemental)==SOURCE_SUPPLEMENT_COUNT
-assert SOURCE_SUPPLEMENT_COUNT>=PUBLIC_SUPPLEMENT_COUNT==74
+assert SOURCE_SUPPLEMENT_COUNT>=PUBLIC_SUPPLEMENT_COUNT==100
+assert SOURCE_SUPPLEMENT_COUNT==100
 assert {'UA','Cr','ALT','AST','GGT','TC','TG','HDL-C','LDL-C','WBC','RBC','HGB','PLT','CRP','FER'}<=supplemental
 print('PASS: 32 pages, 31 canonical sitemap URLs, reciprocal hreflang and x-default, unique localized metadata, factual software/breadcrumb schema, 6 verified lab guides, 24 lossless WebP screenshots with PNG fallback, six 1200x630 share images, existing store/APK links and privacy.')

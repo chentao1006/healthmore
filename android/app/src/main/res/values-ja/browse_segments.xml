@@ -16,4 +16,6 @@
   <string name="hc_category_sleep">睡眠</string>
   <string name="hc_category_vitals">バイタル</string>
   <string name="hc_category_wellness">ウェルネス</string>
+  <string name="browse_section_system">システム指標</string>
+  <string name="browse_section_supplemental">追加指標</string>
 </resources>

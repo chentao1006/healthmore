@@ -147,10 +147,10 @@ private fun Uri.readArchive(context:android.content.Context):ByteArray {
                     var menu by remember { mutableStateOf(false) }
                     val everything=t("全部指标","全部指標","All metrics")
                     Box {
-                        HealthTextButton(onClick={menu=true}) { Text(selected?.title ?: everything) }
+                        HealthTextButton(onClick={menu=true}) { if(selected==null)Text(everything) else MetricName(requireNotNull(selected)) }
                         DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
                             DropdownMenuItem(text={Text(everything)},onClick={selected=null;menu=false})
-                            selectableMetrics.forEach { metric -> DropdownMenuItem(text={Text(metric.title)},onClick={selected=metric;menu=false}) }
+                            selectableMetrics.forEach { metric -> DropdownMenuItem(text={MetricName(metric)},onClick={selected=metric;menu=false}) }
                         }
                     }
                     Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {

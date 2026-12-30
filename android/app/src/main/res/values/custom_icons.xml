@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_icon">Icon</string>
+    <string name="custom_icon_choose">Choose icon</string>
+    <string name="custom_icon_edit">Edit icon</string>
+    <string name="custom_icon_default">Default</string>
+    <string name="custom_icon_heart">Heart</string>
+    <string name="custom_icon_drop">Blood drop</string>
+    <string name="custom_icon_flask">Lab flask</string>
+    <string name="custom_icon_pills">Medication</string>
+    <string name="custom_icon_leaf">Leaf</string>
+    <string name="custom_icon_bolt">Energy</string>
+    <string name="custom_icon_moon">Moon</string>
+    <string name="custom_icon_sun">Sun</string>
+    <string name="custom_icon_figure">Activity</string>
+    <string name="custom_icon_scale">Scale</string>
+    <string name="custom_icon_lungs">Lungs</string>
+    <string name="custom_icon_brain">Brain</string>
+    <string name="custom_icon_fork">Food</string>
+    <string name="custom_icon_water">Water</string>
+    <string name="custom_icon_thermometer">Temperature</string>
+    <string name="custom_icon_clock">Time</string>
+    <string name="custom_icon_star">Star</string>
+</resources>

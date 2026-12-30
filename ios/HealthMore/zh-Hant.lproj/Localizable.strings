@@ -1,6 +1,6 @@
 "Widgets and shortcuts" = "小工具與捷徑";
 "Show on Home Screen" = "在主畫面顯示";
-"Edit the widget to choose a metric" = "長按並編輯小工具，選取一個指標";
+"Edit the widget to choose a metric" = "長按編輯小工具，選取指標";
 "Choose one metric per widget. Others may see local readings. App lock hides them." = "每個小工具單獨選取一個指標。他人可能看見讀數，啟用 App 鎖後隱藏。";
 "Quick record" = "快速記錄";
 "Open metric" = "開啟指標詳細資訊";
@@ -19,6 +19,19 @@
 "Open HealthMore" = "開啟健康益";
 "HealthMore" = "健康益";
 "Open HealthMore to set up your widget" = "開啟健康益設定小工具";
-"Quick record and recent local measurements" = "快速記錄與近期本機測量值";
+"Recent readings and trends" = "近期讀數與趨勢";
 
 "Second value" = "第二個數值";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "請先開啟健康益，授權 Apple 健康寫入後再使用此捷徑。";
+"Record this metric in HealthMore or Apple Health." = "請在健康益 或 Apple 健康中記錄此指標。";
+
+"Open HealthMore to view this metric" = "開啟健康益查看此指標";
+
+"Widget system metrics" = "系統指標";
+"Widget supplemental metrics" = "補充指標";
+"Widget custom metrics" = "自訂指標";
+
+"Show record button" = "顯示記錄按鈕";
+
+"Widget pinned metrics" = "置頂";

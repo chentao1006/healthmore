@@ -6,6 +6,7 @@
     <string name="desktop_log">빠른 기록</string>
     <string name="desktop_open">지표 열기</string>
     <string name="desktop_empty">로컬 기록 없음</string>
-    <string name="desktop_setup">HealthMore에서 위젯 설정</string>
+    <string name="desktop_setup">앱이 잠겨 있습니다</string>
     <string name="desktop_description">빠른 기록과 최근 기기 측정값</string>
+    <string name="widget_quick_button">기록 버튼 표시</string>
 </resources>

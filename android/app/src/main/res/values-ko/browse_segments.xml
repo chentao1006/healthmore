@@ -16,4 +16,6 @@
   <string name="hc_category_sleep">수면</string>
   <string name="hc_category_vitals">활력 징후</string>
   <string name="hc_category_wellness">웰니스</string>
+  <string name="browse_section_system">시스템 지표</string>
+  <string name="browse_section_supplemental">추가 지표</string>
 </resources>

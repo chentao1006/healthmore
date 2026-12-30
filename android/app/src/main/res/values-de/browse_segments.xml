@@ -16,4 +16,6 @@
   <string name="hc_category_sleep">Schlaf</string>
   <string name="hc_category_vitals">Vitalwerte</string>
   <string name="hc_category_wellness">Wohlbefinden</string>
+  <string name="browse_section_system">Systemmesswerte</string>
+  <string name="browse_section_supplemental">Ergänzende Messwerte</string>
 </resources>

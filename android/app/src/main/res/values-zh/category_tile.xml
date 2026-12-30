@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_body">身体测量</string>
+    <string name="tile_cycle">周期追踪</string>
+    <string name="tile_kidney">肾功能与尿酸</string>
+    <string name="tile_electrolytes">电解质与矿物质</string>
+    <string name="tile_hormones">生殖激素</string>
+    <string name="tile_lab_nutrients">维生素与微量元素</string>
+    <string name="tile_cardio">心血管标志物</string>
+    <string name="tile_pancreas">胰腺酶</string>
+    <string name="tile_inflammation">炎症指标</string>
+    <string name="tile_environment">环境暴露</string>
+</resources>

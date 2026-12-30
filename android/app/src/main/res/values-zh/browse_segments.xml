@@ -16,4 +16,6 @@
   <string name="hc_category_sleep">睡眠</string>
   <string name="hc_category_vitals">生命体征</string>
   <string name="hc_category_wellness">身心健康</string>
+  <string name="browse_section_system">系统指标</string>
+  <string name="browse_section_supplemental">补充指标</string>
 </resources>

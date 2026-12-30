@@ -2,6 +2,19 @@ import CommonCrypto
 import CryptoKit
 import Foundation
 
+/// Stable semantic keys shared with Android; never persist an SF Symbol name.
+enum CustomIconKey {
+  static let keys=["default","heart","drop","flask","pills","leaf","bolt","moon","sun","figure","scale","lungs","brain","fork","water","thermometer","clock","star"]
+  static let csvPrefix="healthmore-icon:"
+  static func normalized(_ token:String?)->String? {
+    guard let token,token != "default",keys.contains(token) else{return nil}
+    return token
+  }
+  static func csvToken(_ note:String)->String? {
+    guard note.hasPrefix(csvPrefix) else{return nil}
+    return normalized(String(note.dropFirst(csvPrefix.count)))
+  }
+}
 enum ExchangeError: Error { case invalid, password, conflict, size }
 enum FileKind: String, CaseIterable {
   case healthmore, json, csv, md
@@ -10,6 +23,7 @@ enum FileKind: String, CaseIterable {
 struct Archive: Codable, Equatable, Sendable {
   struct Definition: Codable, Equatable, Sendable {
     let id, title, unit: String
+    var icon: String? = nil
   }
   struct Sample: Codable, Equatable, Sendable {
     let id, metric: String
@@ -99,7 +113,7 @@ struct Archive: Codable, Equatable, Sendable {
       let paired = records.contains { $0.secondary != nil }
       let contextual = paired || records.contains { $0.mealContext != nil }
       var lines = [Self.header + (contextual ? ["mealContext"] : []) + (paired ? ["secondary"] : [])]
-      for m in custom { lines.append(["metric", m.id, "", m.title, "", m.unit, "", "", "", ""] + (contextual ? [""] : []) + (paired ? [""] : [])) }
+      for m in custom { lines.append(["metric", m.id, "", m.title, "", m.unit, "", "", "", CustomIconKey.normalized(m.icon).map{CustomIconKey.csvPrefix+$0} ?? ""] + (contextual ? [""] : []) + (paired ? [""] : [])) }
       for r in records {
         let date = clock.string(from: Date(timeIntervalSince1970: Double(r.time) / 1000))
         lines.append([
@@ -198,7 +212,7 @@ struct Archive: Codable, Equatable, Sendable {
       for i in [3, 5, 7, 9] where fields[i].hasPrefix("'") { fields[i].removeFirst() }
       if fields[0] == "metric" {
         guard !paired || fields[11].isEmpty, !contextual || fields[10].isEmpty else { throw ExchangeError.invalid }
-        archive.custom.append(Definition(id: fields[1], title: fields[3], unit: fields[5]))
+        archive.custom.append(Definition(id: fields[1], title: fields[3], unit: fields[5],icon:CustomIconKey.csvToken(fields[9])))
       } else {
         guard fields[0] == "reading", let raw = Double(fields[4]), let value = Double(fields[6]),
           let date = iso.date(from: fields[8]) ?? basic.date(from: fields[8])
@@ -262,10 +276,13 @@ struct Archive: Codable, Equatable, Sendable {
         !d.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       else { throw ExchangeError.invalid }
       if let old = defs[d.id] {
-        guard old == d else { throw ExchangeError.conflict }
+        // Legacy and newer files can describe the same existing definition.
+        // A merge never overwrites the user's existing icon choice.
+        guard old.title == d.title && old.unit == d.unit else { throw ExchangeError.conflict }
       } else {
-        defs[d.id] = d
-        plan.custom.append(d)
+        var portable=d;portable.icon=CustomIconKey.normalized(d.icon)
+        defs[d.id] = portable
+        plan.custom.append(portable)
       }
     }
     func factor(_ key: String, _ unit: String) -> Double? {

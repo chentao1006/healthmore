@@ -1,0 +1,214 @@
+{
+  "INS": [
+    "胰岛素",
+    "胰島素",
+    "Insulin",
+    "インスリン",
+    "인슐린"
+  ],
+  "ALB": [
+    "白蛋白",
+    "Albumin",
+    "アルブミン",
+    "알부민"
+  ],
+  "TP": [
+    "总蛋白",
+    "總蛋白",
+    "Total protein",
+    "総タンパク",
+    "총 단백질",
+    "Gesamteiweiß"
+  ],
+  "GLOB": [
+    "球蛋白",
+    "Globulin",
+    "グロブリン",
+    "글로불린"
+  ],
+  "UA": [
+    "尿酸",
+    "Uric acid",
+    "요산",
+    "Harnsäure"
+  ],
+  "Cr": [
+    "肌酐",
+    "Creatinine",
+    "クレアチニン",
+    "크레아티닌",
+    "Kreatinin"
+  ],
+  "SG": [
+    "尿比重",
+    "Specific gravity",
+    "요비중",
+    "Spezifisches Uringewicht"
+  ],
+  "K": [
+    "钾",
+    "鉀",
+    "Potassium",
+    "カリウム",
+    "칼륨",
+    "Kalium"
+  ],
+  "Na": [
+    "钠",
+    "鈉",
+    "Sodium",
+    "ナトリウム",
+    "나트륨",
+    "Natrium"
+  ],
+  "Cl": [
+    "氯",
+    "Chloride",
+    "クロール",
+    "염화물",
+    "Chlorid"
+  ],
+  "Ca": [
+    "钙",
+    "鈣",
+    "Calcium",
+    "カルシウム",
+    "칼슘",
+    "Kalzium"
+  ],
+  "Mg": [
+    "镁",
+    "鎂",
+    "Magnesium",
+    "マグネシウム",
+    "마그네슘"
+  ],
+  "P": [
+    "磷",
+    "Phosphorus",
+    "リン",
+    "인",
+    "Phosphor"
+  ],
+  "B12": [
+    "维生素B12",
+    "維生素B12",
+    "Vitamin B12",
+    "ビタミンB12",
+    "비타민 B12"
+  ],
+  "B9": [
+    "叶酸",
+    "葉酸",
+    "Folate",
+    "엽산",
+    "Folat"
+  ],
+  "Zn": [
+    "锌",
+    "鋅",
+    "Zinc",
+    "亜鉛",
+    "아연",
+    "Zink"
+  ],
+  "NEUT-PCT": [
+    "NEUT%"
+  ],
+  "LYMPH-PCT": [
+    "LYMPH%"
+  ],
+  "MONO-PCT": [
+    "MONO%"
+  ],
+  "EOS-PCT": [
+    "EOS%"
+  ],
+  "BASO-PCT": [
+    "BASO%"
+  ],
+  "RET-PCT": [
+    "RET%",
+    "Retic %"
+  ],
+  "RET-ABS": [
+    "RET#",
+    "Retic absolute"
+  ],
+  "CPEP": [
+    "C肽",
+    "C peptide",
+    "CPR"
+  ],
+  "TCO2": [
+    "TCO2",
+    "Total CO2"
+  ],
+  "NT-proBNP": [
+    "NT-pro-BNP",
+    "N端脑钠肽前体"
+  ],
+  "AMY": [
+    "AMY",
+    "淀粉酶"
+  ],
+  "LIP": [
+    "LIP",
+    "脂肪酶"
+  ],
+  "PT": [
+    "PT"
+  ],
+  "INR": [
+    "INR",
+    "PT-INR"
+  ],
+  "aPTT": [
+    "APTT",
+    "PTT"
+  ],
+  "TT": [
+    "TT"
+  ],
+  "FIB-Clauss": [
+    "FIB",
+    "Fbg",
+    "纤维蛋白原"
+  ],
+  "D-Dimer-FEU": [
+    "D-dimer",
+    "D二聚体",
+    "D-Dimer FEU"
+  ],
+  "D-Dimer-DDU": [
+    "D-dimer",
+    "D二聚体",
+    "D-Dimer DDU"
+  ],
+  "TRF": [
+    "TRF",
+    "转铁蛋白"
+  ],
+  "TIBC": [
+    "TIBC"
+  ],
+  "TSAT": [
+    "TSAT",
+    "铁饱和度"
+  ],
+  "TPOAb": [
+    "TPOAb",
+    "anti-TPO",
+    "TPO抗体"
+  ],
+  "TgAb": [
+    "TgAb",
+    "anti-Tg",
+    "TG抗体"
+  ],
+  "P4": [
+    "P4",
+    "孕酮",
+    "黄体酮"
+  ]
+}

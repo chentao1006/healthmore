@@ -14,6 +14,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,26 +50,71 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import org.json.JSONArray
 
-@Composable fun Spark(rows:List<Reading>,modifier:Modifier,selected:String?=null,ink:Color?=null) {
-    if(rows.isEmpty()) return
-    val low=rows.minOf{it.value}; val range=rows.maxOf{it.value}-low
-    val start=rows.last().time; val duration=rows.first().time-start
-    val color=ink?:MaterialTheme.colorScheme.primary
-    val line=MaterialTheme.colorScheme.outline.copy(alpha=.24f)
-    Canvas(modifier.padding(7.dp)) {
-        if(selected!=null) repeat(3) {
-            val y=size.height*it/2
-            drawLine(line,Offset(0f,y),Offset(size.width,y),1.dp.toPx())
-        }
-        var last:Offset?=null
-        rows.forEach { r ->
-            val p=Offset(size.width*(if(duration==0L) .5f else (r.time-start).toFloat()/duration),
-                size.height*(if(range==0.0) .5f else 1f-((r.value-low)/range).toFloat()))
-            last?.let { prev -> drawLine(color,prev,p,2.dp.toPx()) }
-            drawCircle(color,(if(selected==r.id) 5 else if(selected==null) 2 else 3).dp.toPx(),p)
-            last=p
-        }
+/** Card-only compact historic trend; coordinates are normalized real times and measured values. */
+internal data class CardTrendPoint(val x:Float,val y:Float,val latest:Boolean,val secondaryY:Float?=null)
+internal fun cardTrendPoints(rows:List<Reading>,paired:Boolean=false):List<CardTrendPoint> {
+    val valid=rows.filter{it.value.isFinite() && (!paired || it.secondary?.isFinite()==true)}.sortedByDescending{it.time}.take(14)
+    if(valid.isEmpty())return emptyList()
+    val newest=valid.first()
+    val oldest=valid.last()
+    val span=newest.time.toDouble()-oldest.time.toDouble()
+    val values=valid.flatMap{r->listOf(r.value)+if(paired)listOfNotNull(r.secondary) else emptyList()}
+    val low=values.min();val high=values.max()
+    // Scale first so even very large legitimate values stay finite. Keep headroom for dots.
+    val scale=maxOf(abs(low),abs(high),1.0)
+    val a=low/scale;val b=high/scale;val range=b-a
+    return valid.asReversed().mapIndexed{index,r->
+        val x=if(span>0) ((r.time.toDouble()-oldest.time.toDouble())/span).toFloat().coerceIn(0f,1f) else 1f
+        fun y(value:Double)=if(range<=0) .5f else (.17+.66*(1-(value/scale-a)/range)).toFloat().coerceIn(.17f,.83f)
+        CardTrendPoint(x,y(r.value),index==valid.lastIndex,if(paired)r.secondary?.let(::y)else null)
     }
+}
+/** Same vector renderer for pinned cards and the launcher widget. */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCardTrend(points:List<CardTrendPoint>,color:Color,subtle:Color) {
+    val history=subtle.copy(alpha=.43f)
+    val line=subtle.copy(alpha=.30f)
+        val positions=points.map{Offset(5.dp.toPx()+maxOf(0f,size.width-10.dp.toPx())*it.x,3.dp.toPx()+maxOf(0f,size.height-6.dp.toPx())*it.y)}
+        val radius=2.5.dp.toPx();val latestRadius=3.5.dp.toPx()
+        if(points.any{it.secondaryY!=null}){
+            points.forEachIndexed{index,point->
+                val secondary=point.secondaryY ?: return@forEachIndexed
+                val primary=positions[index]
+                val other=Offset(primary.x,3.dp.toPx()+maxOf(0f,size.height-6.dp.toPx())*secondary)
+                val tint=if(point.latest)color else history
+                val r=if(point.latest)latestRadius else radius
+                val distance=(other-primary).getDistance()
+                if(distance>2*r) {
+                    val direction=(other-primary)/distance
+                    drawLine(tint,primary+direction*r,other-direction*r,1.dp.toPx())
+                }
+                val stroke=androidx.compose.ui.graphics.drawscope.Stroke((if(point.latest)1.5 else 1.0).dp.toPx())
+                drawCircle(tint,r,primary,style=stroke);drawCircle(tint,r,other,style=stroke)
+            }
+            return
+        }
+        positions.zipWithNext().forEachIndexed{index,(from,to)->
+            val delta=to-from
+            val length=delta.getDistance()
+            val endRadius=if(points[index+1].latest)latestRadius else radius
+            // Trim each segment before the hollow outline rather than painting over the center.
+            if(length>radius+endRadius+1.dp.toPx()) {
+                val direction=delta/length
+                drawLine(line,from+direction*radius,to-direction*endRadius,1.dp.toPx())
+            }
+        }
+        positions.forEachIndexed{index,p->
+            val latest=points[index].latest
+            drawCircle(if(latest)color else history,if(latest)latestRadius else radius,p,
+                style=androidx.compose.ui.graphics.drawscope.Stroke((if(latest)1.5 else 1.0).dp.toPx()))
+        }
+
+}
+@Composable fun Spark(rows:List<Reading>,modifier:Modifier,ink:Color?=null,paired:Boolean=false) {
+    val points=remember(rows,paired){cardTrendPoints(rows,paired)}
+    if(points.isEmpty()) return
+    val color=ink?:MaterialTheme.colorScheme.primary
+    val subtle=MaterialTheme.colorScheme.onSurfaceVariant
+    Canvas(modifier) { drawCardTrend(points,color,subtle) }
 }
 
 internal enum class TrendPolicy { MEAN,SUM,LATEST }
@@ -509,26 +558,66 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                       onRangeRequested:(Long,Long)->Unit={_,_->},healthRangeStart:Long?=null,healthRangeEnd:Long?=null,
                       healthRangeLoading:Boolean=false,quickRecorded:Boolean=false,onToggleQuick:()->Unit={},
                       preferredUnit:String?=null,onUnitChange:(String)->Unit={},
-                      showSystemHealth:Boolean=false,systemMetric:Boolean=false,onManageHealth:()->Unit={}) {
+                      showSystemHealth:Boolean=false,systemMetric:Boolean=false,onManageHealth:()->Unit={},reminderSystemOnly:Boolean=false) {
     val scope=rememberCoroutineScope()
     val context=LocalContext.current
     var pending by rememberSaveable { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
     var page by rememberSaveable(m.id) { mutableStateOf("detail") }
+    var historyEditing by rememberSaveable(m.id){mutableStateOf(false)}
+    val locale=LocalConfiguration.current.locales[0]
+    val sourceIcon=remember(context){context.packageManager.getApplicationIcon(context.packageName).toBitmap(64,64).asImageBitmap()}
     var showUnits by rememberSaveable(m.id) { mutableStateOf(false) }
+    var showIconPicker by rememberSaveable(m.id){mutableStateOf(false)}
+    var iconError by remember(m.id){mutableStateOf(false)}
     val selectedUnit=metricPreferredUnit(m,preferredUnit)
     val validUnits=m.factors.filterValues{it.isFinite()&&it>0.0}.keys.sortedWith(compareBy<String>{it!=m.unit}.thenBy{it})
     val delete=t("删除","刪除","Delete")
     val providerVisible=showSystemHealth && systemMetric
-    BackHandler(page!="detail"){page="detail"}
+    val localRawRows=remember(rows){rows.filterNot{it.isHealthReading()}.sortedByDescending{it.time}}
+    val canShowSystemHistory=showSystemHealth && metricSource(m)==MetricSource.SYSTEM
+    val hasHistoryEntry=localRawRows.isNotEmpty() || canShowSystemHistory
+    var nativeHistory by remember(m.id){mutableStateOf<List<NativeHistoryItem>>(emptyList())}
+    var nativeNext by remember(m.id){mutableStateOf<NativeHistoryCursor?>(null)}
+    var nativeLoading by remember(m.id){mutableStateOf(false)}
+    var nativePage by remember(m.id){mutableStateOf<NativeHistoryPage?>(null)}
+    var nativeError by remember(m.id){mutableStateOf(false)}
+    var nativeSelected by remember(m.id){mutableStateOf<NativeHistoryItem?>(null)}
+    suspend fun fetchNative(reset:Boolean){
+        if(nativeLoading)return
+        nativeLoading=true;nativeError=false
+        try{
+            val result=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){loadNativeHistoryPage(context,m,if(reset)null else nativeNext)}
+            nativeHistory=((if(reset)emptyList() else nativeHistory)+result.items).distinctBy{it.reading.id}
+            nativeNext=result.next;nativePage=result
+            if(!result.available){nativeHistory=emptyList();nativeNext=null}
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){nativeError=true}
+        finally{nativeLoading=false}
+    }
+    LaunchedEffect(page,canShowSystemHistory){
+        if(page=="history" && canShowSystemHistory){nativeHistory=emptyList();nativeNext=null;nativePage=null;fetchNative(true)}
+        else{nativeHistory=emptyList();nativeNext=null;nativePage=null}
+    }
+    LaunchedEffect(page,hasHistoryEntry){if(page=="history"&&!hasHistoryEntry){page="detail";historyEditing=false}}
+    LaunchedEffect(localRawRows){if(localRawRows.isEmpty())historyEditing=false}
+    val allRawRows=remember(localRawRows,nativeHistory){(localRawRows+nativeHistory.map{it.reading}).sortedByDescending{it.time}}
+    val nativeById=remember(nativeHistory){nativeHistory.associateBy{it.reading.id}}
+
+    BackHandler(page!="detail"){page="detail";historyEditing=false}
     LazyColumn(frame,contentPadding=PaddingValues(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
         item {
             Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth()) {
-                IconButton(onClick={if(page!="detail")page="detail" else onBack()}) {
+                IconButton(onClick={if(page!="detail"){page="detail";historyEditing=false} else onBack()}) {
                     Icon(Icons.Default.ArrowBack,t("返回","返回","Back"),tint=MaterialTheme.colorScheme.onSurface)
                 }
-                Text(when(page){"history"->t("历史记录","歷史記錄","History");"sources"->t("数据源与访问","資料來源與存取","Data Sources & Access");else->m.title},Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-                if(page!="sources") IconButton(onClick={onEdit(null)}) {
+                if(page=="detail" && m.isCustom)CustomIconGlyph(m.customIcon,Modifier.size(24.dp))
+                if(page=="detail")MetricName(m,Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,
+                    textAlign=androidx.compose.ui.text.style.TextAlign.Center,markSize=8.dp,arrangement=Arrangement.Center)
+                else Text(when(page){"history"->stringResource(R.string.native_all_data);"sources"->t("数据源与访问","資料來源與存取","Data Sources & Access");else->androidx.compose.ui.res.stringResource(R.string.reminders)},
+                    Modifier.weight(1f),style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+                if(page=="history" && localRawRows.isNotEmpty())HealthTextButton(onClick={historyEditing=!historyEditing}){Text(stringResource(if(historyEditing)R.string.native_history_done else R.string.native_history_edit))}
+                else if(page=="history")Spacer(Modifier.width(48.dp))
+                else if(page!="sources" && page!="reminders" && m.canCreateReading()) IconButton(onClick={onEdit(null)}) {
                     Icon(Icons.Default.Add,t("添加数据","加入資料","Add data"),tint=MaterialTheme.colorScheme.onSurface)
                 }
                 else Spacer(Modifier.width(48.dp))
@@ -559,9 +648,9 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                         DetailPanelTitle(t("选项","選項","Options"))
                         Card(colors=surfaceColor(),shape=androidx.compose.foundation.shape.RoundedCornerShape(24.dp)) {
                             Column {
-                                DetailOptionRow(if(quickRecorded)t("从快速记录移除","從快速記錄移除","Remove from Quick Record") else t("添加到快速记录","加入快速記錄","Add to Quick Record"),
+                                if(m.canCreateReading())DetailOptionRow(if(quickRecorded)t("从快速记录移除","從快速記錄移除","Remove from Quick Record") else t("添加到快速记录","加入快速記錄","Add to Quick Record"),
                                     selected=quickRecorded,onClick=onToggleQuick)
-                                DetailRowDivider()
+                                if(m.canCreateReading())DetailRowDivider()
                                 DetailOptionRow(if(pinned)t("取消置顶","取消置頂","Unpin") else t("置顶","置頂","Pin"),
                                     selected=pinned,onClick=onPin)
                             }
@@ -571,7 +660,16 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                     }
                     Card(colors=surfaceColor(),shape=androidx.compose.foundation.shape.RoundedCornerShape(24.dp)) {
                         Column {
-                            DetailOptionRow(t("显示所有数据","顯示所有資料","Show All Data"),disclosure=true,onClick={page="history"})
+                            if(m.isCustom){
+                                DetailOptionRow(stringResource(R.string.custom_icon_edit),accessory=stringResource(customIcon(m.customIcon).label),disclosure=true,onClick={showIconPicker=true;iconError=false})
+                                if(iconError)Text(stringResource(R.string.native_write_failed),Modifier.padding(12.dp),color=MaterialTheme.colorScheme.error)
+                                DetailRowDivider()
+                            }
+                            DetailOptionRow(androidx.compose.ui.res.stringResource(R.string.reminders),disclosure=true,onClick={page="reminders"})
+                            if(hasHistoryEntry){
+                                DetailRowDivider()
+                                DetailOptionRow(stringResource(R.string.native_show_all_data),disclosure=true,onClick={page="history";historyEditing=false})
+                            }
                             DetailRowDivider()
                             DetailOptionRow(t("数据源与访问","資料來源與存取","Data Sources & Access"),disclosure=true,onClick={page="sources"})
                             if(displayUnit(selectedUnit,m).isNotBlank()) {
@@ -583,6 +681,8 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                     }
                 }
             }
+        } else if(page=="reminders") {
+            item { ReminderPanel(m,reminderSystemOnly) }
         } else if(page=="sources") {
             item {
                 header(t("数据源","資料來源","Data sources"))
@@ -596,7 +696,7 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                             ListItem(leadingContent={Icon(Icons.Default.FavoriteBorder,null)},
                                 headlineContent={Text("Health Connect")},
                                 trailingContent={Text(rows.count{it.isHealthReading()}.toString())})
-                            Text(t("以上为当前已读取的记录，系统健康数据只读。","以上為目前已讀取的記錄，系統健康資料唯讀。","Counts reflect records currently loaded. System health records are read-only."),
+                            Text(androidx.compose.ui.res.stringResource(R.string.native_source_access),
                                 Modifier.padding(15.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
@@ -614,22 +714,67 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
                 }
             }
         } else {
-            if(rows.isEmpty()) item {Text(t("暂无记录","暫無記錄","No records"))}
-            items(rows,key={it.id}) { r ->
-                ListItem(headlineContent={Text(m.readingText(metricConvertedValue(r.value,m,selectedUnit),r.secondary,selectedUnit)+" "+displayUnit(selectedUnit,m),fontWeight=FontWeight.Bold)},
-                    supportingContent={Column{
-                        if(r.unit!=selectedUnit)Text(t("原始数值","原始數值","Original measurement")+": "+metricDisplayValue(r.raw,m,r.unit)+" "+displayUnit(r.unit,m))
-                        mealContextText(context,r)?.let{Text(it)}
-                        Text(timestamp(r.time)+if(r.note.isEmpty()) "" else "\n"+r.note)
-                    }},
-                    trailingContent={if(!r.isHealthReading()) Row {
-                        action(Icons.Default.Edit,t("编辑记录","編輯記錄","Edit record")){onEdit(r)}
-                        action(Icons.Default.Delete,delete){pending=r.id}
-                    }})
+            item{
+                Text(displayUnit(selectedUnit,m).ifBlank{stringResource(R.string.native_all_data)},style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(horizontal=16.dp))
             }
+            nativePage?.let{result->
+                if(!result.available)item{Text(stringResource(R.string.native_history_unavailable));HealthTextButton(onClick=onManageHealth){Text(stringResource(R.string.hc_manage))}}
+                result.start?.let{cutoff->item{Text(stringResource(R.string.native_history_since)+": "+quickRecordDate(cutoff,locale=locale),style=MaterialTheme.typography.bodySmall)}}
+            }
+            if(nativeError)item{Text(stringResource(R.string.native_history_error));HealthTextButton(onClick={scope.launch{fetchNative(nativeHistory.isEmpty())}}){Text(stringResource(R.string.native_history_retry))}}
+            if(allRawRows.isEmpty()&&!nativeLoading)item{Text(t("暂无记录","暫無記錄","No records"))}
+            items(allRawRows,key={it.id}) { r ->
+                val native=nativeById[r.id]
+                val sourcePackage=native?.sourcePackage ?: context.packageName
+                val source=remember(sourcePackage){
+                    if(sourcePackage==context.packageName)Pair(context.getString(R.string.app_name),sourceIcon)
+                    else runCatching{
+                        val info=context.packageManager.getApplicationInfo(sourcePackage,0)
+                        Pair(context.packageManager.getApplicationLabel(info).toString(),context.packageManager.getApplicationIcon(info).toBitmap(64,64).asImageBitmap())
+                    }.getOrElse{Pair(sourcePackage.ifBlank{"Health Connect"},null)}
+                }
+                val editable=native==null
+                Row(Modifier.fillMaxWidth().clickable(enabled=!historyEditing){if(editable)onEdit(r)else nativeSelected=native}
+                    .semantics{if(!historyEditing && editable)contentDescription=t("编辑记录","編輯記錄","Edit record")}
+                    .heightIn(min=48.dp).padding(horizontal=12.dp,vertical=6.dp),
+                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+                    if(historyEditing){if(editable)IconButton(onClick={pending=r.id}){Icon(Icons.Default.Delete,delete,tint=MaterialTheme.colorScheme.error)}else Spacer(Modifier.width(48.dp))}
+                    if(source.second!=null)Image(source.second!!,source.first,Modifier.size(24.dp))
+                    else Icon(Icons.Default.Info,source.first,Modifier.size(24.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(m.readingText(metricConvertedValue(r.value,m,selectedUnit),r.secondary,selectedUnit),
+                        Modifier.weight(1f),style=MaterialTheme.typography.bodyLarge,fontWeight=FontWeight.SemiBold)
+                    Column(horizontalAlignment=Alignment.End) {
+                        Text(quickRecordDate(r.time,locale=locale),style=MaterialTheme.typography.bodySmall,maxLines=1)
+                        Text(DateFormat.getTimeInstance(DateFormat.SHORT,locale).format(Date(r.time)),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1)
+                    }
+                    if(!historyEditing)Icon(Icons.Default.KeyboardArrowRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.size(16.dp))
+                }
+                HorizontalDivider(Modifier.padding(start=16.dp))
+            }
+            if(nativeLoading)item{CircularProgressIndicator(Modifier.size(24.dp))}
+            else if(nativeNext!=null)item{HealthTextButton(onClick={scope.launch{fetchNative(false)}}){Text(stringResource(R.string.native_history_more))}}
+
         }
         if(failed) item {Text(t("删除失败","刪除失敗","Delete failed"))}
     }
+    nativeSelected?.let{entry->
+        val packageName=entry.sourcePackage
+        val source=remember(packageName){runCatching{context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(packageName,0)).toString()}.getOrDefault(packageName.ifBlank{"Health Connect"})}
+        AlertDialog(onDismissRequest={nativeSelected=null},title={Text(m.title)},text={Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+            Text(m.readingText(entry.reading.value,entry.reading.secondary,entry.reading.unit)+" "+displayUnit(entry.reading.unit,m),style=MaterialTheme.typography.titleLarge)
+            Text(timestamp(entry.reading.time));entry.start?.let{Text(timestamp(it)+" – "+timestamp(entry.end?:entry.reading.time))}
+            mealContextText(context,entry.reading)?.let{Text(it)}
+            Text(stringResource(R.string.native_history_source)+": "+source)
+            Text(stringResource(R.string.native_history_read_only),style=MaterialTheme.typography.bodySmall)
+        }},confirmButton={HealthTextButton(onClick={nativeSelected=null}){Text(stringResource(R.string.native_history_done))}})
+    }
+    if(showIconPicker && m.isCustom)CustomIconPicker(m.customIcon,onSelect={selected->
+        scope.launch{
+            try{dao.setCustomIcon(m.id,normalizedCustomIcon(selected));showIconPicker=false}
+            catch(e:kotlinx.coroutines.CancellationException){throw e}
+            catch(_:Exception){iconError=true;showIconPicker=false}
+        }
+    },onDismiss={showIconPicker=false})
     if(showUnits && validUnits.size>1) AlertDialog(
         onDismissRequest={showUnits=false},
         title={Text(t("单位","單位","Unit"))},
@@ -644,12 +789,12 @@ fun metricConvertedValue(canonical:Double,metric:Metric,unit:String):Double {
             }
         }},
         confirmButton={HealthTextButton(onClick={showUnits=false}){Text(t("取消","取消","Cancel"))}})
-    rows.find { it.id==pending }?.let { row ->
+    localRawRows.find { it.id==pending }?.let { row ->
         AlertDialog(onDismissRequest={pending=null},title={Text(t("删除这条记录？","刪除此記錄？","Delete this record?"))},
             text={Text(m.readingText(row.raw,row.secondary,row.unit)+" "+displayUnit(row.unit,m)+" · "+timestamp(row.time))},
             confirmButton={HealthTextButton(onClick={
                 pending=null
-                scope.launch { try {dao.remove(row)} catch(e:android.database.SQLException) {failed=true} }
+                scope.launch { try {dao.remove(row)} catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception) {failed=true} }
             }) {Text(delete,color=MaterialTheme.colorScheme.error)}},
             dismissButton={HealthTextButton(onClick={pending=null}) { Text(t("取消","取消","Cancel")) }})
     }

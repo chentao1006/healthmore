@@ -9,7 +9,9 @@ private val simplified=mapOf(
         "drinks" to "杯","W" to "瓦","rpm" to "转/分","steps/min" to "步/分","score" to "分","index" to "指数",
         "IU" to "国际单位","kcal/day" to "千卡/天","mg" to "毫克","μg" to "微克","g" to "克","kcal/kg/h" to "千卡/千克/小时",
         "mL/kg/min" to "毫升/千克/分","10⁹/L" to "10⁹/升","10¹²/L" to "10¹²/升","IU/L" to "国际单位/升",
-        "U/L" to "单位/升","mIU/L" to "毫国际单位/升","μIU/mL" to "微国际单位/毫升","ng/mL" to "纳克/毫升",
+        "U/L" to "单位/升","IU/mL" to "国际单位/毫升","ng/mL(FEU)" to "纳克/毫升 (FEU)","ng/mL(DDU)" to "纳克/毫升 (DDU)",
+        "mg/L(FEU)" to "毫克/升 (FEU)","mg/L(DDU)" to "毫克/升 (DDU)","μg/L(FEU)" to "微克/升 (FEU)","μg/L(DDU)" to "微克/升 (DDU)",
+        "μg/mL(FEU)" to "微克/毫升 (FEU)","μg/mL(DDU)" to "微克/毫升 (DDU)","s" to "秒","mIU/L" to "毫国际单位/升","μIU/mL" to "微国际单位/毫升","ng/mL" to "纳克/毫升",
         "pg/mL" to "皮克/毫升","nmol/L" to "纳摩尔/升","pmol/L" to "皮摩尔/升","fL" to "飞升","pg" to "皮克",
         "mg/g" to "毫克/克","mm/h" to "毫米/小时","kg/m²" to "千克/平方米","mL/min/1.73m²" to "毫升/分/1.73平方米"
     )

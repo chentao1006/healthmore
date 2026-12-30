@@ -11,7 +11,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
              'feature_title': '为体检与化验报告而设计',
              'features': [('101 个预置指标', '涵盖肝肾功能、血脂等分类，按名称或缩写搜索。系统健康里不方便记录的数值，也可以创建自定义指标。'),
                           ('连接系统健康',
-                           '可选择连接 Apple 健康（iOS）或 Health Connect（Android），经授权读取支持的指标，将已有记录与手动记录一同查看。'),
+                           '可选择连接 Apple 健康（iOS / iPadOS）或 Health Connect（Android），经授权读取支持的指标，将已有记录与手动记录一同查看。'),
                           ('历史与趋势', '用日、周、月、半年和年视图回看趋势，查看或编辑每条原始记录。'),
                           ('数据由你掌控', '无需账号，数据留在设备上。可手动导出加密备份并在另一设备合并导入。 应用可完全离线使用，不发送使用统计。')],
              'gallery': '看见每一次变化',
@@ -45,7 +45,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                       '之间交换，导入仅合并、不覆盖已有记录。'),
                      ('文件密码丢失怎么办？', '无法通过开发者找回。请单独保管密码与备份文件。'),
                      ('能用于诊断吗？', '健康益是个人记录工具，不提供诊断、治疗建议或医学判断。'),
-                     ('支持哪些语言和系统？', '简体中文、繁体中文、英语、日语、韩语和德语。支持 iOS 17 及以上、Android 10 及以上。'),
+                     ('支持哪些语言和系统？', '简体中文、繁体中文、英语、日语、韩语和德语。支持 iOS / iPadOS 17 及以上、Android 10 及以上。iPad 提供原生自适应横竖屏界面，Apple 健康数据取决于系统版本、授权及该设备上的记录。'),
                      ('如何反馈问题？', '通过开发者主页联系，并说明设备型号、系统版本、问题步骤。请勿发送真实健康数据或解密密码。')],
              'dev': '开发与构建',
              'test': '测试与数据约定',
@@ -64,7 +64,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
              'feature_title': '為健檢與化驗報告而設計',
              'features': [('101 個預設指標', '涵蓋肝腎功能、血脂等分類，按名稱或縮寫搜尋，也可建立自訂指標，補足系統健康不便記錄的數值。'),
                           ('連接系統健康',
-                           '可選擇連接 Apple 健康（iOS）或 Health Connect（Android），經授權讀取支援的指標，將既有記錄與手動記錄一同檢視。'),
+                           '可選擇連接 Apple 健康（iOS / iPadOS）或 Health Connect（Android），經授權讀取支援的指標，將既有記錄與手動記錄一同檢視。'),
                           ('歷史與趨勢', '透過日、週、月、半年及年檢視趨勢，查看或編輯每筆原始記錄。'),
                           ('資料由你掌控', '無須帳號，資料留在裝置上。可手動匯出加密備份，並在另一裝置合併匯入。 App 可完全離線使用，不傳送使用統計。')],
              'gallery': '看見每一次變化',
@@ -96,7 +96,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                       '間交換，匯入只合併，不覆蓋既有記錄。'),
                      ('忘記檔案密碼怎麼辦？', '開發者無法找回。請分開保管密碼和備份檔案。'),
                      ('能拿來診斷嗎？', '健康益是個人記錄工具，不提供診斷、治療建議或醫學判斷。'),
-                     ('支援哪些語言與系統？', '簡體中文、繁體中文、英語、日語、韓語及德語。支援 iOS 17 及以上、Android 10 及以上。'),
+                     ('支援哪些語言與系統？', '簡體中文、繁體中文、英語、日語、韓語及德語。支援 iOS / iPadOS 17 及以上、Android 10 及以上。iPad 提供原生自適應橫豎畫面，Apple 健康資料取決於系統版本、授權及該裝置上的記錄。'),
                      ('如何回報問題？', '透過開發者主頁聯絡，附上裝置型號、系統版本及重現步驟，請勿傳送真實健康資料或解密密碼。')],
              'dev': '開發與建置',
              'test': '測試與資料規約',
@@ -119,7 +119,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                       'Find liver, kidney and lipid measurements by name or abbreviation. Create custom '
                       'metrics for values that are hard to record in your system health app.'),
                      ('Connect your health app',
-                      'Optionally connect Apple Health on iOS or Health Connect on Android, grant access to '
+                      'Optionally connect Apple Health on iOS or iPadOS, or Health Connect on Android, grant access to '
                       'supported metrics, and see your existing measurements alongside manual records.'),
                      ('History and trends',
                       'Review day, week, month, half-year and year charts. Inspect and edit the original '
@@ -191,7 +191,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'advice.'),
                 ('Which languages and platforms are supported?',
                  'Simplified Chinese, Traditional Chinese, English, Japanese, Korean and German. Supports '
-                 'iOS 17+ and Android 10+.'),
+                 'iOS / iPadOS 17+ and Android 10+. iPad has a native adaptive portrait and landscape layout; Apple Health data depends on the OS, permissions and records available on the device.'),
                 ('How do I report a problem?',
                  'Contact the developer through the developer homepage. Include device model, OS version and '
                  'steps to reproduce. Please do not send real health records or backup passwords.')],
@@ -217,7 +217,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
         'feature_title': '健診・血液検査の結果を記録',
         'features': [('101 種類の測定項目', '肝機能、腎機能、脂質などを名称や略語で検索。標準の健康アプリに入力しにくい数値は独自の項目として追加できます。'),
                      ('標準の健康アプリに接続',
-                      'iOS の Apple ヘルスケアまたは Android の Health Connect に任意で接続し、許可した対応項目の既存記録を手動の記録と合わせて表示します。'),
+                      'iOS / iPadOS の Apple ヘルスケアまたは Android の Health Connect に任意で接続し、許可した対応項目の既存記録を手動の記録と合わせて表示します。'),
                      ('履歴とグラフ', '日・週・月・半年・年のグラフを表示。個別の記録も確認・編集できます。'),
                      ('データは自分の手元に', 'アカウント不要。端末内に記録し、暗号化バックアップを手動で別の端末に統合できます。 アプリは完全にオフラインで利用でき、利用統計を送信しません。')],
         'gallery': '変化をひと目で確認',
@@ -257,7 +257,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'と Android 間を移行でき、既存記録を上書きせずに統合します。'),
                 ('パスワードを忘れたら？', '開発者は復元できません。ファイルとパスワードは別々に保管してください。'),
                 ('診断に使えますか？', '個人の記録用で、診断や治療の助言は提供しません。'),
-                ('対応言語と OS は？', '中国語（簡体・繁体）、英語、日本語、韓国語、ドイツ語。iOS 17 以降、Android 10 以降に対応。'),
+                ('対応言語と OS は？', '中国語（簡体・繁体）、英語、日本語、韓国語、ドイツ語。iOS / iPadOS 17 以降、Android 10 以降に対応。iPad では縦横の画面に適応します。Apple ヘルスケアのデータは OS、権限、端末にある記録に依存します。'),
                 ('不具合の報告方法は？', '開発者ホームページから、端末名、OS、再現手順をご連絡ください。実際の健康記録やバックアップのパスワードは送らないでください。')],
         'dev': '開発・ビルド',
         'test': 'テストとデータ仕様',
@@ -278,7 +278,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
         'features': [('101개 기본 지표',
                       '간 기능, 신장 기능, 지질 등 분류를 이름이나 약어로 검색할 수 있습니다. 기본 건강 앱에서 기록하기 어려운 수치도 사용자 지표로 추가하세요.'),
                      ('건강 앱에 연결',
-                      'iOS의 Apple 건강 또는 Android의 Health Connect에 선택적으로 연결하고, 허용한 지원 지표를 기존 기록과 함께 확인할 수 '
+                      'iOS / iPadOS의 Apple 건강 또는 Android의 Health Connect에 선택적으로 연결하고, 허용한 지원 지표를 기존 기록과 함께 확인할 수 '
                       '있습니다.'),
                      ('기록과 추세', '일·주·월·반년·연간 차트를 확인하고 원본 기록을 조회하거나 수정합니다.'),
                      ('내 데이터는 내 손에', '계정 없이 기기에 저장합니다. 암호화 백업을 내보내 다른 기기에서 수동으로 병합할 수 있습니다. 앱은 완전히 오프라인으로 작동하며 사용 통계를 전송하지 않습니다.')],
@@ -321,7 +321,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'iOS와 Android 사이에서 옮길 수 있으며 기존 기록을 덮어쓰지 않습니다.'),
                 ('암호를 잊으면 어떻게 하나요?', '개발자가 복구할 수 없습니다. 백업 파일과 암호를 별도로 보관해 주세요.'),
                 ('의학적 진단에 사용할 수 있나요?', '개인 기록 도구이며 진단이나 치료에 관한 조언을 제공하지 않습니다.'),
-                ('지원 언어와 OS는?', '중국어 간체·번체, 영어, 일본어, 한국어, 독일어. iOS 17+, Android 10+를 지원합니다.'),
+                ('지원 언어와 OS는?', '중국어 간체·번체, 영어, 일본어, 한국어, 독일어. iOS / iPadOS 17+, Android 10+를 지원합니다. iPad 화면은 세로·가로 방향에 맞춰 조정되며 Apple 건강 데이터는 OS, 권한, 기기에 있는 기록에 따라 달라집니다.'),
                 ('문제는 어떻게 신고하나요?', '개발자 홈페이지를 통해 기기 모델, OS 버전 및 재현 절차를 알려 주세요. 실제 건강 기록이나 암호는 보내지 마세요.')],
         'dev': '개발 및 빌드',
         'test': '테스트 및 데이터 규약',
@@ -347,7 +347,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                       'Finde Leber-, Nieren- und Lipidwerte nach Name oder Abkürzung. Lege eigene Messgrößen '
                       'an, wenn sich Werte in deiner System-App nur schwer erfassen lassen.'),
                      ('Gesundheits-App verbinden',
-                      'Verbinde optional Apple Health auf iOS oder Health Connect auf Android. Nach deiner '
+                      'Verbinde optional Apple Health auf iOS / iPadOS oder Health Connect auf Android. Nach deiner '
                       'Freigabe siehst du unterstützte vorhandene Messungen zusammen mit deinen manuellen '
                       'Einträgen.'),
                      ('Verlauf und Trends',
@@ -430,7 +430,7 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
                  'Behandlungsempfehlung.'),
                 ('Welche Sprachen und Systeme werden unterstützt?',
                  'Vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Koreanisch und Deutsch. '
-                 'Unterstützt iOS 17+ und Android 10+.'),
+                 'Unterstützt iOS / iPadOS 17+ und Android 10+. Auf dem iPad passt sich das Layout an Hoch- und Querformat an; Apple-Health-Daten hängen von OS, Berechtigungen und vorhandenen Daten auf dem Gerät ab.'),
                 ('Wie melde ich ein Problem?',
                  'Kontaktiere den Entwickler über seine Homepage und nenne Gerätemodell, OS-Version und '
                  'Schritte zur Reproduktion. Sende keine echten Gesundheitsdaten oder Passwörter.')],
@@ -447,11 +447,11 @@ L = {'zh-Hans': {'lang': 'zh-Hans',
 
 # Website/README public product copy must reflect the currently distributed APK,
 # not unreleased native changes. Advance PUBLIC_SUPPLEMENT_COUNT together with a
-# verified release of the expanded catalogue (currently direct APK v1.0 code 1).
+# verified release of the expanded catalogue (direct APK v1.0 code 6).
 from pathlib import Path
 import json
 _CATALOG=json.loads((Path(__file__).resolve().parents[1]/'shared/metrics/v1.json').read_text())
-PUBLIC_SUPPLEMENT_COUNT=74
+PUBLIC_SUPPLEMENT_COUNT=100
 SOURCE_SUPPLEMENT_COUNT=sum(x.get('supplemental') is True for x in _CATALOG) if all('supplemental' in x for x in _CATALOG) else PUBLIC_SUPPLEMENT_COUNT
 assert SOURCE_SUPPLEMENT_COUNT >= PUBLIC_SUPPLEMENT_COUNT
 _SUPPLEMENT_COUNT=PUBLIC_SUPPLEMENT_COUNT
@@ -487,11 +487,11 @@ for _locale,_content in L.items():
 
 # System health visibility is an explicit local preference, separate from OS authorization.
 _MODE = {
- 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康益会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
- 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康益會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
- 'en':('System health data is off by default.','On first launch, HealthMore asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthMore accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
+ 'zh-Hans':('系统健康数据显示默认关闭。','首次打开时，健康益会询问是否显示系统健康数据。开启后可选择连接 Apple 健康（iOS / iPadOS）或 Health Connect（Android），并在系统授权界面选择允许读取的数据。若选择以后再说或在设置关闭，只显示补充和自定义指标，不再查询系统健康数据或显示连接提示。可随时在设置中开启。关闭不会删除已有记录或撤销系统权限。','系统健康数据显示默认关闭；仅在主动开启后才访问系统健康平台，并且只读取已授权的数据。关闭后停止读取并隐藏系统指标，不删除已有本地记录，也不撤销系统授权。'),
+ 'zh-Hant':('系統健康資料顯示預設關閉。','首次開啟時，健康益會詢問是否顯示系統健康資料。啟用後可選擇連接 Apple 健康（iOS / iPadOS）或 Health Connect（Android），並於系統授權畫面選擇允許讀取的資料。若選擇稍後再說或在設定關閉，僅顯示補充及自訂指標，不再查詢系統健康資料或顯示連接提示。可隨時在設定啟用。關閉不會刪除既有記錄或撤回系統授權。','系統健康資料顯示預設關閉；須主動啟用才會存取系統健康平台，且僅讀取已授權的資料。關閉後停止讀取並隱藏系統指標，不刪除既有本機記錄，也不撤回系統授權。'),
+ 'en':('System health data is off by default.','On first launch, HealthMore asks whether you would like to show system health data. Enable it to connect Apple Health on iOS or iPadOS, or Health Connect on Android and select the data you allow the app to read in the system permission screen. If you choose Later or turn it off in Settings, only additional and custom metrics are shown, without querying the health platform or prompting you to connect. You can enable it later in Settings. Turning it off does not delete existing records or revoke system permissions.','Showing system health data is off by default. HealthMore accesses the health platform only after you choose to enable it, and reads only authorized data. Turning it off stops reading and hides system metrics without deleting local records or revoking system permissions.'),
  'ja':('システムの健康データは初期状態で非表示です。','初回起動時に、システムの健康データを表示するか確認します。有効にすると、iOSのApple ヘルスケアまたはAndroidのHealth Connectに接続し、システムの許可画面で読み取りを許可するデータを選択できます。「後で」または設定で無効にすると、補足項目とカスタム項目のみを表示し、健康プラットフォームへの問い合わせや接続の案内は行いません。設定からいつでも有効にできます。無効にしても既存記録の削除やシステムのアクセス権限の取り消しは行いません。','システムの健康データ表示は初期状態で無効です。ユーザーが有効にした場合のみ健康プラットフォームにアクセスし、許可されたデータのみを読み取ります。無効にすると読み取りを停止し、システムの健康項目を非表示にします。端末内の既存記録やシステムのアクセス権限は保持されます。'),
- 'ko':('시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다.','처음 실행하면 시스템 건강 데이터를 표시할지 묻습니다. 켜면 iOS의 Apple 건강 또는 Android의 Health Connect에 연결하고 시스템 권한 화면에서 읽기를 허용할 데이터를 선택할 수 있습니다. 나중에를 선택하거나 설정에서 끄면 보충 및 사용자 지정 지표만 표시하며 건강 플랫폼을 조회하거나 연결을 안내하지 않습니다. 설정에서 언제든지 다시 켤 수 있습니다. 끄더라도 기존 기록을 삭제하거나 시스템 권한을 취소하지 않습니다.','시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다. 사용자가 켠 경우에만 건강 플랫폼에 접근하여 허용된 데이터를 읽습니다. 끄면 읽기를 중단하고 시스템 지표를 숨기지만 기존 기기 내 기록이나 시스템 권한은 유지됩니다.'),
+ 'ko':('시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다.','처음 실행하면 시스템 건강 데이터를 표시할지 묻습니다. 켜면 iOS / iPadOS의 Apple 건강 또는 Android의 Health Connect에 연결하고 시스템 권한 화면에서 읽기를 허용할 데이터를 선택할 수 있습니다. 나중에를 선택하거나 설정에서 끄면 보충 및 사용자 지정 지표만 표시하며 건강 플랫폼을 조회하거나 연결을 안내하지 않습니다. 설정에서 언제든지 다시 켤 수 있습니다. 끄더라도 기존 기록을 삭제하거나 시스템 권한을 취소하지 않습니다.','시스템 건강 데이터 표시는 기본적으로 꺼져 있습니다. 사용자가 켠 경우에만 건강 플랫폼에 접근하여 허용된 데이터를 읽습니다. 끄면 읽기를 중단하고 시스템 지표를 숨기지만 기존 기기 내 기록이나 시스템 권한은 유지됩니다.'),
  'de':('System-Gesundheitsdaten sind standardmäßig ausgeblendet.','Beim ersten Start fragt HealthMore, ob System-Gesundheitsdaten angezeigt werden sollen. Aktiviere die Anzeige, um auf iOS Apple Health oder auf Android Health Connect zu verbinden und im Systemdialog die freigegebenen Datentypen auszuwählen. Wenn du „Später“ wählst oder die Anzeige in den Einstellungen ausschaltest, erscheinen nur ergänzende und eigene Messgrößen, ohne Abfragen der Gesundheitsplattform oder Hinweise zur Verbindung. Die Anzeige lässt sich jederzeit in den Einstellungen aktivieren. Das Ausschalten löscht keine vorhandenen Einträge und widerruft keine Systemberechtigungen.','Die Anzeige von System-Gesundheitsdaten ist standardmäßig deaktiviert. HealthMore greift erst nach deiner Aktivierung auf die Gesundheitsplattform zu und liest ausschließlich freigegebene Daten. Beim Ausschalten werden keine weiteren Daten gelesen und System-Messgrößen ausgeblendet; vorhandene lokale Einträge und Systemberechtigungen bleiben erhalten.')
 }
 
@@ -507,12 +507,12 @@ for _locale,_content in L.items():
 
 # Product copy distinguishes the additional lab catalog from platform-specific system metrics.
 _SUPPLEMENT = {
-'zh-Hans':('{count} 项补充化验指标','涵盖血常规、肝肾功能、血脂、炎症等 12 类化验指标，可按名称或缩写搜索。开启系统健康数据后还能查看本平台支持的指标；也可创建自定义指标。'),
-'zh-Hant':('{count} 項補充化驗指標','涵蓋血常規、肝腎功能、血脂、炎症等 12 類化驗指標，可按名稱或縮寫搜尋。啟用系統健康資料後還能檢視本平台支援的指標，也可建立自訂指標。'),
-'en':('{count} additional lab metrics','Browse 12 categories, including blood counts, liver and kidney function, lipids and inflammation. Search names or abbreviations, add custom metrics and enable system health to view the supported metrics on your platform.'),
+'zh-Hans':('{count} 项补充化验指标','涵盖血常规、肝肾功能、血脂、炎症等 14 类化验指标，可按名称或缩写搜索。开启系统健康数据后还能查看本平台支持的指标；也可创建自定义指标。'),
+'zh-Hant':('{count} 項補充化驗指標','涵蓋血常規、肝腎功能、血脂、炎症等 14 類化驗指標，可按名稱或縮寫搜尋。啟用系統健康資料後還能檢視本平台支援的指標，也可建立自訂指標。'),
+'en':('{count} additional lab metrics','Browse 14 categories, including blood counts, liver and kidney function, lipids and inflammation. Search names or abbreviations, add custom metrics and enable system health to view the supported metrics on your platform.'),
 'ja':('{count} 種類の補足検査項目','血算、肝機能、腎機能、脂質、炎症など12の分類から、名称や略語で検査項目を検索できます。独自の項目を追加でき、システムの健康データを有効にすれば対応する項目も表示できます。'),
 'ko':('{count}개 보충 검사 지표','혈구 검사, 간·신장 기능, 지질, 염증 등 12개 분류에서 이름이나 약어로 검색할 수 있습니다. 사용자 지정 지표도 추가할 수 있으며 시스템 건강 데이터를 켜면 해당 플랫폼에서 지원되는 지표도 볼 수 있습니다.'),
-'de':('{count} ergänzende Laborwerte','Durchsuche 12 Kategorien wie Blutbild, Leber- und Nierenwerte, Blutfette und Entzündung nach Namen oder Abkürzungen. Lege eigene Messgrößen an und aktiviere System-Gesundheitsdaten, um unterstützte Werte auf deiner Plattform anzuzeigen.'),
+'de':('{count} ergänzende Laborwerte','Durchsuche 14 Kategorien wie Blutbild, Leber- und Nierenwerte, Blutfette und Entzündung nach Namen oder Abkürzungen. Lege eigene Messgrößen an und aktiviere System-Gesundheitsdaten, um unterstützte Werte auf deiner Plattform anzuzeigen.'),
 }
 
 for _locale,_content in L.items():
@@ -525,12 +525,12 @@ for _locale,_content in L.items():
     _content["guide"][2]=(_content["guide"][2][0],_QUICK_RECORD[_locale])
 
 DESKTOP = {
-    'zh-Hans': ('小组件与快捷指令', '每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。每个小组件可独立关闭「显示记录按钮」。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康益，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。', '添加小组件后，他人可能看到所选指标名称、本地读数和时间。小组件可显示已连接且获授权的系统健康读数，仅在本机保留有限的显示预览，不写入本地记录库。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。'),
-    'zh-Hant': ('小工具與捷徑', '每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。每個小工具可獨立關閉「顯示記錄按鈕」。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康益，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。', '新增小工具後，他人可能看到所選指標名稱、本機讀數與時間。小工具可顯示已連接且獲授權的系統健康讀數，僅在本機保留有限的顯示預覽，不寫入本機記錄庫。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。'),
-    'en': ('Widgets and shortcuts', 'Each widget displays one metric. On iOS, touch and hold the widget and choose Edit Widget. On Android, select the metric when adding the widget. Each widget can hide its record button independently. Add another widget for each additional metric. Tap a value for details or + to log. On Android, long-press the app icon. On iOS, search for HealthMore in Shortcuts to save or query local records. On iOS, Quick record takes a metric and value and saves a new reading at the current time without opening the app. It defaults to your preferred unit. Use Save measurement to specify a time.', 'After adding a widget, others may see the selected metric name, local readings and times. Widgets may show authorized system health readings through a limited on-device display preview, never copied into the local records database. App lock disables display and blocks shortcut reads and writes. Review how subsequent Shortcuts actions use results.'),
-    'ja': ('ウィジェットとショートカット', 'ウィジェットごとに1項目を表示します。iOSでは長押ししてウィジェットを編集し、Androidでは追加時に項目を選びます。複数の項目にはウィジェットを追加します。ウィジェットごとに記録ボタンの表示を切り替えられます。数値で詳細、＋で入力を開きます。Androidはアイコンを長押し、iOSはショートカットでHealthMoreを検索すると端末内の記録を保存・検索できます。iOSのクイック記録では項目と値を指定すると、アプリを開かずに現在時刻で記録を追加できます。単位は既定で選択済みの単位を使います。測定時刻を指定して保存することもできます。', 'ウィジェットを追加すると他の人に選んだ項目名、端末内の測定値と時刻が見える場合があります。許可されたシステムの健康データも端末上の限定的な表示用プレビューとして表示し、ローカル記録には保存しません。アプリロックで表示とショートカットの読み書きが無効になります。後続のアクションによる結果の利用にご注意ください。'),
-    'ko': ('위젯 및 단축어', '위젯마다 한 항목만 표시합니다. iOS에서는 위젯을 길게 눌러 편집하고 Android에서는 추가할 때 선택하세요. 여러 항목을 보려면 위젯을 더 추가하세요. 위젯마다 기록 버튼을 숨길 수 있습니다. 값을 누르면 상세 화면이, +를 누르면 입력 화면이 열립니다. Android에서는 아이콘을 길게 누르세요. iOS에서는 단축어에서 HealthMore을 검색해 로컬 기록을 저장하거나 조회하세요. iOS 빠른 기록에서 항목과 값을 지정하면 앱을 열지 않고 현재 시각으로 새 기록을 저장합니다. 단위를 생략하면 선호 단위를 사용합니다. 측정 시각을 지정하여 저장할 수도 있습니다.', '위젯을 추가하면 다른 사람에게 선택한 항목 이름, 로컬 측정값과 시간이 보일 수 있습니다. 연결하고 허용한 시스템 건강 데이터는 기기 내 제한된 표시용 미리보기로 나타나며 로컬 기록에 저장되지 않습니다. 앱 잠금은 표시와 단축어 읽기 및 쓰기를 차단합니다. 다음 동작이 결과를 어떻게 사용하는지 확인하세요.'),
-    'de': ('Widgets und Kurzbefehle', 'Jedes Widget zeigt eine Messgröße. Halte unter iOS das Widget gedrückt und bearbeite es. Unter Android wählst du die Messgröße beim Hinzufügen. Füge für jede weitere Messgröße ein Widget hinzu. Die Erfassungstaste lässt sich pro Widget ausblenden. Tippe für Details auf den Wert und zur Eingabe auf +. Halte unter Android das App-Symbol gedrückt. Suche unter iOS in Kurzbefehle nach HealthMore, um lokale Werte zu speichern oder abzufragen. Unter iOS speichert der Schnelleintrag Messgröße und Wert zur aktuellen Uhrzeit, ohne die App zu öffnen. Standardmäßig gilt die bevorzugte Einheit. Beim Speichern einer Messung lässt sich auch die Uhrzeit angeben.', 'Nach dem Hinzufügen eines Widgets können andere den Namen der gewählten Messgröße, lokale Messwerte und Zeiten sehen. Autorisierte Systemgesundheitsdaten können als begrenzte lokale Anzeigevorschau erscheinen, ohne in der lokalen Datensatzdatenbank gespeichert zu werden. Die App-Sperre deaktiviert die Anzeige und sperrt Lese- und Schreibzugriffe über Kurzbefehle. Prüfe, wie Folgeaktionen die Ergebnisse nutzen.'),
+    'zh-Hans': ('小组件与快捷指令', '每个小组件只显示一个指标。iOS 长按小组件，轻点「编辑小组件」选指标。Android 添加时选择。查看多个指标请添加多个小组件。点读数查详情，点加号录入。Android 可长按应用图标，iOS 可在「快捷指令」中搜索健康益，保存或查询本地记录。iOS「快速记录」接收指标和数值，直接按当前时间新增记录，无需打开 App。未指定单位时使用该指标的偏好单位。要指定时间，请用「保存测量记录」。', '添加小组件后，他人可能看到所选指标名称、本地读数和时间。小组件可显示已连接且获授权的系统健康读数，仅在本机保留有限的显示预览，不写入本地记录库。应用锁会关闭桌面显示并阻止快捷指令读写。请留意其他快捷指令动作如何使用查询结果。'),
+    'zh-Hant': ('小工具與捷徑', '每個小工具只顯示一個指標。iOS 長按並編輯小工具來選取指標，Android 新增時選取。檢視多個指標請新增多個小工具。點讀數看詳情，點加號輸入。Android 可長按圖示，iOS 可在「捷徑」搜尋健康益，儲存或查詢本機記錄。iOS「快速記錄」接收指標與數值，直接以目前時間新增記錄，無須開啟 App。未指定單位時使用該指標的偏好單位。另可指定時間儲存測量記錄。', '新增小工具後，他人可能看到所選指標名稱、本機讀數與時間。小工具可顯示已連接且獲授權的系統健康讀數，僅在本機保留有限的顯示預覽，不寫入本機記錄庫。應用程式鎖會關閉顯示並阻止捷徑讀寫。請留意其他捷徑動作如何使用查詢結果。'),
+    'en': ('Widgets and shortcuts', 'Each widget displays one metric. On iOS, touch and hold the widget and choose Edit Widget. On Android, select the metric when adding the widget. Add another widget for each additional metric. Tap a value for details or + to log. On Android, long-press the app icon. On iOS, search for HealthMore in Shortcuts to save or query local records. On iOS, Quick record takes a metric and value and saves a new reading at the current time without opening the app. It defaults to your preferred unit. Use Save measurement to specify a time.', 'After adding a widget, others may see the selected metric name, local readings and times. Widgets may show authorized system health readings through a limited on-device display preview, never copied into the local records database. App lock disables display and blocks shortcut reads and writes. Review how subsequent Shortcuts actions use results.'),
+    'ja': ('ウィジェットとショートカット', 'ウィジェットごとに1項目を表示します。iOSでは長押ししてウィジェットを編集し、Androidでは追加時に項目を選びます。複数の項目にはウィジェットを追加します。数値で詳細、＋で入力を開きます。Androidはアイコンを長押し、iOSはショートカットでHealthMoreを検索すると端末内の記録を保存・検索できます。iOSのクイック記録では項目と値を指定すると、アプリを開かずに現在時刻で記録を追加できます。単位は既定で選択済みの単位を使います。測定時刻を指定して保存することもできます。', 'ウィジェットを追加すると他の人に選んだ項目名、端末内の測定値と時刻が見える場合があります。許可されたシステムの健康データも端末上の限定的な表示用プレビューとして表示し、ローカル記録には保存しません。アプリロックで表示とショートカットの読み書きが無効になります。後続のアクションによる結果の利用にご注意ください。'),
+    'ko': ('위젯 및 단축어', '위젯마다 한 항목만 표시합니다. iOS에서는 위젯을 길게 눌러 편집하고 Android에서는 추가할 때 선택하세요. 여러 항목을 보려면 위젯을 더 추가하세요. 값을 누르면 상세 화면이, +를 누르면 입력 화면이 열립니다. Android에서는 아이콘을 길게 누르세요. iOS에서는 단축어에서 HealthMore을 검색해 로컬 기록을 저장하거나 조회하세요. iOS 빠른 기록에서 항목과 값을 지정하면 앱을 열지 않고 현재 시각으로 새 기록을 저장합니다. 단위를 생략하면 선호 단위를 사용합니다. 측정 시각을 지정하여 저장할 수도 있습니다.', '위젯을 추가하면 다른 사람에게 선택한 항목 이름, 로컬 측정값과 시간이 보일 수 있습니다. 연결하고 허용한 시스템 건강 데이터는 기기 내 제한된 표시용 미리보기로 나타나며 로컬 기록에 저장되지 않습니다. 앱 잠금은 표시와 단축어 읽기 및 쓰기를 차단합니다. 다음 동작이 결과를 어떻게 사용하는지 확인하세요.'),
+    'de': ('Widgets und Kurzbefehle', 'Jedes Widget zeigt eine Messgröße. Halte unter iOS das Widget gedrückt und bearbeite es. Unter Android wählst du die Messgröße beim Hinzufügen. Füge für jede weitere Messgröße ein Widget hinzu. Tippe für Details auf den Wert und zur Eingabe auf +. Halte unter Android das App-Symbol gedrückt. Suche unter iOS in Kurzbefehle nach HealthMore, um lokale Werte zu speichern oder abzufragen. Unter iOS speichert der Schnelleintrag Messgröße und Wert zur aktuellen Uhrzeit, ohne die App zu öffnen. Standardmäßig gilt die bevorzugte Einheit. Beim Speichern einer Messung lässt sich auch die Uhrzeit angeben.', 'Nach dem Hinzufügen eines Widgets können andere den Namen der gewählten Messgröße, lokale Messwerte und Zeiten sehen. Autorisierte Systemgesundheitsdaten können als begrenzte lokale Anzeigevorschau erscheinen, ohne in der lokalen Datensatzdatenbank gespeichert zu werden. Die App-Sperre deaktiviert die Anzeige und sperrt Lese- und Schreibzugriffe über Kurzbefehle. Prüfe, wie Folgeaktionen die Ergebnisse nutzen.'),
 }
 for lang, (title, usage, privacy) in DESKTOP.items():
     L[lang]["guide"].append((title, usage))

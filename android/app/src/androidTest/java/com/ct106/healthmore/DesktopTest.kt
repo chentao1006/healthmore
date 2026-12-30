@@ -21,13 +21,17 @@ class DesktopTest {
         val points = listOf(295.0,317.0,308.0,344.0,322.0,350.0,320.0).mapIndexed { i,v ->
             Reading(metric="UA",raw=v,unit="μmol/L",value=v,base="μmol/L",time=i.toLong(),note="")
         }
-        val row = DesktopRow("UA","尿酸","320","微摩尔/升","12月29日 09:30",points)
+        val row = DesktopRow("UA","尿酸","320","微摩尔/升","12月29日 09:30",points,colorKey="Kidney")
         val widget = object: GlanceAppWidget() {
             override suspend fun provideGlance(context: android.content.Context, id: androidx.glance.GlanceId) {
                 provideContent { WidgetBody(row,1) }
             }
         }
-        for(width in listOf(136,160,320)) {
+        val prefs=context.getSharedPreferences("settings",0)
+        val previous=prefs.getBoolean(widgetQuickKey(1),true)
+        val baselines=mutableMapOf<Int,Int>()
+        try { for(width in listOf(136,160,320)) for(show in listOf(true,false)) {
+            prefs.edit().putBoolean(widgetQuickKey(1),show).commit()
             val remote = runBlocking { widget.compose(context,size=DpSize(width.dp,160.dp)) }
             test.runOnMainSync {
                 val view = remote.apply(context,FrameLayout(context))
@@ -46,13 +50,18 @@ class DesktopTest {
                 assertTrue(number.textSize > unit.textSize)
                 assertTrue(unit.width > 0 && unit.height > 0)
                 assertEquals(0,unit.layout.getEllipsisCount(0))
+                val date=labels.first{it.text.toString()==row.time}
+                var y=date.baseline
+                var child:View=date
+                while(child !== view){y+=child.top;child=child.parent as View}
+                if(show)baselines[width]=y else assertEquals("Date baseline at width "+width,baselines[width],y)
                 val image = android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
                 view.draw(android.graphics.Canvas(image))
-                context.cacheDir.resolve("unit-$width.png").outputStream().use {
+                context.cacheDir.resolve("unit-$width-$show.png").outputStream().use {
                     image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)
                 }
             }
-        }
+        } } finally {prefs.edit().putBoolean(widgetQuickKey(1),previous).commit()}
     }
 
     // Only run with a disposable emulator and a temporary appwidget grantbind.
@@ -67,7 +76,7 @@ class DesktopTest {
         val host=android.appwidget.AppWidgetHost(context,7901)
         val ids=List(2){host.allocateAppWidgetId()}
         try {
-            prefs.edit().putBoolean(DESKTOP_ENABLED,true).apply()
+            assertTrue(desktopAllowed(prefs))
             for(id in ids) {
                 assertTrue(manager.bindAppWidgetIdIfAllowed(id,provider))
                 assertEquals(android.content.ComponentName(context,WidgetConfigurationActivity::class.java),
@@ -132,6 +141,9 @@ class DesktopTest {
             .putString(widgetKey(42),"UA").putString(widgetKey(43),"ALT").apply()
         assertEquals("UA", widgetSelection(prefs,42))
         assertEquals("ALT", widgetSelection(prefs,43))
+        assertTrue(widgetShowsQuick(prefs,42))
+        prefs.edit().putBoolean(widgetQuickKey(42),false).apply()
+        assertFalse(widgetShowsQuick(prefs,42));assertTrue(widgetShowsQuick(prefs,43))
         assertNull(widgetSelection(prefs,44))
         prefs.edit().putString(widgetKey(42),"Cr").apply()
         assertEquals("Cr", widgetSelection(prefs,42))
@@ -151,8 +163,8 @@ class DesktopTest {
             assertEquals(DesktopRequest("UA",add),desktopRequest(desktopIntent(context,"UA",add)))
         }
         prefs.edit().clear().apply()
-        assertFalse(desktopAllowed(prefs))
-        prefs.edit().putBoolean(DESKTOP_ENABLED,true).apply()
+        assertTrue(desktopAllowed(prefs))
+        prefs.edit().putBoolean(DESKTOP_ENABLED,false).apply()
         assertTrue(desktopAllowed(prefs))
         prefs.edit().putBoolean(SECURITY_ENABLED,true).apply()
         assertFalse(desktopAllowed(prefs))

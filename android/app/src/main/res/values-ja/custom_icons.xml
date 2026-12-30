@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_icon">アイコン</string>
+    <string name="custom_icon_choose">アイコンを選択</string>
+    <string name="custom_icon_edit">アイコンを変更</string>
+    <string name="custom_icon_default">標準</string>
+    <string name="custom_icon_heart">ハート</string>
+    <string name="custom_icon_drop">血液</string>
+    <string name="custom_icon_flask">フラスコ</string>
+    <string name="custom_icon_pills">薬</string>
+    <string name="custom_icon_leaf">葉</string>
+    <string name="custom_icon_bolt">エネルギー</string>
+    <string name="custom_icon_moon">月</string>
+    <string name="custom_icon_sun">太陽</string>
+    <string name="custom_icon_figure">運動</string>
+    <string name="custom_icon_scale">体重計</string>
+    <string name="custom_icon_lungs">肺</string>
+    <string name="custom_icon_brain">脳</string>
+    <string name="custom_icon_fork">食事</string>
+    <string name="custom_icon_water">水分</string>
+    <string name="custom_icon_thermometer">体温</string>
+    <string name="custom_icon_clock">時間</string>
+    <string name="custom_icon_star">星</string>
+</resources>

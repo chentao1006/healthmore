@@ -67,11 +67,11 @@ internal fun quickRecordDate(time:Long,now:Long=System.currentTimeMillis(),local
 
 @Composable internal fun QuickRecordCard(metric:Metric,latest:Reading?,modifier:Modifier=Modifier,onClick:()->Unit) {
     val locale=LocalConfiguration.current.locales[0]
-    Card(onClick=onClick,modifier=modifier.heightIn(min=98.dp),colors=surfaceColor(),shape=MaterialTheme.shapes.large) {
-        Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(11.dp)) {
+    Card(onClick=onClick,modifier=modifier.heightIn(min=68.dp),colors=surfaceColor(),shape=MaterialTheme.shapes.large) {
+        Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)) {
             MetricCategoryGlyph(metric)
-            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)) {
-                Text(metric.title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                MetricName(metric,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurface)
                 Text(latest?.let{quickRecordDate(it.time,locale=locale)}
                     ?: t("暂无记录","暫無記錄","No records"),style=MaterialTheme.typography.bodySmall,
                     color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=1,softWrap=false,overflow=TextOverflow.Ellipsis)
@@ -106,7 +106,7 @@ internal fun quickRecordDate(time:Long,now:Long=System.currentTimeMillis(),local
                 itemsIndexed(selected,key={_,m->"selected:"+m.id}) { index,m ->
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
                         MetricCategoryGlyph(m,Modifier.padding(end=8.dp))
-                        Text(m.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
+                        MetricName(m,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=colors.onSurface)
                         IconButton(colors=controls,enabled=index>0,onClick={onChange(moveVisibleId(ids,m.id,visible,-1))}) {
                             Icon(Icons.Default.KeyboardArrowUp,stringResource(R.string.quick_move_up))
                         }
@@ -130,7 +130,7 @@ internal fun quickRecordDate(time:Long,now:Long=System.currentTimeMillis(),local
                 browseCategories(available,systemIds,labels).forEach{category->
                     item(key="header:"+category.key){header(category.title)}
                     items(category.metrics,key={"add:"+it.id}){m->
-                        ListItem(headlineContent={Text(m.title,color=colors.onSurface)},leadingContent={MetricCategoryGlyph(m)},
+                        ListItem(headlineContent={MetricName(m,color=colors.onSurface)},leadingContent={MetricCategoryGlyph(m)},
                             colors=ListItemDefaults.colors(containerColor=Color.Transparent,headlineColor=colors.onSurface,leadingIconColor=colors.onSurfaceVariant,trailingIconColor=colors.onSurfaceVariant),
                             trailingContent={IconButton(colors=controls,onClick={onChange(changeOrderedId(ids,m.id,true))}){Icon(Icons.Default.Add,stringResource(R.string.quick_add))}})
                     }

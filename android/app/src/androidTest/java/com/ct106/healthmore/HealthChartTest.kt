@@ -8,6 +8,29 @@ import java.time.ZoneId
 class HealthChartTest {
     private val zone=ZoneId.of("America/Los_Angeles")
     private fun d(month:Int,day:Int,hour:Int=12)=LocalDate.of(2026,month,day).atTime(hour,0).atZone(zone).toInstant().toEpochMilli()
+    @Test fun compactTrendUsesRealSpacingPaddedDomainAndLatestOnly(){
+        fun reading(time:Long,value:Double)=Reading(metric="UA",raw=value,unit="μmol/L",value=value,base="μmol/L",time=time,note="")
+        val rows=listOf(reading(100,52.0),reading(90,50.0),reading(0,51.0))
+        val points=cardTrendPoints(rows)
+        assertEquals(listOf(0f,.9f,1f),points.map{it.x})
+        assertEquals(listOf(false,false,true),points.map{it.latest})
+        assertEquals(.17f,points.last().y,.0001f)
+        assertEquals(.83f,points[1].y,.0001f)
+        assertEquals(.5f,points.first().y,.0001f)
+        assertEquals(listOf(CardTrendPoint(1f,.5f,true)),cardTrendPoints(rows.take(1)))
+        assertEquals(emptyList<CardTrendPoint>(),cardTrendPoints(rows,paired=true))
+        val bp=rows.map{it.copy(metric="BP",secondary=it.value-20)}
+        val paired=cardTrendPoints(bp,paired=true)
+        assertEquals(3,paired.size);assertTrue(paired.all{it.secondaryY!=null && it.secondaryY!!>it.y});assertTrue(paired.last().latest)
+        assertNotNull(cardTrendPoints(bp.take(1),paired=true).single().secondaryY)
+        assertEquals(emptyList<CardTrendPoint>(),cardTrendPoints(emptyList()))
+        val sameTime=cardTrendPoints(listOf(reading(10,50.0),reading(10,52.0)))
+        assertTrue(sameTime.all{it.x==1f})
+        assertEquals(1,sameTime.count{it.latest})
+        val large=cardTrendPoints(listOf(reading(2,Double.MAX_VALUE),reading(1,-Double.MAX_VALUE)))
+        assertTrue(large.all{it.x.isFinite()&&it.y.isFinite()})
+        assertEquals(14,cardTrendPoints(List(20){reading(it.toLong(),50.0)}).size)
+    }
     @Test fun annualMonthlyBinsAndMissingData() {
         val trend=metricTrend(listOf(TrendSample(d(1,4),72.0),TrendSample(d(1,12),80.0),TrendSample(d(3,1),90.0),TrendSample(d(12,28),78.0)),365,TrendPolicy.MEAN,d(12,28),zone)
         assertEquals(12,trend.ticks.size);assertEquals(3,trend.buckets.size)

@@ -57,7 +57,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
             val tokens=org.json.JSONTokener(text)
             val root=tokens.nextValue() as JSONObject
             require(tokens.nextClean()=='\u0000' && root.get("version")==1)
-            val defs=root.getJSONArray("custom").objects().map{ Custom(it.text("id"),it.text("title"),it.text("unit")) }
+            val defs=root.getJSONArray("custom").objects().map{ Custom(it.text("id"),it.text("title"),it.text("unit"),normalizedCustomIcon(it.optString("icon").takeIf{it.isNotEmpty()})) }
             val rows=root.getJSONArray("records").objects().map{
                 Reading(it.text("id"),it.text("metric"),it.number("raw"),it.text("unit"),it.number("value"),
                     it.text("base"),it.get("time").toString().toLong(),it.text("note"),
@@ -102,7 +102,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
                     require(fields.size==if(paired)pairedHeader.size else if(hasContext)contextHeader.size else header.size)
                     for(i in listOf(3,5,7,9)) fields[i]=fields[i].removePrefix("'")
                     when(fields[0]) {
-                        "metric"->defs.add(Custom(fields[1],fields[3],fields[5]))
+                        "metric"->defs.add(Custom(fields[1],fields[3],fields[5],normalizedCustomIcon(fields[9].takeIf{it.startsWith("healthmore-icon:")}?.removePrefix("healthmore-icon:"))))
                         "reading"->rows.add(Reading(fields[1],fields[2],fields[4].toDouble(),fields[5],
                             fields[6].toDouble(),fields[7],Instant.parse(fields[8]).toEpochMilli(),fields[9],if(hasContext)fields[10].takeIf(String::isNotEmpty) else null,
                             if(paired && fields[11].isNotEmpty())fields[11].toDouble() else null))
@@ -127,7 +127,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
 
     private fun json():ByteArray {
         val root=JSONObject().put("version",1)
-        root.put("custom",JSONArray(custom.map { JSONObject().put("id",it.id).put("title",it.title).put("unit",it.unit) }))
+        root.put("custom",JSONArray(custom.map { JSONObject().put("id",it.id).put("title",it.title).put("unit",it.unit).apply{normalizedCustomIcon(it.icon)?.let{key->put("icon",key)}} }))
         root.put("records",JSONArray(records.map {
             JSONObject().put("id",it.id).put("metric",it.metric).put("raw",it.raw).put("unit",it.unit)
                 .put("value",it.value).put("base",it.base).put("time",it.time).put("note",it.note).apply {
@@ -160,7 +160,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
         val columns=if(paired)pairedHeader else if(includeContext)contextHeader else header
         write(columns)
         if(markdown) text.append("| --- ".repeat(columns.size)+"|\n")
-        custom.forEach{write(listOf("metric",it.id,"",it.title,"",it.unit,"","","","")+List(columns.size-header.size){""})}
+        custom.forEach{write(listOf("metric",it.id,"",it.title,"",it.unit,"","","",normalizedCustomIcon(it.icon)?.let{"healthmore-icon:"+it}.orEmpty())+List(columns.size-header.size){""})}
         records.forEach{write(listOf("reading",it.id,it.metric,names[it.metric] ?: it.metric,it.raw.toString(),it.unit,
             it.value.toString(),it.base,Instant.ofEpochMilli(it.time).toString(),it.note)+(if(includeContext)listOf(it.mealContext.orEmpty()) else emptyList())+(if(paired)listOf(it.secondary?.toString().orEmpty()) else emptyList()))}
         return text.toString().toByteArray()
@@ -191,7 +191,7 @@ data class Archive(val custom:List<Custom>,val records:List<Reading>,val setting
         for(d in custom) {
             require(uuid.matches(d.id) && d.title.isNotBlank())
             val old=defs.putIfAbsent(d.id,d)
-            if(old==null) added.add(d) else if(old!=d) throw Conflict()
+            if(old==null) added.add(d.copy(icon=normalizedCustomIcon(d.icon))) else if(old.title!=d.title || old.unit!=d.unit) throw Conflict()
         }
         fun factor(key:String,unit:String):Double? =
             if(defs[key]?.unit==unit) 1.0 else metrics[key]?.factors?.get(unit)

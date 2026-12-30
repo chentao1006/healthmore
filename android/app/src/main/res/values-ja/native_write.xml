@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="native_write_destination">Health Connect にのみ保存します。この項目はメモに対応していません。</string>
+  <string name="native_write_unsupported">このシステム項目はここでは入力できません。</string>
+  <string name="native_write_denied">Health Connect の読み取りと書き込みの許可が必要です。保存されませんでした。</string>
+  <string name="native_write_unavailable">Health Connect を利用できません。保存されませんでした。</string>
+  <string name="native_write_failed">保存できませんでした。もう一度お試しください。</string>
+  <string name="native_invalid_value">測定値と単位を確認してください。保存されませんでした。</string>
+  <string name="native_source_access">現在読み取った記録数です。システム記録はヘルスコネクトで管理します。ここでは端末内の記録のみ編集できます。</string>
+  <string name="native_show_all_data">すべてのデータを表示</string>
+  <string name="native_all_data">すべての記録データ</string>
+  <string name="native_history_edit">編集</string>
+  <string name="native_history_done">完了</string>
+  <string name="native_history_unavailable">この項目の元の記録は利用できないか、アクセスが許可されていません。</string>
+  <string name="native_history_since">読み取り可能な記録の開始日</string>
+  <string name="native_history_error">すべてのシステム記録を読み取れませんでした。</string>
+  <string name="native_history_retry">再試行</string>
+  <string name="native_history_more">さらに読み込む</string>
+  <string name="native_history_source">データソース</string>
+  <string name="native_history_read_only">システム記録・読み取り専用。ヘルスコネクトで管理してください。</string>
+  <string name="native_interval_start">開始時刻</string>
+  <string name="native_interval_sample_start">測定 / 開始時刻</string>
+  <string name="native_interval_end">終了時刻</string>
+  <string name="native_interval_choose">日付と時刻を選択</string>
+  <string name="native_interval_required">実際の開始時刻と終了時刻を選択してください。終了時刻は開始後、かつ未来ではない時刻です。</string>
+</resources>

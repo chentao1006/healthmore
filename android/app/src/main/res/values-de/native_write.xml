@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="native_write_destination">Wird nur in Health Connect gespeichert. Dieser Messwert unterstützt keine Notizen.</string>
+  <string name="native_write_unsupported">Dieser Systemmesswert kann hier nicht erfasst werden.</string>
+  <string name="native_write_denied">Lese- und Schreibzugriff auf Health Connect sind erforderlich. Nichts wurde gespeichert.</string>
+  <string name="native_write_unavailable">Health Connect ist nicht verfügbar. Nichts wurde gespeichert.</string>
+  <string name="native_write_failed">Der Eintrag konnte nicht gespeichert werden. Bitte erneut versuchen.</string>
+  <string name="native_invalid_value">Prüfen Sie Messwert und Einheit. Nichts wurde gespeichert.</string>
+  <string name="native_source_access">Die Anzahl entspricht den aktuell gelesenen Einträgen. Systemeinträge werden in Health Connect verwaltet. Hier lassen sich nur lokale Einträge bearbeiten.</string>
+  <string name="native_show_all_data">Alle Daten anzeigen</string>
+  <string name="native_all_data">Alle erfassten Daten</string>
+  <string name="native_history_edit">Bearbeiten</string>
+  <string name="native_history_done">Fertig</string>
+  <string name="native_history_unavailable">Rohdaten für diesen Messwert sind nicht verfügbar oder nicht freigegeben.</string>
+  <string name="native_history_since">Lesbare Einträge seit</string>
+  <string name="native_history_error">Nicht alle Systemeinträge konnten gelesen werden.</string>
+  <string name="native_history_retry">Erneut versuchen</string>
+  <string name="native_history_more">Mehr laden</string>
+  <string name="native_history_source">Quelle</string>
+  <string name="native_history_read_only">Systemeintrag · Nur lesen. In Health Connect verwalten.</string>
+  <string name="native_interval_start">Startzeit</string>
+  <string name="native_interval_sample_start">Messzeit / Startzeit</string>
+  <string name="native_interval_end">Endzeit</string>
+  <string name="native_interval_choose">Datum und Uhrzeit wählen</string>
+  <string name="native_interval_required">Wähle beide tatsächlichen Zeitpunkte. Das Ende muss nach dem Start liegen und darf nicht in der Zukunft liegen.</string>
+</resources>

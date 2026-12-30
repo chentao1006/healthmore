@@ -40,12 +40,21 @@ MCH 平均红细胞血红蛋白量 Mean_cell_hemoglobin pg supplemental
 MCHC 平均红细胞血红蛋白浓度 Mean_cell_hemoglobin_concentration g/L supplemental
 RDW 红细胞分布宽度变异系数 RDW-CV % supplemental
 MPV 平均血小板体积 Mean_platelet_volume fL supplemental
+NEUT-PCT 中性粒细胞百分比 Neutrophil_percentage % supplemental
+LYMPH-PCT 淋巴细胞百分比 Lymphocyte_percentage % supplemental
+MONO-PCT 单核细胞百分比 Monocyte_percentage % supplemental
+EOS-PCT 嗜酸性粒细胞百分比 Eosinophil_percentage % supplemental
+BASO-PCT 嗜碱性粒细胞百分比 Basophil_percentage % supplemental
+RET-PCT 网织红细胞百分比 Reticulocyte_percentage % supplemental
+RET-ABS 网织红细胞计数 Absolute_reticulocyte_count 10⁹/L supplemental
+RDW-SD 红细胞分布宽度标准差 RDW-SD fL supplemental
 #血糖 Glucose
 FPG 空腹血糖 Fasting_glucose mmol/L
 PPG 餐后血糖 Postprandial_glucose mmol/L
 HbA1c 糖化血红蛋白 Glycated_hemoglobin % supplemental
 GLU 血糖 Blood_glucose mmol/L
-INS 胰岛素 Insulin μIU/mL supplemental
+INS 血胰岛素 Blood_insulin μIU/mL supplemental
+CPEP 血C肽 Blood_C-peptide ng/mL supplemental
 #血脂 Lipids
 TC 总胆固醇 Total_cholesterol mmol/L supplemental
 TG 甘油三酯 Triglycerides mmol/L supplemental
@@ -62,12 +71,12 @@ ALP 碱性磷酸酶 Alkaline_phosphatase U/L supplemental
 TBIL 总胆红素 Total_bilirubin μmol/L supplemental
 DBIL 直接胆红素 Direct_bilirubin μmol/L supplemental
 IBIL 间接胆红素 Indirect_bilirubin μmol/L supplemental
-ALB 白蛋白 Albumin g/L supplemental
-TP 总蛋白 Total_protein g/L supplemental
-GLOB 球蛋白 Globulin g/L supplemental
+ALB 血清白蛋白 Serum_albumin g/L supplemental
+TP 血清总蛋白 Serum_total_protein g/L supplemental
+GLOB 血清球蛋白 Serum_globulin g/L supplemental
 #肾功能与尿酸 Kidney_and_uric_acid Kidney
-UA 尿酸 Uric_acid μmol/L supplemental
-Cr 肌酐 Creatinine μmol/L supplemental
+UA 血尿酸 Blood_uric_acid μmol/L supplemental
+Cr 血肌酐 Blood_creatinine μmol/L supplemental
 urea 血尿素 Blood_urea mmol/L supplemental
 BUN 血尿素氮 Blood_urea_nitrogen mg/dL supplemental
 eGFR 估算肾小球滤过率 Estimated_GFR mL/min/1.73m² supplemental
@@ -76,40 +85,48 @@ CysC 胱抑素C Cystatin_C mg/L supplemental
 PRO 尿蛋白浓度 Urine_protein_concentration mg/L supplemental
 UGLU 尿糖浓度 Urine_glucose_concentration mmol/L supplemental
 pH 尿酸碱度 Urine_pH - supplemental
-SG 尿比重 Specific_gravity - supplemental
+SG 尿比重 Urine_specific_gravity - supplemental
 UACR 尿白蛋白肌酐比 Urine_albumin_creatinine_ratio mg/g supplemental
 #电解质与矿物质 Electrolytes_and_minerals Electrolytes
-K 钾 Potassium mmol/L supplemental
-Na 钠 Sodium mmol/L supplemental
-Cl 氯 Chloride mmol/L supplemental
-Ca 钙 Calcium mmol/L supplemental
-Mg 镁 Magnesium mmol/L supplemental
-P 磷 Phosphorus mmol/L supplemental
+K 血钾 Blood_potassium mmol/L supplemental
+Na 血钠 Blood_sodium mmol/L supplemental
+Cl 血氯 Blood_chloride mmol/L supplemental
+Ca 血钙 Blood_calcium mmol/L supplemental
+Mg 血镁 Blood_magnesium mmol/L supplemental
+P 血磷 Blood_phosphorus mmol/L supplemental
+TCO2 血清总二氧化碳 Serum_total_CO2 mmol/L supplemental
 #甲状腺功能 Thyroid
 TSH 促甲状腺激素 Thyroid_stimulating_hormone mIU/L supplemental
 FT3 游离三碘甲状腺原氨酸 Free_T3 pmol/L supplemental
 FT4 游离甲状腺素 Free_T4 pmol/L supplemental
 T3 总三碘甲状腺原氨酸 Total_T3 nmol/L supplemental
 T4 总甲状腺素 Total_T4 nmol/L supplemental
+TPOAb 甲状腺过氧化物酶抗体 Thyroid_peroxidase_antibody IU/mL supplemental
+TgAb 甲状腺球蛋白抗体 Thyroglobulin_antibody IU/mL supplemental
 #生殖激素 Reproductive_hormones Hormones
 E2 雌二醇 Estradiol pg/mL supplemental
 T 睾酮 Testosterone nmol/L supplemental
 PRL 泌乳素 Prolactin ng/mL supplemental
 FSH 促卵泡激素 Follicle_stimulating_hormone IU/L supplemental
 LH 黄体生成素 Luteinizing_hormone IU/L supplemental
+P4 血孕酮 Blood_progesterone ng/mL supplemental
 #维生素与微量元素检验 Lab_nutrients Nutrition
 25OHD 25羟维生素D 25-hydroxyvitamin_D ng/mL supplemental
-B12 维生素B12 Vitamin_B12 pg/mL supplemental
-B9 叶酸 Folate ng/mL supplemental
+B12 血维生素B12 Blood_vitamin_B12 pg/mL supplemental
+B9 血叶酸 Blood_folate ng/mL supplemental
 FER 铁蛋白 Ferritin ng/mL supplemental
 Fe 血清铁 Serum_iron μmol/L supplemental
-Zn 锌 Zinc μmol/L supplemental
+Zn 血锌 Blood_zinc μmol/L supplemental
+TRF 血清转铁蛋白 Serum_transferrin g/L supplemental
+TIBC 总铁结合力 Total_iron-binding_capacity μmol/L supplemental
+TSAT 转铁蛋白饱和度 Transferrin_saturation % supplemental
 #心血管相关生物标志物 Cardiovascular_biomarkers Cardiovascular
 Hcy 同型半胱氨酸 Homocysteine μmol/L supplemental
 CK 肌酸激酶 Creatine_kinase U/L supplemental
 CK-MB 肌酸激酶MB同工酶活性 CK-MB_activity U/L supplemental
 LDH 乳酸脱氢酶 Lactate_dehydrogenase U/L supplemental
 BNP B型利钠肽 B-type_natriuretic_peptide pg/mL supplemental
+NT-proBNP N末端B型利钠肽原 NT-proBNP pg/mL supplemental
 #呼吸 Respiratory
 FVC 用力肺活量 Forced_vital_capacity L
 FEV1 第一秒用力呼气量 Forced_expiratory_volume_in_1_second L
@@ -117,6 +134,17 @@ PEF 呼气流量峰值 Peak_expiratory_flow L/min
 #炎症指标 Inflammation Inflammation
 CRP C反应蛋白 C-reactive_protein mg/L supplemental
 ESR 红细胞沉降率 Erythrocyte_sedimentation_rate mm/h supplemental
+#凝血功能 Coagulation Coagulation
+PT 凝血酶原时间 Prothrombin_time s supplemental
+INR 国际标准化比值 International_normalized_ratio - supplemental
+aPTT 活化部分凝血活酶时间 Activated_partial_thromboplastin_time s supplemental
+TT 凝血酶时间 Thrombin_time s supplemental
+FIB-Clauss 纤维蛋白原（Clauss法） Functional_fibrinogen_(Clauss) g/L supplemental
+D-Dimer-FEU D-二聚体（FEU） D-dimer_(FEU) ng/mL(FEU) supplemental
+D-Dimer-DDU D-二聚体（DDU） D-dimer_(DDU) ng/mL(DDU) supplemental
+#胰腺酶 Pancreatic_enzymes Pancreas
+AMY 血淀粉酶活性 Blood_amylase_activity U/L supplemental
+LIP 血脂肪酶活性 Blood_lipase_activity U/L supplemental
 #身体测量 Body
 wristTemp 睡眠手腕温度 Sleeping_wrist_temperature °C
 basalTemp 基础体温 Basal_body_temperature °C

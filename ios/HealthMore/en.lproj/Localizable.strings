@@ -1,6 +1,6 @@
 "Widgets and shortcuts" = "Widgets and shortcuts";
 "Show on Home Screen" = "Show on Home Screen";
-"Edit the widget to choose a metric" = "Edit the widget to choose a metric";
+"Edit the widget to choose a metric" = "Touch and hold, then Edit Widget";
 "Choose one metric per widget. Others may see local readings. App lock hides them." = "Choose one metric per widget. Others may see local readings. App lock hides them.";
 "Quick record" = "Quick record";
 "Open metric" = "Open metric";
@@ -19,6 +19,19 @@
 "Open HealthMore" = "Open HealthMore";
 "HealthMore" = "HealthMore";
 "Open HealthMore to set up your widget" = "Open HealthMore to set up your widget";
-"Quick record and recent local measurements" = "Quick record and recent local measurements";
+"Recent readings and trends" = "Recent readings and trends";
 
 "Second value" = "Second value";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "Open HealthMore to grant write access to Apple Health before using this shortcut.";
+"Record this metric in HealthMore or Apple Health." = "Record this metric in HealthMore or Apple Health.";
+
+"Open HealthMore to view this metric" = "Open HealthMore to view this metric";
+
+"Widget system metrics" = "System metrics";
+"Widget supplemental metrics" = "Additional metrics";
+"Widget custom metrics" = "Custom metrics";
+
+"Show record button" = "Show record button";
+
+"Widget pinned metrics" = "Pinned";

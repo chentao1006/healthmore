@@ -6,10 +6,11 @@
     <string name="desktop_log">Quick record</string>
     <string name="desktop_open">Open metric</string>
     <string name="desktop_empty">No local measurements</string>
-    <string name="desktop_setup">Open HealthMore to set up your widget</string>
+    <string name="desktop_setup">App locked</string>
     <string name="desktop_description">Quick record and recent local measurements</string>
     <color name="desktop_foreground">#171719</color>
     <color name="desktop_secondary">#626268</color>
     <color name="desktop_accent">#D16B00</color>
     <color name="desktop_surface">#FFFFFF</color>
+    <string name="widget_quick_button">Show record button</string>
 </resources>

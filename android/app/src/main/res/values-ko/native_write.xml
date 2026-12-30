@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="native_write_destination">Health Connect에만 저장됩니다. 이 측정값은 메모를 지원하지 않습니다.</string>
+  <string name="native_write_unsupported">이 시스템 지표는 여기서 입력할 수 없습니다.</string>
+  <string name="native_write_denied">Health Connect 읽기 및 쓰기 권한이 필요합니다. 저장되지 않았습니다.</string>
+  <string name="native_write_unavailable">Health Connect를 사용할 수 없습니다. 저장되지 않았습니다.</string>
+  <string name="native_write_failed">저장하지 못했습니다. 다시 시도하세요.</string>
+  <string name="native_invalid_value">측정값과 단위를 확인하세요. 저장되지 않았습니다.</string>
+  <string name="native_source_access">현재 읽은 기록 수입니다. 시스템 기록은 헬스 커넥트에서 관리합니다. 여기서는 로컬 기록만 편집할 수 있습니다.</string>
+  <string name="native_show_all_data">모든 데이터 보기</string>
+  <string name="native_all_data">기록된 모든 데이터</string>
+  <string name="native_history_edit">편집</string>
+  <string name="native_history_done">완료</string>
+  <string name="native_history_unavailable">이 지표의 원본 기록을 읽을 수 없거나 권한이 허용되지 않았습니다.</string>
+  <string name="native_history_since">읽을 수 있는 기록의 시작 날짜</string>
+  <string name="native_history_error">모든 시스템 기록을 읽지 못했습니다.</string>
+  <string name="native_history_retry">다시 시도</string>
+  <string name="native_history_more">더 불러오기</string>
+  <string name="native_history_source">출처</string>
+  <string name="native_history_read_only">시스템 기록 · 읽기 전용. 헬스 커넥트에서 관리하세요.</string>
+  <string name="native_interval_start">시작 시간</string>
+  <string name="native_interval_sample_start">측정 / 시작 시간</string>
+  <string name="native_interval_end">종료 시간</string>
+  <string name="native_interval_choose">날짜와 시간 선택</string>
+  <string name="native_interval_required">실제 시작 및 종료 시간을 선택하세요. 종료는 시작 이후이면서 미래가 아니어야 합니다.</string>
+</resources>

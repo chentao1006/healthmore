@@ -49,7 +49,7 @@ SEO = {
 # TG, HDL-C, LDL-C, WBC, RBC, HGB, PLT, CRP, FER. All are supplemental.
 LAB = {
 'zh-Hans': {
- 'lead':'把历次体检报告中的数值集中在一起，而不是只把纸质或 PDF 报告存起来。健康益提供 74 项补充化验指标以及自定义数值指标，适合记录原有系统健康应用中缺少或不便录入的检验结果。',
+ 'lead':'把历次体检报告中的数值集中在一起，而不是只把纸质或 PDF 报告存起来。健康益提供 100 项补充化验指标以及自定义数值指标，适合记录原有系统健康应用中缺少或不便录入的检验结果。',
  'link':'了解如何记录尿酸、肝肾功能、血脂和血常规',
  'sections':[
  ('可以记录哪些化验指标？','肾功能相关项目包括尿酸（UA）、肌酐（Cr）、尿素；肝功能包括 ALT、AST、GGT；血脂包括总胆固醇、甘油三酯、HDL-C、LDL-C；血常规包括白细胞、红细胞、血红蛋白和血小板。还可记录 C 反应蛋白、铁蛋白等其他目录项目，或自建数值指标与单位。'),
@@ -62,7 +62,7 @@ LAB = {
  'image_alt':'健康益化验指标摘要，示例数据，仅供展示',
 },
 'zh-Hant': {
- 'lead':'將歷次健檢報告中的數值集中記錄，而不是只保存紙本或 PDF 報告。健康益提供 74 項補充檢驗指標及自訂數值指標，適合記錄原本的系統健康 App 缺少或不易輸入的檢驗結果。',
+ 'lead':'將歷次健檢報告中的數值集中記錄，而不是只保存紙本或 PDF 報告。健康益提供 100 項補充檢驗指標及自訂數值指標，適合記錄原本的系統健康 App 缺少或不易輸入的檢驗結果。',
  'link':'了解如何記錄尿酸、肝腎功能、血脂及血球計數',
  'sections':[
  ('可以記錄哪些檢驗指標？','腎功能相關項目包括尿酸（UA）、肌酐（Cr）、尿素；肝功能包括 ALT、AST、GGT；血脂包括總膽固醇、三酸甘油酯、HDL-C、LDL-C；血球計數包括白血球、紅血球、血紅素及血小板。還可記錄 C 反應蛋白、鐵蛋白等其他目錄項目，或建立自訂數值指標與單位。'),
@@ -75,7 +75,7 @@ LAB = {
  'image_alt':'健康益檢驗指標摘要，示例資料，僅供展示',
 },
 'en': {
- 'lead':'Keep the measurements from repeated health checkups in one place, instead of only storing paper or PDF lab reports. HealthMore offers 74 supplemental lab metrics and custom numeric metrics for results that may be missing or difficult to log in your system health app.',
+ 'lead':'Keep the measurements from repeated health checkups in one place, instead of only storing paper or PDF lab reports. HealthMore offers 100 supplemental lab metrics and custom numeric metrics for results that may be missing or difficult to log in your system health app.',
  'link':'See how to log uric acid, kidney and liver markers, lipids and blood counts',
  'sections':[
  ('Which laboratory measurements can I record?','Kidney-related metrics include uric acid (UA), creatinine (Cr) and urea. Liver tests include ALT, AST and GGT. Lipids include total cholesterol, triglycerides, HDL-C and LDL-C. Blood count metrics include white and red blood cell counts, hemoglobin and platelets. Other catalog options include C-reactive protein and ferritin. If a result is not in the catalog, create a custom numeric metric with its unit.'),
@@ -88,7 +88,7 @@ LAB = {
  'image_alt':'HealthMore summary of lab metrics with illustrative example readings',
 },
 'ja': {
- 'lead':'紙や PDF の健診報告書を保管するだけでなく、複数回の検査値をまとめて記録できます。HealthMore は標準の健康アプリにない、または入力しにくい検査結果のために、74 種類の補足検査項目とカスタム数値項目を用意しています。',
+ 'lead':'紙や PDF の健診報告書を保管するだけでなく、複数回の検査値をまとめて記録できます。HealthMore は標準の健康アプリにない、または入力しにくい検査結果のために、100 種類の補足検査項目とカスタム数値項目を用意しています。',
  'link':'尿酸・肝機能・腎機能・脂質・血球数の記録方法',
  'sections':[
  ('どんな検査値を記録できますか？','腎機能関連の尿酸（UA）、クレアチニン（Cr）、尿素、肝機能の ALT・AST・GGT、脂質の総コレステロール・中性脂肪・HDL-C・LDL-C、白血球数・赤血球数・ヘモグロビン・血小板数などを記録できます。CRP やフェリチンなどの項目もあり、必要に応じて独自の数値項目と単位を作成できます。'),
@@ -101,7 +101,7 @@ LAB = {
  'image_alt':'HealthMore の検査値概要、表示用のサンプルデータ',
 },
 'ko': {
- 'lead':'종이 또는 PDF 건강검진 결과표만 보관하는 대신 여러 차례 받은 검사 수치를 한곳에 기록하세요. HealthMore은 시스템 건강 앱에서 누락되었거나 입력하기 어려운 결과를 위해 74개 보충 검사 지표와 사용자 지정 수치 지표를 제공합니다.',
+ 'lead':'종이 또는 PDF 건강검진 결과표만 보관하는 대신 여러 차례 받은 검사 수치를 한곳에 기록하세요. HealthMore은 시스템 건강 앱에서 누락되었거나 입력하기 어려운 결과를 위해 100개 보충 검사 지표와 사용자 지정 수치 지표를 제공합니다.',
  'link':'요산, 신장·간 기능, 지질, 혈구 수치 기록 방법 알아보기',
  'sections':[
  ('어떤 검사 수치를 기록할 수 있나요?','신장 관련 지표는 요산(UA), 크레아티닌(Cr), 요소이며, 간 기능 지표는 ALT, AST, GGT 등을 포함합니다. 총콜레스테롤, 중성지방, HDL-C, LDL-C 및 백혈구, 적혈구, 혈색소, 혈소판 수치도 기록할 수 있습니다. C-반응성 단백질, 페리틴 같은 다른 항목을 선택하거나 사용자 지정 수치 지표와 단위를 만들 수 있습니다.'),
@@ -114,7 +114,7 @@ LAB = {
  'image_alt':'HealthMore 검사 지표 요약, 표시용 예시 데이터',
 },
 'de': {
- 'lead':'Führe die Messwerte aus wiederholten Vorsorgeuntersuchungen an einem Ort zusammen, statt nur Papier- oder PDF-Laborbefunde aufzubewahren. HealthMore bietet 74 ergänzende Laborwerte sowie eigene numerische Messgrößen für Werte, die in der systemeigenen Gesundheits-App fehlen oder schwer zu erfassen sind.',
+ 'lead':'Führe die Messwerte aus wiederholten Vorsorgeuntersuchungen an einem Ort zusammen, statt nur Papier- oder PDF-Laborbefunde aufzubewahren. HealthMore bietet 100 ergänzende Laborwerte sowie eigene numerische Messgrößen für Werte, die in der systemeigenen Gesundheits-App fehlen oder schwer zu erfassen sind.',
  'link':'So dokumentierst du Harnsäure, Leber- und Nierenwerte, Blutfette und Blutbild',
  'sections':[
  ('Welche Laborwerte kann ich erfassen?','Zu den nierenbezogenen Werten gehören Harnsäure (UA), Kreatinin (Cr) und Harnstoff. Leberwerte umfassen ALT, AST und GGT. Blutfette umfassen Gesamtcholesterin, Triglyceride, HDL-C und LDL-C. Zum Blutbild gehören Leukozyten, Erythrozyten, Hämoglobin und Thrombozyten. Weitere Katalogwerte sind C-reaktives Protein und Ferritin. Bei Bedarf kannst du eine eigene numerische Messgröße mit Einheit anlegen.'),

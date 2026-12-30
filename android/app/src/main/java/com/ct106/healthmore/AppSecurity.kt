@@ -80,12 +80,13 @@ internal class AppSecurity(private val activity:Activity, private val prefs:Shar
         val next=old.completed(success)
         if(success && next.enabled!=old.enabled) {
             // Never show a successfully enabled/disabled state until persisted.
-            if(!prefs.edit().putBoolean(SECURITY_ENABLED,next.enabled).apply { if(next.enabled) putBoolean(DESKTOP_ENABLED,false) }.commit()) {
+            if(!prefs.edit().putBoolean(SECURITY_ENABLED,next.enabled).commit()) {
                 state=old.completed(false)
                 error=R.string.security_failed
                 return
             }
         }
+        if(success && next.enabled)WidgetHealthPreview.clear(activity)
         state=next
         error=if(success) null else if(unavailable) R.string.security_unavailable else R.string.security_failed
         protectScreen()

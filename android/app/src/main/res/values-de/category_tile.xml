@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_body">Körper</string>
+    <string name="tile_cycle">Zyklus</string>
+    <string name="tile_kidney">Niere &amp; Harnsäure</string>
+    <string name="tile_electrolytes">Elektrolyte/Minerale</string>
+    <string name="tile_hormones">Sexualhormone</string>
+    <string name="tile_lab_nutrients">Vitamine/Minerale</string>
+    <string name="tile_cardio">Herz-/Gefäßmarker</string>
+    <string name="tile_pancreas">Pankreasenzyme</string>
+    <string name="tile_inflammation">Entzündungsmarker</string>
+    <string name="tile_environment">Umweltexposition</string>
+</resources>

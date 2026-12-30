@@ -74,7 +74,7 @@ def page(locale,i,root=False,alias=False):
  webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':1200,'height':630,'caption':image_alt}}
  graph=[website,webpage]
  if i==0:
-  app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '健康益','operatingSystem':['iOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':BASE+'/'+image_path(locale,'ios','08-summary'),'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
+  app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '健康益','operatingSystem':['iOS 17 or later','iPadOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':BASE+'/'+image_path(locale,'ios','08-summary'),'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
   if direct_release():app.update({'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','url':APK},'downloadUrl':APK})
   webpage['mainEntity']={'@id':app['@id']};graph.append(app)
  else:
