@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **無料ダウンロード**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=7"><img src="assets/badges/android-apk.svg" alt="Android APK をダウンロード" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=8"><img src="assets/badges/android-apk.svg" alt="Android APK をダウンロード" width="135" height="40"></a>
 
 App Store 審査中 · Google Play 未公開
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ HealthMoreは利用統計を収集せず、健康記録や端末識別子をサ�
 
 iOS版とGoogle Play版は各ストアで更新してください。公式サイトのAndroid APK版では設定から手動でアップデートを確認し、ダウンロードを選ぶとシステムブラウザーが開きます。確認ではバージョン情報だけを取得します。配布経路によってAPKの署名が異なる場合があります。最初にインストールした経路で更新を続けてください。経路を切り替えるためのアンインストールは端末内の記録が失われるおそれがあるので避け、先に暗号化バックアップを作成してください。
 
-公式サイト APK 1.0（ビルド7）は補足項目 100 種類に対応します。対応するシステム項目で新しい測定値を Apple ヘルスケアまたは Health Connect に保存することを明示的に選び、OS の権限画面でその種類の書き込みを許可できます。元の健康アプリが保存し、別途アプリのデータベースに複製しません。既存記録の変更・削除は元の健康アプリで行ってください。構造化記録は種類ごとに別途読み取りを許可し、対応する端末で閲覧します。自動書き込みやネット送信は行いません。
+公式サイト APK 1.0（ビルド8）は補足項目 100 種類に対応します。対応するシステム項目で新しい測定値を Apple ヘルスケアまたは Health Connect に保存することを明示的に選び、OS の権限画面でその種類の書き込みを許可できます。元の健康アプリが保存し、別途アプリのデータベースに複製しません。既存記録の変更・削除は元の健康アプリで行ってください。構造化記録は種類ごとに別途読み取りを許可し、対応する端末で閲覧します。自動書き込みやネット送信は行いません。
 
 標準の健康アプリで記録しにくい検査項目も。 尿酸、クレアチニン、肝機能、脂質などの健診・検査値を手動で記録。Apple ヘルスケアまたは Health Connect に接続すると、対応する既存記録と合わせて長期的な推移を確認できます。
 

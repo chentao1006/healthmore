@@ -113,7 +113,7 @@ private fun Uri.readArchive(context:android.content.Context):ByteArray {
     Card(colors=surfaceColor(),modifier=Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
             Text(title,style=MaterialTheme.typography.titleMedium)
-            Text(t("备份、JSON 和健康益 CSV 可预览后合并。","備份、JSON 和健康益 CSV 可預覽後合併。","Preview and merge backups, JSON or HealthMore CSV."),style=MaterialTheme.typography.bodySmall)
+            Text(t("备份、JSON 和衡记 CSV 可预览后合并。","備份、JSON 和衡記 CSV 可預覽後合併。","Preview and merge backups, JSON or HealthMore CSV."),style=MaterialTheme.typography.bodySmall)
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 HealthTextButton(enabled=!busy,onClick={task{picker.launch(arrayOf("*/*"))}}){Text(open)}
                 HealthTextButton(enabled=!busy,onClick={

@@ -91,7 +91,7 @@ class ReportExportTest {
    val locale=Locale.forLanguageTag(tag);val ms=localizedReportMetrics(ctx,base,locale)
    val cfg=ReportConfig(from=day,to=day,locale=tag)
    val snap=reportSnapshot(listOf(row),ms,cfg,zone,locale)
-   val brand=if(locale.language=="zh")"健康益"else "HealthMore"
+   val brand=when(tag){"zh-Hans"->"衡记";"zh-Hant"->"衡記";else->"HealthMore"}
    assertEquals(brand,reportAppName(snap))
    val markdown=reportMarkdown(snap)
    assertTrue(markdown.startsWith("# $brand"))

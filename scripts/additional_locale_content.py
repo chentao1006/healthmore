@@ -102,7 +102,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'renouveler. Sur Android, la réception et l’exactitude horaire dépendent des autorisations de '
                          'notification, d’alarme exacte et des restrictions système.'),
                         ('Écriture facultative dans la santé système et relevés structurés',
-                         'L’APK 1.0 (build 7) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour '
+                         'L’APK 1.0 (build 8) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour '
                          'les indicateurs système pris en charge, choisissez explicitement d’enregistrer un nouveau relevé dans '
                          'Apple Santé ou Health Connect, puis autorisez l’écriture de ce type dans la fenêtre d’autorisation du '
                          'système. Le fournisseur stocke le nouveau relevé sans copie dans la base de données de l’app. Modifiez '
@@ -111,7 +111,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'l’appareil. Il n’y a ni écriture automatique ni transmission réseau.')],
               'privacy': [('Champ d’application',
                            'Cette politique concerne HealthMore (com.ct106.healthmore), développé par Tao Chen, et son site web. '
-                           'L’APK Android 1.0 (build 7) proposé sur le site contient 100 indicateurs complémentaires et prend en '
+                           'L’APK Android 1.0 (build 8) proposé sur le site contient 100 indicateurs complémentaires et prend en '
                            'charge l’écriture facultative et les relevés structurés décrits ci-dessous ; les versions '
                            'précédentes peuvent ne permettre que la lecture. Les fonctionnalités disponibles dépendent de la '
                            'version installée et de l’appareil.'),
@@ -225,7 +225,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                        'mises à jour via votre canal d’origine. Ne désinstallez pas l’app simplement pour changer de canal, car '
                        'cela peut supprimer vos relevés locaux. Créez d’abord une sauvegarde chiffrée.'),
                       ('Écriture facultative dans la santé système et relevés structurés',
-                       'L’APK 1.0 (build 7) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour '
+                       'L’APK 1.0 (build 8) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour '
                        'les indicateurs système pris en charge, choisissez explicitement d’enregistrer un nouveau relevé dans '
                        'Apple Santé ou Health Connect, puis autorisez l’écriture de ce type dans la fenêtre d’autorisation du '
                        'système. Le fournisseur stocke le nouveau relevé sans copie dans la base de données de l’app. Modifiez '
@@ -323,7 +323,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                         'Écran de sauvegarde chiffrée des relevés de santé locaux sur Android'],
                 'image_alt': 'Résumé des indicateurs d’analyses HealthMore avec exemples de valeurs fictives'},
         'HEALTH_POLICY': {'scope': 'Cette politique concerne HealthMore (com.ct106.healthmore), développé par Tao Chen, et son '
-                                   'site web. L’APK Android 1.0 (build 7) proposé sur le site contient 100 indicateurs '
+                                   'site web. L’APK Android 1.0 (build 8) proposé sur le site contient 100 indicateurs '
                                    'complémentaires et prend en charge l’écriture facultative et les relevés structurés décrits '
                                    'ci-dessous ; les versions précédentes peuvent ne permettre que la lecture. Les '
                                    'fonctionnalités disponibles dépendent de la version installée et de l’appareil.',
@@ -362,7 +362,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                                     'd’origine. HealthMore ne modifie ni ne supprime les relevés système existants. Révoquez les '
                                     'droits de lecture et d’écriture dans les réglages système.',
                           'guide_title': 'Écriture facultative dans la santé système et relevés structurés',
-                          'guide': 'L’APK 1.0 (build 7) disponible directement sur le site comprend 100 indicateurs '
+                          'guide': 'L’APK 1.0 (build 8) disponible directement sur le site comprend 100 indicateurs '
                                    'complémentaires. Pour les indicateurs système pris en charge, choisissez explicitement '
                                    'd’enregistrer un nouveau relevé dans Apple Santé ou Health Connect, puis autorisez '
                                    'l’écriture de ce type dans la fenêtre d’autorisation du système. Le fournisseur stocke le '
@@ -516,7 +516,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'la entrega y la puntualidad dependen de los permisos de notificaciones y alarmas exactas y de las '
                          'restricciones del sistema.'),
                         ('Escritura opcional en salud del sistema y registros estructurados',
-                         'El APK 1.0 (compilación 7) del sitio web incluye 100 indicadores complementarios. Para los indicadores '
+                         'El APK 1.0 (compilación 8) del sitio web incluye 100 indicadores complementarios. Para los indicadores '
                          'del sistema compatibles, elige expresamente guardar una nueva medición en Salud de Apple o Health '
                          'Connect y concede el permiso de escritura para ese tipo cuando lo solicite el sistema. El proveedor '
                          'guarda el nuevo registro sin duplicarlo en la base de datos de la app. Edita o elimina registros '
@@ -525,7 +525,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'escrituras automáticas ni transmisión por red.')],
               'privacy': [('Ámbito',
                            'Esta política abarca HealthMore (com.ct106.healthmore), desarrollada por Tao Chen, y su sitio web. '
-                           'El APK de Android 1.0 (compilación 7) que se ofrece en el sitio incluye 100 indicadores '
+                           'El APK de Android 1.0 (compilación 8) que se ofrece en el sitio incluye 100 indicadores '
                            'complementarios y admite la escritura opcional y los registros estructurados descritos a '
                            'continuación; las versiones anteriores pueden admitir solo la lectura. Las funciones disponibles '
                            'dependen de la versión instalada y de la compatibilidad del dispositivo.'),
@@ -636,7 +636,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                        'original. No desinstales la app para cambiar de canal, pues podrías perder tus registros locales. Haz '
                        'primero una copia cifrada.'),
                       ('Escritura opcional en salud del sistema y registros estructurados',
-                       'El APK 1.0 (compilación 7) del sitio web incluye 100 indicadores complementarios. Para los indicadores '
+                       'El APK 1.0 (compilación 8) del sitio web incluye 100 indicadores complementarios. Para los indicadores '
                        'del sistema compatibles, elige expresamente guardar una nueva medición en Salud de Apple o Health '
                        'Connect y concede el permiso de escritura para ese tipo cuando lo solicite el sistema. El proveedor '
                        'guarda el nuevo registro sin duplicarlo en la base de datos de la app. Edita o elimina registros '
@@ -733,7 +733,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                         'Pantalla de copia cifrada de registros de salud locales en Android'],
                 'image_alt': 'Resumen de indicadores de laboratorio de HealthMore con valores ilustrativos'},
         'HEALTH_POLICY': {'scope': 'Esta política abarca HealthMore (com.ct106.healthmore), desarrollada por Tao Chen, y su '
-                                   'sitio web. El APK de Android 1.0 (compilación 7) que se ofrece en el sitio incluye 100 '
+                                   'sitio web. El APK de Android 1.0 (compilación 8) que se ofrece en el sitio incluye 100 '
                                    'indicadores complementarios y admite la escritura opcional y los registros estructurados '
                                    'descritos a continuación; las versiones anteriores pueden admitir solo la lectura. Las '
                                    'funciones disponibles dependen de la versión instalada y de la compatibilidad del '
@@ -773,7 +773,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                                     'proveedor de salud de origen. HealthMore no modifica ni elimina registros existentes del '
                                     'sistema. Revoca el acceso de lectura y escritura en los ajustes del sistema.',
                           'guide_title': 'Escritura opcional en salud del sistema y registros estructurados',
-                          'guide': 'El APK 1.0 (compilación 7) del sitio web incluye 100 indicadores complementarios. Para los '
+                          'guide': 'El APK 1.0 (compilación 8) del sitio web incluye 100 indicadores complementarios. Para los '
                                    'indicadores del sistema compatibles, elige expresamente guardar una nueva medición en Salud '
                                    'de Apple o Health Connect y concede el permiso de escritura para ese tipo cuando lo solicite '
                                    'el sistema. El proveedor guarda el nuevo registro sin duplicarlo en la base de datos de la '
@@ -922,7 +922,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'precisione dell’orario dipendono dalle autorizzazioni per notifiche e allarmi esatti e dalle '
                          'restrizioni di sistema.'),
                         ('Scritture facoltative nei dati sanitari di sistema e record strutturati',
-                         'L’APK 1.0 (build 7) del sito ufficiale include 100 indicatori integrativi. Per gli indicatori di '
+                         'L’APK 1.0 (build 8) del sito ufficiale include 100 indicatori integrativi. Per gli indicatori di '
                          'sistema supportati, scegli esplicitamente di salvare una nuova misurazione in Salute di Apple o Health '
                          'Connect e concedi l’accesso in scrittura per quel tipo di dati nel messaggio di autorizzazione del '
                          'sistema. Il fornitore memorizza il nuovo record senza duplicarlo nel database dell’app. Modifica o '
@@ -931,7 +931,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                          'sono scritture automatiche né trasmissioni via rete.')],
               'privacy': [('Ambito di applicazione',
                            'Questa informativa riguarda HealthMore (com.ct106.healthmore), sviluppata da Tao Chen, e il suo sito '
-                           'web. L’APK Android 1.0 (build 7) offerto sul sito contiene 100 indicatori integrativi e supporta le '
+                           'web. L’APK Android 1.0 (build 8) offerto sul sito contiene 100 indicatori integrativi e supporta le '
                            'scritture facoltative e i record strutturati descritti di seguito; le versioni precedenti potrebbero '
                            'consentire soltanto l’accesso in lettura. Le funzionalità effettive dipendono dalla versione '
                            'installata e dal supporto del dispositivo.'),
@@ -1042,7 +1042,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                        'disinstallare l’app solo per cambiare canale, perché potresti eliminare i record locali. Crea prima un '
                        'backup crittografato.'),
                       ('Scritture facoltative nei dati sanitari di sistema e record strutturati',
-                       'L’APK 1.0 (build 7) del sito ufficiale include 100 indicatori integrativi. Per gli indicatori di sistema '
+                       'L’APK 1.0 (build 8) del sito ufficiale include 100 indicatori integrativi. Per gli indicatori di sistema '
                        'supportati, scegli esplicitamente di salvare una nuova misurazione in Salute di Apple o Health Connect e '
                        'concedi l’accesso in scrittura per quel tipo di dati nel messaggio di autorizzazione del sistema. Il '
                        'fornitore memorizza il nuovo record senza duplicarlo nel database dell’app. Modifica o elimina i record '
@@ -1137,7 +1137,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                         'Schermata del backup crittografato dei record sanitari locali su Android'],
                 'image_alt': 'Riepilogo degli indicatori di laboratorio in HealthMore con misurazioni di esempio'},
         'HEALTH_POLICY': {'scope': 'Questa informativa riguarda HealthMore (com.ct106.healthmore), sviluppata da Tao Chen, e il '
-                                   'suo sito web. L’APK Android 1.0 (build 7) offerto sul sito contiene 100 indicatori '
+                                   'suo sito web. L’APK Android 1.0 (build 8) offerto sul sito contiene 100 indicatori '
                                    'integrativi e supporta le scritture facoltative e i record strutturati descritti di seguito; '
                                    'le versioni precedenti potrebbero consentire soltanto l’accesso in lettura. Le funzionalità '
                                    'effettive dipendono dalla versione installata e dal supporto del dispositivo.',
@@ -1175,7 +1175,7 @@ ADDITIONAL = {'fr': {'L': {'lang': 'fr',
                                     'sanitario originale. HealthMore non modifica né elimina i record di sistema esistenti. '
                                     'Revoca le autorizzazioni di lettura e scrittura nelle impostazioni di sistema.',
                           'guide_title': 'Scritture facoltative nei dati sanitari di sistema e record strutturati',
-                          'guide': 'L’APK 1.0 (build 7) del sito ufficiale include 100 indicatori integrativi. Per gli '
+                          'guide': 'L’APK 1.0 (build 8) del sito ufficiale include 100 indicatori integrativi. Per gli '
                                    'indicatori di sistema supportati, scegli esplicitamente di salvare una nuova misurazione in '
                                    'Salute di Apple o Health Connect e concedi l’accesso in scrittura per quel tipo di dati nel '
                                    'messaggio di autorizzazione del sistema. Il fornitore memorizza il nuovo record senza '

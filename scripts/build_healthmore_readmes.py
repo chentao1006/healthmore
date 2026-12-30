@@ -54,7 +54,7 @@ if '<!-- distribution-links:start -->' in s:
 else:
  assert nav in s
  s=s.replace(nav,nav+'\n\n'+block,1)
-s=re.sub(r'^# (?:健康益|健康\+)(?:：[^\n]*| - [^\n]*| HealthMore)?$', '# '+STORE_NAMES['zh-Hans'],s,count=1,flags=re.M)
+s=re.sub(r'^# (?:衡记|健康益|健康\+)(?:：[^\n]*| - [^\n]*| HealthMore)?$', '# '+STORE_NAMES['zh-Hans'],s,count=1,flags=re.M)
 s=s.replace('当前版本完全离线，不发起网络请求，不收集使用统计，也不向服务器发送健康记录或设备标识。','应用的健康记录功能可完全离线使用，不收集使用统计，也不向服务器发送健康记录或设备标识。')
 # Reminder section is shared with the localized site and remains idempotent.
 reminder_title,_,reminder_details=REMINDERS['zh-Hans']

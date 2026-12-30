@@ -311,7 +311,7 @@ import XCTest
     XCTAssertTrue(picker.waitForExistence(timeout:5));picker.tap()
     let chinese=app.buttons.matching(NSPredicate(format:"label CONTAINS %@", "简体")).firstMatch
     XCTAssertTrue(chinese.waitForExistence(timeout:5));chinese.tap()
-    renderExpect("健康益",shotName:"report-selected-zh")
+    renderExpect("衡记",shotName:"report-selected-zh")
     for _ in 0..<4 where !picker.isHittable{app.swipeUp()}
     picker.tap();let follow=app.buttons["Follow system"].firstMatch
     XCTAssertTrue(follow.waitForExistence(timeout:5));follow.tap()
@@ -2324,7 +2324,7 @@ extension Flows {
         // space instead of invoking the remote context menu of an app icon.
         spring.coordinate(withNormalizedOffset:CGVector(dx:0.52,dy:0.72)).press(forDuration:1.5)
       } else {
-        let icon=spring.icons.matching(NSPredicate(format:"label IN %@",["健康益","HealthMore"])).firstMatch
+        let icon=spring.icons.matching(NSPredicate(format:"label IN %@",["衡记","衡記","HealthMore"])).firstMatch
         for _ in 0..<5 where !icon.isHittable { spring.swipeLeft() }
         XCTAssertTrue(icon.waitForExistence(timeout:6),spring.debugDescription)
         icon.press(forDuration:1.2)
@@ -2335,7 +2335,7 @@ extension Flows {
       XCTAssertTrue(edit.waitForExistence(timeout:6));edit.tap()
       let add=contains(["Add Widget","添加小组件"],type:.button)
       XCTAssertTrue(add.waitForExistence(timeout:6));add.tap()
-      let cell=spring.cells.matching(NSPredicate(format:"label IN %@",["健康益","HealthMore"])).firstMatch
+      let cell=spring.cells.matching(NSPredicate(format:"label IN %@",["衡记","衡記","HealthMore"])).firstMatch
       if !cell.waitForExistence(timeout:4) {
         let search=spring.searchFields.firstMatch
         if search.waitForExistence(timeout:4){search.tap();search.typeText("HealthMore")}

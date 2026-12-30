@@ -41,7 +41,7 @@
     <string name="reminder_invalid">請選擇未來的提醒時間、有效間隔及星期（如適用），文字不得超過 240 字元。</string>
     <string name="reminder_save">儲存</string>
     <string name="reminder_notification_title">記錄時間到了</string>
-    <string name="reminder_notification_generic">開啟健康益記錄健康資料。</string>
+    <string name="reminder_notification_generic">開啟衡記記錄健康資料。</string>
     <string name="reminder_notification_metric">該記錄%1$s了。</string>
     <string name="reminder_completed">已完成</string>
     <string name="reminder_pause_action">暫停提醒</string>

@@ -7,7 +7,7 @@ import java.time.format.FormatStyle
 internal fun reportLocaleCode(s:ReportSnapshot):String=if(s.locale.language=="zh")
  if(s.locale.script=="Hant"||s.locale.country in listOf("TW","HK","MO"))"zh-Hant" else "zh-Hans"
  else s.locale.language
-internal fun reportAppName(s:ReportSnapshot)=if(s.locale.language=="zh")"健康益" else "HealthMore"
+internal fun reportAppName(s:ReportSnapshot)=when(reportLocaleCode(s)){"zh-Hans"->"衡记";"zh-Hant"->"衡記";else->"HealthMore"}
 private val words=mapOf(
  "hourly" to listOf("Hourly","每小时","每小時","時間別","시간별","Stündlich"),
  "year" to listOf("Yearly","每年","每年","年別","연별","Jährlich"),

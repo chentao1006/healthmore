@@ -1,4 +1,4 @@
-# iOS 健康益 HealthKit 接入范围（iOS 27.3 SDK 审计，2026-12-30）
+# iOS 衡记 HealthKit 接入范围（iOS 27.3 SDK 审计，2026-12-30）
 
 实际 SDK 的 `HKTypeIdentifiers.h` 中存在 122 个公开数量类型，全部有现行目录映射；71 个非废弃分类类型（另有已废弃 AudioExposureEvent，对应 EnvironmentalAudioExposureEvent）均有原始结构化记录适配；两种公开关联类型均已覆盖，血压和食物。体能训练支持实际 HKWorkout 记录及可用的训练活动/统计字段。
 

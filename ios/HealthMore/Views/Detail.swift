@@ -1026,7 +1026,7 @@ private struct RecordedHistory:View {
       .accessibilityElement(children:.ignore)
       .accessibilityLabel([metric.readingText(displayValue(r.value),r.secondary,unit:displayUnit),r.date.formatted(),
         r.unit == displayUnit ? "" : tr("原始数值","原始數值","Original measurement")+": "+metric.readingText(r.raw,r.secondary,unit:r.unit),
-        r.mealContext?.label ?? "",r.note,r.sourceName ?? (r.ownSource ? (language<2 ? "健康益":"HealthMore") : "Apple Health")].filter{!$0.isEmpty}.joined(separator:", "))
+        r.mealContext?.label ?? "",r.note,r.sourceName ?? (r.ownSource ? (language == 1 ? "衡記" : (language == 0 ? "衡记" : "HealthMore")) : "Apple Health")].filter{!$0.isEmpty}.joined(separator:", "))
   }
   private func loadHistoryPage(reset:Bool=false) async {
     guard systemVisible else{nativeHistory=[];nextHistoryPage=nil;return}

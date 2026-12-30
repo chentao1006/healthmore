@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **Téléchargement gratuit**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=7"><img src="assets/badges/android-apk.svg" alt="Télécharger l’APK Android" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=8"><img src="assets/badges/android-apk.svg" alt="Télécharger l’APK Android" width="135" height="40"></a>
 
 App Store en cours d’examen · Google Play pas encore disponible
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ HealthMore ne collecte aucune statistique d’utilisation et n’envoie aucun re
 
 Mettez à jour les versions iOS et Google Play depuis leurs boutiques respectives. Dans la version APK Android directe, vous pouvez rechercher manuellement les mises à jour dans les réglages ; le choix d’un téléchargement ouvre le navigateur système. La vérification récupère uniquement des informations de version. Les clés de signature APK peuvent différer selon le canal de distribution : continuez donc les mises à jour via votre canal d’origine. Ne désinstallez pas l’app simplement pour changer de canal, car cela peut supprimer vos relevés locaux. Créez d’abord une sauvegarde chiffrée.
 
-L’APK 1.0 (build 7) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour les indicateurs système pris en charge, choisissez explicitement d’enregistrer un nouveau relevé dans Apple Santé ou Health Connect, puis autorisez l’écriture de ce type dans la fenêtre d’autorisation du système. Le fournisseur stocke le nouveau relevé sans copie dans la base de données de l’app. Modifiez ou supprimez les relevés système existants dans l’app de santé d’origine. Les types de relevés structurés pris en charge nécessitent une autorisation de lecture distincte et sont consultés sur l’appareil. Il n’y a ni écriture automatique ni transmission réseau.
+L’APK 1.0 (build 8) disponible directement sur le site comprend 100 indicateurs complémentaires. Pour les indicateurs système pris en charge, choisissez explicitement d’enregistrer un nouveau relevé dans Apple Santé ou Health Connect, puis autorisez l’écriture de ce type dans la fenêtre d’autorisation du système. Le fournisseur stocke le nouveau relevé sans copie dans la base de données de l’app. Modifiez ou supprimez les relevés système existants dans l’app de santé d’origine. Les types de relevés structurés pris en charge nécessitent une autorisation de lecture distincte et sont consultés sur l’appareil. Il n’y a ni écriture automatique ni transmission réseau.
 
 Complétez les données que votre app de santé ne permet pas de noter. Saisissez manuellement l’acide urique, la créatinine, les marqueurs hépatiques et les lipides sanguins issus de vos analyses. Connectez Apple Santé ou Health Connect si vous le souhaitez pour retrouver les mesures existantes prises en charge, vos relevés et les tendances à long terme.
 

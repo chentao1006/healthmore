@@ -1,4 +1,4 @@
-# 健康益 HealthMore Mac 版本
+# 衡记 HealthMore Mac 版本
 
 - Mac Catalyst 原生 Mac 目标，macOS 14（SwiftData）及以上；相同 App ID `com.ct106.healthmore`，组件 `com.ct106.healthmore.widget`，现有 App Group 保留。正式 Mac 构建采用 App Sandbox；仅允许用户选择的文件读写，不启用 HealthKit 或联网权限。
 - [Apple HealthKit 官方说明](https://developer.apple.com/documentation/healthkit/hkhealthstore/ishealthdataavailable%28%29) 明确 Mac 没有可读写的 HealthKit 数据库。Mac 仅显示补充和自定义指标，不提示连接健康、不显示系统开关或系统数据导出选项；手机及 iPad 不受影响。

@@ -46,7 +46,7 @@ class LocalizationTest {
                 assertTrue(id,m.supplemental && m.availableLocally && !metricAbout(m).isNullOrBlank())
             }
             val localized=context.createConfigurationContext(config)
-            assertEquals(if(language.startsWith("zh"))"健康益" else "HealthMore",localized.getString(R.string.app_name))
+            assertEquals(when(language){"zh-Hans"->"衡记";"zh-Hant"->"衡記";else->"HealthMore"},localized.getString(R.string.app_name))
         }
         catalog(context) // restore locale
     }

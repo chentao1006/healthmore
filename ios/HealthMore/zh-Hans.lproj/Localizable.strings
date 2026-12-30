@@ -14,19 +14,19 @@
 "Start date" = "开始日期";
 "End date" = "结束日期";
 "Check metric, unit, value and dates" = "请检查指标、单位、数值和日期";
-"Open HealthMore. Shortcuts cannot access locked data." = "请打开健康益。快捷指令无法访问锁定的数据。";
+"Open HealthMore. Shortcuts cannot access locked data." = "请打开衡记。快捷指令无法访问锁定的数据。";
 "No local measurements" = "暂无本地记录";
-"Open HealthMore" = "打开健康益";
-"HealthMore" = "健康益";
-"Open HealthMore to set up your widget" = "打开健康益设置小组件";
+"Open HealthMore" = "打开衡记";
+"HealthMore" = "衡记";
+"Open HealthMore to set up your widget" = "打开衡记设置小组件";
 "Recent readings and trends" = "近期读数与趋势";
 
 "Second value" = "第二个数值";
 
-"Open HealthMore to grant write access to Apple Health before using this shortcut." = "请先打开健康益，授权 Apple 健康写入后再使用此快捷指令。";
-"Record this metric in HealthMore or Apple Health." = "请在健康益 或 Apple 健康中记录此指标。";
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "请先打开衡记，授权 Apple 健康写入后再使用此快捷指令。";
+"Record this metric in HealthMore or Apple Health." = "请在衡记 或 Apple 健康中记录此指标。";
 
-"Open HealthMore to view this metric" = "打开健康益查看此指标";
+"Open HealthMore to view this metric" = "打开衡记查看此指标";
 
 "Widget system metrics" = "系统指标";
 "Widget supplemental metrics" = "补充指标";
