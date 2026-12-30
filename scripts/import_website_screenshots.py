@@ -8,7 +8,7 @@ import shutil
 import struct
 
 ROOT=Path(__file__).resolve().parent.parent
-LOCALES=('zh-Hans','zh-Hant','en','ja','ko','de')
+LOCALES=('zh-Hans','zh-Hant','en','ja','ko','de','fr','es','it')
 SLOTS={'ios':('08-summary','11-detail'),'android':('13-browse','34-backup')}
 
 

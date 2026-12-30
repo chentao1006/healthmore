@@ -87,7 +87,7 @@ class ReportExportTest {
   val day=LocalDate.of(2026,12,29);val start=day.atStartOfDay(zone).toInstant().toEpochMilli()
   val row=Reading(metric="UA",raw=368.0,unit="μmol/L",value=368.0,base="μmol/L",time=start+3600000,note="original note")
   val out=File(ctx.filesDir,"report-localized").apply{mkdirs()}
-  for(tag in listOf("zh-Hans","zh-Hant","en","ja","ko","de")){
+  for(tag in listOf("zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it")){
    val locale=Locale.forLanguageTag(tag);val ms=localizedReportMetrics(ctx,base,locale)
    val cfg=ReportConfig(from=day,to=day,locale=tag)
    val snap=reportSnapshot(listOf(row),ms,cfg,zone,locale)

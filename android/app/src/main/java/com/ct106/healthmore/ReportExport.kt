@@ -268,7 +268,7 @@ private fun xlsx(s:ReportSnapshot,f:File){
 }
 private fun wrapped(text:String,paint:Paint,width:Float):List<String> = text.split('\n').flatMap{line->if(line.isEmpty())listOf("")else buildList{var rest=line;while(rest.isNotEmpty()){val n=paint.breakText(rest,true,width,null).coerceAtLeast(1);add(rest.take(n));rest=rest.drop(n)}}}
 private fun reportNumber(v:Double,s:ReportSnapshot)=java.text.NumberFormat.getNumberInstance(s.locale).apply{maximumFractionDigits=2;isGroupingUsed=false}.format(v)
-private fun reportLabel(s:ReportSnapshot,en:String,zh:String,tw:String,ja:String,ko:String,de:String)=when(reportLocaleCode(s)){"zh-Hans"->zh;"zh-Hant"->tw;"ja"->ja;"ko"->ko;"de"->de;else->en}
+private fun reportLabel(s:ReportSnapshot,en:String,zh:String,tw:String,ja:String,ko:String,de:String)=when(reportLocaleCode(s)){"zh-Hans"->zh;"zh-Hant"->tw;"ja"->ja;"ko"->ko;"de"->de;else->localizedEnglish(en,reportLocaleCode(s))}
 private fun visualSource(r:ReportRow,s:ReportSnapshot):String {
  val source=if(r.row.isHealthReading())reportLabel(s,"System health","系统健康","系統健康","システムヘルス","시스템 건강","Systemgesundheit") else reportLabel(s,"Local","本地","本機","ローカル","로컬","Lokal")
  return if(r.aggregation=="daily_total")source+" · "+reportLabel(s,"Daily total","每日合计","每日合計","日別合計","일일 합계","Tagessumme")else source

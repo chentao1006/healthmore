@@ -630,7 +630,10 @@ import XCTest
     for (tag, region, summary, browse, uricAcid, settings, recent) in [
       ("ja", "ja_JP", "概要", "ブラウズ", "血中尿酸", "設定", "システムのヘルスケアデータを表示"),
       ("ko", "ko_KR", "요약", "둘러보기", "혈중 요산", "설정", "시스템 건강 데이터 표시"),
-      ("de", "de_DE", "Zusammenfassung", "Übersicht", "Harnsäure im Blut", "Einstellungen", "System-Gesundheitsdaten anzeigen")
+      ("de", "de_DE", "Zusammenfassung", "Übersicht", "Harnsäure im Blut", "Einstellungen", "System-Gesundheitsdaten anzeigen"),
+      ("fr", "fr_FR", "Résumé", "Parcourir", "Acide urique sanguin", "Réglages", "Afficher les données de santé système"),
+      ("es", "es_ES", "Resumen", "Explorar", "Ácido úrico en sangre", "Ajustes", "Mostrar datos de salud del sistema"),
+      ("it", "it_IT", "Riepilogo", "Sfoglia", "Acido urico nel sangue", "Impostazioni", "Mostra dati sanitari di sistema")
     ] {
       app.launchArguments = ["-uiTest", "-AppleLanguages", "(\(tag))", "-AppleLocale", region]
       app.launch()
@@ -1034,7 +1037,10 @@ extension Flows {
       ("en", "en_US", "Summary", "Y", "Blood uric acid"),
       ("ja", "ja_JP", "概要", "年", "血中尿酸"),
       ("ko", "ko_KR", "요약", "년", "혈중 요산"),
-      ("de", "de_DE", "Zusammenfassung", "J", "Harnsäure im Blut")
+      ("de", "de_DE", "Zusammenfassung", "J", "Harnsäure im Blut"),
+      ("fr", "fr_FR", "Résumé", "A", "Acide urique sanguin"),
+      ("es", "es_ES", "Resumen", "A", "Ácido úrico en sangre"),
+      ("it", "it_IT", "Riepilogo", "A", "Acido urico nel sangue")
     ] {
       app.launchArguments = ["-uiTest", "-labFixtures", "-annualLabFixtures", "-AppleLanguages", "(\(tag))", "-AppleLocale", region]
       app.launch()
@@ -1465,7 +1471,7 @@ extension Flows {
 // Store screenshots: genuine UI rendering, debug-only synthetic measurements.
 extension Flows {
   func testStoreScreenshotsChineseEnglish() {storeScreenshots(tags:["zh-Hans","en"])}
-  func testStoreScreenshotsOtherLocales() {storeScreenshots(tags:["zh-Hant","ja","ko","de"])}
+  func testStoreScreenshotsOtherLocales() {storeScreenshots(tags:["zh-Hant","ja","ko","de","fr","es","it"])}
   private func storeScreenshots(tags:[String]) {
     continueAfterFailure=false
     let labels:[String:(String,String,String,String,String,String)] = [
@@ -1474,7 +1480,10 @@ extension Flows {
       "en":("en_US","Summary","Browse","Export","Y","Blood uric acid"),
       "ja":("ja_JP","概要","ブラウズ","書き出す","年","血中尿酸"),
       "ko":("ko_KR","요약","둘러보기","내보내기","년","혈중 요산"),
-      "de":("de_DE","Zusammenfassung","Übersicht","Exportieren","J","Harnsäure im Blut")]
+      "de":("de_DE","Zusammenfassung","Übersicht","Exportieren","J","Harnsäure im Blut"),
+      "fr":("fr_FR","Résumé","Parcourir","Exporter","A","Acide urique sanguin"),
+      "es":("es_ES","Resumen","Explorar","Exportar","A","Ácido úrico en sangre"),
+      "it":("it_IT","Riepilogo","Sfoglia","Esporta","A","Acido urico nel sangue")]
     func take(_ tag:String,_ name:String){
       Thread.sleep(forTimeInterval:1.0)
       let screen=XCUIScreen.main.screenshot()
@@ -2257,7 +2266,7 @@ extension Flows {
   func testBrowseTilesCompactEqualHeights() {
     continueAfterFailure=false
     let ids=["CBC","Glucose","Lipids","Liver","Kidney","Urinalysis","Electrolytes","Thyroid","Hormones","Nutrition","Cardiovascular","Inflammation","Coagulation","Pancreas"]
-    for locale in ["zh-Hans","zh-Hant","en","ja","ko","de"] {
+    for locale in ["zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it"] {
       app.launchArguments=["-uiTest","-uiHealthOff","-AppleLanguages","(\(locale))"]
       app.launch()
       let browseLabels=["浏览","瀏覽","Browse","ブラウズ","둘러보기","Übersicht"]
@@ -2483,10 +2492,10 @@ extension Flows {
   }
 
   func testIPadStoreScreenshotsFirstLocales(){ipadStoreScreens(tags:["zh-Hans","zh-Hant","en"])}
-  func testIPadStoreScreenshotsRemainingLocales(){ipadStoreScreens(tags:["ja","ko","de"])}
+  func testIPadStoreScreenshotsRemainingLocales(){ipadStoreScreens(tags:["ja","ko","de","fr","es","it"])}
   private func ipadStoreScreens(tags:[String]){
     continueAfterFailure=false
-    let regions=["zh-Hans":"zh_CN","zh-Hant":"zh_TW","en":"en_US","ja":"ja_JP","ko":"ko_KR","de":"de_DE"]
+    let regions=["zh-Hans":"zh_CN","zh-Hant":"zh_TW","en":"en_US","ja":"ja_JP","ko":"ko_KR","de":"de_DE","fr":"fr_FR","es":"es_ES","it":"it_IT"]
     // The 13" iPad slot supports a mixture of portrait and landscape native
     // resolutions. Keep the most useful composition for each genuine view.
     let screens:[(String,String,UIDeviceOrientation,String)]=[

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="browse_all">Tout</string>
+    <string name="browse_system">Santé système</string>
+    <string name="browse_extra">Complémentaires</string>
+    <string name="search_has_data">Données</string>
+    <string name="search_no_data">Aucune donnée</string>
+    <string name="duplicate_native_metric">Cet indicateur est déjà fourni par les données de santé système. Connectez Health Connect pour le consulter.</string>
+    <string name="browse_filter">Filtrer les indicateurs</string>
+    <string name="browse_custom">Indicateurs personnalisés</string>
+    <string name="browse_no_custom">Aucun indicateur personnalisé pour le moment.</string>
+    <string name="hc_category_activity">Activité</string>
+    <string name="hc_category_body">Mesures corporelles</string>
+    <string name="hc_category_cycle">Suivi du cycle</string>
+    <string name="hc_category_nutrition">Nutrition</string>
+    <string name="hc_category_sleep">Sommeil</string>
+    <string name="hc_category_vitals">Signes vitaux</string>
+    <string name="hc_category_wellness">Bien-être</string>
+    <string name="browse_section_system">Indicateurs système</string>
+    <string name="browse_section_supplemental">Indicateurs complémentaires</string>
+</resources>

@@ -13,6 +13,9 @@ L={
  'ja':{'feature':('健康アプリの先へ。','もっと記録。','')},
  'ko':{'feature':('시스템 건강 앱 너머','더 많은 기록','')},
  'de':{'feature':('Mehr Laborwerte.','Mehr Überblick.','')},
+ 'fr':{'feature':('Plus de données.','Une vue complète.','')},
+ 'es':{'feature':('Más datos de salud.','Una visión completa.','')},
+ 'it':{'feature':('Più dati di salute.','Una visione completa.','')},
 }
 FONT={'zh-Hans':'"PingFang SC"','zh-Hant':'"PingFang TC"','ja':'"Hiragino Sans"','ko':'"Apple SD Gothic Neo"'}
 def e(s): return html.escape(s)
@@ -32,12 +35,12 @@ def render(doc,out,w,h):
 for locale in L:
     l=L[locale].copy()
     a,b,sub=l['feature']
-    sub={'zh-Hans':'化验指标 · 趋势 · 隐私','zh-Hant':'檢驗指標 · 趨勢 · 隱私','en':'Lab results · Trends · Privacy','ja':'検査値・推移・プライバシー','ko':'검사 수치 · 추세 · 개인정보','de':'Laborwerte · Verläufe · Privat'}[locale]
+    sub={'zh-Hans':'化验指标 · 趋势 · 隐私','zh-Hant':'檢驗指標 · 趨勢 · 隱私','en':'Lab results · Trends · Privacy','ja':'検査値・推移・プライバシー','ko':'검사 수치 · 추세 · 개인정보','de':'Laborwerte · Verläufe · Privat','fr':'Analyses · Tendances · Confidentialité','es':'Análisis · Tendencias · Privacidad','it':'Analisi · Andamenti · Privacy'}[locale]
     for kind,w,h,sx,sy,sw,sh in [('header',3840,1646,1097,493,1646,661),('search',3840,2560,836,765,2168,1030)]:
         scale=sh/661; box=int(sh*1.45); tw=int(sw*.66); fs=int((165 if locale in ('zh-Hans','zh-Hant','ja','ko') else 108)*scale)
         if locale=='ko': fs=int(115*scale)
         if locale=='ja': fs=int(116*scale)
-        if locale=='de':fs=int(102*scale)
+        if locale in ('de','fr','es','it'):fs=int(102*scale)
         brand=int(78*scale); subfs=int((80 if locale in ('zh-Hans','zh-Hant','ja','ko') else 72)*scale)
         style=f'''
 body{{background:linear-gradient(125deg,#fff9f2 10%,#ffe9d2 54%,#ece8ff 100%);color:#222135;}}

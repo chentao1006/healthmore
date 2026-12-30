@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="quick_title">Registro rápido</string>
+    <string name="quick_edit">Editar registro rápido</string>
+    <string name="pin_title">Indicadores fijados</string>
+    <string name="pin_edit">Editar indicadores fijados</string>
+    <string name="quick_edit_action">Editar</string>
+    <string name="quick_empty">No hay indicadores de registro rápido. Añade los que registres a menudo.</string>
+    <string name="quick_selected">Seleccionado</string>
+    <string name="quick_none_selected">Aún no hay indicadores seleccionados.</string>
+    <string name="quick_available">Indicadores disponibles</string>
+    <string name="quick_move_up">Subir</string>
+    <string name="quick_move_down">Bajar</string>
+    <string name="quick_remove">Quitar</string>
+    <string name="quick_add">Añadir</string>
+    <string name="quick_done">OK</string>
+</resources>

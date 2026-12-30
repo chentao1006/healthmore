@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="desktop_title">Widgets et raccourcis</string>
+    <string name="desktop_enable">Afficher sur l’écran d’accueil</string>
+    <string name="widget_metrics">Choisir un indicateur</string>
+    <string name="desktop_info">Choisissez un indicateur par widget. D’autres personnes peuvent voir les relevés locaux. Le verrouillage de l’app les masque.</string>
+    <string name="desktop_log">Saisie rapide</string>
+    <string name="desktop_open">Ouvrir l’indicateur</string>
+    <string name="desktop_empty">Aucune mesure locale</string>
+    <string name="desktop_setup">App verrouillée</string>
+    <string name="desktop_description">Saisie rapide et relevés locaux récents</string>
+    <string name="widget_quick_button">Afficher le bouton de saisie</string>
+</resources>

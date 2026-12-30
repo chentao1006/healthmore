@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="update_section">Mises à jour de l’app</string>
+    <string name="update_check">Rechercher les mises à jour</string>
+    <string name="update_direct_description">Recherchez manuellement une nouvelle version sur le site officiel.</string>
+    <string name="update_play_description">Ouvrez la fiche Google Play pour rechercher les mises à jour.</string>
+    <string name="update_checking">Recherche des mises à jour…</string>
+    <string name="update_current">Vous avez la dernière version.</string>
+    <string name="update_available">La version %1$s est disponible</string>
+    <string name="update_version_comparison">Installée : %1$s · Disponible : %2$s</string>
+    <string name="update_browser_hint">L’APK s’ouvre dans votre navigateur. L’app ne le télécharge ni ne l’installe automatiquement.</string>
+    <string name="update_download">Télécharger dans le navigateur</string>
+    <string name="update_cancel">Annuler</string>
+    <string name="update_timeout">Délai de vérification dépassé. Réessayez.</string>
+    <string name="update_http">Le serveur de mise à jour a renvoyé HTTP %1$d. Réessayez plus tard.</string>
+    <string name="update_invalid">Les informations de mise à jour sont invalides ou le serveur a redirigé la requête. Aucun téléchargement n’a été ouvert.</string>
+    <string name="update_network">Impossible de joindre le serveur de mise à jour. Vérifiez votre connexion et réessayez.</string>
+    <string name="update_open_failed">Impossible d’ouvrir Google Play ou un navigateur.</string>
+</resources>

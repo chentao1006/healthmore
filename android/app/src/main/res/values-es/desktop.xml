@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="desktop_title">Widgets y accesos directos</string>
+    <string name="desktop_enable">Mostrar en la pantalla de inicio</string>
+    <string name="widget_metrics">Elegir un indicador</string>
+    <string name="desktop_info">Elige un indicador por widget. Otras personas podrían ver los valores locales. El bloqueo de la app los oculta.</string>
+    <string name="desktop_log">Registro rápido</string>
+    <string name="desktop_open">Abrir indicador</string>
+    <string name="desktop_empty">Sin mediciones locales</string>
+    <string name="desktop_setup">App bloqueada</string>
+    <string name="desktop_description">Registro rápido y mediciones locales recientes</string>
+    <string name="widget_quick_button">Mostrar botón de registro</string>
+</resources>

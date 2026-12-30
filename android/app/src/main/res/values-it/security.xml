@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="security_title">Sicurezza</string>
+    <string name="security_require">Richiedi autenticazione</string>
+    <string name="security_desc">Verifica la tua identità con i dati biometrici di sistema o il blocco schermo del dispositivo quando apri l’app o vi ritorni.</string>
+    <string name="security_verify">Verifica identità</string>
+    <string name="security_prompt">Verifica la tua identità per proteggere i tuoi dati sanitari.</string>
+    <string name="security_locked">HealthMore è bloccato</string>
+    <string name="security_failed">Autenticazione non completata. Riprova.</string>
+    <string name="security_unavailable">Autenticazione non disponibile. Configura un blocco schermo nelle impostazioni del dispositivo e riprova.</string>
+    <string name="security_privacy">Quando è attiva, le schermate e le anteprime del selettore app vengono bloccate per proteggere i dati sanitari.</string>
+</resources>

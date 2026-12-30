@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="security_title">Sécurité</string>
+    <string name="security_require">Exiger une authentification</string>
+    <string name="security_desc">Vérifiez votre identité à l’aide de la biométrie du système ou du verrouillage de l’écran lorsque vous ouvrez ou revenez dans l’app.</string>
+    <string name="security_verify">Vérifier l’identité</string>
+    <string name="security_prompt">Vérifiez votre identité pour protéger vos données de santé.</string>
+    <string name="security_locked">HealthMore est verrouillé</string>
+    <string name="security_failed">L’authentification n’a pas abouti. Réessayez.</string>
+    <string name="security_unavailable">L’authentification est indisponible. Configurez le verrouillage de l’écran dans Réglages et réessayez.</string>
+    <string name="security_privacy">Lorsque cette option est activée, les captures d’écran et aperçus du sélecteur d’apps sont bloqués pour protéger les données de santé.</string>
+</resources>

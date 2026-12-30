@@ -6,7 +6,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 translations = json.loads((root / "shared/metrics/translations.json").read_text())
 metrics = json.loads((root / "shared/metrics/v1.json").read_text())
-assert set(translations) == {"ja", "ko", "de"}
+assert set(translations) == {"ja", "ko", "de", "fr", "es", "it"}
 keys = {row[field][2] for row in metrics for field in ("name", "group")}
 pattern = r'\b(?:tr|t)\s*\(\s*"([^"\\]*(?:\\.[^"\\]*)*)"\s*,\s*"([^"\\]*(?:\\.[^"\\]*)*)"\s*,\s*"([^"\\]*(?:\\.[^"\\]*)*)"'
 for source in [*(root / "ios/HealthMore").rglob("*.swift"), *(root / "android/app/src/main").rglob("*.kt")]:

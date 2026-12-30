@@ -599,6 +599,7 @@ _REPORT_EXPORT = {
  )
 }
 for _locale,_copy in _REPORT_EXPORT.items():
+    if _locale not in L: continue
     _content=L[_locale]
     _feature,_feature_text,_title,_guide,_backup,_privacy,_system=_copy
     _content['features'].append((_feature,_feature_text))
@@ -732,8 +733,15 @@ for _locale, (_title, _feature, _guide) in REMINDERS.items():
 # occur only through an explicitly confirmed supported new-record action.
 from submission_health_policy import HEALTH_POLICY
 for _locale, _policy in HEALTH_POLICY.items():
+    if _locale not in L: continue
     _content=L[_locale]
     for _i,_key in ((0,'scope'),(3,'system'),(6,'delete')):
         _content['privacy'][_i]=(_content['privacy'][_i][0],_policy[_key])
     _content['guide'].append((_policy['guide_title'],_policy['guide']))
     _content['faq'].append((_policy['guide_title'],_policy['guide']))
+
+from additional_locale_content import ADDITIONAL
+for language, data in ADDITIONAL.items():
+    L[language] = data["L"]
+    DESKTOP[language] = data["DESKTOP"]
+    REMINDERS[language] = data["REMINDERS"]

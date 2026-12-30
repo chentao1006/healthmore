@@ -1,13 +1,13 @@
 <img alt="HealthMore" src="docs/branding/icon-readme.png" width="96" height="96">
 
-# 健康益 - 補充健康指標
+# 健康益 - 補全健康記錄
 
-[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
 <!-- distribution-links:start -->
 **免費下載**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=6"><img src="assets/badges/android-apk.svg" alt="下載 Android APK" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=7"><img src="assets/badges/android-apk.svg" alt="下載 Android APK" width="135" height="40"></a>
 
 App Store 審核中 · Google Play 尚未發布
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ App Store 審核中 · Google Play 尚未發布
 
 iOS 與 Google Play 版透過各自商店更新。官網 Android APK 版可在設定中主動檢查更新，點選下載後由系統瀏覽器下載。此操作僅取得版本資訊。不同管道的 APK 簽章可能不同，請沿用原安裝管道更新；不要為了切換管道解除安裝 App，以免遺失本機記錄，請先做好加密備份。
 
-目前官網下載版 1.0（建置 6）包含 100 項補充指標。在支援的系統指標輸入頁面，你可明確選擇儲存至 Apple 健康或 Health Connect，並依系統提示授權相關類型寫入。系統儲存該記錄，App 不另存副本；編輯或刪除既有系統記錄請在原健康 App 操作。部分結構化記錄須另行授權讀取，依系統支援於裝置內查看。不會自動寫入或連網。
+目前官網下載版 1.0（建置 7）包含 100 項補充指標。在支援的系統指標輸入頁面，你可明確選擇儲存至 Apple 健康或 Health Connect，並依系統提示授權相關類型寫入。系統儲存該記錄，App 不另存副本；編輯或刪除既有系統記錄請在原健康 App 操作。部分結構化記錄須另行授權讀取，依系統支援於裝置內查看。不會自動寫入或連網。
 
 補全系統健康未記錄的指標。 尿酸、肌酐、肝功能、血脂……手動補足系統健康中缺少或不易輸入的健檢與化驗數值，也可連接 Apple 健康或 Health Connect，集中檢視既有紀錄與長期趨勢。
 

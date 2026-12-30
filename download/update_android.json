@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
+  "versionCode": 7,
   "versionName": "1.0",
   "downloadUrl": "https://healthmore.ct106.com/download/healthmore.apk",
-  "releaseNotes": "中文名称更新为健康益，新增补充指标，完善记录、图表、小组件及导出功能。"
+  "releaseNotes": "新增法语、西班牙语、意大利语；界面、指标说明与导出支持九种语言。 French, Spanish and Italian localization."
 }

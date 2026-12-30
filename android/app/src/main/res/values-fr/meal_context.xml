@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="meal_context">Contexte du repas</string>
+    <string name="meal_unspecified">Non précisé</string>
+    <string name="meal_fasting">À jeun</string>
+    <string name="meal_before">Avant le repas</string>
+    <string name="meal_after">Après le repas</string>
+</resources>

@@ -1167,8 +1167,7 @@ enum NativeWriteText:String {
       "readOnly":["系统记录在 Apple 健康中管理；健康益 不修改或删除系统记录。","系統記錄在 Apple 健康中管理；健康益 不修改或刪除系統記錄。","Manage system records in Apple Health. HealthMore does not modify or delete system records.","システム記録はヘルスケアで管理します。HealthMore はシステム記録を変更・削除しません。","시스템 기록은 Apple 건강에서 관리합니다. HealthMore는 시스템 기록을 수정하거나 삭제하지 않습니다.","Verwalte Systemeinträge in Apple Health. HealthMore ändert oder löscht keine Systemeinträge."],
       "saved":["已写入 Apple 健康。若未允许读取，该记录可能不会出现在健康益 中。","已寫入 Apple 健康。若未允許讀取，此記錄可能不會顯示於健康益 中。","Saved to Apple Health. If read access is not allowed, the record may not appear here.","Appleヘルスケアに保存しました。読み取り権限がない場合はここに表示されないことがあります。","Apple 건강에 저장했습니다. 읽기 권한이 없으면 여기 표시되지 않을 수 있습니다.","In Apple Health gespeichert. Ohne Lesezugriff erscheint der Eintrag möglicherweise nicht hier."]
     ]
-    let index=["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:languageTag) ?? 2
-    return all[rawValue]![index]
+    return localizedSix(all[rawValue]!)
   }
 }
 enum NativeWriteError:Error {case denied,unsupported,invalid}

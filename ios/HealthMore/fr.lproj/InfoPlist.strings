@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "HealthMore";
+"NSHealthShareUsageDescription" = "Lire les mesures de santé et relevés détaillés que vous sélectionnez pour les afficher dans HealthMore.";
+"NSFaceIDUsageDescription" = "Vérifiez votre identité pour protéger vos données de santé.";
+"NSHealthUpdateUsageDescription" = "HealthMore enregistre dans Apple Santé les mesures de santé système que vous saisissez explicitement, avec votre autorisation.";

@@ -819,8 +819,7 @@ struct Home: View {
       "manual-Cardiovascular":["心血管标志物","心血管標誌物","Cardiac markers","心血管マーカー","심혈관 표지자","Herzmarker"],
       "manual-Pancreas":["胰腺酶","胰腺酶","Pancreatic enzymes","膵酵素","췌장 효소","Pankreasenzyme"]
     ]
-    let index=["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:languageTag) ?? 2
-    return names[category.id]?[index] ?? category.title
+    return names[category.id].map { localizedSix($0) } ?? category.title
   }
   private var browseSingleColumn:Bool { dynamicTypeSize >= .xxLarge }
   private func categoryTile(_ category: BrowseCategory) -> some View {

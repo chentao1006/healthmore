@@ -68,7 +68,7 @@ struct Archive: Codable, Equatable, Sendable {
       ["pdf","md","csv","xlsx","json","png"].contains(config.format) &&
       ["today","week","month","threeMonths","sixMonths","year","thisMonth","thisYear","all","custom"].contains(config.range) &&
       ["all","pins","manual","categories"].contains(config.scope) && config.ids.count<=2000 && (config.prompt?.count ?? 0)<=20000 &&
-      config.from.count==10 && config.to.count==10 && ["","zh-Hans","zh-Hant","en","ja","ko","de"].contains(config.language) &&
+      config.from.count==10 && config.to.count==10 && ["","zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it"].contains(config.language) &&
       ["original","display","canonical"].contains(config.units) && ["medical","yearly","comparison"].contains(config.template)
     }
   }

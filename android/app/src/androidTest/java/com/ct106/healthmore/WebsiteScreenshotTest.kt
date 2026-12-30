@@ -34,7 +34,10 @@ class WebsiteScreenshotTest {
         LocaleCase("en","Summary","Browse","Settings","Kidney","Export data","Encrypted backup","Later","Export"),
         LocaleCase("ja","概要","ブラウズ","設定","腎機能","データをエクスポート","暗号化バックアップ","後で","書き出し"),
         LocaleCase("ko","요약","둘러보기","설정","신장 기능","데이터 내보내기","암호화 백업","나중에","내보내기"),
-        LocaleCase("de","Zusammenfassung","Übersicht","Einstellungen","Nierenfunktion","Daten exportieren","Verschlüsseltes Backup","Später","Export")
+        LocaleCase("de","Zusammenfassung","Übersicht","Einstellungen","Nierenfunktion","Daten exportieren","Verschlüsseltes Backup","Später","Export"),
+        LocaleCase("fr","Résumé","Parcourir","Réglages","Reins","Exporter les données","Sauvegarde chiffrée","Plus tard","Exporter"),
+        LocaleCase("es","Resumen","Explorar","Ajustes","Riñón","Exportar datos","Copia cifrada","Más tarde","Exportar"),
+        LocaleCase("it","Riepilogo","Sfoglia","Impostazioni","Reni","Esporta dati","Backup crittografato","Più tardi","Esporta")
     )
     private fun creatinineTitle(c:LocaleCase):String =
         localizedReportMetrics(context,listOf(catalog(context).first{it.id=="Cr"}),java.util.Locale.forLanguageTag(c.tag)).single().title

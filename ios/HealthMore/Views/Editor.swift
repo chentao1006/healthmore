@@ -247,7 +247,7 @@ enum CustomMetricIcon {
     "star":["星星","星星","Star","星","별","Stern"]
   ]
   static func localized(_ values:[String])->String {
-    values[["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:languageTag) ?? 2]
+    localizedSix(values)
   }
   static func titleFor(_ key:String?)->String {localized(words[CustomIconKey.normalized(key) ?? "default"]!)}
   static func symbol(_ key:String?)->String {symbols[CustomIconKey.normalized(key) ?? "default"]!}

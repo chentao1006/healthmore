@@ -55,6 +55,7 @@ private fun loadTranslations(context:Context) {
     translations=org.json.JSONObject(context.assets.open("translations.json").bufferedReader().use { it.readText() })
 }
 internal fun currentHealthMoreLanguage()=languageTag
+internal fun localizedEnglish(key:String,locale:String=languageTag):String = translations.optJSONObject(locale)?.optString(key,key) ?: key
 fun t(a:String,b:String,c:String):String = when(languageTag) {
     "zh-Hans" -> a
     "zh-Hant" -> b
@@ -86,7 +87,7 @@ fun catalog(context:Context):List<Metric> {
         val group=t(groups.getString(0),groups.getString(1),groups.getString(2))
         fun strings(key:String):List<String> = row.optJSONArray(key)?.let { a -> List(a.length()){a.getString(it)} } ?: emptyList()
         val aliases=(strings("aliases")+strings("fields")+List(names.length()){names.getString(it)}+
-            listOf("ja","ko","de").map{translations.optJSONObject(it)?.optString(names.getString(2),names.getString(2)) ?: names.getString(2)}+
+            listOf("ja","ko","de","fr","es","it").map{translations.optJSONObject(it)?.optString(names.getString(2),names.getString(2)) ?: names.getString(2)}+
             if(row.getString("id")=="GLU")listOf("随机血糖","隨機血糖","Random glucose","空腹血糖","餐后血糖","餐後血糖","Fasting glucose","Postprandial glucose","FPG","PPG") else emptyList()).toSet()
         Metric(row.getString("id"),title,group,row.getString("unit"),
             f.keys().asSequence().associateWith { key -> f.getDouble(key) },

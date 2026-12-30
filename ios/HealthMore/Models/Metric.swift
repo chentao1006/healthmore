@@ -28,7 +28,7 @@ struct Metric: Codable, Identifiable {
   // Apple Health presents VO₂ max under its localized cardio-fitness display title.
   // Preserve the shared analyte key and unit, and retain technical aliases for search.
   static let nativeDisplayTitles:[String:[String:String]]=[
-    "VO2max":["zh-Hans":"有氧适能","zh-Hant":"心適能","en":"Cardio Fitness","ja":"心肺機能","ko":"유산소 피트니스","de":"Cardiofitness"]
+    "VO2max":["zh-Hans":"有氧适能","zh-Hant":"心適能","en":"Cardio Fitness","ja":"心肺機能","ko":"유산소 피트니스","de":"Cardiofitness","fr":"Capacité cardio-respiratoire","es":"Capacidad aeróbica","it":"Tono cardiovascolare"]
   ]
   var title: String {
     Self.nativeDisplayTitles[id]?[languageTag] ?? (name[0] == name[1] && name[1] == name[2] ? name[0] : trNames(name))
@@ -104,7 +104,7 @@ enum MetricSourceKind:CaseIterable,Hashable {
   }
   var sectionTitle:String {
     guard self == .system else {return title}
-    return ["zh-Hans":"系统指标","zh-Hant":"系統指標","ja":"システム指標","ko":"시스템 지표","de":"Systemmesswerte"][languageTag] ?? "System metrics"
+    return ["zh-Hans":"系统指标","zh-Hant":"系統指標","ja":"システム指標","ko":"시스템 지표","de":"Systemmesswerte"][languageTag] ?? localizedEnglish("System metrics")
   }
   var identifier:String {
     switch self {case .system:"system";case .supplement:"supplement";case .custom:"custom"}

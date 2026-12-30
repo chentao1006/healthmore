@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tile_body">Misure corporee</string>
+    <string name="tile_cycle">Monitoraggio del ciclo</string>
+    <string name="tile_kidney">Reni e acido urico</string>
+    <string name="tile_electrolytes">Elettroliti e minerali</string>
+    <string name="tile_hormones">Ormoni sessuali</string>
+    <string name="tile_lab_nutrients">Vitamine e minerali</string>
+    <string name="tile_cardio">Marcatori cardiaci</string>
+    <string name="tile_pancreas">Enzimi pancreatici</string>
+    <string name="tile_inflammation">Infiammazione</string>
+    <string name="tile_environment">Ambiente</string>
+</resources>

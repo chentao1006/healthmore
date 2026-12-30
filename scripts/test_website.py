@@ -61,7 +61,7 @@ for f in pages:
  expected['x-default']=BASE+'/' if route=='' else BASE+'/en/'+path
  actual={l['hreflang']:l['href'] for l in p.links if l.get('rel')=='alternate'}
  assert actual==expected,(f,actual)
- assert len([l for l in p.links if l.get('rel')=='alternate'])==7,f
+ assert len([l for l in p.links if l.get('rel')=='alternate'])==len(LOCALES)+1,f
  if not alias:
   assert canon not in canonical_pages,f
   canonical_pages[canon]=f
@@ -139,13 +139,13 @@ for f in pages:
  assert sum(a.get('loading')=='lazy' for a in imgs)==(4 if idx==0 else (2 if idx==4 else 0)),f
  assert sum(a.get('fetchpriority')=='high' for a in imgs)==(2 if idx==0 else 0),f
 
-assert len(pages)==32 and len(canonical_pages)==31
+assert len(pages)==2+5*len(LOCALES) and len(canonical_pages)==1+5*len(LOCALES)
 for url,cluster in clusters.items():
  for alternate in cluster.values():
   assert alternate in clusters,(url,alternate)
   assert clusters[alternate]==cluster,(url,alternate)
 urls=ET.parse(SITE/'sitemap.xml').findall('s:url',NS)
-assert len(urls)==31
+assert len(urls)==1+5*len(LOCALES)
 assert {u.find('s:loc',NS).text for u in urls}==set(canonical_pages)
 for node in urls:
  url=node.find('s:loc',NS).text
@@ -185,4 +185,4 @@ assert len(supplemental)==SOURCE_SUPPLEMENT_COUNT
 assert SOURCE_SUPPLEMENT_COUNT>=PUBLIC_SUPPLEMENT_COUNT==100
 assert SOURCE_SUPPLEMENT_COUNT==100
 assert {'UA','Cr','ALT','AST','GGT','TC','TG','HDL-C','LDL-C','WBC','RBC','HGB','PLT','CRP','FER'}<=supplemental
-print('PASS: 32 pages, 31 canonical sitemap URLs, reciprocal hreflang and x-default, unique localized metadata, factual software/breadcrumb schema, 6 verified lab guides, 24 lossless WebP screenshots with PNG fallback, six 1200x630 share images, existing store/APK links and privacy.')
+print(f'PASS: {len(pages)} pages, {len(urls)} canonical URLs, {len(LOCALES)} verified locales, reciprocal hreflang, metadata, official download links, privacy and real localized screenshots.')

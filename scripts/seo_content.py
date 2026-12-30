@@ -132,5 +132,11 @@ LAB = {
 # that the newly submitted build can only read system health.
 from submission_health_policy import HEALTH_POLICY
 for _locale,_policy in HEALTH_POLICY.items():
+    if _locale not in SEO: continue
     _t,_,_h=SEO[_locale][2]
     SEO[_locale][2]=(_t,_policy['meta'],_h)
+
+from additional_locale_content import ADDITIONAL
+for language, data in ADDITIONAL.items():
+    SEO[language] = data["SEO"]
+    LAB[language] = data["LAB"]

@@ -1,13 +1,13 @@
 <img alt="HealthMore" src="docs/branding/icon-readme.png" width="96" height="96">
 
-# HealthMore
+# HealthMore - Gesundheitswerte
 
-[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md)
+[简体中文](README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
 <!-- distribution-links:start -->
 **Kostenloser Download**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=6"><img src="assets/badges/android-apk.svg" alt="Android-APK herunterladen" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=7"><img src="assets/badges/android-apk.svg" alt="Android-APK herunterladen" width="135" height="40"></a>
 
 App Store in Prüfung · Google Play noch nicht verfügbar
 <!-- distribution-links:end -->
@@ -18,7 +18,7 @@ HealthMore erfasst keine Nutzungsstatistiken und übermittelt weder Gesundheitsd
 
 Aktualisiere iOS- und Google-Play-Versionen über den jeweiligen Store. In der Android-APK von der Website kannst du in den Einstellungen manuell nach Updates suchen; der Download öffnet den Systembrowser. Die Prüfung ruft ausschließlich Versionsinformationen ab. APK-Signaturen können sich je nach Vertriebskanal unterscheiden. Aktualisiere deshalb weiterhin über deinen ursprünglichen Kanal. Deinstalliere die App nicht nur zum Kanalwechsel, da dabei lokale Daten verloren gehen können. Erstelle zuerst eine verschlüsselte Sicherung.
 
-Die Website-APK 1.0 (Build 6) enthält 100 ergänzende Messwerte. Bei unterstützten Systemwerten kannst du ausdrücklich einen neuen Messwert in Apple Health oder Health Connect speichern und die Schreibberechtigung für den jeweiligen Typ erteilen. Der Anbieter speichert den Eintrag; keine doppelte Kopie in der App-Datenbank. Bearbeite oder lösche bestehende Systemeinträge in der ursprünglichen Gesundheits-App. Strukturierte Einträge benötigen eigene Leseberechtigungen und werden nur auf unterstützten Geräten lokal angesehen. Kein automatischer Schreibzugriff, keine Netzwerkübertragung.
+Die Website-APK 1.0 (Build 7) enthält 100 ergänzende Messwerte. Bei unterstützten Systemwerten kannst du ausdrücklich einen neuen Messwert in Apple Health oder Health Connect speichern und die Schreibberechtigung für den jeweiligen Typ erteilen. Der Anbieter speichert den Eintrag; keine doppelte Kopie in der App-Datenbank. Bearbeite oder lösche bestehende Systemeinträge in der ursprünglichen Gesundheits-App. Strukturierte Einträge benötigen eigene Leseberechtigungen und werden nur auf unterstützten Geräten lokal angesehen. Kein automatischer Schreibzugriff, keine Netzwerkübertragung.
 
 Ergänze die Werte, die deiner Gesundheits-App fehlen. Erfasse Harnsäure, Kreatinin, Leberwerte und Blutfette aus Laborbefunden manuell. Verbinde auf Wunsch Apple Health oder Health Connect, um unterstützte vorhandene Messungen zusammen mit deinen eigenen Einträgen und Langzeittrends anzusehen.
 

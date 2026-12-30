@@ -37,12 +37,12 @@ expected_supplemental = {key: group for group, ids in supplemental_groups.items(
 assert len(expected_supplemental) == 100
 # Every built-in metric has a specific explanation in all supported locales.
 about_source = json.loads((root / 'shared/metrics/about.json').read_text())
-about_locales = {'zh-Hans', 'zh-Hant', 'en', 'ja', 'ko', 'de'}
+about_locales = {'zh-Hans', 'zh-Hant', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'it'}
 assert set(about_source) == set(by_id) and set(expected_supplemental) <= set(about_source)
 for row in rows:
     info = row['about']
     assert info == about_source[row['id']] and set(info) == about_locales
-    assert all(isinstance(text, str) and len(text.strip()) >= (15 if row["supplemental"] else 5) and not any(x in text.casefold() for x in ('todo', 'tbd', 'placeholder', '待补充', '待補充')) for text in info.values())
+    assert all(isinstance(text, str) and len(text.strip()) >= (15 if row["supplemental"] else 5) and 'TODO' not in text and not any(x in text.casefold() for x in ('tbd', 'placeholder', '待补充', '待補充')) for text in info.values())
 for locale in about_locales:
     assert len({v[locale].strip() for v in about_source.values()}) == len(about_source), locale
 assert 'mg/L' in about_source['PRO']['en'] and '24-hour' in about_source['PRO']['en']
@@ -50,7 +50,7 @@ assert 'U/L' in about_source['CK-MB']['en'] and 'mass' in about_source['CK-MB'][
 assert 'RDW-CV' in about_source['RDW']['en'] and 'RDW-SD' in about_source['RDW']['en']
 assert 'mg/dL' in about_source['BUN']['en'] and 'mmol/L' in about_source['urea']['en']
 assert '1.73 m²' in about_source['eGFR']['en']
-print(f"{len(about_source)} localized built-in metric descriptions × six languages; {len(expected_supplemental)} supplements unchanged")
+print(f"{len(about_source)} localized built-in metric descriptions × nine languages; {len(expected_supplemental)} supplements unchanged")
 
 assert all(type(row.get('supplemental')) is bool and row.get('groupKey') for row in rows)
 assert {r['id']: r['groupKey'] for r in rows if r['supplemental']} == expected_supplemental

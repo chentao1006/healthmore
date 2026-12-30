@@ -3,6 +3,9 @@
     "about" : {
       "de" : "Körperlänge vom Fußboden bis zum Scheitel im Stehen.",
       "en" : "Body length from the soles of the feet to the top of the head when standing.",
+      "es" : "Longitud del cuerpo desde las plantas de los pies hasta la parte superior de la cabeza, en posición de pie.",
+      "fr" : "Longueur du corps, de la plante des pieds au sommet du crâne, en position debout.",
+      "it" : "Lunghezza del corpo dalla pianta dei piedi alla sommità del capo in posizione eretta.",
       "ja" : "立位で足底から頭頂までの長さです。",
       "ko" : "서 있을 때 발바닥부터 머리 꼭대기까지의 길이입니다.",
       "zh-Hans" : "站立时从脚底到头顶的身体长度。",
@@ -34,6 +37,9 @@
     "about" : {
       "de" : "Gesamte Körpermasse.",
       "en" : "Total body mass.",
+      "es" : "Masa corporal total.",
+      "fr" : "Masse corporelle totale.",
+      "it" : "Massa corporea totale.",
       "ja" : "体全体の質量です。",
       "ko" : "몸 전체의 질량입니다.",
       "zh-Hans" : "身体的总质量。",
@@ -63,6 +69,9 @@
     "about" : {
       "de" : "Körpergewicht in Kilogramm geteilt durch das Quadrat der Körpergröße in Metern.",
       "en" : "Body mass in kilograms divided by height in metres squared.",
+      "es" : "Masa corporal en kilogramos dividida por el cuadrado de la estatura en metros.",
+      "fr" : "Masse corporelle en kilogrammes divisée par le carré de la taille en mètres.",
+      "it" : "Massa corporea in chilogrammi divisa per il quadrato dell’altezza in metri.",
       "ja" : "体重（kg）を身長（m）の二乗で割った値です。",
       "ko" : "체중(kg)을 키(m)의 제곱으로 나눈 값입니다.",
       "zh-Hans" : "体重除以身高的平方，身高以米为单位。",
@@ -91,6 +100,9 @@
     "about" : {
       "de" : "Anteil der Körperfettmasse am Gesamtgewicht.",
       "en" : "The share of total body mass made up of fat.",
+      "es" : "Proporción de la masa corporal total constituida por grasa.",
+      "fr" : "Part de la masse corporelle totale constituée de graisse.",
+      "it" : "Percentuale della massa corporea totale costituita da grasso.",
       "ja" : "全体重に占める体脂肪の割合です。",
       "ko" : "전체 체중에서 체지방이 차지하는 비율입니다.",
       "zh-Hans" : "身体脂肪占总体重的百分比。",
@@ -119,6 +131,9 @@
     "about" : {
       "de" : "Umfang der Taille.",
       "en" : "Circumference around the waist.",
+      "es" : "Perímetro de la cintura.",
+      "fr" : "Circonférence de la taille.",
+      "it" : "Circonferenza della vita.",
       "ja" : "ウエストの周囲の長さです。",
       "ko" : "허리 둘레의 길이입니다.",
       "zh-Hans" : "腰部的周长。",
@@ -150,6 +165,9 @@
     "about" : {
       "de" : "Umfang der Hüfte.",
       "en" : "Circumference around the hips.",
+      "es" : "Perímetro de las caderas.",
+      "fr" : "Circonférence des hanches.",
+      "it" : "Circonferenza dei fianchi.",
       "ja" : "臀部の周囲の長さです。",
       "ko" : "엉덩이 둘레의 길이입니다.",
       "zh-Hans" : "臀部的周长。",
@@ -181,6 +199,9 @@
     "about" : {
       "de" : "Körpermasse ohne Fett.",
       "en" : "Body mass excluding fat.",
+      "es" : "Masa corporal sin incluir la grasa.",
+      "fr" : "Masse corporelle hors graisse.",
+      "it" : "Massa corporea escluso il grasso.",
       "ja" : "体重から脂肪を除いた質量です。",
       "ko" : "체지방을 제외한 신체 질량입니다.",
       "zh-Hans" : "总身体质量扣除脂肪后的质量。",
@@ -210,6 +231,9 @@
     "about" : {
       "de" : "Anzahl der Herzschläge pro Minute.",
       "en" : "Number of heartbeats per minute.",
+      "es" : "Número de latidos cardiacos por minuto.",
+      "fr" : "Nombre de battements cardiaques par minute.",
+      "it" : "Numero di battiti cardiaci al minuto.",
       "ja" : "1分間の心拍数です。",
       "ko" : "1분 동안 심장이 뛰는 횟수입니다.",
       "zh-Hans" : "心脏每分钟跳动的次数。",
@@ -238,6 +262,9 @@
     "about" : {
       "de" : "Herzschläge pro Minute im Ruhezustand.",
       "en" : "Heartbeats per minute while at rest.",
+      "es" : "Latidos cardiacos por minuto en reposo.",
+      "fr" : "Nombre de battements cardiaques par minute au repos.",
+      "it" : "Numero di battiti cardiaci al minuto a riposo.",
       "ja" : "安静時の1分間の心拍数です。",
       "ko" : "휴식 상태에서의 분당 심박수입니다.",
       "zh-Hans" : "身体处于休息状态时的每分钟心跳次数。",
@@ -266,6 +293,9 @@
     "about" : {
       "de" : "Druck des Blutes in den Arterien, erfasst als systolischer und diastolischer Wert.",
       "en" : "Arterial blood pressure, recorded as systolic and diastolic readings.",
+      "es" : "Presión arterial, registrada mediante valores sistólico y diastólico.",
+      "fr" : "Pression artérielle, relevée par les valeurs systolique et diastolique.",
+      "it" : "Pressione arteriosa, registrata come valori sistolico e diastolico.",
       "ja" : "動脈の血液の圧力で、収縮期と拡張期の2つの値を記録します。",
       "ko" : "동맥의 혈액 압력으로 수축기와 이완기의 두 값을 기록합니다.",
       "zh-Hans" : "测量动脉中的血液压力，由收缩压和舒张压两个数值组成。",
@@ -324,6 +354,9 @@
     "about" : {
       "de" : "Der höhere arterielle Druck während der Herzkontraktion.",
       "en" : "The higher arterial pressure during heart contraction.",
+      "es" : "Presión arterial más alta durante la contracción del corazón.",
+      "fr" : "Pression artérielle la plus élevée pendant la contraction cardiaque.",
+      "it" : "Pressione arteriosa più elevata durante la contrazione del cuore.",
       "ja" : "心臓が収縮するときの高い方の動脈血圧です。",
       "ko" : "심장이 수축할 때의 높은 쪽 동맥 혈압입니다.",
       "zh-Hans" : "心脏收缩时动脉血压达到的较高值。",
@@ -352,6 +385,9 @@
     "about" : {
       "de" : "Der niedrigere arterielle Druck während der Entspannungsphase des Herzens.",
       "en" : "The lower arterial pressure when the heart relaxes between beats.",
+      "es" : "Presión arterial más baja cuando el corazón se relaja entre latidos.",
+      "fr" : "Pression artérielle la plus basse, lorsque le cœur se relâche entre deux battements.",
+      "it" : "Pressione arteriosa più bassa quando il cuore si rilassa tra un battito e l’altro.",
       "ja" : "心拍の間に心臓が拡張するときの低い方の動脈血圧です。",
       "ko" : "심장이 이완하는 박동 사이의 낮은 쪽 동맥 혈압입니다.",
       "zh-Hans" : "心脏舒张、两次心跳之间的较低动脉血压。",
@@ -380,6 +416,9 @@
     "about" : {
       "de" : "Körpertemperatur zum Messzeitpunkt, abhängig von Messort und Verfahren.",
       "en" : "Body temperature at the time of measurement; readings depend on site and method.",
+      "es" : "Temperatura corporal en el momento de la medición; el valor depende del lugar y del método utilizados.",
+      "fr" : "Température corporelle au moment de la mesure ; les valeurs dépendent du site et de la méthode.",
+      "it" : "Temperatura corporea al momento della misurazione; i valori dipendono dalla sede e dal metodo.",
       "ja" : "測定時の体温で、測定部位や方法によって異なります。",
       "ko" : "측정 시의 체온으로 측정 부위와 방법에 따라 달라집니다.",
       "zh-Hans" : "测量时的身体温度，受测量部位和方式影响。",
@@ -408,6 +447,9 @@
     "about" : {
       "de" : "Anteil des Hämoglobins im Blut, der mit Sauerstoff beladen ist.",
       "en" : "Percentage of haemoglobin in the blood that is carrying oxygen.",
+      "es" : "Porcentaje de hemoglobina de la sangre que transporta oxígeno.",
+      "fr" : "Pourcentage de l’hémoglobine sanguine qui transporte de l’oxygène.",
+      "it" : "Percentuale di emoglobina nel sangue che trasporta ossigeno.",
       "ja" : "血液中のヘモグロビンが酸素と結合している割合です。",
       "ko" : "혈액 속 헤모글로빈이 산소와 결합한 비율입니다.",
       "zh-Hans" : "血液中血红蛋白与氧结合的比例。",
@@ -436,6 +478,9 @@
     "about" : {
       "de" : "Anzahl der Atemzüge pro Minute.",
       "en" : "Number of breaths per minute.",
+      "es" : "Número de respiraciones por minuto.",
+      "fr" : "Nombre de respirations par minute.",
+      "it" : "Numero di atti respiratori al minuto.",
       "ja" : "1分間の呼吸回数です。",
       "ko" : "1분 동안 호흡한 횟수입니다.",
       "zh-Hans" : "每分钟完成的呼吸次数。",
@@ -464,6 +509,9 @@
     "about" : {
       "de" : "Anzahl der zurückgelegten Schritte im erfassten Zeitraum.",
       "en" : "Number of steps taken in the recorded interval.",
+      "es" : "Número de pasos dados durante el intervalo registrado.",
+      "fr" : "Nombre de pas effectués pendant la période enregistrée.",
+      "it" : "Numero di passi compiuti nell’intervallo registrato.",
       "ja" : "記録期間内に歩行や走行で踏み出した歩数です。",
       "ko" : "기록 시간 동안 걷거나 달리며 내디딘 걸음 수입니다.",
       "zh-Hans" : "记录时段内行走或跑步迈出的步数。",
@@ -492,6 +540,9 @@
     "about" : {
       "de" : "Zurückgelegte Strecke im erfassten Zeitraum; in Apple Health die Geh- und Laufstrecke.",
       "en" : "Distance travelled in the recorded interval; in Apple Health this is walking and running distance.",
+      "es" : "Distancia recorrida durante el intervalo registrado; en Salud de Apple corresponde a la distancia caminando y corriendo.",
+      "fr" : "Distance parcourue pendant la période enregistrée ; dans Apple Santé, il s’agit de la distance de marche et de course.",
+      "it" : "Distanza percorsa nell’intervallo registrato; in Salute di Apple corrisponde alla distanza a piedi e di corsa.",
       "ja" : "記録期間の移動距離です。Apple ヘルスケアでは歩行とランニングの距離を指します。",
       "ko" : "기록 시간 동안 이동한 거리입니다. Apple 건강에서는 걷기와 달리기 거리를 뜻합니다.",
       "zh-Hans" : "记录时段内移动的距离；Apple 健康中的此项为步行与跑步距离。",
@@ -520,6 +571,9 @@
     "about" : {
       "de" : "Durch körperliche Aktivität verbrauchte Energie ohne Ruheenergie.",
       "en" : "Energy used for physical activity, excluding energy spent at rest.",
+      "es" : "Energía empleada en la actividad física, sin incluir la gastada en reposo.",
+      "fr" : "Énergie utilisée pour l’activité physique, hors énergie dépensée au repos.",
+      "it" : "Energia utilizzata per l’attività fisica, esclusa l’energia consumata a riposo.",
       "ja" : "安静時の消費を除いた、身体活動による消費エネルギーです。",
       "ko" : "안정 시 소모량을 제외한 신체 활동에 사용된 에너지입니다.",
       "zh-Hans" : "因身体活动消耗的能量，不含静息能量消耗。",
@@ -548,6 +602,9 @@
     "about" : {
       "de" : "Als Training erfasste Zeit; die Einstufung hängt von der Datenquelle ab.",
       "en" : "Time logged as exercise, according to the recording source's criteria.",
+      "es" : "Tiempo registrado como ejercicio según los criterios de la fuente.",
+      "fr" : "Temps enregistré comme exercice selon les critères de la source des données.",
+      "it" : "Tempo registrato come esercizio secondo i criteri della fonte dei dati.",
       "ja" : "システムが運動として記録した時間で、判定はデータ源によって異なります。",
       "ko" : "시스템에서 운동으로 기록한 시간이며 판정 기준은 데이터 출처에 따라 다릅니다.",
       "zh-Hans" : "由系统记录的运动时间，具体判定取决于数据来源。",
@@ -576,6 +633,9 @@
     "about" : {
       "de" : "Gesamte erfasste Schlafdauer; ob kurze Wachphasen enthalten sind, hängt von der Datenquelle ab.",
       "en" : "Total recorded sleep duration; whether brief awake periods are included depends on the data source.",
+      "es" : "Duración total de sueño registrada; la inclusión de periodos breves de vigilia depende de la fuente de los datos.",
+      "fr" : "Durée totale de sommeil enregistrée ; la prise en compte des brefs éveils dépend de la source des données.",
+      "it" : "Durata totale del sonno registrato; l’inclusione di brevi periodi di veglia dipende dalla fonte dei dati.",
       "ja" : "システムに記録された睡眠時間の合計で、途中の覚醒時間の扱いはデータ源によって異なります。",
       "ko" : "시스템에 기록된 수면 시간의 합계이며 중간 각성 시간의 포함 여부는 데이터 출처에 따라 다릅니다.",
       "zh-Hans" : "系统记录的睡眠累计时长，是否计入间歇清醒时段取决于数据来源。",
@@ -604,6 +664,9 @@
     "about" : {
       "de" : "Als tiefer Non-REM-Schlaf erfasste Zeit.",
       "en" : "Time classified as deep non-REM sleep.",
+      "es" : "Tiempo clasificado como sueño profundo no REM.",
+      "fr" : "Temps classé comme sommeil lent profond.",
+      "it" : "Tempo classificato come sonno profondo non REM.",
       "ja" : "ノンレム睡眠の深い段階として記録された時間です。",
       "ko" : "깊은 비렘 수면 단계로 기록된 시간입니다.",
       "zh-Hans" : "被记录为深度非快速眼动睡眠阶段的时间。",
@@ -632,6 +695,9 @@
     "about" : {
       "de" : "Als REM-Schlaf (schnelle Augenbewegungen) erfasste Zeit.",
       "en" : "Time classified as rapid eye movement (REM) sleep.",
+      "es" : "Tiempo clasificado como sueño de movimientos oculares rápidos (REM).",
+      "fr" : "Temps classé comme sommeil paradoxal (REM).",
+      "it" : "Tempo classificato come sonno a movimenti oculari rapidi (REM).",
       "ja" : "レム睡眠（急速眼球運動）に分類された時間です。",
       "ko" : "빠른 눈 운동(REM) 수면 단계로 기록된 시간입니다.",
       "zh-Hans" : "被记录为快速眼动（REM）睡眠阶段的时间。",
@@ -660,6 +726,9 @@
     "about" : {
       "de" : "Zahl aller weißen Blutkörperchen pro Blutvolumen; sie dienen der Immunabwehr.",
       "en" : "Counts all white blood cells per volume of blood; they help defend the body.",
+      "es" : "Recuento de todos los leucocitos por volumen de sangre; contribuyen a las defensas del organismo.",
+      "fr" : "Nombre total de globules blancs par volume de sang ; ils contribuent à la défense de l’organisme.",
+      "it" : "Conta di tutti i globuli bianchi per volume di sangue; contribuiscono alla difesa dell’organismo.",
       "ja" : "一定量の全血に含まれる白血球の総数。白血球は免疫防御を担います。",
       "ko" : "일정량의 전혈 속 전체 백혈구 수로, 백혈구는 면역 방어에 관여합니다.",
       "zh-Hans" : "测量单位体积全血中的白细胞总数；这些细胞参与免疫防御。",
@@ -688,6 +757,9 @@
     "about" : {
       "de" : "Zahl der roten Blutkörperchen pro Blutvolumen; sie transportieren Sauerstoff.",
       "en" : "Counts red blood cells per volume of blood; these cells transport oxygen.",
+      "es" : "Recuento de eritrocitos por volumen de sangre; estas células transportan oxígeno.",
+      "fr" : "Nombre de globules rouges par volume de sang ; ces cellules transportent l’oxygène.",
+      "it" : "Conta dei globuli rossi per volume di sangue; queste cellule trasportano ossigeno.",
       "ja" : "一定量の全血に含まれる赤血球数。赤血球は酸素を運びます。",
       "ko" : "일정량의 전혈 속 적혈구 수로, 적혈구는 산소를 운반합니다.",
       "zh-Hans" : "测量单位体积全血中的红细胞数量；红细胞负责运输氧气。",
@@ -716,6 +788,9 @@
     "about" : {
       "de" : "Konzentration des Hämoglobins im Blut, des sauerstofftransportierenden Proteins der roten Blutkörperchen.",
       "en" : "Measures the concentration of hemoglobin, the oxygen-carrying protein in red blood cells.",
+      "es" : "Mide la concentración de hemoglobina, proteína de los eritrocitos que transporta oxígeno.",
+      "fr" : "Concentration d’hémoglobine, protéine des globules rouges transportant l’oxygène.",
+      "it" : "Concentrazione di emoglobina, la proteina che trasporta ossigeno nei globuli rossi.",
       "ja" : "血中のヘモグロビン濃度。赤血球内で酸素と結合し運ぶタンパク質です。",
       "ko" : "혈액 내 헤모글로빈 농도입니다. 적혈구에서 산소와 결합하여 운반하는 단백질입니다.",
       "zh-Hans" : "测量血液中血红蛋白的浓度；这种蛋白在红细胞内结合并运输氧气。",
@@ -745,6 +820,9 @@
     "about" : {
       "de" : "Zahl der Blutplättchen pro Blutvolumen; sie sind an Blutstillung und Gerinnselbildung beteiligt.",
       "en" : "Counts platelets per blood volume; platelets help stop bleeding and form clots.",
+      "es" : "Recuento de plaquetas por volumen de sangre; contribuyen a detener hemorragias y formar coágulos.",
+      "fr" : "Nombre de plaquettes par volume de sang ; elles contribuent à arrêter les saignements et former des caillots.",
+      "it" : "Conta delle piastrine per volume di sangue; contribuiscono all’arresto del sanguinamento e alla formazione di coaguli.",
       "ja" : "一定量の全血に含まれる血小板数。血小板は止血と血栓形成に関わります。",
       "ko" : "일정량의 전혈 속 혈소판 수로, 지혈과 혈전 형성에 관여합니다.",
       "zh-Hans" : "测量单位体积全血中的血小板数量；血小板参与止血和血凝块形成。",
@@ -773,6 +851,9 @@
     "about" : {
       "de" : "Absolute Neutrophilenzahl im Blut, nicht ihr Prozentanteil; sie bekämpfen Mikroorganismen.",
       "en" : "Counts neutrophils per blood volume, not their percentage; they help combat microbes.",
+      "es" : "Recuento de neutrófilos por volumen sanguíneo, no su porcentaje; ayudan a combatir microorganismos.",
+      "fr" : "Nombre de neutrophiles par volume de sang, et non leur pourcentage ; ils contribuent à combattre les microbes.",
+      "it" : "Conta dei neutrofili per volume di sangue, non la percentuale; contribuiscono alla difesa dai microrganismi.",
       "ja" : "血中好中球の絶対数で、割合ではありません。微生物に対する防御に関わります。",
       "ko" : "혈중 호중구의 절대 수이며 백혈구 비율이 아닙니다. 미생물 방어에 관여합니다.",
       "zh-Hans" : "测量血液中中性粒细胞的绝对数量，而非占白细胞的百分比；它们参与抵御微生物。",
@@ -801,6 +882,9 @@
     "about" : {
       "de" : "Absolute Lymphozytenzahl im Blut; diese Zellen wirken an Erkennung und Immunantwort mit.",
       "en" : "Counts lymphocytes per blood volume; they participate in immune recognition and responses.",
+      "es" : "Recuento de linfocitos por volumen de sangre; participan en el reconocimiento y las respuestas inmunitarias.",
+      "fr" : "Nombre de lymphocytes par volume de sang ; ils participent à la reconnaissance et aux réponses immunitaires.",
+      "it" : "Conta dei linfociti per volume di sangue; partecipano al riconoscimento e alle risposte immunitarie.",
       "ja" : "血中リンパ球の絶対数。免疫の認識と応答に関わります。",
       "ko" : "혈중 림프구의 절대 수로, 면역 인식과 면역 반응에 관여합니다.",
       "zh-Hans" : "测量血液中淋巴细胞的绝对数量；它们参与免疫识别和免疫应答。",
@@ -829,6 +913,9 @@
     "about" : {
       "de" : "Absolute Monozytenzahl im Blut; Monozyten helfen beim Abbau von Zellresten und bei der Immunabwehr.",
       "en" : "Counts monocytes per blood volume; they help clear cellular debris and support immune defense.",
+      "es" : "Recuento de monocitos por volumen de sangre; ayudan a eliminar restos celulares y contribuyen a la defensa inmunitaria.",
+      "fr" : "Nombre de monocytes par volume de sang ; ils éliminent les débris cellulaires et participent aux défenses immunitaires.",
+      "it" : "Conta dei monociti per volume di sangue; contribuiscono all’eliminazione dei detriti cellulari e alla difesa immunitaria.",
       "ja" : "血中単球の絶対数。細胞の残骸の除去や免疫防御に関わります。",
       "ko" : "혈중 단핵구의 절대 수로, 세포 잔해 제거와 면역 방어에 관여합니다.",
       "zh-Hans" : "测量血液中单核细胞的绝对数量；它们参与清除细胞碎片和免疫防御。",
@@ -857,6 +944,9 @@
     "about" : {
       "de" : "Absolute Eosinophilenzahl im Blut; sie wirken an allergischen Reaktionen und Parasitenabwehr mit.",
       "en" : "Counts eosinophils per blood volume; they participate in allergic responses and defense against parasites.",
+      "es" : "Recuento de eosinófilos por volumen de sangre; participan en reacciones alérgicas y en la defensa contra parásitos.",
+      "fr" : "Nombre d’éosinophiles par volume de sang ; ils participent aux réactions allergiques et aux défenses contre les parasites.",
+      "it" : "Conta degli eosinofili per volume di sangue; partecipano alle risposte allergiche e alla difesa contro i parassiti.",
       "ja" : "血中好酸球の絶対数。アレルギー反応や寄生虫に対する防御に関わります。",
       "ko" : "혈중 호산구의 절대 수로, 알레르기 반응과 기생충 방어에 관여합니다.",
       "zh-Hans" : "测量血液中嗜酸性粒细胞的绝对数量；它们参与过敏反应和寄生虫防御。",
@@ -885,6 +975,9 @@
     "about" : {
       "de" : "Absolute Basophilenzahl im Blut; diese Zellen setzen unter anderem Histamin frei.",
       "en" : "Counts basophils per blood volume; these cells release immune signals such as histamine.",
+      "es" : "Recuento de basófilos por volumen de sangre; estas células liberan señales inmunitarias como la histamina.",
+      "fr" : "Nombre de basophiles par volume de sang ; ces cellules libèrent des signaux immunitaires tels que l’histamine.",
+      "it" : "Conta dei basofili per volume di sangue; queste cellule rilasciano mediatori immunitari come l’istamina.",
       "ja" : "血中好塩基球の絶対数。ヒスタミンなどの免疫シグナルを放出します。",
       "ko" : "혈중 호염기구의 절대 수로, 히스타민 등 면역 신호 물질을 방출합니다.",
       "zh-Hans" : "测量血液中嗜碱性粒细胞的绝对数量；它们参与释放组胺等免疫信号。",
@@ -913,6 +1006,9 @@
     "about" : {
       "de" : "Prozentualer Volumenanteil der roten Blutkörperchen am Vollblut.",
       "en" : "The percentage of whole-blood volume occupied by red blood cells.",
+      "es" : "Porcentaje del volumen total de sangre ocupado por eritrocitos.",
+      "fr" : "Pourcentage du volume de sang total occupé par les globules rouges.",
+      "it" : "Percentuale del volume del sangue intero occupata dai globuli rossi.",
       "ja" : "全血の体積に占める赤血球の割合を百分率で示します。",
       "ko" : "전혈 부피 중 적혈구가 차지하는 비율을 백분율로 나타냅니다.",
       "zh-Hans" : "表示红细胞占全血总体积的比例，通常以百分比表示。",
@@ -941,6 +1037,9 @@
     "about" : {
       "de" : "Mittleres Volumen eines roten Blutkörperchens, gemessen in Femtolitern (fL).",
       "en" : "The average volume of a red blood cell, measured in femtoliters (fL).",
+      "es" : "Volumen medio de un eritrocito, medido en femtolitros (fL).",
+      "fr" : "Volume moyen d’un globule rouge, mesuré en femtolitres (fL).",
+      "it" : "Volume medio di un globulo rosso, misurato in femtolitri (fL).",
       "ja" : "赤血球1個の平均体積。フェムトリットル（fL）で表します。",
       "ko" : "적혈구 한 개의 평균 부피로, 펨토리터(fL)로 표시합니다.",
       "zh-Hans" : "表示单个红细胞的平均体积，以飞升（fL）计量。",
@@ -969,6 +1068,9 @@
     "about" : {
       "de" : "Mittlere Hämoglobinmasse pro rotem Blutkörperchen, in Pikogramm (pg).",
       "en" : "The average mass of hemoglobin in one red blood cell, in picograms (pg).",
+      "es" : "Masa media de hemoglobina en un eritrocito, medida en picogramos (pg).",
+      "fr" : "Masse moyenne d’hémoglobine dans un globule rouge, en picogrammes (pg).",
+      "it" : "Massa media di emoglobina in un globulo rosso, in picogrammi (pg).",
       "ja" : "赤血球1個に含まれるヘモグロビンの平均質量。単位はpgです。",
       "ko" : "적혈구 한 개에 들어 있는 헤모글로빈의 평균 질량으로, pg로 표시합니다.",
       "zh-Hans" : "表示单个红细胞所含血红蛋白的平均质量，以皮克（pg）表示。",
@@ -997,6 +1099,9 @@
     "about" : {
       "de" : "Mittlere Hämoglobinkonzentration im Erythrozytenvolumen, nicht die Masse pro Zelle.",
       "en" : "The average hemoglobin concentration within red blood cells, distinct from the amount per cell.",
+      "es" : "Concentración media de hemoglobina dentro de los eritrocitos, diferente de la cantidad por célula.",
+      "fr" : "Concentration moyenne d’hémoglobine à l’intérieur des globules rouges, à distinguer de la quantité par cellule.",
+      "it" : "Concentrazione media di emoglobina nei globuli rossi, distinta dalla quantità per cellula.",
       "ja" : "赤血球内の平均ヘモグロビン濃度。1細胞あたりの質量とは異なります。",
       "ko" : "적혈구 내부의 평균 헤모글로빈 농도로, 세포당 질량과 다릅니다.",
       "zh-Hans" : "表示红细胞总体积内血红蛋白的平均浓度，不同于每个细胞的含量。",
@@ -1026,6 +1131,9 @@
     "about" : {
       "de" : "Relative Streuung der Erythrozytenvolumina als RDW-CV (%), nicht RDW-SD.",
       "en" : "Measures variation in red blood cell volume as RDW-CV (%), not RDW-SD.",
+      "es" : "Mide la variación del volumen de los eritrocitos como RDW-CV (%), no RDW-SD.",
+      "fr" : "Mesure la variation du volume des globules rouges sous forme de RDW-CV (%), et non RDW-SD.",
+      "it" : "Misura la variabilità del volume dei globuli rossi come RDW-CV (%), non come RDW-SD.",
       "ja" : "赤血球体積の相対的なばらつきを示すRDW-CV（%）です。RDW-SDとは異なります。",
       "ko" : "적혈구 부피의 상대적 변동을 나타내는 RDW-CV(%)이며 RDW-SD와 다릅니다.",
       "zh-Hans" : "表示红细胞体积的相对离散程度；本项记录变异系数 RDW-CV（%），不是 RDW-SD。",
@@ -1054,6 +1162,9 @@
     "about" : {
       "de" : "Mittleres Volumen eines Blutplättchens, gemessen in Femtolitern (fL).",
       "en" : "The average volume of a platelet in blood, measured in femtoliters (fL).",
+      "es" : "Volumen medio de una plaqueta en sangre, medido en femtolitros (fL).",
+      "fr" : "Volume moyen d’une plaquette sanguine, en femtolitres (fL).",
+      "it" : "Volume medio di una piastrina nel sangue, misurato in femtolitri (fL).",
       "ja" : "血中血小板1個の平均体積。フェムトリットル（fL）で表します。",
       "ko" : "혈액 속 혈소판 한 개의 평균 부피로, 펨토리터(fL)로 표시합니다.",
       "zh-Hans" : "表示血液中单个血小板的平均体积，以飞升（fL）计量。",
@@ -1082,6 +1193,9 @@
     "about" : {
       "de" : "Anteil der neutrophilen Granulozyten an allen Leukozyten im Differenzialblutbild, in Prozent statt als absolute Zellzahl.",
       "en" : "The proportion of neutrophils among blood leukocytes in the differential, reported as a percentage rather than an absolute cell count.",
+      "es" : "Proporción de neutrófilos entre los leucocitos sanguíneos en la fórmula leucocitaria, expresada como porcentaje y no como recuento absoluto.",
+      "fr" : "Proportion de neutrophiles parmi les leucocytes de la formule sanguine, exprimée en pourcentage plutôt qu’en nombre absolu.",
+      "it" : "Percentuale di neutrofili tra i leucociti del sangue nella formula leucocitaria, non conta cellulare assoluta.",
       "ja" : "白血球分画における好中球の比率。絶対数とは別に百分率で記録します。",
       "ko" : "백혈구 감별계산에서 호중구가 차지하는 백분율로, 절대 세포수와 구별합니다.",
       "zh-Hans" : "白细胞分类中中性粒细胞占白细胞总数的百分比，区别于绝对计数。",
@@ -1113,6 +1227,9 @@
     "about" : {
       "de" : "Anteil der Lymphozyten an allen Leukozyten im Differenzialblutbild, in Prozent statt als absolute Zellzahl.",
       "en" : "The proportion of lymphocytes among blood leukocytes in the differential, reported as a percentage rather than an absolute cell count.",
+      "es" : "Proporción de linfocitos entre los leucocitos sanguíneos en la fórmula leucocitaria, expresada como porcentaje y no como recuento absoluto.",
+      "fr" : "Proportion de lymphocytes parmi les leucocytes de la formule sanguine, exprimée en pourcentage plutôt qu’en nombre absolu.",
+      "it" : "Percentuale di linfociti tra i leucociti del sangue nella formula leucocitaria, non conta cellulare assoluta.",
       "ja" : "白血球分画におけるリンパ球の比率。絶対数とは別に百分率で記録します。",
       "ko" : "백혈구 감별계산에서 림프구가 차지하는 백분율로, 절대 세포수와 구별합니다.",
       "zh-Hans" : "白细胞分类中淋巴细胞占白细胞总数的百分比，区别于绝对计数。",
@@ -1144,6 +1261,9 @@
     "about" : {
       "de" : "Anteil der Monozyten an allen Leukozyten im Differenzialblutbild, in Prozent statt als absolute Zellzahl.",
       "en" : "The proportion of monocytes among blood leukocytes in the differential, reported as a percentage rather than an absolute cell count.",
+      "es" : "Proporción de monocitos entre los leucocitos sanguíneos en la fórmula leucocitaria, expresada como porcentaje y no como recuento absoluto.",
+      "fr" : "Proportion de monocytes parmi les leucocytes de la formule sanguine, exprimée en pourcentage plutôt qu’en nombre absolu.",
+      "it" : "Percentuale di monociti tra i leucociti del sangue nella formula leucocitaria, non conta cellulare assoluta.",
       "ja" : "白血球分画における単球の比率。絶対数とは別に百分率で記録します。",
       "ko" : "백혈구 감별계산에서 단핵구가 차지하는 백분율로, 절대 세포수와 구별합니다.",
       "zh-Hans" : "白细胞分类中单核细胞占白细胞总数的百分比，区别于绝对计数。",
@@ -1175,6 +1295,9 @@
     "about" : {
       "de" : "Anteil der eosinophilen Granulozyten an allen Leukozyten im Differenzialblutbild, in Prozent statt als absolute Zellzahl.",
       "en" : "The proportion of eosinophils among blood leukocytes in the differential, reported as a percentage rather than an absolute cell count.",
+      "es" : "Proporción de eosinófilos entre los leucocitos sanguíneos en la fórmula leucocitaria, expresada como porcentaje y no como recuento absoluto.",
+      "fr" : "Proportion d’éosinophiles parmi les leucocytes de la formule sanguine, exprimée en pourcentage plutôt qu’en nombre absolu.",
+      "it" : "Percentuale di eosinofili tra i leucociti del sangue nella formula leucocitaria, non conta cellulare assoluta.",
       "ja" : "白血球分画における好酸球の比率。絶対数とは別に百分率で記録します。",
       "ko" : "백혈구 감별계산에서 호산구가 차지하는 백분율로, 절대 세포수와 구별합니다.",
       "zh-Hans" : "白细胞分类中嗜酸性粒细胞占白细胞总数的百分比，区别于绝对计数。",
@@ -1206,6 +1329,9 @@
     "about" : {
       "de" : "Anteil der basophilen Granulozyten an allen Leukozyten im Differenzialblutbild, in Prozent statt als absolute Zellzahl.",
       "en" : "The proportion of basophils among blood leukocytes in the differential, reported as a percentage rather than an absolute cell count.",
+      "es" : "Proporción de basófilos entre los leucocitos sanguíneos en la fórmula leucocitaria, expresada como porcentaje y no como recuento absoluto.",
+      "fr" : "Proportion de basophiles parmi les leucocytes de la formule sanguine, exprimée en pourcentage plutôt qu’en nombre absolu.",
+      "it" : "Percentuale di basofili tra i leucociti del sangue nella formula leucocitaria, non conta cellulare assoluta.",
       "ja" : "白血球分画における好塩基球の比率。絶対数とは別に百分率で記録します。",
       "ko" : "백혈구 감별계산에서 호염기구가 차지하는 백분율로, 절대 세포수와 구별합니다.",
       "zh-Hans" : "白细胞分类中嗜碱性粒细胞占白细胞总数的百分比，区别于绝对计数。",
@@ -1237,6 +1363,9 @@
     "about" : {
       "de" : "Prozentualer Anteil unreifer roter Blutkörperchen, ein Maß für die Erythrozytenbildung im Knochenmark.",
       "en" : "Percentage of immature red cells among erythrocytes, reflecting recent red-cell production in the marrow.",
+      "es" : "Porcentaje de eritrocitos inmaduros entre los eritrocitos, que refleja la producción reciente de glóbulos rojos en la médula ósea.",
+      "fr" : "Pourcentage de globules rouges immatures parmi les érythrocytes, reflétant la production récente de globules rouges dans la moelle osseuse.",
+      "it" : "Percentuale di globuli rossi immaturi tra gli eritrociti, che riflette la recente produzione di globuli rossi nel midollo osseo.",
       "ja" : "赤血球に占める未成熟な網赤血球の割合。骨髄の赤血球産生を反映します。",
       "ko" : "전체 적혈구 중 미성숙 망상적혈구의 비율로, 골수의 적혈구 생성을 반영합니다.",
       "zh-Hans" : "未成熟红细胞占红细胞总数的百分比，反映骨髓红细胞生成情况。",
@@ -1269,6 +1398,9 @@
     "about" : {
       "de" : "Absolute Anzahl der Retikulozyten pro Blutvolumen, getrennt vom prozentualen Anteil.",
       "en" : "Absolute number of reticulocytes in a volume of blood; keep it separate from the percentage result.",
+      "es" : "Número absoluto de reticulocitos en un volumen de sangre; debe mantenerse separado del resultado porcentual.",
+      "fr" : "Nombre absolu de réticulocytes dans un volume de sang ; à distinguer du résultat en pourcentage.",
+      "it" : "Numero assoluto di reticolociti in un volume di sangue; mantenerlo distinto dal risultato percentuale.",
       "ja" : "血液単位体積あたりの網赤血球絶対数。比率とは区別して記録します。",
       "ko" : "일정 혈액 부피에 포함된 망상적혈구의 절대수로, 백분율 결과와 별도로 기록합니다.",
       "zh-Hans" : "每升血液中网织红细胞的绝对数量，与百分比结果分别记录。",
@@ -1301,6 +1433,9 @@
     "about" : {
       "de" : "Im Labor bestimmter RDW-SD zur Größenstreuung der Erythrozyten in fL, nicht der RDW-CV in Prozent.",
       "en" : "Laboratory-reported RDW-SD describes variation in red-cell size in fL; it is not RDW-CV in percent.",
+      "es" : "El RDW-SD informado por el laboratorio describe la variación del tamaño de los eritrocitos en fL; no equivale al RDW-CV en porcentaje.",
+      "fr" : "La valeur RDW-SD communiquée par le laboratoire décrit la variation de la taille des globules rouges en fL ; ce n’est pas le RDW-CV en pourcentage.",
+      "it" : "L’RDW-SD riportato dal laboratorio descrive la variabilità delle dimensioni dei globuli rossi in fL; non è l’RDW-CV espresso in percentuale.",
       "ja" : "赤血球容積分布幅のRDW-SD値（fL）。百分率のRDW-CVとは異なります。",
       "ko" : "적혈구 크기 분포폭의 RDW-SD 결과(fL)로, 백분율인 RDW-CV와 다릅니다.",
       "zh-Hans" : "红细胞体积分布宽度的RDW-SD结果，以fL表示；不是百分比RDW-CV。",
@@ -1329,6 +1464,9 @@
     "about" : {
       "de" : "Als nüchtern gekennzeichneter Blutzuckerwert.",
       "en" : "Blood glucose reading marked as fasting.",
+      "es" : "Medición de glucosa en sangre identificada como realizada en ayunas.",
+      "fr" : "Mesure de glycémie signalée comme effectuée à jeun.",
+      "it" : "Valore della glicemia contrassegnato come misurazione a digiuno.",
       "ja" : "空腹時として記録された血糖濃度です。",
       "ko" : "공복 상태로 표시된 혈당 농도입니다.",
       "zh-Hans" : "在记录中标注为空腹状态的血糖浓度。",
@@ -1358,6 +1496,9 @@
     "about" : {
       "de" : "Als nach einer Mahlzeit gemessen gekennzeichneter Blutzuckerwert.",
       "en" : "Blood glucose reading marked as after a meal.",
+      "es" : "Medición de glucosa en sangre identificada como realizada después de comer.",
+      "fr" : "Mesure de glycémie signalée comme effectuée après un repas.",
+      "it" : "Valore della glicemia contrassegnato come misurazione dopo un pasto.",
       "ja" : "食後として記録された血糖濃度です。",
       "ko" : "식후 상태로 표시된 혈당 농도입니다.",
       "zh-Hans" : "在记录中标注为餐后状态的血糖浓度。",
@@ -1387,6 +1528,9 @@
     "about" : {
       "de" : "Anteil des Hämoglobins mit gebundener Glukose; spiegelt den mittleren Blutzucker der letzten zwei bis drei Monate wider.",
       "en" : "The proportion of hemoglobin with attached glucose, reflecting average blood glucose over roughly two to three months.",
+      "es" : "Proporción de hemoglobina unida a glucosa, que refleja la glucemia media durante aproximadamente dos o tres meses.",
+      "fr" : "Proportion d’hémoglobine liée au glucose, reflétant la glycémie moyenne sur environ deux à trois mois.",
+      "it" : "Quota di emoglobina legata al glucosio, che riflette la glicemia media di circa due o tre mesi.",
       "ja" : "ブドウ糖が結合したヘモグロビンの割合。およそ過去2〜3か月の平均血糖を反映します。",
       "ko" : "포도당과 결합한 헤모글로빈 비율로, 약 2~3개월간의 평균 혈당을 반영합니다.",
       "zh-Hans" : "表示血红蛋白中与葡萄糖结合的比例，反映近两到三个月的平均血糖水平。",
@@ -1415,6 +1559,9 @@
     "about" : {
       "de" : "Glukosekonzentration im Blut; Angaben wie nüchtern, vor oder nach einer Mahlzeit können hinterlegt sein.",
       "en" : "Glucose concentration in blood; a reading may include fasting or meal timing context.",
+      "es" : "Concentración de glucosa en sangre; la medición puede incluir información sobre el ayuno o su relación con las comidas.",
+      "fr" : "Concentration de glucose dans le sang ; une mesure peut préciser le jeûne ou son moment par rapport aux repas.",
+      "it" : "Concentrazione di glucosio nel sangue; la misurazione può includere informazioni sul digiuno o sull’orario del pasto.",
       "ja" : "血液中のブドウ糖濃度で、空腹時や食前・食後などの情報を伴う場合があります。",
       "ko" : "혈액 속 포도당 농도이며 공복, 식전 또는 식후 등의 정보가 포함될 수 있습니다.",
       "zh-Hans" : "血液中的葡萄糖浓度；记录可标注空腹、餐前或餐后等状态。",
@@ -1444,6 +1591,9 @@
     "about" : {
       "de" : "Insulinkonzentration im Blut; das Bauchspeicheldrüsenhormon reguliert den Blutzucker, nicht die verabreichte Dosis.",
       "en" : "Blood insulin concentration; this pancreatic hormone regulates glucose, distinct from injected dose.",
+      "es" : "Concentración de insulina en sangre; esta hormona pancreática regula la glucosa, y no equivale a la dosis inyectada.",
+      "fr" : "Concentration d’insuline dans le sang ; cette hormone pancréatique régule la glycémie, à distinguer de la dose injectée.",
+      "it" : "Concentrazione di insulina nel sangue; questo ormone pancreatico regola il glucosio ed è distinta dalla dose iniettata.",
       "ja" : "血中インスリン濃度。膵臓由来の血糖調節ホルモンで、注射量とは異なります。",
       "ko" : "혈중 인슐린 농도입니다. 췌장에서 혈당 조절을 위해 만드는 호르몬으로, 주사량과 다릅니다.",
       "zh-Hans" : "测量血液中的胰岛素浓度；这种胰腺激素帮助调节血糖，不表示注射剂量。",
@@ -1479,6 +1629,9 @@
     "about" : {
       "de" : "C-Peptid-Konzentration im Blut als Marker der körpereigenen Insulinsekretion; Entnahmebedingungen und Blutzucker berücksichtigen.",
       "en" : "Blood C-peptide concentration, a marker of endogenous insulin secretion. Interpret with sampling conditions and blood glucose.",
+      "es" : "Concentración de péptido C en sangre, marcador de la secreción endógena de insulina. Se interpreta junto con las condiciones de la toma de muestra y la glucemia.",
+      "fr" : "Concentration de peptide C sanguin, marqueur de la sécrétion endogène d’insuline. À interpréter selon les conditions du prélèvement et la glycémie.",
+      "it" : "Concentrazione di peptide C nel sangue, indicatore della secrezione endogena di insulina. Va interpretata tenendo conto delle condizioni del prelievo e della glicemia.",
       "ja" : "血中Cペプチド濃度。体内でのインスリン分泌を反映し、採血条件や血糖値と合わせて評価します。",
       "ko" : "혈중 C-펩타이드 농도는 체내 인슐린 분비를 반영하며, 채혈 조건과 혈당을 함께 고려합니다.",
       "zh-Hans" : "血液C肽浓度。胰岛分泌胰岛素时同时释放C肽，可反映内源性胰岛素分泌；需结合采血条件。",
@@ -1512,6 +1665,9 @@
     "about" : {
       "de" : "Gesamtkonzentration des von allen Lipoproteinen im Blut transportierten Cholesterins.",
       "en" : "Measures the total concentration of cholesterol carried by all lipoproteins in blood.",
+      "es" : "Mide la concentración total de colesterol transportado por todas las lipoproteínas en sangre.",
+      "fr" : "Concentration totale de cholestérol transporté par toutes les lipoprotéines sanguines.",
+      "it" : "Misura la concentrazione totale di colesterolo trasportato da tutte le lipoproteine nel sangue.",
       "ja" : "血中の各種リポタンパク質が運ぶコレステロールの総濃度です。",
       "ko" : "혈중 모든 지단백이 운반하는 콜레스테롤의 총농도를 측정합니다.",
       "zh-Hans" : "测量血液中各类脂蛋白所携带胆固醇的总浓度。",
@@ -1541,6 +1697,9 @@
     "about" : {
       "de" : "Konzentration der Triglyzeride im Blut, einer Fettform für Energietransport und -speicherung.",
       "en" : "Measures blood triglycerides, a type of lipid used to transport and store energy.",
+      "es" : "Mide los triglicéridos en sangre, un tipo de lípido utilizado para transportar y almacenar energía.",
+      "fr" : "Concentration sanguine de triglycérides, lipides servant au transport et au stockage de l’énergie.",
+      "it" : "Misura i trigliceridi nel sangue, un tipo di lipidi utilizzato per il trasporto e l’accumulo di energia.",
       "ja" : "血中中性脂肪の濃度。エネルギーの運搬・貯蔵に関わる脂質です。",
       "ko" : "혈중 중성지방 농도입니다. 에너지 운반과 저장에 관여하는 지질입니다.",
       "zh-Hans" : "测量血液中甘油三酯的浓度；甘油三酯是运输和储存能量的一种脂质。",
@@ -1570,6 +1729,9 @@
     "about" : {
       "de" : "Cholesterinkonzentration in HDL-Partikeln des Blutes, nicht deren Anzahl.",
       "en" : "Cholesterol concentration carried in high-density lipoproteins, not the number of HDL particles.",
+      "es" : "Concentración de colesterol transportado por lipoproteínas de alta densidad, no el número de partículas HDL.",
+      "fr" : "Concentration de cholestérol transporté par les lipoprotéines de haute densité, et non le nombre de particules HDL.",
+      "it" : "Concentrazione di colesterolo trasportato dalle lipoproteine ad alta densità, non numero di particelle HDL.",
       "ja" : "高密度リポタンパク質が運ぶ血中コレステロール濃度で、粒子数ではありません。",
       "ko" : "고밀도 지단백이 운반하는 혈중 콜레스테롤 농도로, HDL 입자 수는 아닙니다.",
       "zh-Hans" : "测量血液中高密度脂蛋白所携带的胆固醇浓度，不是 HDL 颗粒数量。",
@@ -1599,6 +1761,9 @@
     "about" : {
       "de" : "Cholesterinkonzentration in LDL-Partikeln des Blutes, nicht deren Anzahl.",
       "en" : "Cholesterol concentration carried in low-density lipoproteins, not the number of LDL particles.",
+      "es" : "Concentración de colesterol transportado por lipoproteínas de baja densidad, no el número de partículas LDL.",
+      "fr" : "Concentration de cholestérol transporté par les lipoprotéines de basse densité, et non le nombre de particules LDL.",
+      "it" : "Concentrazione di colesterolo trasportato dalle lipoproteine a bassa densità, non numero di particelle LDL.",
       "ja" : "低密度リポタンパク質が運ぶ血中コレステロール濃度で、粒子数ではありません。",
       "ko" : "저밀도 지단백이 운반하는 혈중 콜레스테롤 농도로, LDL 입자 수는 아닙니다.",
       "zh-Hans" : "测量血液中低密度脂蛋白所携带的胆固醇浓度，不是 LDL 颗粒数量。",
@@ -1628,6 +1793,9 @@
     "about" : {
       "de" : "Serumkonzentration von Apolipoprotein A1, dem wichtigsten Proteinbestandteil von HDL.",
       "en" : "Serum apolipoprotein A1 concentration, the main protein component of HDL.",
+      "es" : "Concentración sérica de apolipoproteína A1, principal componente proteico de HDL.",
+      "fr" : "Concentration sérique d’apolipoprotéine A1, principal constituant protéique des HDL.",
+      "it" : "Concentrazione sierica di apolipoproteina A1, la principale componente proteica delle HDL.",
       "ja" : "血清アポリポタンパク質A1の濃度。HDLの主要なタンパク質成分です。",
       "ko" : "혈청 아포지단백 A1 농도입니다. HDL의 주요 단백질 성분입니다.",
       "zh-Hans" : "测量血清中载脂蛋白 A1 的浓度；它是 HDL 的主要蛋白成分。",
@@ -1657,6 +1825,9 @@
     "about" : {
       "de" : "Serumkonzentration von Apolipoprotein B, einem Strukturprotein von LDL und verwandten Lipoproteinen.",
       "en" : "Serum apolipoprotein B concentration, a structural protein in LDL and related lipoproteins.",
+      "es" : "Concentración sérica de apolipoproteína B, proteína estructural de LDL y lipoproteínas afines.",
+      "fr" : "Concentration sérique d’apolipoprotéine B, protéine structurale des LDL et des lipoprotéines apparentées.",
+      "it" : "Concentrazione sierica di apolipoproteina B, una proteina strutturale delle LDL e delle lipoproteine correlate.",
       "ja" : "血清アポリポタンパク質Bの濃度。LDLなどの構造タンパク質です。",
       "ko" : "혈청 아포지단백 B 농도입니다. LDL 등 지단백의 구조 단백질입니다.",
       "zh-Hans" : "测量血清中载脂蛋白 B 的浓度；它是 LDL 等脂蛋白的结构蛋白。",
@@ -1686,6 +1857,9 @@
     "about" : {
       "de" : "Massenkonzentration von Lipoprotein(a) im Serum (mg/dL); es enthält zusätzlich Apolipoprotein(a).",
       "en" : "Serum lipoprotein(a) mass concentration (mg/dL); it contains an additional apolipoprotein(a).",
+      "es" : "Concentración de masa sérica de lipoproteína(a) (mg/dL); contiene una apolipoproteína(a) adicional.",
+      "fr" : "Concentration massique de lipoprotéine(a) dans le sérum (mg/dL) ; elle contient une apolipoprotéine(a) supplémentaire.",
+      "it" : "Concentrazione di massa della lipoproteina(a) nel siero (mg/dL); contiene anche un’apolipoproteina(a).",
       "ja" : "血清リポタンパク質(a)の質量濃度（mg/dL）。追加のアポリポタンパク質(a)を含みます。",
       "ko" : "혈청 지단백(a)의 질량 농도(mg/dL)입니다. 추가 단백질인 아포지단백(a)을 포함합니다.",
       "zh-Hans" : "测量血清脂蛋白(a)的质量浓度（mg/dL）；它含有额外的载脂蛋白(a)，与普通 LDL 不同。",
@@ -1714,6 +1888,9 @@
     "about" : {
       "de" : "Aktivität der Alanin-Aminotransferase im Blut, einem Enzym vor allem in Leberzellen.",
       "en" : "Blood activity of alanine aminotransferase, an enzyme found mainly in liver cells.",
+      "es" : "Actividad sanguínea de alanina aminotransferasa, una enzima presente principalmente en células hepáticas.",
+      "fr" : "Activité sanguine de l’alanine aminotransférase, enzyme présente principalement dans les cellules du foie.",
+      "it" : "Attività nel sangue dell’alanina aminotransferasi, un enzima presente soprattutto nelle cellule del fegato.",
       "ja" : "血中ALTの酵素活性。主に肝細胞に含まれる酵素です。",
       "ko" : "혈중 ALT 효소 활성입니다. 주로 간세포에 존재하는 효소입니다.",
       "zh-Hans" : "测量血液中丙氨酸氨基转移酶的活性；这种酶主要存在于肝细胞内。",
@@ -1742,6 +1919,9 @@
     "about" : {
       "de" : "Aktivität der Aspartat-Aminotransferase im Blut; das Enzym kommt auch in Muskel- und Herzgewebe vor.",
       "en" : "Blood activity of aspartate aminotransferase, an enzyme also present in muscle and heart tissue.",
+      "es" : "Actividad sanguínea de aspartato aminotransferasa, una enzima también presente en tejido muscular y cardiaco.",
+      "fr" : "Activité sanguine de l’aspartate aminotransférase, enzyme également présente dans les muscles et le tissu cardiaque.",
+      "it" : "Attività nel sangue dell’aspartato aminotransferasi, un enzima presente anche nei tessuti muscolari e cardiaci.",
       "ja" : "血中ASTの酵素活性。肝臓のほか筋肉や心臓などにも存在します。",
       "ko" : "혈중 AST 효소 활성입니다. 간 외에 근육과 심장 등에도 존재합니다.",
       "zh-Hans" : "测量血液中天门冬氨酸氨基转移酶的活性；它也存在于肌肉、心脏等组织。",
@@ -1770,6 +1950,9 @@
     "about" : {
       "de" : "Aktivität der Gamma-Glutamyltransferase im Blut; das Enzym ist unter anderem mit Leber und Gallenwegen verbunden.",
       "en" : "Blood activity of gamma-glutamyl transferase, an enzyme associated with liver and biliary tissues.",
+      "es" : "Actividad sanguínea de gamma-glutamil transferasa, una enzima relacionada con los tejidos hepáticos y biliares.",
+      "fr" : "Activité sanguine de la gamma-glutamyltransférase, enzyme associée au foie et aux voies biliaires.",
+      "it" : "Attività nel sangue della gamma-glutamiltransferasi, enzima associato al fegato e alle vie biliari.",
       "ja" : "血中γ-GTの酵素活性。肝臓や胆道などの組織に関わる酵素です。",
       "ko" : "혈중 감마글루타밀전이효소 활성으로, 간과 담도 등 조직에 관련된 효소입니다.",
       "zh-Hans" : "测量血液中 γ-谷氨酰转移酶的活性；该酶与肝脏、胆道等组织有关。",
@@ -1798,6 +1981,9 @@
     "about" : {
       "de" : "Aktivität der alkalischen Phosphatase im Blut; wichtige Quellen sind Leber, Gallenwege und Knochen.",
       "en" : "Blood alkaline phosphatase activity; liver, biliary and bone tissues are important sources.",
+      "es" : "Actividad sanguínea de fosfatasa alcalina; el hígado, los tejidos biliares y el hueso son fuentes importantes.",
+      "fr" : "Activité sanguine de la phosphatase alcaline ; le foie, les voies biliaires et les os en sont des sources importantes.",
+      "it" : "Attività della fosfatasi alcalina nel sangue; le principali fonti comprendono fegato, vie biliari e tessuto osseo.",
       "ja" : "血中アルカリホスファターゼの活性。肝胆道組織や骨が主な供給源です。",
       "ko" : "혈중 알칼리성 인산분해효소 활성으로, 간·담도와 뼈가 주요 공급원입니다.",
       "zh-Hans" : "测量血液中碱性磷酸酶的活性；肝胆组织和骨组织是其重要来源。",
@@ -1826,6 +2012,9 @@
     "about" : {
       "de" : "Gesamtkonzentration des direkten und indirekten Bilirubins im Blut; Bilirubin entsteht beim Hämabbau.",
       "en" : "Total blood bilirubin concentration, including direct and indirect fractions; bilirubin arises from heme breakdown.",
+      "es" : "Concentración total de bilirrubina en sangre, incluidas las fracciones directa e indirecta; se origina al degradarse el grupo hemo.",
+      "fr" : "Concentration totale de bilirubine sanguine, comprenant les fractions directe et indirecte ; elle provient de la dégradation de l’hème.",
+      "it" : "Concentrazione totale di bilirubina nel sangue, comprese le frazioni diretta e indiretta; deriva dalla degradazione dell’eme.",
       "ja" : "血中の直接・間接ビリルビンの総濃度。ビリルビンはヘムの分解で生じます。",
       "ko" : "혈중 직접 및 간접 빌리루빈의 총농도입니다. 빌리루빈은 헴 분해 과정에서 생성됩니다.",
       "zh-Hans" : "测量血液中直接和间接胆红素的总浓度；胆红素来自血红素分解。",
@@ -1854,6 +2043,9 @@
     "about" : {
       "de" : "Direkt reagierende Bilirubinfraktion im Blut, vorwiegend in der Leber konjugiertes Bilirubin.",
       "en" : "Measures the directly reacting bilirubin fraction in blood, mainly conjugated after liver processing.",
+      "es" : "Mide la fracción de bilirrubina de reacción directa en sangre, principalmente conjugada tras el procesamiento hepático.",
+      "fr" : "Concentration de la fraction de bilirubine à réaction directe dans le sang, principalement conjuguée après transformation hépatique.",
+      "it" : "Misura la frazione di bilirubina a reazione diretta nel sangue, prevalentemente coniugata dopo il metabolismo epatico.",
       "ja" : "血中で直接反応するビリルビン画分。主に肝臓で抱合されたビリルビンです。",
       "ko" : "혈중 직접 반응 빌리루빈 분획으로, 주로 간에서 포합된 빌리루빈입니다.",
       "zh-Hans" : "测量血液中直接反应的胆红素组分，主要是经肝脏结合处理后的胆红素。",
@@ -1882,6 +2074,9 @@
     "about" : {
       "de" : "Indirekte, überwiegend unkonjugierte Bilirubinkonzentration; oft als Gesamt- minus direkter Wert berechnet.",
       "en" : "Indirect bilirubin concentration, mainly unconjugated; often calculated as total minus direct bilirubin.",
+      "es" : "Concentración de bilirrubina indirecta, principalmente no conjugada; a menudo calculada como la bilirrubina total menos la directa.",
+      "fr" : "Concentration de bilirubine indirecte, principalement non conjuguée ; souvent calculée en soustrayant la bilirubine directe de la bilirubine totale.",
+      "it" : "Concentrazione della bilirubina indiretta, prevalentemente non coniugata; spesso calcolata sottraendo la bilirubina diretta da quella totale.",
       "ja" : "主に非抱合型を表す間接ビリルビン濃度。通常、総量から直接型を差し引き算出します。",
       "ko" : "주로 비포합 빌리루빈을 나타내는 간접 농도로, 흔히 총량에서 직접량을 빼 계산합니다.",
       "zh-Hans" : "表示间接胆红素浓度，主要为未结合的胆红素；通常由总量减去直接量计算。",
@@ -1910,6 +2105,9 @@
     "about" : {
       "de" : "Serumalbuminkonzentration; dieses Leberprotein transportiert Stoffe und trägt zum Flüssigkeitshaushalt bei.",
       "en" : "Serum albumin concentration; this liver-produced protein transports substances and helps maintain fluid balance.",
+      "es" : "Concentración sérica de albúmina; esta proteína producida en el hígado transporta sustancias y ayuda a mantener el equilibrio de líquidos.",
+      "fr" : "Concentration sérique d’albumine ; cette protéine produite par le foie transporte des substances et contribue à l’équilibre hydrique.",
+      "it" : "Concentrazione di albumina sierica; questa proteina prodotta dal fegato trasporta sostanze e contribuisce all’equilibrio dei liquidi.",
       "ja" : "血清アルブミン濃度。肝臓で作られ、物質の運搬や体液バランス維持に関わります。",
       "ko" : "혈청 알부민 농도입니다. 간에서 만들어져 물질 운반과 체액 균형 유지에 관여합니다.",
       "zh-Hans" : "测量血清中白蛋白的浓度；它由肝脏合成，参与物质运输和维持血管内液体平衡。",
@@ -1945,6 +2143,9 @@
     "about" : {
       "de" : "Gesamtkonzentration der Serumproteine, einschließlich Albumin und Globulinen.",
       "en" : "Total concentration of serum proteins, including albumin and globulins.",
+      "es" : "Concentración total de proteínas séricas, incluidas albúmina y globulinas.",
+      "fr" : "Concentration totale des protéines sériques, dont l’albumine et les globulines.",
+      "it" : "Concentrazione totale delle proteine sieriche, comprese albumina e globuline.",
       "ja" : "アルブミンやグロブリンなど、血清に含まれるタンパク質の総濃度です。",
       "ko" : "알부민과 글로불린 등 혈청 단백질의 총농도입니다.",
       "zh-Hans" : "测量血清中白蛋白和球蛋白等各类蛋白质的总浓度。",
@@ -1982,6 +2183,9 @@
     "about" : {
       "de" : "Gesamtkonzentration der Serumglobuline, darunter Transport- und Immunproteine.",
       "en" : "Total serum globulin concentration, including transport and immune-related proteins.",
+      "es" : "Concentración total de globulinas séricas, incluidas las proteínas de transporte y las relacionadas con la inmunidad.",
+      "fr" : "Concentration totale des globulines sériques, comprenant les protéines de transport et celles liées à l’immunité.",
+      "it" : "Concentrazione totale delle globuline sieriche, comprese proteine di trasporto e proteine correlate al sistema immunitario.",
       "ja" : "血清グロブリンの総濃度。運搬や免疫に関わるさまざまなタンパク質を含みます。",
       "ko" : "혈청 글로불린 총농도로, 운반 및 면역 관련 여러 단백질을 포함합니다.",
       "zh-Hans" : "表示血清球蛋白的总浓度，包括多种运输蛋白和免疫相关蛋白。",
@@ -2017,6 +2221,9 @@
     "about" : {
       "de" : "Harnsäurekonzentration im Blut; Harnsäure entsteht beim Purinabbau und wird überwiegend über die Nieren ausgeschieden.",
       "en" : "Blood uric acid concentration; uric acid forms during purine breakdown and is mainly cleared by the kidneys.",
+      "es" : "Concentración de ácido úrico en sangre; se forma durante la degradación de purinas y se elimina principalmente por vía renal.",
+      "fr" : "Concentration sanguine d’acide urique ; il provient de la dégradation des purines et est principalement éliminé par les reins.",
+      "it" : "Concentrazione di acido urico nel sangue; si forma durante la degradazione delle purine ed è eliminato principalmente dai reni.",
       "ja" : "血中尿酸濃度。プリン体の分解で生じ、主に腎臓から排泄されます。",
       "ko" : "혈중 요산 농도입니다. 퓨린 분해로 생성되며 주로 신장을 통해 배출됩니다.",
       "zh-Hans" : "测量血液中尿酸的浓度；尿酸是嘌呤分解产生的物质，主要经肾脏排出。",
@@ -2052,6 +2259,9 @@
     "about" : {
       "de" : "Kreatininkonzentration im Blut; Kreatinin entsteht im Muskelstoffwechsel und wird durch die Nieren filtriert.",
       "en" : "Blood creatinine concentration; creatinine is a waste product of muscle metabolism filtered by the kidneys.",
+      "es" : "Concentración de creatinina en sangre; es un producto de desecho del metabolismo muscular filtrado por los riñones.",
+      "fr" : "Concentration sanguine de créatinine ; ce déchet du métabolisme musculaire est filtré par les reins.",
+      "it" : "Concentrazione di creatinina nel sangue; è un prodotto di scarto del metabolismo muscolare filtrato dai reni.",
       "ja" : "血中クレアチニン濃度。筋肉の代謝で生じ、腎臓でろ過される老廃物です。",
       "ko" : "혈중 크레아티닌 농도입니다. 근육 대사에서 생겨 신장으로 여과되는 노폐물입니다.",
       "zh-Hans" : "测量血液中肌酐的浓度；肌酐是肌肉代谢的产物，经肾脏滤过排出。",
@@ -2087,6 +2297,9 @@
     "about" : {
       "de" : "Harnstoffkonzentration im Blut (mmol/L); Harnstoff entsteht beim Stickstoffstoffwechsel in der Leber und wird renal ausgeschieden.",
       "en" : "Blood urea concentration in mmol/L; the liver produces urea during nitrogen metabolism, and kidneys excrete it.",
+      "es" : "Concentración de urea en sangre en mmol/L; el hígado la produce durante el metabolismo del nitrógeno y los riñones la excretan.",
+      "fr" : "Concentration sanguine d’urée en mmol/L ; le foie produit l’urée lors du métabolisme azoté, et les reins l’excrètent.",
+      "it" : "Concentrazione di urea nel sangue in mmol/L; il fegato produce urea durante il metabolismo dell’azoto e i reni la eliminano.",
       "ja" : "血中尿素濃度（mmol/L）。窒素代謝に伴い肝臓で作られ、腎臓から排泄されます。",
       "ko" : "혈중 요소 농도(mmol/L)입니다. 질소 대사 과정에서 간에서 생성되어 신장으로 배출됩니다.",
       "zh-Hans" : "测量血液中尿素的物质的量浓度；尿素由肝脏处理含氮代谢物产生，经肾脏排出。",
@@ -2115,6 +2328,9 @@
     "about" : {
       "de" : "Massenkonzentration des Harnstoffstickstoffs im Blut (mg/dL), eine andere Messangabe als Harnstoffkonzentration.",
       "en" : "Mass concentration of nitrogen in blood urea (mg/dL), a different reporting convention from urea concentration.",
+      "es" : "Concentración de masa del nitrógeno presente en la urea sanguínea (mg/dL), una convención de informe distinta de la concentración de urea.",
+      "fr" : "Concentration massique d’azote de l’urée sanguine (mg/dL), mode d’expression différent de la concentration d’urée.",
+      "it" : "Concentrazione di massa dell’azoto presente nell’urea ematica (mg/dL), modalità di refertazione diversa dalla concentrazione di urea.",
       "ja" : "尿素に含まれる窒素の血中質量濃度（mg/dL）。尿素濃度とは表示方法が異なります。",
       "ko" : "혈중 요소에 포함된 질소의 질량 농도(mg/dL)로, 요소 농도와 보고 방식이 다릅니다.",
       "zh-Hans" : "测量血液中尿素所含氮的质量浓度（mg/dL）；与血尿素采用不同报告口径。",
@@ -2143,6 +2359,9 @@
     "about" : {
       "de" : "Schätzt die Nierenfiltration anhand etwa von Kreatinin oder Cystatin C, normiert auf 1,73 m² Körperoberfläche.",
       "en" : "Estimates kidney filtration from markers such as creatinine or cystatin C, standardized to 1.73 m² body surface area.",
+      "es" : "Estima la filtración renal mediante marcadores como creatinina o cistatina C, normalizada a una superficie corporal de 1,73 m².",
+      "fr" : "Estimation de la filtration rénale à partir de marqueurs tels que la créatinine ou la cystatine C, rapportée à une surface corporelle de 1,73 m².",
+      "it" : "Stima della filtrazione renale mediante marcatori come creatinina o cistatina C, standardizzata a 1,73 m² di superficie corporea.",
       "ja" : "クレアチニンやシスタチンCなどから腎臓のろ過能力を推算し、体表面積1.73 m²あたりで示します。",
       "ko" : "크레아티닌이나 시스타틴 C 등을 바탕으로 신장 여과 능력을 추정해 체표면적 1.73 m²당 표시합니다.",
       "zh-Hans" : "根据血肌酐或胱抑素C等信息估算肾小球滤过能力，按每 1.73 平方米体表面积报告。",
@@ -2171,6 +2390,9 @@
     "about" : {
       "de" : "Serumkonzentration von Cystatin C, einem kleinen Protein kernhaltiger Zellen zur Schätzung der Nierenfiltration.",
       "en" : "Serum cystatin C concentration; this small protein produced by nucleated cells can help estimate kidney filtration.",
+      "es" : "Concentración sérica de cistatina C; esta pequeña proteína producida por células nucleadas puede ayudar a estimar la filtración renal.",
+      "fr" : "Concentration sérique de cystatine C ; cette petite protéine produite par les cellules nucléées peut aider à estimer la filtration rénale.",
+      "it" : "Concentrazione di cistatina C nel siero; questa piccola proteina prodotta dalle cellule nucleate può aiutare a stimare la filtrazione renale.",
       "ja" : "血清シスタチンC濃度。有核細胞が作る小さなタンパク質で、腎臓のろ過能力の推算に使われます。",
       "ko" : "혈청 시스타틴 C 농도입니다. 유핵세포가 만드는 작은 단백질로 신장 여과 능력 추정에 이용됩니다.",
       "zh-Hans" : "测量血清中胱抑素C的浓度；这种小分子蛋白由有核细胞产生，可用于估算肾脏滤过能力。",
@@ -2199,6 +2421,9 @@
     "about" : {
       "de" : "Proteinkonzentration in einer Urinprobe (mg/L), nicht die 24-Stunden-Ausscheidung oder Teststreifenstufe.",
       "en" : "Protein concentration in a urine sample (mg/L), not 24-hour excretion or a dipstick grade.",
+      "es" : "Concentración de proteínas en una muestra de orina (mg/L), no la excreción en 24 horas ni un grado de tira reactiva.",
+      "fr" : "Concentration de protéines dans un échantillon d’urine (mg/L), et non excrétion sur 24 heures ni résultat semi-quantitatif sur bandelette.",
+      "it" : "Concentrazione di proteine in un campione di urina (mg/L), non escrezione nelle 24 ore né grado da striscia reattiva.",
       "ja" : "尿試料中のタンパク質濃度（mg/L）。24時間排泄量や試験紙の段階評価とは異なります。",
       "ko" : "소변 검체의 단백질 농도(mg/L)로, 24시간 배설량이나 시험지 등급과 다릅니다.",
       "zh-Hans" : "测量尿样中蛋白质的浓度（mg/L），不是24小时尿蛋白排出总量，也不是试纸分级。",
@@ -2227,6 +2452,9 @@
     "about" : {
       "de" : "Glukosekonzentration in einer Urinprobe (mmol/L), nicht der Blutzucker.",
       "en" : "Glucose concentration in a urine sample (mmol/L), distinct from blood glucose.",
+      "es" : "Concentración de glucosa en una muestra de orina (mmol/L), distinta de la glucosa en sangre.",
+      "fr" : "Concentration de glucose dans un échantillon d’urine (mmol/L), à distinguer de la glycémie.",
+      "it" : "Concentrazione di glucosio in un campione di urina (mmol/L), distinta dalla glicemia.",
       "ja" : "尿試料中のブドウ糖濃度（mmol/L）。血糖値とは異なります。",
       "ko" : "소변 검체의 포도당 농도(mmol/L)로, 혈당 농도와 다릅니다.",
       "zh-Hans" : "测量尿样中的葡萄糖浓度（mmol/L），不同于血糖浓度。",
@@ -2255,6 +2483,9 @@
     "about" : {
       "de" : "Säure- oder Basengrad einer Urinprobe; pH ist einheitenlos und keine Harnsäurekonzentration.",
       "en" : "Describes how acidic or alkaline a urine sample is; pH has no unit and is not uric acid concentration.",
+      "es" : "Describe el grado de acidez o alcalinidad de una muestra de orina; el pH no tiene unidad y no es una concentración de ácido úrico.",
+      "fr" : "Indique le caractère acide ou alcalin d’un échantillon d’urine ; le pH n’a pas d’unité et ne correspond pas à la concentration d’acide urique.",
+      "it" : "Indica l’acidità o l’alcalinità di un campione di urina; il pH non ha unità di misura e non è la concentrazione di acido urico.",
       "ja" : "尿試料の酸性・アルカリ性の程度。pHは無単位で、尿酸濃度ではありません。",
       "ko" : "소변 검체의 산성 또는 알칼리성 정도입니다. pH는 단위가 없으며 요산 농도가 아닙니다.",
       "zh-Hans" : "表示尿样的酸碱程度；pH 是无量纲数值，不表示尿酸浓度。",
@@ -2283,6 +2514,9 @@
     "about" : {
       "de" : "Dichte des Urins im Verhältnis zu Wasser; ein einheitenloses Maß für die Urinkonzentration.",
       "en" : "Urine density relative to water, a unitless measure of urine concentration.",
+      "es" : "Densidad de la orina respecto al agua, una medida sin unidades de la concentración urinaria.",
+      "fr" : "Densité de l’urine par rapport à l’eau, mesure sans unité de la concentration urinaire.",
+      "it" : "Densità delle urine rispetto all’acqua, misura adimensionale della concentrazione urinaria.",
       "ja" : "水に対する尿の密度比。尿の濃縮の程度を表す無単位の値です。",
       "ko" : "물에 대한 소변의 밀도 비율로, 소변의 농축 정도를 나타내는 무단위 값입니다.",
       "zh-Hans" : "表示尿液相对于水的密度比，用来描述尿液的浓缩程度，无单位。",
@@ -2317,6 +2551,9 @@
     "about" : {
       "de" : "Massenverhältnis von Albumin zu Kreatinin im Urin (mg/g), das den Einfluss der Urinverdünnung reduziert.",
       "en" : "Urinary albumin-to-creatinine mass ratio (mg/g), which reduces the effect of urine dilution.",
+      "es" : "Cociente de masas albúmina/creatinina en orina (mg/g), que reduce el efecto de la dilución de la orina.",
+      "fr" : "Rapport massique albumine/créatinine urinaire (mg/g), qui réduit l’effet de la dilution des urines.",
+      "it" : "Rapporto di massa albumina/creatinina urinaria (mg/g), che riduce l’effetto della diluizione delle urine.",
       "ja" : "尿中アルブミンとクレアチニンの質量比（mg/g）。尿の希釈による影響を小さくします。",
       "ko" : "소변 알부민과 크레아티닌의 질량비(mg/g)로, 소변 희석의 영향을 줄입니다.",
       "zh-Hans" : "测量尿白蛋白与尿肌酐的质量比（mg/g），以减小尿液稀释程度对结果的影响。",
@@ -2345,6 +2582,9 @@
     "about" : {
       "de" : "Kaliumkonzentration im Blut; Kalium unterstützt Nervensignale und die elektrische Aktivität von Muskeln und Herz.",
       "en" : "Blood potassium concentration; potassium supports nerve signaling and electrical activity in muscles and the heart.",
+      "es" : "Concentración de potasio en sangre; interviene en las señales nerviosas y la actividad eléctrica muscular y cardiaca.",
+      "fr" : "Concentration sanguine de potassium ; celui-ci contribue à la transmission nerveuse et à l’activité électrique des muscles et du cœur.",
+      "it" : "Concentrazione di potassio nel sangue; contribuisce alla trasmissione dei segnali nervosi e all’attività elettrica dei muscoli e del cuore.",
       "ja" : "血中カリウム濃度。神経信号や筋肉・心臓の電気活動に関わります。",
       "ko" : "혈중 칼륨 농도입니다. 신경 신호와 근육 및 심장의 전기 활동에 관여합니다.",
       "zh-Hans" : "测量血液中钾离子的浓度；钾参与神经信号和肌肉、心脏的电活动。",
@@ -2381,6 +2621,9 @@
     "about" : {
       "de" : "Natriumkonzentration im Blut; Natrium trägt zum Flüssigkeitshaushalt und zur elektrischen Zellaktivität bei.",
       "en" : "Blood sodium concentration; sodium helps regulate fluid balance and cellular electrical activity.",
+      "es" : "Concentración de sodio en sangre; ayuda a regular el equilibrio de líquidos y la actividad eléctrica celular.",
+      "fr" : "Concentration sanguine de sodium ; celui-ci contribue à réguler l’équilibre hydrique et l’activité électrique des cellules.",
+      "it" : "Concentrazione di sodio nel sangue; contribuisce alla regolazione dell’equilibrio dei liquidi e dell’attività elettrica cellulare.",
       "ja" : "血中ナトリウム濃度。体液バランスや細胞の電気活動に関わります。",
       "ko" : "혈중 나트륨 농도입니다. 체액 균형과 세포의 전기 활동에 관여합니다.",
       "zh-Hans" : "测量血液中钠离子的浓度；钠参与体液平衡和细胞电活动。",
@@ -2417,6 +2660,9 @@
     "about" : {
       "de" : "Chloridkonzentration im Blut; Chlorid trägt zum Flüssigkeits- und Säure-Basen-Haushalt bei.",
       "en" : "Blood chloride concentration; chloride contributes to fluid and acid-base balance.",
+      "es" : "Concentración de cloruro en sangre; contribuye al equilibrio de líquidos y ácido-base.",
+      "fr" : "Concentration sanguine de chlorure ; celui-ci contribue aux équilibres hydrique et acido-basique.",
+      "it" : "Concentrazione di cloro nel sangue; contribuisce all’equilibrio idrico e acido-base.",
       "ja" : "血中クロール濃度。体液および酸塩基平衡に関わります。",
       "ko" : "혈중 염화물 농도입니다. 체액 및 산·염기 균형에 관여합니다.",
       "zh-Hans" : "测量血液中氯离子的浓度；氯离子参与体液和酸碱平衡。",
@@ -2452,6 +2698,9 @@
     "about" : {
       "de" : "Kalziumkonzentration im Blut für Laborbefunde, nicht die Kalziumaufnahme oder der gesamte Knochenkalziumgehalt.",
       "en" : "Blood calcium concentration for laboratory reports, not dietary calcium intake or total bone calcium.",
+      "es" : "Concentración de calcio en sangre para informes de laboratorio, no la ingesta alimentaria ni el calcio óseo total.",
+      "fr" : "Concentration sanguine de calcium dans les résultats de laboratoire, et non apport alimentaire ou quantité totale de calcium osseux.",
+      "it" : "Concentrazione di calcio nel sangue nei referti di laboratorio, non apporto alimentare di calcio né contenuto totale di calcio osseo.",
       "ja" : "検査報告の血中カルシウム濃度。カルシウム摂取量や骨の総カルシウム量ではありません。",
       "ko" : "검사 결과의 혈중 칼슘 농도이며, 칼슘 섭취량이나 뼈의 전체 칼슘량이 아닙니다.",
       "zh-Hans" : "测量血液中的钙浓度；本项用于血钙报告，不是膳食钙摄入量或骨钙总量。",
@@ -2488,6 +2737,9 @@
     "about" : {
       "de" : "Magnesiumkonzentration im Blut; Magnesium ist an Enzymreaktionen sowie Nerven- und Muskelfunktion beteiligt.",
       "en" : "Blood magnesium concentration; magnesium participates in enzyme reactions and nerve and muscle function.",
+      "es" : "Concentración de magnesio en sangre; el magnesio participa en reacciones enzimáticas y en la función nerviosa y muscular.",
+      "fr" : "Concentration sanguine de magnésium ; celui-ci participe aux réactions enzymatiques et au fonctionnement nerveux et musculaire.",
+      "it" : "Concentrazione di magnesio nel sangue; il magnesio partecipa alle reazioni enzimatiche e al funzionamento di nervi e muscoli.",
       "ja" : "血中マグネシウム濃度。酵素反応や神経・筋肉の働きに関わります。",
       "ko" : "혈중 마그네슘 농도입니다. 효소 반응과 신경 및 근육 기능에 관여합니다.",
       "zh-Hans" : "测量血液中的镁浓度；镁参与多种酶反应及神经、肌肉功能。",
@@ -2523,6 +2775,9 @@
     "about" : {
       "de" : "Konzentration des anorganischen Phosphats im Blut, als Phosphor angegeben; wichtig für Knochen- und Energiestoffwechsel.",
       "en" : "Blood inorganic phosphate concentration, reported as phosphorus; phosphorus contributes to bone and energy metabolism.",
+      "es" : "Concentración de fosfato inorgánico en sangre, informada como fósforo; contribuye al metabolismo óseo y energético.",
+      "fr" : "Concentration sanguine de phosphate inorganique, exprimée en phosphore ; celui-ci contribue au métabolisme osseux et énergétique.",
+      "it" : "Concentrazione di fosfato inorganico nel sangue, riportata come fosforo; contribuisce al metabolismo osseo ed energetico.",
       "ja" : "血中無機リン酸のリン濃度。骨組織やエネルギー代謝に関わります。",
       "ko" : "혈중 무기 인산염에 포함된 인의 농도입니다. 뼈 조직과 에너지 대사에 관여합니다.",
       "zh-Hans" : "测量血液中无机磷酸盐所含磷的浓度；磷参与骨组织与能量代谢。",
@@ -2558,6 +2813,9 @@
     "about" : {
       "de" : "Gesamt-CO2 im Serum, überwiegend Hydrogencarbonat, als Maß des Säure-Basen-Haushalts; nicht der pCO2 in der Blutgasanalyse.",
       "en" : "Serum total carbon dioxide concentration, predominantly bicarbonate, reflects acid-base balance. Distinct from blood gas pCO2 or exhaled CO2.",
+      "es" : "Concentración sérica de dióxido de carbono total, predominantemente bicarbonato, que refleja el equilibrio ácido-base. Es distinta de la pCO2 en gasometría o del CO2 exhalado.",
+      "fr" : "Concentration sérique de dioxyde de carbone total, principalement sous forme de bicarbonate, reflétant l’équilibre acido-basique. À distinguer de la pCO₂ des gaz du sang ou du CO₂ expiré.",
+      "it" : "Concentrazione sierica totale di anidride carbonica, prevalentemente bicarbonato, che riflette l’equilibrio acido-base. Distinta dalla pCO₂ emogasanalitica o dalla CO₂ espirata.",
       "ja" : "血清総二酸化炭素濃度。主に重炭酸イオンを反映し、酸塩基平衡の指標です。血液ガスのpCO2とは異なります。",
       "ko" : "혈청 총 이산화탄소 농도로 대부분 중탄산염이며 산염기 균형을 반영합니다. 혈액가스 pCO2와 구별합니다.",
       "zh-Hans" : "血清总二氧化碳浓度，主要为碳酸氢根，反映酸碱平衡；不同于血气二氧化碳分压或呼气CO₂。",
@@ -2590,6 +2848,9 @@
     "about" : {
       "de" : "Konzentration des Thyreoidea-stimulierenden Hormons im Blut; dieses Hypophysenhormon steuert die Schilddrüsenhormonbildung.",
       "en" : "Blood thyroid-stimulating hormone concentration; this pituitary hormone regulates thyroid hormone production.",
+      "es" : "Concentración de hormona estimulante de la tiroides en sangre; esta hormona hipofisaria regula la producción de hormonas tiroideas.",
+      "fr" : "Concentration sanguine de thyréostimuline ; cette hormone hypophysaire régule la production des hormones thyroïdiennes.",
+      "it" : "Concentrazione ematica dell’ormone tireostimolante; questo ormone ipofisario regola la produzione di ormoni tiroidei.",
       "ja" : "血中甲状腺刺激ホルモン濃度。下垂体で作られ、甲状腺ホルモンの産生を調節します。",
       "ko" : "혈중 갑상선자극호르몬 농도입니다. 뇌하수체에서 생성되어 갑상선호르몬 생성을 조절합니다.",
       "zh-Hans" : "测量血液中促甲状腺激素的浓度；该激素由垂体产生，调节甲状腺激素分泌。",
@@ -2618,6 +2879,9 @@
     "about" : {
       "de" : "Konzentration des nicht an Transportproteine gebundenen Schilddrüsenhormons T3 im Blut.",
       "en" : "Blood concentration of free T3, the thyroid hormone fraction unbound to transport proteins.",
+      "es" : "Concentración de T3 libre en sangre, fracción de la hormona tiroidea no unida a proteínas transportadoras.",
+      "fr" : "Concentration sanguine de T3 libre, fraction d’hormone thyroïdienne non liée aux protéines de transport.",
+      "it" : "Concentrazione ematica di T3 libero, frazione dell’ormone tiroideo non legata alle proteine di trasporto.",
       "ja" : "運搬タンパク質と結合していない血中の遊離T3濃度です。",
       "ko" : "운반 단백질에 결합하지 않은 유리 T3 갑상선호르몬의 혈중 농도입니다.",
       "zh-Hans" : "测量血液中未与运输蛋白结合的游离 T3 浓度，属于甲状腺激素检测。",
@@ -2646,6 +2910,9 @@
     "about" : {
       "de" : "Konzentration des nicht an Transportproteine gebundenen Schilddrüsenhormons T4 im Blut.",
       "en" : "Blood concentration of free T4, the thyroxine fraction unbound to transport proteins.",
+      "es" : "Concentración de T4 libre en sangre, fracción de tiroxina no unida a proteínas transportadoras.",
+      "fr" : "Concentration sanguine de T4 libre, fraction de thyroxine non liée aux protéines de transport.",
+      "it" : "Concentrazione ematica di T4 libero, frazione della tiroxina non legata alle proteine di trasporto.",
       "ja" : "運搬タンパク質と結合していない血中の遊離T4濃度です。",
       "ko" : "운반 단백질에 결합하지 않은 유리 T4 갑상선호르몬의 혈중 농도입니다.",
       "zh-Hans" : "测量血液中未与运输蛋白结合的游离 T4 浓度，属于甲状腺激素检测。",
@@ -2674,6 +2941,9 @@
     "about" : {
       "de" : "Gesamtkonzentration von T3 im Blut, einschließlich proteingebundener und freier Anteile.",
       "en" : "Total T3 concentration in blood, including both protein-bound and free forms.",
+      "es" : "Concentración de T3 total en sangre, incluidas las formas libre y ligada a proteínas.",
+      "fr" : "Concentration sanguine totale de T3, comprenant les formes liées aux protéines et libres.",
+      "it" : "Concentrazione totale di T3 nel sangue, comprese le forme legate alle proteine e libere.",
       "ja" : "タンパク結合型と遊離型を含む血中T3の総濃度です。",
       "ko" : "단백질 결합형과 유리형을 포함한 혈중 T3 총농도입니다.",
       "zh-Hans" : "测量血液中三碘甲状腺原氨酸（T3）的总浓度，包括结合型与游离型。",
@@ -2702,6 +2972,9 @@
     "about" : {
       "de" : "Gesamtkonzentration von Thyroxin (T4) im Blut, einschließlich gebundener und freier Anteile.",
       "en" : "Total thyroxine (T4) concentration in blood, including protein-bound and free forms.",
+      "es" : "Concentración de tiroxina total (T4) en sangre, incluidas las formas libre y ligada a proteínas.",
+      "fr" : "Concentration sanguine totale de thyroxine (T4), comprenant les formes liées aux protéines et libres.",
+      "it" : "Concentrazione totale di tiroxina (T4) nel sangue, comprese le forme legate alle proteine e libere.",
       "ja" : "タンパク結合型と遊離型を含む血中T4（チロキシン）の総濃度です。",
       "ko" : "단백질 결합형과 유리형을 포함한 혈중 티록신(T4) 총농도입니다.",
       "zh-Hans" : "测量血液中甲状腺素（T4）的总浓度，包括结合型与游离型。",
@@ -2730,6 +3003,9 @@
     "about" : {
       "de" : "Serumantikörper gegen Thyreoperoxidase zur Beurteilung thyreoidaler Autoimmunität; Werte verschiedener Messmethoden sind nicht unbedingt vergleichbar.",
       "en" : "Serum antibody concentration against thyroid peroxidase, used in evaluation of thyroid autoimmunity; assay results may not be directly comparable.",
+      "es" : "Concentración sérica de anticuerpos contra la peroxidasa tiroidea, utilizada al evaluar autoinmunidad tiroidea; los resultados de distintos ensayos pueden no ser directamente comparables.",
+      "fr" : "Concentration sérique d’anticorps dirigés contre la thyroperoxydase, utilisée pour évaluer l’auto-immunité thyroïdienne ; les résultats de différents dosages ne sont pas nécessairement comparables.",
+      "it" : "Concentrazione sierica di anticorpi contro la tireoperossidasi, utilizzata nella valutazione dell’autoimmunità tiroidea; i risultati di metodi analitici diversi potrebbero non essere direttamente confrontabili.",
       "ja" : "血清中の甲状腺ペルオキシダーゼに対する抗体濃度。甲状腺自己免疫の評価に用いられ、測定法によって値の比較に注意が必要です。",
       "ko" : "갑상선 과산화효소에 대한 혈청 항체 농도로 자가면역 평가에 활용하며 검사법 간 값의 비교에 주의합니다.",
       "zh-Hans" : "血清中针对甲状腺过氧化物酶的抗体浓度，用于甲状腺自身免疫相关评估；不同平台结果未必可比。",
@@ -2763,6 +3039,9 @@
     "about" : {
       "de" : "Serumantikörperkonzentration gegen Thyreoglobulin, nicht Thyreoglobulin selbst; möglichst quantitative Werte derselben Messmethode erfassen.",
       "en" : "Serum antibody concentration against thyroglobulin, not thyroglobulin itself. Track quantitative results using the same assay where possible.",
+      "es" : "Concentración sérica de anticuerpos contra la tiroglobulina, no de tiroglobulina en sí. Registra los resultados cuantitativos del mismo ensayo siempre que sea posible.",
+      "fr" : "Concentration sérique d’anticorps dirigés contre la thyroglobuline, non de thyroglobuline elle-même. Suivez autant que possible les résultats quantitatifs obtenus avec la même méthode.",
+      "it" : "Concentrazione sierica di anticorpi contro la tireoglobulina, non della tireoglobulina stessa. Quando possibile, registrare i risultati quantitativi ottenuti con lo stesso metodo analitico.",
       "ja" : "血清中のサイログロブリンに対する抗体濃度で、サイログロブリン自体とは異なります。できる限り同じ測定法の定量値を記録します。",
       "ko" : "갑상선글로불린에 대한 혈청 항체 농도로 항원 자체와 다르며 가능한 한 동일 검사법의 정량 결과를 기록합니다.",
       "zh-Hans" : "血清中针对甲状腺球蛋白的抗体浓度，与甲状腺球蛋白本身不同，记录同一检验方法的定量结果。",
@@ -2796,6 +3075,9 @@
     "about" : {
       "de" : "Estradiolkonzentration im Blut; dieses Östrogen wirkt bei Fortpflanzungsfunktion und Knochenstoffwechsel mit.",
       "en" : "Blood estradiol concentration; this estrogen participates in reproductive function and bone metabolism.",
+      "es" : "Concentración de estradiol en sangre; este estrógeno participa en la función reproductiva y el metabolismo óseo.",
+      "fr" : "Concentration sanguine d’estradiol ; cet œstrogène participe à la fonction reproductrice et au métabolisme osseux.",
+      "it" : "Concentrazione ematica di estradiolo; questo estrogeno partecipa alla funzione riproduttiva e al metabolismo osseo.",
       "ja" : "血中エストラジオール濃度。生殖機能や骨代謝に関わるエストロゲンです。",
       "ko" : "혈중 에스트라디올 농도입니다. 생식 기능과 뼈 대사에 관여하는 에스트로겐입니다.",
       "zh-Hans" : "测量血液中的雌二醇浓度；它是一种参与生殖功能和骨代谢的雌激素。",
@@ -2824,6 +3106,9 @@
     "about" : {
       "de" : "Testosteronkonzentration im Blut; das Hormon kommt bei allen Geschlechtern vor und wirkt bei Fortpflanzung und Gewebeentwicklung mit.",
       "en" : "Blood testosterone concentration; this hormone occurs across sexes and participates in reproduction and tissue development.",
+      "es" : "Concentración de testosterona en sangre; esta hormona está presente en todos los sexos y participa en la reproducción y el desarrollo tisular.",
+      "fr" : "Concentration sanguine de testostérone ; cette hormone présente chez tous les sexes participe à la reproduction et au développement des tissus.",
+      "it" : "Concentrazione ematica di testosterone; questo ormone è presente in persone di entrambi i sessi e partecipa alla riproduzione e allo sviluppo dei tessuti.",
       "ja" : "血中テストステロン濃度。性別を問わず体内に存在し、生殖や組織の発達に関わります。",
       "ko" : "혈중 테스토스테론 농도입니다. 성별에 관계없이 존재하며 생식과 조직 발달에 관여합니다.",
       "zh-Hans" : "测量血液中的睾酮浓度；这种激素存在于不同性别的人体内，参与生殖和组织发育。",
@@ -2852,6 +3137,9 @@
     "about" : {
       "de" : "Prolaktinkonzentration im Blut; dieses Hypophysenhormon wirkt bei Milchbildung und Fortpflanzungsregulation mit.",
       "en" : "Blood prolactin concentration; this pituitary hormone participates in lactation and reproductive regulation.",
+      "es" : "Concentración de prolactina en sangre; esta hormona hipofisaria participa en la lactancia y la regulación reproductiva.",
+      "fr" : "Concentration sanguine de prolactine ; cette hormone hypophysaire participe à la lactation et à la régulation de la reproduction.",
+      "it" : "Concentrazione ematica di prolattina; questo ormone ipofisario partecipa all’allattamento e alla regolazione riproduttiva.",
       "ja" : "血中プロラクチン濃度。主に下垂体から分泌され、乳汁産生や生殖の調節に関わります。",
       "ko" : "혈중 프로락틴 농도입니다. 주로 뇌하수체에서 분비되며 수유 및 생식 조절에 관여합니다.",
       "zh-Hans" : "测量血液中泌乳素的浓度；该激素主要由垂体分泌，参与泌乳和生殖调节。",
@@ -2880,6 +3168,9 @@
     "about" : {
       "de" : "Konzentration des follikelstimulierenden Hormons im Blut; es fördert Follikelreifung und Spermienbildung.",
       "en" : "Blood follicle-stimulating hormone concentration; it supports follicle development and sperm production.",
+      "es" : "Concentración de hormona foliculoestimulante en sangre; interviene en el desarrollo folicular y la producción de espermatozoides.",
+      "fr" : "Concentration sanguine de l’hormone folliculostimulante ; elle contribue au développement des follicules et à la production de spermatozoïdes.",
+      "it" : "Concentrazione ematica dell’ormone follicolo-stimolante; favorisce lo sviluppo follicolare e la produzione di spermatozoi.",
       "ja" : "血中卵胞刺激ホルモン濃度。卵胞の発育や精子形成を促します。",
       "ko" : "혈중 난포자극호르몬 농도입니다. 난포 발달과 정자 생성을 돕습니다.",
       "zh-Hans" : "测量血液中促卵泡激素的浓度；它由垂体产生，促进卵泡发育和精子生成。",
@@ -2908,6 +3199,9 @@
     "about" : {
       "de" : "Konzentration des luteinisierenden Hormons im Blut; es reguliert unter anderem Eisprung und Sexualhormonbildung.",
       "en" : "Blood luteinizing hormone concentration; this pituitary hormone helps regulate ovulation and sex hormone production.",
+      "es" : "Concentración de hormona luteinizante en sangre; esta hormona hipofisaria ayuda a regular la ovulación y la producción de hormonas sexuales.",
+      "fr" : "Concentration sanguine d’hormone lutéinisante ; cette hormone hypophysaire contribue à réguler l’ovulation et la production d’hormones sexuelles.",
+      "it" : "Concentrazione ematica dell’ormone luteinizzante; questo ormone ipofisario contribuisce alla regolazione dell’ovulazione e alla produzione di ormoni sessuali.",
       "ja" : "血中黄体形成ホルモン濃度。下垂体ホルモンで、排卵や性ホルモン産生の調節に関わります。",
       "ko" : "혈중 황체형성호르몬 농도입니다. 배란과 성호르몬 생성 조절에 관여하는 뇌하수체 호르몬입니다.",
       "zh-Hans" : "测量血液中黄体生成素的浓度；这种垂体激素参与排卵及性激素分泌调节。",
@@ -2936,6 +3230,9 @@
     "about" : {
       "de" : "Progesteronkonzentration im Blut, abhängig etwa von Menstruationszyklus und Schwangerschaft; nicht Harnmetabolite oder Ovulationstest-Ergebnisse.",
       "en" : "Blood progesterone concentration, which varies with menstrual cycle and pregnancy. Distinct from urinary progesterone metabolites or home ovulation test results.",
+      "es" : "Concentración de progesterona en sangre, variable con el ciclo menstrual y el embarazo. Es distinta de los metabolitos urinarios de progesterona o de las pruebas de ovulación caseras.",
+      "fr" : "Concentration sanguine de progestérone, qui varie au cours du cycle menstruel et de la grossesse. À distinguer des métabolites urinaires ou des résultats de tests d’ovulation à domicile.",
+      "it" : "Concentrazione ematica di progesterone, che varia durante il ciclo mestruale e la gravidanza. Distinta dai metaboliti urinari del progesterone o dai risultati dei test domestici di ovulazione.",
       "ja" : "血中プロゲステロン濃度。月経周期や妊娠により変動し、尿中代謝物や排卵検査薬の結果とは異なります。",
       "ko" : "혈중 프로게스테론 농도로 월경 주기와 임신 등에 따라 변하며 소변 대사산물이나 배란 검사 결과와 구별합니다.",
       "zh-Hans" : "血液孕酮浓度，随月经周期、妊娠等情况变化；不是尿液孕酮代谢物或排卵试纸结果。",
@@ -2969,6 +3266,9 @@
     "about" : {
       "de" : "Konzentration von 25-Hydroxyvitamin D im Blut, einem Marker des Vitamin-D-Status, nicht der Aufnahme.",
       "en" : "Blood 25-hydroxyvitamin D concentration, a common marker of vitamin D status, not intake.",
+      "es" : "Concentración de 25-hidroxivitamina D en sangre, marcador habitual del estado de vitamina D y no de su ingesta.",
+      "fr" : "Concentration sanguine de 25-hydroxyvitamine D, marqueur courant du statut en vitamine D plutôt que des apports.",
+      "it" : "Concentrazione ematica di 25-idrossivitamina D, comune indicatore dello stato della vitamina D, non dell’apporto alimentare.",
       "ja" : "血中25-ヒドロキシビタミンD濃度。摂取量ではなく、体内のビタミンD状態を評価する指標です。",
       "ko" : "혈중 25-하이드록시비타민 D 농도로, 섭취량이 아니라 체내 비타민 D 상태를 평가하는 지표입니다.",
       "zh-Hans" : "测量血液中25-羟维生素D的浓度，是评估体内维生素D状态的常用指标，不是摄入量。",
@@ -2997,6 +3297,9 @@
     "about" : {
       "de" : "Vitamin-B12-Konzentration im Blut; B12 unterstützt Blutbildung und Nervenfunktion, nicht die Aufnahmemenge.",
       "en" : "Blood vitamin B12 concentration; B12 supports red blood cell formation and nerve function, distinct from intake.",
+      "es" : "Concentración de vitamina B12 en sangre; contribuye a la formación de eritrocitos y la función nerviosa, y no equivale a la ingesta.",
+      "fr" : "Concentration sanguine de vitamine B12 ; elle contribue à la formation des globules rouges et au fonctionnement nerveux, indépendamment des apports.",
+      "it" : "Concentrazione ematica di vitamina B12; contribuisce alla formazione dei globuli rossi e alla funzione nervosa, distinta dall’apporto alimentare.",
       "ja" : "血中ビタミンB12濃度。赤血球形成や神経機能に関わり、摂取量とは異なります。",
       "ko" : "혈중 비타민 B12 농도입니다. 적혈구 형성과 신경 기능에 관여하며 섭취량과 다릅니다.",
       "zh-Hans" : "测量血液中维生素B12的浓度；B12参与红细胞形成和神经功能，不表示摄入量。",
@@ -3032,6 +3335,9 @@
     "about" : {
       "de" : "Folatkonzentration im Blut; Folat unterstützt DNA-Synthese und Zellteilung, nicht die Nahrungsaufnahme.",
       "en" : "Blood folate concentration; folate supports DNA synthesis and cell division, distinct from dietary intake.",
+      "es" : "Concentración de folato en sangre; el folato interviene en la síntesis de ADN y la división celular, y no equivale a la ingesta.",
+      "fr" : "Concentration sanguine de folates ; ils contribuent à la synthèse de l’ADN et à la division cellulaire. À distinguer des apports alimentaires.",
+      "it" : "Concentrazione ematica di folati; favoriscono la sintesi del DNA e la divisione cellulare, distinta dall’apporto alimentare.",
       "ja" : "血中葉酸濃度。DNA合成や細胞分裂に関わり、食事からの摂取量とは異なります。",
       "ko" : "혈중 엽산 농도입니다. DNA 합성과 세포 분열에 관여하며 식이 섭취량과 다릅니다.",
       "zh-Hans" : "测量血液中叶酸的浓度；叶酸参与 DNA 合成和细胞分裂，不表示膳食叶酸摄入量。",
@@ -3067,6 +3373,9 @@
     "about" : {
       "de" : "Serumferritinkonzentration; Ferritin speichert Eisen, sein Wert kann auch durch Entzündungen beeinflusst werden.",
       "en" : "Serum ferritin concentration; ferritin stores iron, and its level can also be affected by inflammation.",
+      "es" : "Concentración sérica de ferritina; la ferritina almacena hierro y su nivel también puede verse afectado por la inflamación.",
+      "fr" : "Concentration sérique de ferritine ; elle stocke le fer et son taux peut aussi être influencé par l’inflammation.",
+      "it" : "Concentrazione sierica di ferritina; la ferritina immagazzina il ferro e il suo livello può essere influenzato anche dall’infiammazione.",
       "ja" : "血清フェリチン濃度。鉄を貯蔵するタンパク質で、炎症の影響も受けます。",
       "ko" : "혈청 페리틴 농도입니다. 철을 저장하는 단백질로 염증의 영향도 받을 수 있습니다.",
       "zh-Hans" : "测量血清中铁蛋白的浓度；铁蛋白储存铁，其水平也可能受炎症影响。",
@@ -3095,6 +3404,9 @@
     "about" : {
       "de" : "Konzentration des zirkulierenden Eisens im Serum, überwiegend an Transferrin gebunden, nicht die gesamten Eisenspeicher.",
       "en" : "Serum circulating iron concentration, mainly transferrin-bound iron, not total body iron stores.",
+      "es" : "Concentración sérica de hierro circulante, principalmente unido a transferrina, no las reservas totales de hierro del organismo.",
+      "fr" : "Concentration sérique du fer circulant, principalement lié à la transferrine, et non de l’ensemble des réserves de fer de l’organisme.",
+      "it" : "Concentrazione di ferro circolante nel siero, principalmente legato alla transferrina, non riserve totali di ferro nell’organismo.",
       "ja" : "血清中の循環鉄濃度。主にトランスフェリン結合鉄で、体内の総鉄貯蔵量とは異なります。",
       "ko" : "혈청 내 순환 철 농도입니다. 주로 트랜스페린에 결합한 철로 체내 철 저장량과 다릅니다.",
       "zh-Hans" : "测量血清中循环铁的浓度，主要为与转铁蛋白结合的铁，不代表体内铁储量。",
@@ -3123,6 +3435,9 @@
     "about" : {
       "de" : "Zinkkonzentration im Blut; Zink ist ein Spurenelement für Enzymreaktionen, Zellwachstum und Immunfunktion.",
       "en" : "Blood zinc concentration; zinc is a trace element involved in enzyme reactions, cell growth and immune function.",
+      "es" : "Concentración de zinc en sangre; este oligoelemento interviene en reacciones enzimáticas, crecimiento celular y función inmunitaria.",
+      "fr" : "Concentration sanguine de zinc ; cet oligoélément intervient dans les réactions enzymatiques, la croissance cellulaire et le fonctionnement immunitaire.",
+      "it" : "Concentrazione ematica di zinco; è un oligoelemento coinvolto nelle reazioni enzimatiche, nella crescita cellulare e nella funzione immunitaria.",
       "ja" : "血中亜鉛濃度。酵素反応や細胞の成長、免疫機能に関わる微量元素です。",
       "ko" : "혈중 아연 농도입니다. 효소 반응, 세포 성장 및 면역 기능에 관여하는 미량 원소입니다.",
       "zh-Hans" : "测量血液中的锌浓度；锌是参与酶反应、细胞生长和免疫功能的微量元素。",
@@ -3159,6 +3474,9 @@
     "about" : {
       "de" : "Konzentration des wichtigsten Eisentransportproteins im Serum; nicht Serum-Eisen oder Transferrinsättigung.",
       "en" : "Concentration of the main iron-transport protein in serum; distinct from serum iron and transferrin saturation.",
+      "es" : "Concentración de la principal proteína transportadora de hierro en suero; es distinta del hierro sérico y de la saturación de transferrina.",
+      "fr" : "Concentration sérique de la principale protéine de transport du fer ; à distinguer du fer sérique et de la saturation de la transferrine.",
+      "it" : "Concentrazione della principale proteina di trasporto del ferro nel siero; distinta dalla sideremia e dalla saturazione della transferrina.",
       "ja" : "鉄を運ぶ血清タンパク質の濃度。血清鉄やトランスフェリン飽和度とは異なります。",
       "ko" : "철을 운반하는 혈청 단백질의 농도로 혈청 철 및 트랜스페린 포화도와 다른 지표입니다.",
       "zh-Hans" : "血清中运输铁的蛋白质浓度，与血清铁或转铁蛋白饱和度为不同指标。",
@@ -3193,6 +3511,9 @@
     "about" : {
       "de" : "Gesamte Eisenbindungskapazität des Serums, laborseitig gemessen oder geschätzt; den gemeldeten Wert statt Serum-Eisen erfassen.",
       "en" : "Serum capacity to bind iron, measured or estimated by the laboratory. Record the reported value, not the serum iron concentration.",
+      "es" : "Capacidad del suero de fijar hierro, medida o estimada por el laboratorio. Registra el valor informado, no la concentración de hierro sérico.",
+      "fr" : "Capacité sérique à fixer le fer, mesurée ou estimée par le laboratoire. Enregistrez la valeur indiquée, et non la concentration sérique de fer.",
+      "it" : "Capacità del siero di legare il ferro, misurata o stimata dal laboratorio. Registrare il valore riportato, non la concentrazione sierica di ferro.",
       "ja" : "血清の総鉄結合能。検査室で測定または推定された結果を記録し、血清鉄濃度とは区別します。",
       "ko" : "철과 결합할 수 있는 혈청의 총 용량입니다. 검사실의 측정 또는 추정 결과를 기록하며 혈청 철 농도와 구별합니다.",
       "zh-Hans" : "血清结合铁的总容量。可由转铁蛋白估算或实验室测定，按报告结果记录；不是血清铁浓度。",
@@ -3225,6 +3546,9 @@
     "about" : {
       "de" : "Prozentualer Anteil der mit Eisen besetzten Transferrin-Bindungskapazität; Laborwert erfassen, nicht aus unterschiedlichen Proben errechnen.",
       "en" : "Percentage of transferrin iron-binding capacity occupied by iron. Record the laboratory-reported value rather than calculating from unrelated samples.",
+      "es" : "Porcentaje de la capacidad de unión al hierro de la transferrina ocupado por hierro. Registra el valor informado por el laboratorio en vez de calcularlo a partir de muestras distintas.",
+      "fr" : "Pourcentage de la capacité de fixation du fer de la transferrine occupé par le fer. Enregistrez le résultat du laboratoire plutôt que de calculer à partir d’échantillons différents.",
+      "it" : "Percentuale della capacità di legame del ferro della transferrina occupata dal ferro. Registrare il valore riportato dal laboratorio, senza calcolarlo da campioni non correlati.",
       "ja" : "トランスフェリンの鉄結合部位が鉄で占められる割合。異なる採血結果から自己計算せず、検査報告値を記録します。",
       "ko" : "트랜스페린의 철 결합능 중 철로 채워진 비율입니다. 서로 다른 시점의 검사를 계산하지 말고 검사실 결과를 기록합니다.",
       "zh-Hans" : "转铁蛋白铁结合位点的饱和百分比；按实验室报告记录，不从不同时间的检查自行拼算。",
@@ -3257,6 +3581,9 @@
     "about" : {
       "de" : "Homocysteinkonzentration im Blut; Homocystein ist ein Zwischenprodukt des Methioninstoffwechsels.",
       "en" : "Blood homocysteine concentration; homocysteine is an intermediate in methionine metabolism.",
+      "es" : "Concentración de homocisteína en sangre; es un intermediario del metabolismo de la metionina.",
+      "fr" : "Concentration sanguine d’homocystéine, intermédiaire du métabolisme de la méthionine.",
+      "it" : "Concentrazione ematica di omocisteina; è un intermedio del metabolismo della metionina.",
       "ja" : "血中ホモシステイン濃度。メチオニン代謝の中間産物です。",
       "ko" : "혈중 호모시스테인 농도입니다. 메티오닌 대사의 중간산물입니다.",
       "zh-Hans" : "测量血液中同型半胱氨酸的浓度；它是蛋氨酸代谢的中间产物。",
@@ -3285,6 +3612,9 @@
     "about" : {
       "de" : "Gesamtaktivität der Kreatinkinase im Blut; das Enzym wirkt am Energiestoffwechsel von Muskeln und anderen Geweben mit.",
       "en" : "Total creatine kinase activity in blood; this enzyme participates in energy metabolism in muscle and other tissues.",
+      "es" : "Actividad total de creatina quinasa en sangre; esta enzima participa en el metabolismo energético del músculo y otros tejidos.",
+      "fr" : "Activité totale de créatine kinase sanguine ; cette enzyme participe au métabolisme énergétique des muscles et d’autres tissus.",
+      "it" : "Attività totale della creatinchinasi nel sangue; questo enzima partecipa al metabolismo energetico dei muscoli e di altri tessuti.",
       "ja" : "血中クレアチンキナーゼの総活性。筋肉などの組織のエネルギー代謝に関わります。",
       "ko" : "혈중 크레아틴 키나아제 총활성입니다. 근육 등 조직의 에너지 대사에 관여합니다.",
       "zh-Hans" : "测量血液中肌酸激酶的总活性；该酶参与肌肉等组织的能量代谢。",
@@ -3313,6 +3643,9 @@
     "about" : {
       "de" : "Aktivität des CK-MB-Isoenzyms im Blut (U/L), mit Herzmuskel verbunden; nicht die CK-MB-Massenkonzentration.",
       "en" : "Blood CK-MB isoenzyme activity (U/L), associated with cardiac muscle; distinct from CK-MB mass concentration.",
+      "es" : "Actividad sanguínea de la isoenzima CK-MB (U/L), asociada al músculo cardiaco; es distinta de la concentración de masa de CK-MB.",
+      "fr" : "Activité sanguine de l’isoenzyme CK-MB (U/L), associée au muscle cardiaque ; à distinguer de la concentration massique de CK-MB.",
+      "it" : "Attività dell’isoenzima CK-MB nel sangue (U/L), associato al muscolo cardiaco; distinta dalla concentrazione di massa della CK-MB.",
       "ja" : "血中CK-MBアイソザイムの活性（U/L）。心筋に関連し、質量濃度の検査とは異なります。",
       "ko" : "혈중 CK-MB 동종효소 활성(U/L)입니다. 심근과 관련되며 질량 농도 검사와 다릅니다.",
       "zh-Hans" : "测量血液中肌酸激酶 MB 同工酶的活性（U/L）；它与心肌组织相关，不同于质量浓度检测。",
@@ -3341,6 +3674,9 @@
     "about" : {
       "de" : "Gesamtaktivität der Laktatdehydrogenase im Blut; dieses Enzym kommt in vielen Geweben vor und wirkt am Energiestoffwechsel mit.",
       "en" : "Total lactate dehydrogenase activity in blood; this enzyme occurs in many tissues and participates in energy metabolism.",
+      "es" : "Actividad total de lactato deshidrogenasa en sangre; esta enzima está presente en muchos tejidos y participa en el metabolismo energético.",
+      "fr" : "Activité sanguine totale de lactate déshydrogénase ; cette enzyme présente de nombreux tissus participe au métabolisme énergétique.",
+      "it" : "Attività totale della lattato deidrogenasi nel sangue; questo enzima è presente in numerosi tessuti e partecipa al metabolismo energetico.",
       "ja" : "血中乳酸脱水素酵素の総活性。多くの組織に存在し、エネルギー代謝に関わります。",
       "ko" : "혈중 젖산탈수소효소 총활성입니다. 여러 조직에 존재하며 에너지 대사에 관여합니다.",
       "zh-Hans" : "测量血液中乳酸脱氢酶的总活性；该酶存在于多种组织，参与能量代谢。",
@@ -3369,6 +3705,9 @@
     "about" : {
       "de" : "Konzentration des B-Typ-natriuretischen Peptids im Blut; Herzmuskel kann es bei Dehnung freisetzen, nicht identisch mit NT-proBNP.",
       "en" : "Blood B-type natriuretic peptide concentration; cardiac muscle can release it when stretched, distinct from NT-proBNP.",
+      "es" : "Concentración de péptido natriurético tipo B en sangre; el músculo cardiaco puede liberarlo al distenderse. Es distinto del NT-proBNP.",
+      "fr" : "Concentration sanguine du peptide natriurétique de type B ; le muscle cardiaque peut le libérer lorsqu’il est étiré. À distinguer du NT-proBNP.",
+      "it" : "Concentrazione ematica del peptide natriuretico di tipo B; il muscolo cardiaco può rilasciarlo in risposta allo stiramento, distinta dall’NT-proBNP.",
       "ja" : "血中B型ナトリウム利尿ペプチド濃度。心筋の伸展に伴って放出されることがあり、NT-proBNPとは異なります。",
       "ko" : "혈중 B형 나트륨이뇨펩타이드 농도입니다. 심근이 늘어날 때 분비될 수 있으며 NT-proBNP와 다릅니다.",
       "zh-Hans" : "测量血液中B型利钠肽的浓度；心肌细胞在受到牵张时可释放该激素，不同于NT-proBNP。",
@@ -3397,6 +3736,9 @@
     "about" : {
       "de" : "NT-proBNP im Blut als Marker kardialer Wandbelastung; ein anderer Laborparameter als BNP, die Werte sind nicht austauschbar.",
       "en" : "Blood NT-proBNP concentration, a marker related to cardiac wall stress; distinct from BNP, with non-interchangeable results.",
+      "es" : "Concentración de NT-proBNP en sangre, marcador relacionado con la tensión de la pared cardiaca; es distinto del BNP y los resultados no son intercambiables.",
+      "fr" : "Concentration sanguine de NT-proBNP, marqueur lié à la tension de la paroi cardiaque ; distinct du BNP, leurs résultats ne sont pas interchangeables.",
+      "it" : "Concentrazione ematica di NT-proBNP, indicatore associato allo stress della parete cardiaca; distinto dal BNP, i cui risultati non sono intercambiabili.",
       "ja" : "血中NT-proBNP濃度。心臓の負荷に関連する指標で、BNPとは別の検査です。数値の互換性はありません。",
       "ko" : "심장 부담과 관련된 혈중 NT-proBNP 농도로, BNP와는 서로 다른 검사이며 값을 직접 비교할 수 없습니다.",
       "zh-Hans" : "血液中NT-proBNP浓度，是心脏负荷相关生物标志物；与BNP为不同检验，不能直接互换。",
@@ -3429,6 +3771,9 @@
     "about" : {
       "de" : "Gesamtvolumen der nach maximalem Einatmen forciert ausgeatmeten Luft.",
       "en" : "Total air volume expelled during a forced complete exhalation after a full inhalation.",
+      "es" : "Volumen total de aire expulsado en una espiración forzada completa después de una inspiración completa.",
+      "fr" : "Volume total d’air expulsé lors d’une expiration complète forcée après une inspiration maximale.",
+      "it" : "Volume totale di aria espulsa durante un’espirazione forzata e completa dopo un’inspirazione massimale.",
       "ja" : "最大吸気後に力いっぱい最後まで吐き出した空気の総量です。",
       "ko" : "최대로 들이마신 뒤 힘껏 끝까지 내쉰 공기의 전체 부피입니다.",
       "zh-Hans" : "深吸气后尽力完全呼气所排出的总气体体积。",
@@ -3457,6 +3802,9 @@
     "about" : {
       "de" : "Luftvolumen in der ersten Sekunde einer forcierten Ausatmung nach maximalem Einatmen.",
       "en" : "Air volume expelled in the first second of a forced exhalation after a full inhalation.",
+      "es" : "Volumen de aire expulsado durante el primer segundo de una espiración forzada después de una inspiración completa.",
+      "fr" : "Volume d’air expulsé pendant la première seconde d’une expiration forcée après une inspiration maximale.",
+      "it" : "Volume d’aria espulso nel primo secondo di un’espirazione forzata dopo un’inspirazione massimale.",
       "ja" : "最大吸気後の努力呼出の最初の1秒間に吐き出す空気量です。",
       "ko" : "최대로 들이마신 뒤 힘껏 내쉬는 첫 1초 동안 배출된 공기 부피입니다.",
       "zh-Hans" : "深吸气后用力呼气的第一秒内排出的气体体积。",
@@ -3485,6 +3833,9 @@
     "about" : {
       "de" : "Maximaler Luftstrom bei forcierter Ausatmung, als Volumen pro Zeiteinheit.",
       "en" : "Highest airflow reached during a forced exhalation, expressed as volume per unit time.",
+      "es" : "Flujo máximo alcanzado durante una espiración forzada, expresado como volumen por unidad de tiempo.",
+      "fr" : "Débit d’air maximal atteint pendant une expiration forcée, exprimé en volume par unité de temps.",
+      "it" : "Flusso d’aria massimo raggiunto durante un’espirazione forzata, espresso come volume per unità di tempo.",
       "ja" : "努力呼出時の最大の呼気流量で、単位時間あたりの体積です。",
       "ko" : "힘껏 내쉴 때의 최대 기류로 단위 시간당 부피로 나타냅니다.",
       "zh-Hans" : "用力呼气过程中达到的最大气流速度，以单位时间的体积表示。",
@@ -3513,6 +3864,9 @@
     "about" : {
       "de" : "Konzentration des C-reaktiven Proteins im Blut; dieses Leberprotein verändert sich bei Entzündungsreaktionen.",
       "en" : "Blood C-reactive protein concentration; this liver-produced protein varies with inflammatory responses.",
+      "es" : "Concentración sanguínea de proteína C reactiva; esta proteína producida en el hígado varía con las respuestas inflamatorias.",
+      "fr" : "Concentration sanguine de protéine C réactive ; cette protéine produite par le foie varie selon les réactions inflammatoires.",
+      "it" : "Concentrazione ematica di proteina C reattiva; questa proteina prodotta dal fegato varia con le risposte infiammatorie.",
       "ja" : "血中C反応性タンパク濃度。肝臓で作られ、炎症反応に伴って変動します。",
       "ko" : "혈중 C반응단백 농도입니다. 간에서 생성되는 단백질로 염증 반응에 따라 변합니다.",
       "zh-Hans" : "测量血液中C反应蛋白的浓度；这种由肝脏产生的蛋白会随炎症反应变化。",
@@ -3541,6 +3895,9 @@
     "about" : {
       "de" : "Geschwindigkeit, mit der Erythrozyten in einer Blutprobe absinken (mm/h), ein unspezifischer Entzündungsmarker.",
       "en" : "The rate at which red cells settle in a blood sample (mm/h), a nonspecific marker of inflammation.",
+      "es" : "Velocidad a la que sedimentan los eritrocitos en una muestra sanguínea (mm/h), marcador inespecífico de inflamación.",
+      "fr" : "Vitesse à laquelle les globules rouges se déposent dans un échantillon sanguin (mm/h), marqueur non spécifique de l’inflammation.",
+      "it" : "Velocità con cui i globuli rossi sedimentano in un campione di sangue (mm/h), indicatore aspecifico di infiammazione.",
       "ja" : "血液試料中の赤血球が沈降する速度（mm/h）。非特異的な炎症指標です。",
       "ko" : "혈액 검체에서 적혈구가 가라앉는 속도(mm/h)로, 비특이적 염증 지표입니다.",
       "zh-Hans" : "测量一定时间内红细胞在血样中沉降的速度（mm/h），是一项非特异性炎症指标。",
@@ -3569,6 +3926,9 @@
     "about" : {
       "de" : "Plasmagerinnungszeit nach Aktivierung durch Gewebefaktor in Sekunden, für den extrinsischen und gemeinsamen Weg; nicht INR oder Aktivitätsprozent.",
       "en" : "Clotting time of plasma after tissue-factor activation in seconds, assessing the extrinsic/common pathways. Not INR or prothrombin activity percentage.",
+      "es" : "Tiempo de coagulación del plasma en segundos tras la activación por factor tisular; evalúa las vías extrínseca y común. No es el INR ni el porcentaje de actividad de protrombina.",
+      "fr" : "Temps de coagulation du plasma après activation par le facteur tissulaire, en secondes, évaluant les voies extrinsèque et commune. Distinct de l’INR ou du taux de prothrombine en pourcentage.",
+      "it" : "Tempo di coagulazione del plasma in secondi dopo l’attivazione con il fattore tissutale; valuta le vie estrinseca e comune. Non è l’INR né la percentuale di attività protrombinica.",
       "ja" : "組織因子による活性化後の血漿凝固時間（秒）。外因系・共通系を評価し、INRや活性百分率とは区別します。",
       "ko" : "조직인자로 활성화한 혈장의 응고 시간(초)으로 외인성·공통 경로를 평가하며 INR 또는 활성 백분율과 구별합니다.",
       "zh-Hans" : "以秒表示血浆经组织因子激活后的凝固时间，评估凝血外源性及共同途径；不是INR或凝血活性百分比。",
@@ -3600,6 +3960,9 @@
     "about" : {
       "de" : "Dimensionsloses standardisiertes Verhältnis aus Labor-PT und Reagenzkalibrierung; den gemeldeten INR erfassen, nicht selbst berechnen oder Medikamente anpassen.",
       "en" : "A dimensionless standardized ratio derived from the laboratory prothrombin time and reagent calibration. Record the reported INR, not a self-calculation or medication adjustment.",
+      "es" : "Razón estandarizada sin unidades derivada del tiempo de protrombina del laboratorio y de la calibración del reactivo. Registra el INR informado, sin calcularlo por tu cuenta ni ajustar medicación.",
+      "fr" : "Rapport normalisé sans unité dérivé du temps de prothrombine du laboratoire et de l’étalonnage du réactif. Enregistrez l’INR fourni, sans calcul personnel ni adaptation du traitement.",
+      "it" : "Rapporto standardizzato adimensionale ricavato dal tempo di protrombina di laboratorio e dalla calibrazione del reagente. Registrare l’INR riportato, senza calcolarlo autonomamente o modificare la terapia.",
       "ja" : "検査室のPTと試薬補正に基づく無次元比。報告されたINRを記録し、独自に換算したり薬を調整したりしません。",
       "ko" : "검사실 PT와 시약 보정에 근거한 무차원 표준화 비율입니다. 보고된 INR을 기록하며 직접 계산하거나 약물을 조절하지 않습니다.",
       "zh-Hans" : "根据实验室凝血酶原时间及试剂校准计算的无量纲标准化比值。记录报告给出的INR，不自行换算或调整药物。",
@@ -3632,6 +3995,9 @@
     "about" : {
       "de" : "Plasmagerinnungszeit nach Kontaktaktivierung in Sekunden, für den intrinsischen und gemeinsamen Weg; Zeit statt aPTT-Ratio erfassen.",
       "en" : "Plasma clotting time in seconds after contact activation, assessing the intrinsic and common pathways. Record time, not the aPTT ratio.",
+      "es" : "Tiempo de coagulación del plasma en segundos tras la activación por contacto; evalúa las vías intrínseca y común. Registra el tiempo, no la razón de aPTT.",
+      "fr" : "Temps de coagulation du plasma en secondes après activation de contact, évaluant les voies intrinsèque et commune. Enregistrez le temps, et non le rapport TCA.",
+      "it" : "Tempo di coagulazione del plasma in secondi dopo l’attivazione da contatto; valuta le vie intrinseca e comune. Registrare il tempo, non il rapporto aPTT.",
       "ja" : "接触活性化後の血漿凝固時間（秒）。内因系と共通系を評価し、aPTT比ではなく時間を記録します。",
       "ko" : "접촉 활성화 후 혈장 응고 시간(초)으로 내인성·공통 경로를 평가합니다. 비율이 아닌 aPTT 시간을 기록합니다.",
       "zh-Hans" : "血浆经接触激活后的凝固时间（秒），反映内源性和共同凝血途径；记录报告的aPTT时间，不是比值。",
@@ -3664,6 +4030,9 @@
     "about" : {
       "de" : "Zeit in Sekunden bis zur Fibringerinnselbildung nach Thrombinzugabe zum Plasma; erfasst den letzten Gerinnungsschritt.",
       "en" : "Time in seconds for plasma to form a fibrin clot after laboratory thrombin addition; reflects the final clotting step.",
+      "es" : "Tiempo en segundos que tarda el plasma en formar un coágulo de fibrina tras la adición de trombina en laboratorio; refleja la fase final de la coagulación.",
+      "fr" : "Temps en secondes nécessaire au plasma pour former un caillot de fibrine après ajout de thrombine en laboratoire ; reflète la dernière étape de la coagulation.",
+      "it" : "Tempo in secondi necessario al plasma per formare un coagulo di fibrina dopo l’aggiunta di trombina in laboratorio; riflette la fase finale della coagulazione.",
       "ja" : "トロンビン添加後に血漿がフィブリン凝塊を形成する時間（秒）。凝固の最終段階を反映します。",
       "ko" : "트롬빈을 첨가한 혈장에 섬유소 응괴가 형성되는 시간(초)으로 응고의 마지막 단계를 반영합니다.",
       "zh-Hans" : "实验室加入凝血酶后血浆形成纤维蛋白凝块的时间（秒），反映凝血末端步骤。",
@@ -3695,6 +4064,9 @@
     "about" : {
       "de" : "Funktionelle Fibrinogenkonzentration im Plasma nach der Clauss-Gerinnungsmethode; getrennt von Antigen- oder PT-abgeleiteten Ergebnissen.",
       "en" : "Functional plasma fibrinogen concentration measured by the Clauss clotting method; keep separate from antigen or PT-derived results.",
+      "es" : "Concentración plasmática de fibrinógeno funcional medida mediante el método de coagulación de Clauss; no mezclar con resultados de antígeno o derivados del tiempo de protrombina.",
+      "fr" : "Concentration plasmatique fonctionnelle de fibrinogène mesurée par la méthode de Clauss ; à distinguer des dosages antigéniques ou dérivés du temps de prothrombine.",
+      "it" : "Concentrazione di fibrinogeno plasmatico funzionale misurata con il metodo coagulometrico di Clauss; mantenerla distinta dai risultati antigenici o derivati dal PT.",
       "ja" : "Clauss凝固法による血漿の機能的フィブリノゲン濃度。抗原法やPT由来の値とは区別します。",
       "ko" : "Clauss 응고법으로 측정한 혈장 기능적 피브리노겐 농도이며 항원법 또는 PT 유래 값과 구별합니다.",
       "zh-Hans" : "Clauss凝固法得到的血浆功能性纤维蛋白原浓度；不与抗原法或PT衍生值混合。",
@@ -3730,6 +4102,9 @@
     "about" : {
       "de" : "Plasmakonzentration von Abbauprodukten quervernetzten Fibrins in Fibrinogen-Äquivalenteinheiten (FEU); nur ausdrücklich als FEU bezeichnete quantitative Werte eintragen, nicht mit DDU vermischen.",
       "en" : "Plasma concentration of cross-linked fibrin breakdown products reported in fibrinogen-equivalent units (FEU). Only enter quantitative results explicitly labeled FEU; do not mix with DDU.",
+      "es" : "Concentración plasmática de productos de degradación de fibrina entrecruzada en unidades equivalentes de fibrinógeno (FEU). Introduce únicamente resultados cuantitativos marcados como FEU; no los mezcles con DDU.",
+      "fr" : "Concentration plasmatique des produits de dégradation de la fibrine réticulée, exprimée en unités équivalentes de fibrinogène (FEU). Saisissez uniquement les résultats quantitatifs explicitement en FEU ; ne mélangez pas avec le DDU.",
+      "it" : "Concentrazione plasmatica dei prodotti di degradazione della fibrina reticolata, espressa in unità equivalenti di fibrinogeno (FEU). Inserire solo risultati quantitativi esplicitamente indicati come FEU; non mescolarli con DDU.",
       "ja" : "血漿中の架橋フィブリン分解産物の濃度をフィブリノゲン換算単位（FEU）で表示。DDUと混同せず、FEUと明記された定量結果のみ記録します。",
       "ko" : "혈장 교차결합 섬유소 분해산물 농도를 피브리노겐 등가 단위(FEU)로 표시합니다. DDU와 혼용하지 않고 FEU가 명시된 정량 결과만 기록합니다.",
       "zh-Hans" : "血浆交联纤维蛋白降解产物浓度，以纤维蛋白原当量（FEU）报告。不得与DDU混用；仅录入明确标明FEU的定量结果。",
@@ -3766,6 +4141,9 @@
     "about" : {
       "de" : "Plasmakonzentration von Abbauprodukten quervernetzten Fibrins in D-Dimer-Einheiten (DDU); nur ausdrücklich als DDU bezeichnete quantitative Werte eintragen, nicht mit FEU vermischen.",
       "en" : "Plasma concentration of cross-linked fibrin breakdown products reported in D-dimer units (DDU). Only enter quantitative results explicitly labeled DDU; do not mix with FEU.",
+      "es" : "Concentración plasmática de productos de degradación de fibrina entrecruzada en unidades de dímero D (DDU). Introduce únicamente resultados cuantitativos marcados como DDU; no los mezcles con FEU.",
+      "fr" : "Concentration plasmatique des produits de dégradation de la fibrine réticulée, exprimée en unités D-dimères (DDU). Saisissez uniquement les résultats quantitatifs explicitement en DDU ; ne mélangez pas avec le FEU.",
+      "it" : "Concentrazione plasmatica dei prodotti di degradazione della fibrina reticolata, espressa in unità D-dimero (DDU). Inserire solo risultati quantitativi esplicitamente indicati come DDU; non mescolarli con FEU.",
       "ja" : "血漿中の架橋フィブリン分解産物の濃度をDダイマー単位（DDU）で表示。FEUと混同せず、DDUと明記された定量結果のみ記録します。",
       "ko" : "혈장 교차결합 섬유소 분해산물 농도를 D-이합체 단위(DDU)로 표시합니다. FEU와 혼용하지 않고 DDU가 명시된 정량 결과만 기록합니다.",
       "zh-Hans" : "血浆交联纤维蛋白降解产物浓度，以D-二聚体单位（DDU）报告。不得与FEU混用；仅录入明确标明DDU的定量结果。",
@@ -3802,6 +4180,9 @@
     "about" : {
       "de" : "Gesamtamylaseaktivität im Blut aus pankreatischen und Speicheldrüsenquellen; nicht Urinamylase oder die isolierte Pankreasisoamylase.",
       "en" : "Total amylase activity in blood, associated with pancreatic and salivary sources. Not urine amylase or the isolated pancreatic isoenzyme.",
+      "es" : "Actividad de amilasa total en sangre, asociada a fuentes pancreáticas y salivales. No es la amilasa urinaria ni la isoenzima pancreática aislada.",
+      "fr" : "Activité totale de l’amylase sanguine, d’origine notamment pancréatique et salivaire. Distincte de l’amylase urinaire ou de l’isoenzyme pancréatique isolée.",
+      "it" : "Attività totale dell’amilasi nel sangue, associata a fonti pancreatiche e salivari. Non è l’amilasi urinaria né il solo isoenzima pancreatico.",
       "ja" : "血中総アミラーゼ活性。膵臓や唾液腺に由来し、尿中アミラーゼや膵型分画の値とは区別します。",
       "ko" : "혈중 총 아밀라아제 활성으로 췌장 및 침샘과 관련되며, 소변 아밀라아제나 췌장형 분획과 구별합니다.",
       "zh-Hans" : "血液总淀粉酶活性，与胰腺和唾液腺有关；不是尿淀粉酶或胰型同工酶单项。",
@@ -3834,6 +4215,9 @@
     "about" : {
       "de" : "Lipaseaktivität im Blut; das Enzym dient der Fettverdauung, sein Laborwert der klinischen Beurteilung des Pankreas.",
       "en" : "Blood lipase activity; lipase aids fat digestion and the laboratory result contributes to clinical assessment of the pancreas.",
+      "es" : "Actividad de lipasa en sangre; la lipasa ayuda a digerir las grasas y su resultado de laboratorio contribuye a la evaluación clínica del páncreas.",
+      "fr" : "Activité sanguine de la lipase ; cette enzyme contribue à la digestion des graisses et son dosage participe à l’évaluation clinique du pancréas.",
+      "it" : "Attività della lipasi nel sangue; la lipasi contribuisce alla digestione dei grassi e il risultato di laboratorio contribuisce alla valutazione clinica del pancreas.",
       "ja" : "血中リパーゼ活性。脂肪を分解する酵素で、膵臓に関する臨床評価に用いられます。",
       "ko" : "혈중 리파아제 활성으로, 지방 소화에 관여하며 췌장 관련 임상 평가에 활용됩니다.",
       "zh-Hans" : "血脂肪酶活性；脂肪酶参与脂肪消化，血液结果用于胰腺相关临床评估。",
@@ -3866,6 +4250,9 @@
     "about" : {
       "de" : "Am Handgelenk während des Schlafs gemessene Temperatur, nicht die Körperkerntemperatur.",
       "en" : "Temperature measured at the wrist during sleep, distinct from core body temperature.",
+      "es" : "Temperatura medida en la muñeca durante el sueño, distinta de la temperatura corporal central.",
+      "fr" : "Température mesurée au poignet pendant le sommeil, à distinguer de la température corporelle centrale.",
+      "it" : "Temperatura misurata al polso durante il sonno, distinta dalla temperatura corporea interna.",
       "ja" : "睡眠中に手首で測定した温度で、深部体温とは異なります。",
       "ko" : "수면 중 손목에서 측정한 온도로 심부 체온과 다릅니다.",
       "zh-Hans" : "睡眠期间记录的手腕处温度，与体内核心温度不同。",
@@ -3894,6 +4281,9 @@
     "about" : {
       "de" : "Körpertemperatur in Ruhe, etwa direkt nach dem Aufwachen vor körperlicher Aktivität.",
       "en" : "Body temperature at rest, for example immediately after waking before activity.",
+      "es" : "Temperatura corporal en reposo, por ejemplo al despertar antes de realizar actividad.",
+      "fr" : "Température corporelle au repos, par exemple au réveil avant toute activité.",
+      "it" : "Temperatura corporea a riposo, ad esempio subito dopo il risveglio prima dell’attività.",
       "ja" : "起床直後でまだ活動していないときなど、安静時の体温です。",
       "ko" : "기상 직후 활동하기 전과 같이 안정된 상태에서의 체온입니다.",
       "zh-Hans" : "身体安静休息时的体温，例如刚醒来尚未活动时测量。",
@@ -3922,6 +4312,9 @@
     "about" : {
       "de" : "Gesamtmasse des Körperwassers, nicht die Trinkmenge.",
       "en" : "Total mass of water in the body, not the amount of water consumed.",
+      "es" : "Masa total de agua en el organismo, no la cantidad de agua consumida.",
+      "fr" : "Masse totale de l’eau corporelle, non quantité d’eau consommée.",
+      "it" : "Massa totale di acqua corporea, non quantità d’acqua consumata.",
       "ja" : "体内に含まれる水分の総質量で、飲水量とは異なります。",
       "ko" : "체내 수분의 총질량이며 마신 물의 양과 다릅니다.",
       "zh-Hans" : "体内水分的总质量，不是饮水量。",
@@ -3950,6 +4343,9 @@
     "about" : {
       "de" : "Geschätzte Masse des Knochengewebes, nicht die Knochendichte.",
       "en" : "Estimated mass of bone tissue, distinct from bone density.",
+      "es" : "Masa estimada de tejido óseo, distinta de la densidad ósea.",
+      "fr" : "Masse estimée du tissu osseux, à distinguer de la densité osseuse.",
+      "it" : "Massa stimata del tessuto osseo, distinta dalla densità ossea.",
       "ja" : "骨組織の質量の推定値で、骨密度とは異なります。",
       "ko" : "뼈 조직 질량의 추정값으로 골밀도와 다릅니다.",
       "zh-Hans" : "身体骨骼组织的质量估计值，不等同于骨密度。",
@@ -3978,6 +4374,9 @@
     "about" : {
       "de" : "Änderung der Hauttemperatur gegenüber der erfassten Basistemperatur, keine absolute Körpertemperatur.",
       "en" : "Change in skin temperature relative to the recorded baseline, not absolute body temperature.",
+      "es" : "Cambio de temperatura cutánea respecto al valor de referencia registrado, no la temperatura corporal absoluta.",
+      "fr" : "Variation de la température cutanée par rapport à la référence enregistrée, non température corporelle absolue.",
+      "it" : "Variazione della temperatura cutanea rispetto al valore di riferimento registrato, non temperatura corporea assoluta.",
       "ja" : "記録上の基準温度に対する皮膚温の変化量で、絶対温度ではありません。",
       "ko" : "기록 기준 온도와 비교한 피부 온도의 변화량으로 절대 체온과 다릅니다.",
       "zh-Hans" : "相对于记录基准温度的皮肤温度变化量，不是绝对体温。",
@@ -4006,6 +4405,9 @@
     "about" : {
       "de" : "Elektrische Leitfähigkeit der Haut im Zusammenhang mit der Aktivität der Schweißdrüsen.",
       "en" : "Skin electrical conductance associated with sweat gland activity.",
+      "es" : "Conductancia eléctrica de la piel asociada a la actividad de las glándulas sudoríparas.",
+      "fr" : "Conductance électrique de la peau associée à l’activité des glandes sudoripares.",
+      "it" : "Conduttanza elettrica cutanea associata all’attività delle ghiandole sudoripare.",
       "ja" : "汗腺の活動に伴う皮膚の電気伝導度です。",
       "ko" : "땀샘 활동과 관련된 피부 전기 전도도입니다.",
       "zh-Hans" : "通过皮肤电导记录汗腺活动引起的电学变化。",
@@ -4034,6 +4436,9 @@
     "about" : {
       "de" : "Standardabweichung der normalen Herzschlagintervalle im erfassten Zeitraum.",
       "en" : "Standard deviation of normal-to-normal heartbeat intervals over the recorded period.",
+      "es" : "Desviación estándar de los intervalos cardiacos normales (NN) durante el periodo registrado.",
+      "fr" : "Écart-type des intervalles entre battements normaux pendant la période enregistrée.",
+      "it" : "Deviazione standard degli intervalli tra battiti cardiaci normali nel periodo registrato.",
       "ja" : "記録期間の正常心拍間隔の標準偏差です。",
       "ko" : "기록 기간 정상 심박 간격의 표준편차입니다.",
       "zh-Hans" : "正常心跳间期的标准差，用于表示记录期间心跳间隔的变化。",
@@ -4062,6 +4467,9 @@
     "about" : {
       "de" : "Quadratwurzel des Mittelwerts der quadrierten Differenzen aufeinanderfolgender normaler Herzschlagintervalle.",
       "en" : "Root mean square of successive differences between normal heartbeat intervals.",
+      "es" : "Raíz cuadrática media de las diferencias sucesivas entre intervalos cardiacos normales.",
+      "fr" : "Racine carrée de la moyenne des carrés des différences successives entre intervalles cardiaques normaux.",
+      "it" : "Radice quadrata della media dei quadrati delle differenze successive tra intervalli di battiti cardiaci normali.",
       "ja" : "隣接する正常心拍間隔の差の二乗平均平方根です。",
       "ko" : "연속된 정상 심박 간격 차이의 제곱평균제곱근입니다.",
       "zh-Hans" : "相邻正常心跳间期差值的均方根，表示短时心跳间隔的变化。",
@@ -4090,6 +4498,9 @@
     "about" : {
       "de" : "Differenz zwischen maximaler Trainingsherzfrequenz und der Frequenz eine Minute nach Trainingsende.",
       "en" : "Difference between peak exercise heart rate and the rate one minute after exercise ends.",
+      "es" : "Diferencia entre la frecuencia cardiaca máxima durante el ejercicio y la frecuencia un minuto después de finalizarlo.",
+      "fr" : "Différence entre le pic de fréquence cardiaque à l’effort et la fréquence une minute après la fin de l’effort.",
+      "it" : "Differenza tra la frequenza cardiaca massima durante l’esercizio e quella rilevata un minuto dopo il termine dell’esercizio.",
       "ja" : "運動時の最高心拍数と運動終了1分後の心拍数との差です。",
       "ko" : "운동 중 최고 심박수와 운동 종료 1분 후 심박수의 차이입니다.",
       "zh-Hans" : "运动时的峰值心率与运动结束一分钟后心率之间的差值。",
@@ -4118,6 +4529,9 @@
     "about" : {
       "de" : "Mittlere Herzfrequenz beim Gehen.",
       "en" : "Average heartbeats per minute during walking.",
+      "es" : "Media de latidos cardiacos por minuto al caminar.",
+      "fr" : "Moyenne des battements cardiaques par minute pendant la marche.",
+      "it" : "Numero medio di battiti cardiaci al minuto durante la camminata.",
       "ja" : "歩行中の平均心拍数です。",
       "ko" : "걷는 동안 기록된 평균 분당 심박수입니다.",
       "zh-Hans" : "步行期间记录的平均每分钟心跳次数。",
@@ -4146,6 +4560,9 @@
     "about" : {
       "de" : "Gemessene oder geschätzte maximale Sauerstoffaufnahme pro Minute und Kilogramm Körpergewicht bei intensiver Belastung.",
       "en" : "Maximum oxygen uptake per minute per kilogram of body mass during intense exercise, measured or estimated.",
+      "es" : "Consumo máximo de oxígeno por minuto y kilogramo de masa corporal durante el ejercicio intenso, medido o estimado.",
+      "fr" : "Consommation maximale d’oxygène par minute et par kilogramme de masse corporelle lors d’un effort intense, mesurée ou estimée.",
+      "it" : "Massimo consumo di ossigeno al minuto per chilogrammo di massa corporea durante uno sforzo intenso, misurato o stimato.",
       "ja" : "強度の高い運動で1分間・体重1kgあたりに利用できる最大酸素量の測定値または推定値です。",
       "ko" : "고강도 운동에서 체중 1kg당 1분 동안 사용할 수 있는 최대 산소량의 측정값 또는 추정값입니다.",
       "zh-Hans" : "高强度运动时每分钟、每千克体重可利用的最大氧气量，可实测或估算。",
@@ -4174,6 +4591,9 @@
     "about" : {
       "de" : "Geschätzter Zeitanteil mit Anzeichen von Vorhofflimmern während des Tragens der Apple Watch.",
       "en" : "Estimated share of time with signs of atrial fibrillation while wearing Apple Watch.",
+      "es" : "Proporción estimada de tiempo con signos de fibrilación auricular mientras se utiliza el Apple Watch.",
+      "fr" : "Part estimée du temps présentant des signes de fibrillation auriculaire pendant le port de l’Apple Watch.",
+      "it" : "Quota stimata del tempo con segni di fibrillazione atriale mentre si indossa Apple Watch.",
       "ja" : "Apple Watch の装着中に心房細動の兆候があった時間割合の推定値です。",
       "ko" : "Apple Watch 착용 시간 중 심방세동 징후가 있었던 시간 비율의 추정값입니다.",
       "zh-Hans" : "佩戴 Apple Watch 期间，心脏呈现房颤迹象的时间比例估计值。",
@@ -4202,6 +4622,9 @@
     "about" : {
       "de" : "Index für die Stärke des Pulssignals am Messort, ausgedrückt als Prozentwert.",
       "en" : "Index reflecting pulse strength at the monitoring site, expressed as a percentage.",
+      "es" : "Índice que refleja la intensidad del pulso en el lugar de monitorización, expresado como porcentaje.",
+      "fr" : "Indice reflétant l’intensité du pouls au site de mesure, exprimé en pourcentage.",
+      "it" : "Indice che riflette l’intensità del polso nella sede di monitoraggio, espresso in percentuale.",
       "ja" : "測定部位の脈拍信号の強さを百分率で表した指標です。",
       "ko" : "측정 부위의 맥박 신호 강도를 백분율로 나타낸 지수입니다.",
       "zh-Hans" : "反映测量部位脉动血流信号强度的指数，以百分比表示。",
@@ -4230,6 +4653,9 @@
     "about" : {
       "de" : "Energieverbrauch in Ruhe zur Aufrechterhaltung grundlegender Körperfunktionen.",
       "en" : "Energy used by the body at rest to sustain basic physiological functions.",
+      "es" : "Energía empleada por el cuerpo en reposo para mantener sus funciones fisiológicas básicas.",
+      "fr" : "Énergie utilisée par le corps au repos pour assurer les fonctions physiologiques de base.",
+      "it" : "Energia utilizzata dall’organismo a riposo per sostenere le funzioni fisiologiche di base.",
       "ja" : "安静時に基本的な生命活動を維持するために消費するエネルギーです。",
       "ko" : "휴식 중 기본적인 생리 기능을 유지하는 데 사용되는 에너지입니다.",
       "zh-Hans" : "身体静息时维持基本生理功能所消耗的能量。",
@@ -4258,6 +4684,9 @@
     "about" : {
       "de" : "Täglicher Energieumsatz unter basalen Ruhebedingungen.",
       "en" : "Daily rate of energy expenditure under basal resting conditions.",
+      "es" : "Tasa diaria de gasto energético en condiciones de reposo basal.",
+      "fr" : "Dépense énergétique quotidienne en conditions basales de repos.",
+      "it" : "Tasso giornaliero di dispendio energetico in condizioni di riposo basale.",
       "ja" : "基礎的な安静状態での1日あたりのエネルギー消費率です。",
       "ko" : "기초 안정 상태에서의 일일 에너지 소비율입니다.",
       "zh-Hans" : "身体在基础静息状态下每日所需的能量消耗率。",
@@ -4286,6 +4715,9 @@
     "about" : {
       "de" : "Gesamter Energieverbrauch im Zeitraum, einschließlich Aktivitäts- und Ruheenergie.",
       "en" : "Total energy used in the recorded period, including activity and resting energy.",
+      "es" : "Energía total empleada durante el periodo registrado, incluidas la actividad y el reposo.",
+      "fr" : "Énergie totale utilisée pendant la période enregistrée, incluant l’activité et le repos.",
+      "it" : "Energia totale utilizzata nel periodo registrato, compresa l’energia di attività e quella a riposo.",
       "ja" : "記録期間内の総消費エネルギーで、活動時と安静時の消費を含みます。",
       "ko" : "기록 기간의 총 에너지 소비량으로 활동 및 안정 시 소비를 포함합니다.",
       "zh-Hans" : "记录时段内消耗的总能量，包括活动和静息能量。",
@@ -4314,6 +4746,9 @@
     "about" : {
       "de" : "Gesamte als Stehen erfasste Zeit.",
       "en" : "Total time recorded as standing.",
+      "es" : "Tiempo total registrado de pie.",
+      "fr" : "Temps total enregistré en position debout.",
+      "it" : "Tempo totale registrato in posizione eretta.",
       "ja" : "立っていたと記録された時間の合計です。",
       "ko" : "서 있는 상태로 기록된 시간의 합계입니다.",
       "zh-Hans" : "被记录为站立状态的累计时间。",
@@ -4342,6 +4777,9 @@
     "about" : {
       "de" : "Anzahl der Stunden eines Tages mit mindestens einer Minute Stehen und Bewegung, nicht die gesamte Stehdauer.",
       "en" : "Number of hours in a day in which standing and moving lasted at least one minute; not total standing duration.",
+      "es" : "Número de horas al día en las que se ha permanecido de pie y en movimiento al menos un minuto; no equivale a la duración total de pie.",
+      "fr" : "Nombre d’heures de la journée comprenant au moins une minute passée debout et en mouvement ; non durée totale en position debout.",
+      "it" : "Numero di ore del giorno in cui si è rimasti in piedi e ci si è mossi per almeno un minuto; non durata totale in piedi.",
       "ja" : "1分以上立ち上がって動いた時間帯の1日あたりの数で、実際の立位時間ではありません。",
       "ko" : "하루 중 1분 이상 일어나 움직인 시간대 수이며 실제로 서 있었던 총시간은 아닙니다.",
       "zh-Hans" : "一天内站起并活动至少一分钟的小时数，不等于实际站立时长。",
@@ -4370,6 +4808,9 @@
     "about" : {
       "de" : "Gesamte vom System erfasste Zeit für Aktivitäten mit Ganzkörperbewegung.",
       "en" : "Total time logged by the system for activities involving whole-body movement.",
+      "es" : "Tiempo total registrado por el sistema para actividades con movimiento de todo el cuerpo.",
+      "fr" : "Durée totale enregistrée par le système pour les activités mobilisant l’ensemble du corps.",
+      "it" : "Tempo totale registrato dal sistema per attività che coinvolgono il movimento di tutto il corpo.",
       "ja" : "全身の動きを伴う活動としてシステムに記録された時間の合計です。",
       "ko" : "전신 움직임이 있는 활동으로 시스템에 기록된 시간의 합계입니다.",
       "zh-Hans" : "系统记录进行涉及全身运动的活动所花费的累计时间。",
@@ -4398,6 +4839,9 @@
     "about" : {
       "de" : "Erfasste Anzahl der hinaufgestiegenen Stockwerke.",
       "en" : "Number of flights climbed during recorded activity.",
+      "es" : "Número de pisos subidos durante la actividad registrada.",
+      "fr" : "Nombre d’étages montés lors de l’activité enregistrée.",
+      "it" : "Numero di piani saliti durante l’attività registrata.",
       "ja" : "階段などを上った活動で記録された階数です。",
       "ko" : "계단을 오르는 등의 활동에서 기록된 층수입니다.",
       "zh-Hans" : "记录攀登楼梯等上升活动所对应的楼层数。",
@@ -4426,6 +4870,9 @@
     "about" : {
       "de" : "Gesamte beim Radfahren zurückgelegte Strecke.",
       "en" : "Total distance travelled by cycling.",
+      "es" : "Distancia total recorrida en bicicleta.",
+      "fr" : "Distance totale parcourue à vélo.",
+      "it" : "Distanza totale percorsa in bicicletta.",
       "ja" : "自転車走行中の移動距離の合計です。",
       "ko" : "자전거를 타며 이동한 거리의 합계입니다.",
       "zh-Hans" : "骑行期间移动的累计距离。",
@@ -4454,6 +4901,9 @@
     "about" : {
       "de" : "Gesamte beim Schwimmen zurückgelegte Strecke.",
       "en" : "Total distance travelled while swimming.",
+      "es" : "Distancia total recorrida nadando.",
+      "fr" : "Distance totale parcourue en nageant.",
+      "it" : "Distanza totale percorsa a nuoto.",
       "ja" : "水泳中に進んだ距離の合計です。",
       "ko" : "수영하며 이동한 거리의 합계입니다.",
       "zh-Hans" : "游泳期间移动的累计距离。",
@@ -4482,6 +4932,9 @@
     "about" : {
       "de" : "Gesamte mit dem Rollstuhl zurückgelegte Strecke.",
       "en" : "Total distance travelled using a wheelchair.",
+      "es" : "Distancia total recorrida en silla de ruedas.",
+      "fr" : "Distance totale parcourue en fauteuil roulant.",
+      "it" : "Distanza totale percorsa con una sedia a rotelle.",
       "ja" : "車椅子で移動した距離の合計です。",
       "ko" : "휠체어로 이동한 거리의 합계입니다.",
       "zh-Hans" : "使用轮椅期间移动的累计距离。",
@@ -4510,6 +4963,9 @@
     "about" : {
       "de" : "Gesamte beim Rudern erfasste Strecke.",
       "en" : "Total distance recorded while rowing.",
+      "es" : "Distancia total registrada durante el remo.",
+      "fr" : "Distance totale enregistrée en pratiquant l’aviron.",
+      "it" : "Distanza totale registrata durante il canottaggio.",
       "ja" : "ローイング中に記録された距離の合計です。",
       "ko" : "조정 운동 중 기록된 거리의 합계입니다.",
       "zh-Hans" : "划船运动期间移动的累计距离。",
@@ -4538,6 +4994,9 @@
     "about" : {
       "de" : "Gesamte beim Skilanglauf zurückgelegte Strecke.",
       "en" : "Total distance covered during cross-country skiing.",
+      "es" : "Distancia total recorrida durante el esquí de fondo.",
+      "fr" : "Distance totale parcourue en ski de fond.",
+      "it" : "Distanza totale percorsa durante lo sci di fondo.",
       "ja" : "クロスカントリースキーで移動した距離の合計です。",
       "ko" : "크로스컨트리 스키로 이동한 거리의 합계입니다.",
       "zh-Hans" : "越野滑雪过程中移动的累计距离。",
@@ -4566,6 +5025,9 @@
     "about" : {
       "de" : "Zurückgelegte Strecke beim alpinen Skifahren, Snowboarden oder anderen Abfahrtsschneesportarten.",
       "en" : "Distance covered during downhill snow sports such as skiing or snowboarding.",
+      "es" : "Distancia recorrida en deportes de nieve de descenso, como esquí o snowboard.",
+      "fr" : "Distance parcourue lors de sports de neige en descente, tels que ski ou snowboard.",
+      "it" : "Distanza percorsa negli sport di discesa sulla neve, come sci o snowboard.",
       "ja" : "アルペンスキーやスノーボードなどの滑降系雪上スポーツの移動距離です。",
       "ko" : "알파인 스키나 스노보드 등 내리막 설상 스포츠의 이동 거리입니다.",
       "zh-Hans" : "高山滑雪、单板滑雪等下坡雪上运动期间移动的距离。",
@@ -4594,6 +5056,9 @@
     "about" : {
       "de" : "Bei Skating-Aktivitäten zurückgelegte Strecke.",
       "en" : "Distance covered during recorded skating activities.",
+      "es" : "Distancia recorrida durante actividades de patinaje registradas.",
+      "fr" : "Distance parcourue lors d’activités de patinage enregistrées.",
+      "it" : "Distanza percorsa durante le attività di pattinaggio registrate.",
       "ja" : "スケート系の活動中に移動した距離です。",
       "ko" : "스케이트 활동 중 이동한 거리입니다.",
       "zh-Hans" : "滑冰类运动过程中移动的距离。",
@@ -4622,6 +5087,9 @@
     "about" : {
       "de" : "Bei Paddelsportarten wie Kajakfahren oder Stand-up-Paddling zurückgelegte Strecke.",
       "en" : "Distance covered during paddle sports such as kayaking or paddleboarding.",
+      "es" : "Distancia recorrida en deportes con pala, como kayak o paddle surf.",
+      "fr" : "Distance parcourue lors de sports de pagaie, tels que kayak ou paddle.",
+      "it" : "Distanza percorsa negli sport di pagaia, come kayak o stand up paddle.",
       "ja" : "カヤックやパドルボードなどのパドルスポーツで移動した距離です。",
       "ko" : "카약이나 패들보드 등 패들 스포츠 중 이동한 거리입니다.",
       "zh-Hans" : "皮划艇、桨板等划桨运动期间移动的距离。",
@@ -4650,6 +5118,9 @@
     "about" : {
       "de" : "Beim Radfahren pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time while cycling.",
+      "es" : "Distancia recorrida por unidad de tiempo en bicicleta.",
+      "fr" : "Distance parcourue par unité de temps à vélo.",
+      "it" : "Distanza percorsa per unità di tempo in bicicletta.",
       "ja" : "自転車走行中の単位時間あたりの移動距離です。",
       "ko" : "자전거를 타는 동안 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "骑行过程中单位时间移动的距离。",
@@ -4678,6 +5149,9 @@
     "about" : {
       "de" : "Umdrehungen der Tretkurbel pro Minute beim Radfahren.",
       "en" : "Number of pedal-crank revolutions per minute while cycling.",
+      "es" : "Número de revoluciones de la biela por minuto al pedalear.",
+      "fr" : "Nombre de tours de pédalier par minute à vélo.",
+      "it" : "Numero di giri delle pedivelle al minuto durante la pedalata.",
       "ja" : "自転車のペダルクランクが1分間に回転する回数です。",
       "ko" : "자전거 페달 크랭크의 분당 회전수입니다.",
       "zh-Hans" : "骑行时脚踏曲柄每分钟旋转的圈数。",
@@ -4706,6 +5180,9 @@
     "about" : {
       "de" : "Mechanische Leistung beim Radfahren in Watt.",
       "en" : "Mechanical work output per unit time while cycling, in watts.",
+      "es" : "Trabajo mecánico realizado por unidad de tiempo al pedalear, en vatios.",
+      "fr" : "Travail mécanique fourni par unité de temps à vélo, en watts.",
+      "it" : "Lavoro meccanico prodotto per unità di tempo durante la pedalata, espresso in watt.",
       "ja" : "自転車走行時の単位時間あたりの機械的仕事をワットで表した値です。",
       "ko" : "자전거를 타며 단위 시간당 출력한 기계적 일을 와트로 나타낸 값입니다.",
       "zh-Hans" : "骑行时单位时间内输出的机械功，以瓦特表示。",
@@ -4734,6 +5211,9 @@
     "about" : {
       "de" : "Geschätzte höchste durchschnittliche Radfahrleistung, die etwa eine Stunde gehalten werden kann.",
       "en" : "Estimated highest average cycling power sustainable for about an hour.",
+      "es" : "Potencia media máxima estimada que puede mantenerse en bicicleta durante aproximadamente una hora.",
+      "fr" : "Puissance moyenne maximale estimée soutenable à vélo pendant environ une heure.",
+      "it" : "Potenza media massima in bicicletta che si stima possa essere mantenuta per circa un’ora.",
       "ja" : "約1時間持続可能と推定される自転車走行の最大平均パワーです。",
       "ko" : "약 1시간 동안 지속 가능한 것으로 추정되는 최대 평균 자전거 출력입니다.",
       "zh-Hans" : "骑行中估计能持续维持约一小时的最高平均功率。",
@@ -4762,6 +5242,9 @@
     "about" : {
       "de" : "Beim Laufen pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time while running.",
+      "es" : "Distancia recorrida por unidad de tiempo al correr.",
+      "fr" : "Distance parcourue par unité de temps en courant.",
+      "it" : "Distanza percorsa per unità di tempo durante la corsa.",
       "ja" : "ランニング中の単位時間あたりの移動距離です。",
       "ko" : "달리는 동안 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "跑步过程中单位时间移动的距离。",
@@ -4790,6 +5273,9 @@
     "about" : {
       "de" : "Geschätzte Leistung zur Aufrechterhaltung des Laufens in Watt.",
       "en" : "Estimated power required to sustain running, expressed in watts.",
+      "es" : "Potencia estimada necesaria para mantener la carrera, expresada en vatios.",
+      "fr" : "Puissance estimée nécessaire pour maintenir la course, exprimée en watts.",
+      "it" : "Potenza stimata necessaria a sostenere la corsa, espressa in watt.",
       "ja" : "ランニングの維持に必要なパワーの推定値をワットで表します。",
       "ko" : "달리기 운동을 유지하는 데 필요한 출력의 추정값을 와트로 표시합니다.",
       "zh-Hans" : "维持跑步运动所需的功率估计值，以瓦特表示。",
@@ -4818,6 +5304,9 @@
     "about" : {
       "de" : "Beim Rudern pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time while rowing.",
+      "es" : "Distancia recorrida por unidad de tiempo al remar.",
+      "fr" : "Distance parcourue par unité de temps en aviron.",
+      "it" : "Distanza percorsa per unità di tempo durante il canottaggio.",
       "ja" : "ローイング中の単位時間あたりの移動距離です。",
       "ko" : "조정 중 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "划船过程中单位时间移动的距离。",
@@ -4846,6 +5335,9 @@
     "about" : {
       "de" : "Beim Skilanglauf pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time during cross-country skiing.",
+      "es" : "Distancia recorrida por unidad de tiempo durante el esquí de fondo.",
+      "fr" : "Distance parcourue par unité de temps en ski de fond.",
+      "it" : "Distanza percorsa per unità di tempo durante lo sci di fondo.",
       "ja" : "クロスカントリースキーの単位時間あたりの移動距離です。",
       "ko" : "크로스컨트리 스키 중 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "越野滑雪过程中单位时间移动的距离。",
@@ -4874,6 +5366,9 @@
     "about" : {
       "de" : "Beim Paddelsport pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time during paddle sports.",
+      "es" : "Distancia recorrida por unidad de tiempo en deportes con pala.",
+      "fr" : "Distance parcourue par unité de temps lors de sports de pagaie.",
+      "it" : "Distanza percorsa per unità di tempo durante gli sport di pagaia.",
       "ja" : "パドルスポーツ中の単位時間あたりの移動距離です。",
       "ko" : "패들 스포츠 중 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "划桨运动过程中单位时间移动的距离。",
@@ -4902,6 +5397,9 @@
     "about" : {
       "de" : "Bei einer Aktivität erfasste Bewegungsgeschwindigkeit als Strecke pro Zeit.",
       "en" : "Movement speed logged during an activity, expressed as distance per time.",
+      "es" : "Velocidad de movimiento registrada durante una actividad, expresada como distancia por unidad de tiempo.",
+      "fr" : "Vitesse de déplacement enregistrée au cours d’une activité, exprimée en distance par unité de temps.",
+      "it" : "Velocità del movimento registrato durante un’attività, espressa come distanza per unità di tempo.",
       "ja" : "活動中に記録された移動速度で、単位時間あたりの距離です。",
       "ko" : "활동 중 기록된 이동 속도로 단위 시간당 거리를 나타냅니다.",
       "zh-Hans" : "活动期间记录的移动速度，即单位时间移动的距离。",
@@ -4930,6 +5428,9 @@
     "about" : {
       "de" : "Erfasste Leistung während einer Aktivität, also Arbeit pro Zeiteinheit.",
       "en" : "Power output logged during an activity, or work per unit time.",
+      "es" : "Potencia registrada durante una actividad, o trabajo por unidad de tiempo.",
+      "fr" : "Puissance enregistrée au cours d’une activité, soit le travail par unité de temps.",
+      "it" : "Potenza prodotta durante un’attività, ovvero lavoro per unità di tempo.",
       "ja" : "活動中に記録されたパワーで、単位時間あたりの仕事量です。",
       "ko" : "활동 중 기록된 출력으로 단위 시간당 일의 양입니다.",
       "zh-Hans" : "活动期间记录的功率，即单位时间内做功的量。",
@@ -4958,6 +5459,9 @@
     "about" : {
       "de" : "Schritte pro Minute beim Gehen oder Laufen.",
       "en" : "Steps per minute during walking or running.",
+      "es" : "Pasos por minuto al caminar o correr.",
+      "fr" : "Pas par minute pendant la marche ou la course.",
+      "it" : "Passi al minuto durante la camminata o la corsa.",
       "ja" : "歩行・走行中の1分間あたりの歩数です。",
       "ko" : "걷거나 달릴 때의 분당 걸음 수입니다.",
       "zh-Hans" : "走路或跑步时每分钟迈出的步数。",
@@ -4986,6 +5490,9 @@
     "about" : {
       "de" : "Summe der positiven Höhenänderungen während einer Aktivität.",
       "en" : "Sum of upward elevation changes during activity.",
+      "es" : "Suma de los cambios de altitud ascendentes durante la actividad.",
+      "fr" : "Somme des dénivelés positifs pendant une activité.",
+      "it" : "Somma dei dislivelli positivi durante l’attività.",
       "ja" : "活動中に上昇した標高差の合計です。",
       "ko" : "활동 중 상승한 고도 변화의 합계입니다.",
       "zh-Hans" : "活动过程中所有向上移动的高度变化之和。",
@@ -5014,6 +5521,9 @@
     "about" : {
       "de" : "Anzahl der erfassten Schwimmzüge.",
       "en" : "Number of swimming strokes recorded.",
+      "es" : "Número de brazadas registradas.",
+      "fr" : "Nombre de mouvements de natation enregistrés.",
+      "it" : "Numero di bracciate registrate durante il nuoto.",
       "ja" : "水泳中に記録されたストロークの回数です。",
       "ko" : "수영 중 기록된 스트로크 횟수입니다.",
       "zh-Hans" : "游泳过程中记录的划水次数。",
@@ -5042,6 +5552,9 @@
     "about" : {
       "de" : "Anzahl der erfassten Anschübe am Rollstuhl.",
       "en" : "Number of recorded wheelchair pushes.",
+      "es" : "Número de impulsos en silla de ruedas registrados.",
+      "fr" : "Nombre de poussées en fauteuil roulant enregistrées.",
+      "it" : "Numero di spinte in sedia a rotelle registrate.",
       "ja" : "車椅子をこいだ回数の記録です。",
       "ko" : "휠체어를 밀어 움직인 횟수의 기록입니다.",
       "zh-Hans" : "使用轮椅时记录的推动次数。",
@@ -5070,6 +5583,9 @@
     "about" : {
       "de" : "Dauer der erfassten Trainings- oder Bewegungseinheiten.",
       "en" : "Duration of recorded workout or exercise sessions.",
+      "es" : "Duración de las sesiones de entrenamiento o ejercicio registradas.",
+      "fr" : "Durée des séances d’entraînement ou d’exercice enregistrées.",
+      "it" : "Durata delle sessioni di allenamento o esercizio registrate.",
       "ja" : "記録されたワークアウトや運動セッションの継続時間です。",
       "ko" : "기록된 운동 세션의 지속 시간입니다.",
       "zh-Hans" : "记录中各次训练或运动的持续时间。",
@@ -5098,6 +5614,9 @@
     "about" : {
       "de" : "Nach dem Training selbst vergebene oder bestätigte Bewertung der Anstrengung.",
       "en" : "Effort rating assigned or confirmed by the user after a workout.",
+      "es" : "Valoración del esfuerzo asignada o confirmada por el usuario tras un entrenamiento.",
+      "fr" : "Note d’effort attribuée ou confirmée par l’utilisateur après un entraînement.",
+      "it" : "Valutazione dello sforzo assegnata o confermata dall’utente dopo un allenamento.",
       "ja" : "ワークアウト後に本人が評価または確認したきつさの値です。",
       "ko" : "운동 후 사용자가 평가하거나 확인한 힘든 정도의 점수입니다.",
       "zh-Hans" : "一次训练结束后由本人评定或确认的用力程度评分。",
@@ -5126,6 +5645,9 @@
     "about" : {
       "de" : "Anhand der Trainingsdaten vom Gerät geschätzte Anstrengung.",
       "en" : "Device-estimated effort rating based on workout data.",
+      "es" : "Valoración de esfuerzo estimada por el dispositivo a partir de los datos del entrenamiento.",
+      "fr" : "Note d’effort estimée par l’appareil à partir des données d’entraînement.",
+      "it" : "Valutazione dello sforzo stimata dal dispositivo in base ai dati dell’allenamento.",
       "ja" : "ワークアウトのデータに基づいて端末が推定したきつさです。",
       "ko" : "운동 데이터를 바탕으로 기기가 추정한 힘든 정도입니다.",
       "zh-Hans" : "设备根据训练数据估计的一次训练的用力程度。",
@@ -5154,6 +5676,9 @@
     "about" : {
       "de" : "Geschätzter Energieverbrauch pro Körpermasse und Zeit während einer Aktivität, üblicherweise in MET.",
       "en" : "Estimated energy expenditure per unit body mass and time during an activity, commonly expressed in METs.",
+      "es" : "Gasto energético estimado por unidad de masa corporal y de tiempo durante una actividad, normalmente expresado en MET.",
+      "fr" : "Dépense énergétique estimée par unité de masse corporelle et de temps lors d’une activité, souvent exprimée en MET.",
+      "it" : "Dispendio energetico stimato per unità di massa corporea e di tempo durante un’attività, comunemente espresso in MET.",
       "ja" : "身体活動の体重・時間あたり推定エネルギー消費量で、通常はMETsで表されます。",
       "ko" : "신체 활동 중 단위 체중 및 시간당 추정 에너지 소비량으로 보통 MET로 나타냅니다.",
       "zh-Hans" : "系统估算完成身体活动时单位体重、单位时间的能量消耗，通常以代谢当量表示。",
@@ -5182,6 +5707,9 @@
     "about" : {
       "de" : "Aktivitätspunkte des früheren NikeFuel-Systems, nicht der Kalorienverbrauch.",
       "en" : "Activity points recorded by the legacy NikeFuel system, not calories burned.",
+      "es" : "Puntos de actividad registrados por el antiguo sistema NikeFuel, no calorías gastadas.",
+      "fr" : "Points d’activité enregistrés par l’ancien système NikeFuel, et non calories dépensées.",
+      "it" : "Punti di attività registrati dal precedente sistema NikeFuel, non calorie consumate.",
       "ja" : "旧NikeFuelの活動ポイントであり、消費エネルギーではありません。",
       "ko" : "기존 NikeFuel 활동 포인트 시스템으로 기록된 점수이며 소비 열량이 아닙니다.",
       "zh-Hans" : "历史 NikeFuel 活动积分体系记录的活动分数，不是热量消耗。",
@@ -5210,6 +5738,9 @@
     "about" : {
       "de" : "Beim Gehen pro Zeiteinheit zurückgelegte Strecke.",
       "en" : "Distance travelled per unit time while walking.",
+      "es" : "Distancia recorrida por unidad de tiempo al caminar.",
+      "fr" : "Distance parcourue par unité de temps en marchant.",
+      "it" : "Distanza percorsa per unità di tempo durante la camminata.",
       "ja" : "歩行中の単位時間あたりの移動距離です。",
       "ko" : "걷는 동안 단위 시간당 이동한 거리입니다.",
       "zh-Hans" : "步行过程中单位时间移动的距离。",
@@ -5238,6 +5769,9 @@
     "about" : {
       "de" : "Mittlere Schrittlänge beim gleichmäßigen Gehen auf ebenem Untergrund.",
       "en" : "Average distance covered in one step while walking steadily on level ground.",
+      "es" : "Distancia media recorrida en un paso al caminar a ritmo constante sobre terreno llano.",
+      "fr" : "Distance moyenne parcourue en un pas lors d’une marche régulière sur terrain plat.",
+      "it" : "Distanza media coperta in un passo durante una camminata regolare su terreno pianeggiante.",
       "ja" : "平地を安定して歩くときの1歩あたりの平均移動距離です。",
       "ko" : "평지에서 안정적으로 걸을 때 한 걸음의 평균 이동 거리입니다.",
       "zh-Hans" : "平地稳定步行时单步前进的平均距离。",
@@ -5266,6 +5800,9 @@
     "about" : {
       "de" : "Anteil der Schritte beim Gehen auf ebener Fläche, bei denen sich beide Füße unterschiedlich schnell bewegen.",
       "en" : "Percentage of steps with differing movement speeds between the two feet while walking on level ground.",
+      "es" : "Porcentaje de pasos con diferentes velocidades de movimiento entre ambos pies al caminar en terreno llano.",
+      "fr" : "Pourcentage de pas dont les vitesses de mouvement des deux pieds diffèrent, lors d’une marche sur terrain plat.",
+      "it" : "Percentuale di passi con velocità di movimento diverse tra i due piedi durante la camminata su terreno pianeggiante.",
       "ja" : "平地歩行時に左右の足の移動速度が異なる歩数の割合です。",
       "ko" : "평지에서 걸을 때 양발의 움직임 속도가 다른 걸음의 비율입니다.",
       "zh-Hans" : "平地步行时左右脚移动速度不同的步数所占比例。",
@@ -5294,6 +5831,9 @@
     "about" : {
       "de" : "Anteil der Gehzeit, in der beide Füße gleichzeitig den Boden berühren.",
       "en" : "Share of walking time during which both feet touch the ground.",
+      "es" : "Proporción del tiempo de marcha en el que ambos pies están en contacto con el suelo.",
+      "fr" : "Part du temps de marche pendant laquelle les deux pieds sont au sol.",
+      "it" : "Quota del tempo di camminata in cui entrambi i piedi sono a contatto con il suolo.",
       "ja" : "歩行中に両足が同時に地面に接している時間の割合です。",
       "ko" : "걷는 동안 양발이 동시에 지면에 닿아 있는 시간 비율입니다.",
       "zh-Hans" : "步行周期内双脚同时接触地面的时间比例。",
@@ -5322,6 +5862,9 @@
     "about" : {
       "de" : "Aus Gang- und Mobilitätsdaten geschätzte Gehstabilität als Prozentwert.",
       "en" : "System-estimated walking stability based on gait and mobility data, expressed as a percentage.",
+      "es" : "Estabilidad al caminar estimada por el sistema a partir de datos de marcha y movilidad, expresada como porcentaje.",
+      "fr" : "Stabilité de la marche estimée par le système à partir de la démarche et de la mobilité, exprimée en pourcentage.",
+      "it" : "Stabilità della camminata stimata dal sistema in base ai dati di andatura e mobilità, espressa in percentuale.",
       "ja" : "歩容や移動データからシステムが推定した歩行の安定度を百分率で表した値です。",
       "ko" : "보행 및 이동 데이터로 시스템이 추정한 보행 안정성을 백분율로 나타낸 값입니다.",
       "zh-Hans" : "系统利用步态及移动数据估计的步行稳定程度，以百分比表示。",
@@ -5350,6 +5893,9 @@
     "about" : {
       "de" : "Erfasste Bewegungsgeschwindigkeit beim Treppenaufstieg.",
       "en" : "Movement speed recorded while ascending stairs.",
+      "es" : "Velocidad de movimiento registrada al subir escaleras.",
+      "fr" : "Vitesse de déplacement enregistrée lors de la montée des escaliers.",
+      "it" : "Velocità del movimento registrata mentre si salgono le scale.",
       "ja" : "階段を上る際に記録された移動速度です。",
       "ko" : "계단을 오를 때 기록된 이동 속도입니다.",
       "zh-Hans" : "走上楼梯时记录的移动速度。",
@@ -5378,6 +5924,9 @@
     "about" : {
       "de" : "Erfasste Bewegungsgeschwindigkeit beim Treppenabstieg.",
       "en" : "Movement speed recorded while descending stairs.",
+      "es" : "Velocidad de movimiento registrada al bajar escaleras.",
+      "fr" : "Vitesse de déplacement enregistrée lors de la descente des escaliers.",
+      "it" : "Velocità del movimento registrata mentre si scendono le scale.",
       "ja" : "階段を下りる際に記録された移動速度です。",
       "ko" : "계단을 내려갈 때 기록된 이동 속도입니다.",
       "zh-Hans" : "走下楼梯时记录的移动速度。",
@@ -5406,6 +5955,9 @@
     "about" : {
       "de" : "Bei einem einzelnen Laufschritt zurückgelegte Strecke gemäß der Definition von Apple Health.",
       "en" : "Distance covered by one running step, as defined by Apple Health.",
+      "es" : "Distancia recorrida en un paso de carrera, según la definición de Salud de Apple.",
+      "fr" : "Distance parcourue en un pas de course, selon la définition d’Apple Santé.",
+      "it" : "Distanza percorsa in un passo di corsa, secondo la definizione di Salute di Apple.",
       "ja" : "Apple ヘルスケアの定義ではランニングの1歩で進む距離です。",
       "ko" : "Apple 건강의 정의에 따라 달리기 한 걸음으로 이동한 거리입니다.",
       "zh-Hans" : "跑步时单步前进的距离，这是 Apple 健康中此指标的定义。",
@@ -5434,6 +5986,9 @@
     "about" : {
       "de" : "Dauer des Bodenkontakts eines Fußes bei einem Laufschritt.",
       "en" : "Time a foot remains in contact with the ground during a running step.",
+      "es" : "Tiempo que un pie permanece en contacto con el suelo durante un paso de carrera.",
+      "fr" : "Durée pendant laquelle un pied reste au contact du sol durant un pas de course.",
+      "it" : "Tempo in cui un piede rimane a contatto con il suolo durante un passo di corsa.",
       "ja" : "ランニングの1歩で足が地面に接している時間です。",
       "ko" : "달리기 한 걸음에서 발이 지면에 닿아 있는 시간입니다.",
       "zh-Hans" : "跑步时每一步中脚与地面接触的持续时间。",
@@ -5462,6 +6017,9 @@
     "about" : {
       "de" : "Vertikaler Bewegungsumfang des Beckens bei einem Laufschritt.",
       "en" : "Vertical range of motion of the pelvis during a running step.",
+      "es" : "Amplitud vertical del movimiento de la pelvis durante un paso de carrera.",
+      "fr" : "Amplitude verticale du mouvement du bassin pendant un pas de course.",
+      "it" : "Ampiezza verticale del movimento del bacino durante un passo di corsa.",
       "ja" : "ランニングの1歩における骨盤の上下方向の移動幅です。",
       "ko" : "달리기 한 걸음에서 골반의 수직 방향 움직임 범위입니다.",
       "zh-Hans" : "跑步每步中骨盆在垂直方向上的位移幅度。",
@@ -5490,6 +6048,9 @@
     "about" : {
       "de" : "Gemessene oder geschätzte Strecke bei einem Sechs-Minuten-Gehtest.",
       "en" : "Measured or estimated distance that can be covered in a six-minute walk test.",
+      "es" : "Distancia medida o estimada que puede recorrerse en una prueba de marcha de seis minutos.",
+      "fr" : "Distance mesurée ou estimée pouvant être parcourue lors d’un test de marche de six minutes.",
+      "it" : "Distanza misurata o stimata percorribile in un test di camminata di sei minuti.",
       "ja" : "6分間歩行テストで歩ける距離の測定値または推定値です。",
       "ko" : "6분 보행 검사에서 이동할 수 있는 거리의 측정값 또는 추정값입니다.",
       "zh-Hans" : "六分钟步行测试中能够走过的距离，可实测或估算。",
@@ -5518,6 +6079,9 @@
     "about" : {
       "de" : "Anzahl erfasster Stürze.",
       "en" : "Number of recorded falls.",
+      "es" : "Número de caídas registradas.",
+      "fr" : "Nombre de chutes enregistrées.",
+      "it" : "Numero di cadute registrate.",
       "ja" : "記録された転倒の回数です。",
       "ko" : "기록된 낙상 횟수입니다.",
       "zh-Hans" : "记录中发生跌倒事件的次数。",
@@ -5546,6 +6110,9 @@
     "about" : {
       "de" : "Als im Bett verbrachte Zeit, die auch Wachphasen enthalten kann.",
       "en" : "Time recorded as being in bed, which can include periods of wakefulness.",
+      "es" : "Tiempo registrado en cama, que puede incluir periodos de vigilia.",
+      "fr" : "Temps enregistré comme passé au lit, éventuellement y compris des périodes d’éveil.",
+      "it" : "Tempo registrato a letto, che può comprendere periodi di veglia.",
       "ja" : "就床中として記録された時間で、覚醒していた時間も含む場合があります。",
       "ko" : "침대에 있었던 시간으로 잠들기 전이나 깨어 있던 시간이 포함될 수 있습니다.",
       "zh-Hans" : "记录为卧床的时间，其中可能包括尚未入睡或醒来的时段。",
@@ -5574,6 +6141,9 @@
     "about" : {
       "de" : "Als Kernschlaf in Apple Health oder Leichtschlaf in Health Connect erfasste Dauer.",
       "en" : "Time recorded in the Core sleep stage in Apple Health or light sleep in Health Connect.",
+      "es" : "Tiempo registrado en la fase de sueño esencial de Salud de Apple o en sueño ligero de Health Connect.",
+      "fr" : "Temps enregistré en sommeil lent léger dans Apple Santé ou en sommeil léger dans Health Connect.",
+      "it" : "Tempo registrato nella fase di sonno principale in Salute di Apple o di sonno leggero in Health Connect.",
       "ja" : "Apple ヘルスケアのコア睡眠または Health Connect の浅い睡眠として記録された時間です。",
       "ko" : "Apple 건강의 코어 수면 또는 Health Connect의 얕은 수면으로 기록된 시간입니다.",
       "zh-Hans" : "Apple 健康中核心睡眠、Health Connect 中浅睡眠阶段的累计时长。",
@@ -5602,6 +6172,9 @@
     "about" : {
       "de" : "Innerhalb des erfassten Schlafzeitraums als wach markierte Zeit.",
       "en" : "Time marked awake within a recorded sleep period.",
+      "es" : "Tiempo de vigilia dentro de un periodo de sueño registrado.",
+      "fr" : "Temps marqué comme éveillé au cours d’une période de sommeil enregistrée.",
+      "it" : "Tempo contrassegnato come veglia durante un periodo di sonno registrato.",
       "ja" : "睡眠記録の期間内で覚醒と分類された時間です。",
       "ko" : "수면 기록 기간 내 깨어 있는 상태로 표시된 시간입니다.",
       "zh-Hans" : "睡眠记录覆盖期间被标记为清醒的时间。",
@@ -5630,6 +6203,9 @@
     "about" : {
       "de" : "Vom Gerät geschätztes Maß für Atemstörungen im Schlaf, keine klinische Anzahl von Apnoen.",
       "en" : "Device-estimated measure of breathing disturbances during sleep; not a clinical count of apnoeas.",
+      "es" : "Medida estimada por el dispositivo de las alteraciones respiratorias durante el sueño; no es un recuento clínico de apneas.",
+      "fr" : "Mesure des perturbations respiratoires pendant le sommeil estimée par l’appareil, et non décompte clinique des apnées.",
+      "it" : "Misura dei disturbi respiratori durante il sonno stimata dal dispositivo; non conteggio clinico delle apnee.",
       "ja" : "睡眠中の呼吸の乱れを端末が推定した値で、臨床上の無呼吸回数ではありません。",
       "ko" : "수면 중 호흡 이상을 기기가 추정한 값으로 임상적인 무호흡 횟수는 아닙니다.",
       "zh-Hans" : "设备在睡眠期间记录的呼吸紊乱程度数值，不是临床呼吸暂停次数。",
@@ -5658,6 +6234,9 @@
     "about" : {
       "de" : "Erfasste per Injektion oder Infusion verabreichte Insulinmenge in internationalen Einheiten.",
       "en" : "Recorded insulin given by injection or infusion, measured in international units.",
+      "es" : "Insulina administrada mediante inyección o infusión y registrada en unidades internacionales.",
+      "fr" : "Insuline administrée par injection ou perfusion et enregistrée, mesurée en unités internationales.",
+      "it" : "Insulina somministrata tramite iniezione o infusione, misurata in unità internazionali e registrata.",
       "ja" : "注射や注入で投与したインスリン量を国際単位で記録します。",
       "ko" : "주사 또는 주입으로 투여된 인슐린량을 국제단위로 기록합니다.",
       "zh-Hans" : "通过注射或输注记录的胰岛素剂量，以国际单位表示。",
@@ -5686,6 +6265,9 @@
     "about" : {
       "de" : "Gesamte erfasste Zeit im Tageslicht.",
       "en" : "Total recorded time spent in daylight.",
+      "es" : "Tiempo total registrado a la luz del día.",
+      "fr" : "Temps total enregistré à la lumière du jour.",
+      "it" : "Tempo totale registrato trascorso alla luce del giorno.",
       "ja" : "日光のある環境で過ごした記録時間の合計です。",
       "ko" : "햇빛이 있는 환경에서 보낸 기록 시간의 합계입니다.",
       "zh-Hans" : "在日光环境下度过的累计时间。",
@@ -5714,6 +6296,9 @@
     "about" : {
       "de" : "Index für die Intensität der solaren UV-Strahlung.",
       "en" : "Index indicating the intensity of solar ultraviolet radiation.",
+      "es" : "Índice que indica la intensidad de la radiación ultravioleta solar.",
+      "fr" : "Indice indiquant l’intensité du rayonnement ultraviolet solaire.",
+      "it" : "Indice che indica l’intensità della radiazione ultravioletta solare.",
       "ja" : "太陽の紫外線の強さを表す指数です。",
       "ko" : "태양 자외선의 강도를 나타내는 지수입니다.",
       "zh-Hans" : "表示太阳紫外线辐射强度的指数。",
@@ -5742,6 +6327,9 @@
     "about" : {
       "de" : "A-bewerteter Schalldruckpegel von Umgebungsgeräuschen in Dezibel.",
       "en" : "A-weighted sound pressure level of ambient sound, in decibels.",
+      "es" : "Nivel de presión sonora ambiental con ponderación A, en decibelios.",
+      "fr" : "Niveau de pression acoustique pondéré A du bruit ambiant, en décibels.",
+      "it" : "Livello di pressione sonora ponderato A del rumore ambientale, in decibel.",
       "ja" : "周囲の環境音のA特性音圧レベルをデシベルで表した値です。",
       "ko" : "주변 환경 소음의 A 가중 음압 레벨을 데시벨로 나타낸 값입니다.",
       "zh-Hans" : "周围环境声音的 A 计权声压级，以分贝表示。",
@@ -5770,6 +6358,9 @@
     "about" : {
       "de" : "A-bewerteter Schalldruckpegel der Kopfhörerwiedergabe in Dezibel.",
       "en" : "A-weighted sound pressure level of headphone audio, in decibels.",
+      "es" : "Nivel de presión sonora de auriculares con ponderación A, en decibelios.",
+      "fr" : "Niveau de pression acoustique pondéré A du son des écouteurs, en décibels.",
+      "it" : "Livello di pressione sonora ponderato A dell’audio in cuffia, in decibel.",
       "ja" : "ヘッドフォン音声のA特性音圧レベルをデシベルで表した値です。",
       "ko" : "헤드폰으로 듣는 음원의 A 가중 음압 레벨을 데시벨로 나타낸 값입니다.",
       "zh-Hans" : "通过耳机听到的音频的 A 计权声压级，以分贝表示。",
@@ -5798,6 +6389,9 @@
     "about" : {
       "de" : "Absenkung des Umgebungsgeräuschpegels durch geräuschmindernde Kopfhörer in Dezibel.",
       "en" : "Reduction in ambient sound level while wearing sound-reducing headphones, in decibels.",
+      "es" : "Reducción del nivel sonoro ambiental al utilizar auriculares que atenúan el sonido, en decibelios.",
+      "fr" : "Réduction du niveau sonore ambiant lors du port d’écouteurs à réduction de bruit, en décibels.",
+      "it" : "Riduzione del livello di rumore ambientale mentre si indossano cuffie con riduzione del rumore, in decibel.",
       "ja" : "環境音を低減するヘッドフォンの装着時に減った周囲の音圧レベルです。",
       "ko" : "주변 소음을 줄이는 헤드폰을 착용했을 때 감소한 환경 소음의 데시벨 값입니다.",
       "zh-Hans" : "佩戴可降低环境声音的耳机时，环境声级减少的分贝数。",
@@ -5826,6 +6420,9 @@
     "about" : {
       "de" : "Vom Gerät im Wasser erfasste Temperatur des umgebenden Wassers.",
       "en" : "Temperature of the surrounding water recorded by a device.",
+      "es" : "Temperatura del agua circundante registrada por un dispositivo.",
+      "fr" : "Température de l’eau environnante mesurée par un appareil.",
+      "it" : "Temperatura dell’acqua circostante registrata da un dispositivo.",
       "ja" : "水中で端末が記録した周囲の水温です。",
       "ko" : "물속에서 기기가 기록한 주변 수온입니다.",
       "zh-Hans" : "设备在水中记录的周围水体温度。",
@@ -5854,6 +6451,9 @@
     "about" : {
       "de" : "Vom Gerät erfasste Tiefe unterhalb der Wasseroberfläche.",
       "en" : "Device-recorded depth below the water surface.",
+      "es" : "Profundidad bajo la superficie del agua registrada por el dispositivo.",
+      "fr" : "Profondeur sous la surface de l’eau enregistrée par l’appareil.",
+      "it" : "Profondità sotto la superficie dell’acqua registrata dal dispositivo.",
       "ja" : "端末が記録した水面からの深さです。",
       "ko" : "기기가 기록한 수면 아래의 깊이입니다.",
       "zh-Hans" : "设备在水下记录的相对于水面的深度。",
@@ -5882,6 +6482,9 @@
     "about" : {
       "de" : "Anzahl der erfassten Inhalator-Sprühstöße, nicht nur der Anwendungsvorgänge.",
       "en" : "Total inhaler puffs recorded, rather than simply the number of medication events.",
+      "es" : "Número total de inhalaciones registradas, no solo el número de administraciones de medicación.",
+      "fr" : "Nombre total de bouffées d’inhalateur enregistrées, et non simplement nombre de prises de médicament.",
+      "it" : "Numero totale di erogazioni dell’inalatore registrate, non semplicemente numero di somministrazioni del farmaco.",
       "ja" : "吸入器で吸入した噴霧回数の合計で、単なる使用イベント数ではありません。",
       "ko" : "흡입기로 흡입한 분사 횟수의 합계이며 단순 사용 건수는 아닙니다.",
       "zh-Hans" : "记录中通过吸入器吸入的喷次总数，不是单纯的用药事件数。",
@@ -5910,6 +6513,9 @@
     "about" : {
       "de" : "Gesamtdauer erfasster Achtsamkeitseinheiten.",
       "en" : "Total duration logged for mindfulness sessions.",
+      "es" : "Duración total registrada de las sesiones de atención plena.",
+      "fr" : "Durée totale enregistrée des séances de pleine conscience.",
+      "it" : "Durata totale registrata delle sessioni di mindfulness.",
       "ja" : "マインドフルネスの実践として記録された時間の合計です。",
       "ko" : "마음챙김 수행으로 기록된 시간의 합계입니다.",
       "zh-Hans" : "被记录为正念练习或相关活动的累计时长。",
@@ -5938,6 +6544,9 @@
     "about" : {
       "de" : "Dauer der erfassten Händewaschvorgänge.",
       "en" : "Duration of recorded handwashing events.",
+      "es" : "Duración de los lavados de manos registrados.",
+      "fr" : "Durée des lavages de mains enregistrés.",
+      "it" : "Durata degli eventi registrati di lavaggio delle mani.",
       "ja" : "記録された手洗いの継続時間です。",
       "ko" : "기록된 손 씻기 지속 시간입니다.",
       "zh-Hans" : "记录中各次洗手的持续时间。",
@@ -5966,6 +6575,9 @@
     "about" : {
       "de" : "Dauer der erfassten Zahnputzvorgänge.",
       "en" : "Duration of recorded toothbrushing events.",
+      "es" : "Duración de los cepillados de dientes registrados.",
+      "fr" : "Durée des brossages de dents enregistrés.",
+      "it" : "Durata degli eventi registrati di pulizia dei denti.",
       "ja" : "記録された歯磨きの継続時間です。",
       "ko" : "기록된 양치질 지속 시간입니다.",
       "zh-Hans" : "记录中各次刷牙的持续时间。",
@@ -5994,6 +6606,9 @@
     "about" : {
       "de" : "Anzahl erfasster Standardgetränke; deren Definition hängt von der Datenquelle ab.",
       "en" : "Number of standard drinks logged; the definition of a standard drink depends on the source.",
+      "es" : "Número de bebidas estándar registradas; la definición de una bebida estándar depende de la fuente.",
+      "fr" : "Nombre de verres standard enregistrés ; la définition d’un verre standard dépend de la source.",
+      "it" : "Numero di unità alcoliche registrate; la definizione di unità alcolica dipende dalla fonte.",
       "ja" : "記録された標準的なアルコール飲料の杯数です。1杯の定義はデータ源によって異なります。",
       "ko" : "기록된 표준 알코올 음료 잔 수로 한 잔의 정의는 출처에 따라 다릅니다.",
       "zh-Hans" : "饮酒记录中的标准酒精饮品份数，具体份量取决于来源采用的定义。",
@@ -6022,6 +6637,9 @@
     "about" : {
       "de" : "Alkoholkonzentration im Blut als Prozentwert.",
       "en" : "Concentration of alcohol in blood, expressed as a percentage.",
+      "es" : "Concentración de alcohol en sangre expresada como porcentaje.",
+      "fr" : "Concentration d’alcool dans le sang, exprimée en pourcentage.",
+      "it" : "Concentrazione di alcol nel sangue, espressa in percentuale.",
       "ja" : "血液中のアルコール濃度を百分率で表した値です。",
       "ko" : "혈액 속 알코올 농도를 백분율로 나타낸 값입니다.",
       "zh-Hans" : "血液中酒精所占的浓度比例，以百分比表示。",
@@ -6050,6 +6668,9 @@
     "about" : {
       "de" : "Erfasstes Volumen aufgenommenen Wassers, nicht die Körperwassermasse.",
       "en" : "Logged volume of water consumed, such as hydration entries, not body water mass.",
+      "es" : "Volumen de agua consumida y registrado, por ejemplo en registros de hidratación, no la masa de agua corporal.",
+      "fr" : "Volume d’eau consommée enregistré, par exemple les saisies d’hydratation, et non masse hydrique corporelle.",
+      "it" : "Volume di acqua consumata e registrata, ad esempio nelle annotazioni di idratazione, non massa di acqua corporea.",
       "ja" : "飲水などで記録された水分の体積で、体内水分量とは異なります。",
       "ko" : "음수 등으로 기록된 섭취 수분의 부피이며 체내 수분 질량과 다릅니다.",
       "zh-Hans" : "记录摄入的水分体积，如饮水记录，不是体内水分质量。",
@@ -6078,6 +6699,9 @@
     "about" : {
       "de" : "Gesamte erfasste Energieaufnahme aus Lebensmitteln und Getränken.",
       "en" : "Total energy intake logged from food and drinks.",
+      "es" : "Ingesta energética total registrada procedente de alimentos y bebidas.",
+      "fr" : "Apport énergétique total enregistré provenant des aliments et des boissons.",
+      "it" : "Apporto energetico totale registrato da cibi e bevande.",
       "ja" : "食事や飲料から摂取したエネルギーの記録上の総量です。",
       "ko" : "음식과 음료에서 섭취한 기록 에너지의 총량입니다.",
       "zh-Hans" : "记录从食物及饮品摄入的能量总量。",
@@ -6106,6 +6730,9 @@
     "about" : {
       "de" : "Erfasste Energie aus Nahrungsfett, nicht die Fettmasse.",
       "en" : "Logged dietary energy supplied by fat, rather than the mass of fat.",
+      "es" : "Energía alimentaria registrada procedente de las grasas, en lugar de su masa.",
+      "fr" : "Apport énergétique alimentaire enregistré provenant des lipides, et non leur masse.",
+      "it" : "Energia alimentare registrata derivante dai grassi, non massa dei grassi.",
       "ja" : "食事記録のうち脂質由来のエネルギー量で、脂質の質量ではありません。",
       "ko" : "식이 기록에서 지방으로부터 얻은 에너지량이며 지방 질량은 아닙니다.",
       "zh-Hans" : "饮食记录中来自脂肪的能量，而非脂肪质量。",
@@ -6134,6 +6761,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Kohlenhydraten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of carbohydrate consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de carbohidratos consumidos mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de glucides consommés et enregistrés via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di carboidrati assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した炭水化物の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 탄수화물의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的碳水化合物的记录量。",
@@ -6162,6 +6792,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Protein über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of protein consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de proteínas consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de protéines consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di proteine assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したたんぱく質の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 단백질의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的蛋白质的记录量。",
@@ -6190,6 +6823,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Fett insgesamt über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of total fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas totales consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité totale de lipides consommés et enregistrés via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi totali assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した総脂質の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 총 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的总脂肪的记录量。",
@@ -6218,6 +6854,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Ballaststoffen über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of fiber consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de fibra consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de fibres consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di fibre assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した食物繊維の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 식이섬유의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的膳食纤维的记录量。",
@@ -6246,6 +6885,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Zucker über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of sugar consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de azúcar consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de sucres consommés et enregistrés via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di zuccheri assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した糖類の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 당류의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的糖的记录量。",
@@ -6274,6 +6916,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von gesättigten Fetten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of saturated fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas saturadas consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de graisses saturées consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi saturi assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した飽和脂肪の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 포화 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的饱和脂肪的记录量。",
@@ -6302,6 +6947,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von einfach ungesättigten Fetten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of monounsaturated fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas monoinsaturadas consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de graisses mono-insaturées consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi monoinsaturi assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した一価不飽和脂肪の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 단일 불포화 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的单不饱和脂肪的记录量。",
@@ -6330,6 +6978,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von mehrfach ungesättigten Fetten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of polyunsaturated fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas poliinsaturadas consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de graisses poly-insaturées consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi polinsaturi assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した多価不飽和脂肪の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 다중 불포화 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的多不饱和脂肪的记录量。",
@@ -6358,6 +7009,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von ungesättigten Fetten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of unsaturated fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas insaturadas consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de graisses insaturées consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi insaturi assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した不飽和脂肪の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 불포화 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的不饱和脂肪的记录量。",
@@ -6386,6 +7040,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Transfetten über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of trans fat consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de grasas trans consumidas mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de graisses trans consommées et enregistrées via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di grassi trans assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したトランス脂肪の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 트랜스 지방의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的反式脂肪的记录量。",
@@ -6414,6 +7071,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Cholesterin über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of cholesterol consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de colesterol consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de cholestérol consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di colesterolo assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したコレステロールの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 콜레스테롤의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的胆固醇的记录量。",
@@ -6442,6 +7102,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Koffein über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of caffeine consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de cafeína consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de caféine consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di caffeina assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したカフェインの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 카페인의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的咖啡因的记录量。",
@@ -6470,6 +7133,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Kalzium über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of calcium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de calcio consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de calcium consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di calcio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したカルシウムの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 칼슘의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的钙的记录量。",
@@ -6498,6 +7164,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Chlorid über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of chloride consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de cloruro consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de chlorure consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di cloro assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した塩化物の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 염화물의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的氯化物的记录量。",
@@ -6526,6 +7195,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Kupfer über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of copper consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de cobre consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de cuivre consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di rame assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した銅の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 구리의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的铜的记录量。",
@@ -6554,6 +7226,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Eisen über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of iron consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de hierro consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de fer consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di ferro assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した鉄の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 철분의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的铁的记录量。",
@@ -6582,6 +7257,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Magnesium über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of magnesium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de magnesio consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de magnésium consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di magnesio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したマグネシウムの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 마그네슘의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的镁的记录量。",
@@ -6610,6 +7288,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Mangan über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of manganese consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de manganeso consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de manganèse consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di manganese assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したマンガンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 망간의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的锰的记录量。",
@@ -6638,6 +7319,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Phosphor über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of phosphorus consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de fósforo consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de phosphore consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di fosforo assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したリンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 인의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的磷的记录量。",
@@ -6666,6 +7350,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Kalium über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of potassium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de potasio consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de potassium consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di potassio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したカリウムの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 칼륨의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的钾的记录量。",
@@ -6694,6 +7381,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Natrium über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of sodium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de sodio consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de sodium consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di sodio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したナトリウムの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 나트륨의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的钠的记录量。",
@@ -6722,6 +7412,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Zink über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of zinc consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de zinc consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de zinc consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di zinco assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取した亜鉛の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 아연의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的锌的记录量。",
@@ -6750,6 +7443,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Biotin über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of biotin consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de biotina consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de biotine consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di biotina assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビオチンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비오틴의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的生物素的记录量。",
@@ -6778,6 +7474,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Chrom über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of chromium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de cromo consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de chrome consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di cromo assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したクロムの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 크롬의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的铬的记录量。",
@@ -6806,6 +7505,9 @@
     "about" : {
       "de" : "Erfasste Folataufnahme, nicht die Folatkonzentration im Blut.",
       "en" : "Logged folate intake, not blood folate concentration.",
+      "es" : "Ingesta de folato registrada, no la concentración de folato en sangre.",
+      "fr" : "Apport en folates enregistré, et non concentration sanguine de folates.",
+      "it" : "Apporto registrato di folati, non concentrazione di folati nel sangue.",
       "ja" : "食事記録における葉酸摂取量で、血中葉酸濃度ではありません。",
       "ko" : "식이 기록의 엽산 섭취량이며 혈중 엽산 농도와 다릅니다.",
       "zh-Hans" : "饮食记录中的叶酸摄入量；不是血液叶酸浓度。",
@@ -6834,6 +7536,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme synthetischer Folsäure, etwa aus angereicherten Lebensmitteln oder Nahrungsergänzungsmitteln.",
       "en" : "Logged folic acid intake, such as from fortified foods or supplements.",
+      "es" : "Ingesta de ácido fólico registrada, por ejemplo, procedente de alimentos enriquecidos o suplementos.",
+      "fr" : "Apport en acide folique enregistré, provenant par exemple d’aliments enrichis ou de compléments.",
+      "it" : "Apporto registrato di acido folico, ad esempio da alimenti fortificati o integratori.",
       "ja" : "強化食品やサプリメントなどに由来する合成葉酸の記録上の摂取量です。",
       "ko" : "강화 식품이나 보충제 등에 포함된 합성 엽산의 기록 섭취량입니다.",
       "zh-Hans" : "饮食记录中合成叶酸的摄入量，例如来自强化食品或补充剂。",
@@ -6862,6 +7567,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Jod über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of iodine consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de yodo consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité d’iode consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di iodio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したヨウ素の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 요오드의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的碘的记录量。",
@@ -6890,6 +7598,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Molybdän über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of molybdenum consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de molibdeno consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de molybdène consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di molibdeno assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したモリブデンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 몰리브덴의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的钼的记录量。",
@@ -6918,6 +7629,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Selen über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of selenium consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de selenio consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de sélénium consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di selenio assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したセレンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 셀레늄의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的硒的记录量。",
@@ -6946,6 +7660,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin A über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin A consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina A consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine A consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina A assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンAの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 A의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素A的记录量。",
@@ -6974,6 +7691,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin B12 über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin B12 consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina B12 consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine B12 consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina B12 assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンB12の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 B12의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素B12的记录量。",
@@ -7002,6 +7722,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin D über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin D consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina D consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine D consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina D assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンDの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 D의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素D的记录量。",
@@ -7030,6 +7753,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin K über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin K consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina K consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine K consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina K assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンKの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 K의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素K的记录量。",
@@ -7058,6 +7784,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Niacin über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of niacin consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de niacina consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de niacine consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di niacina assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したナイアシンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 니아신의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的烟酸的记录量。",
@@ -7086,6 +7815,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Pantothensäure über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of pantothenic acid consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de ácido pantoténico consumido mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité d’acide pantothénique consommé et enregistré via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di acido pantotenico assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したパントテン酸の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 판토텐산의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的泛酸的记录量。",
@@ -7114,6 +7846,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Riboflavin über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of riboflavin consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de riboflavina consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de riboflavine consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di riboflavina assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したリボフラビンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 리보플라빈의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的核黄素的记录量。",
@@ -7142,6 +7877,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Thiamin über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of thiamin consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de tiamina consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de thiamine consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di tiamina assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したチアミンの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 티아민의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的硫胺素的记录量。",
@@ -7170,6 +7908,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin B6 über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin B6 consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina B6 consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine B6 consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina B6 assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンB6の記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 B6의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素B6的记录量。",
@@ -7198,6 +7939,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin C über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin C consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina C consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine C consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina C assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンCの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 C의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素C的记录量。",
@@ -7226,6 +7970,9 @@
     "about" : {
       "de" : "Erfasste Aufnahme von Vitamin E über Lebensmittel, Getränke oder Nahrungsergänzungsmittel.",
       "en" : "Logged amount of Vitamin E consumed through food, drinks or supplements.",
+      "es" : "Cantidad registrada de vitamina E consumida mediante alimentos, bebidas o suplementos.",
+      "fr" : "Quantité de vitamine E consommée et enregistrée via les aliments, boissons ou compléments.",
+      "it" : "Quantità registrata di vitamina E assunta attraverso alimenti, bevande o integratori.",
       "ja" : "食品・飲料・サプリメントなどから摂取したビタミンEの記録量です。",
       "ko" : "음식, 음료 또는 보충제로 섭취한 비타민 E의 기록량입니다.",
       "zh-Hans" : "通过食物、饮品或营养补充剂摄入的维生素E的记录量。",

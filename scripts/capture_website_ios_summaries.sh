@@ -8,8 +8,8 @@ sim=$1 app=$2 output=$3
 xcrun simctl list devices booted -j | python3 -c 'import json,sys; d=[x for v in json.load(sys.stdin)["devices"].values() for x in v if x["udid"]==sys.argv[1] and x["state"]=="Booted" and "iPhone" in x["name"]]; assert len(d)==1, "A booted disposable iPhone simulator is required"' "$sim"
 mkdir -p "$output"
 xcrun simctl install "$sim" "$app"
-locales=(zh-Hans zh-Hant en ja ko de)
-regions=(zh_CN zh_TW en_US ja_JP ko_KR de_DE)
+locales=(zh-Hans zh-Hant en ja ko de fr es it)
+regions=(zh_CN zh_TW en_US ja_JP ko_KR de_DE fr_FR es_ES it_IT)
 for i in "${!locales[@]}"; do
   lang=${locales[$i]} region=${regions[$i]}
   xcrun simctl terminate "$sim" com.ct106.healthmore >/dev/null 2>&1 || true

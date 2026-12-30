@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="desktop_title">Widget e scorciatoie</string>
+    <string name="desktop_enable">Mostra sulla schermata Home</string>
+    <string name="widget_metrics">Scegli un indicatore</string>
+    <string name="desktop_info">Scegli un indicatore per widget. Altri potrebbero vedere le misurazioni locali. Il blocco dell’app le nasconde.</string>
+    <string name="desktop_log">Registrazione rapida</string>
+    <string name="desktop_open">Apri indicatore</string>
+    <string name="desktop_empty">Nessuna misurazione locale</string>
+    <string name="desktop_setup">App bloccata</string>
+    <string name="desktop_description">Registrazione rapida e misurazioni locali recenti</string>
+    <string name="widget_quick_button">Mostra pulsante di registrazione</string>
+</resources>

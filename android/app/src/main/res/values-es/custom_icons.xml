@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="custom_icon">Icono</string>
+    <string name="custom_icon_choose">Elegir icono</string>
+    <string name="custom_icon_edit">Editar icono</string>
+    <string name="custom_icon_default">Predeterminado</string>
+    <string name="custom_icon_heart">Corazón</string>
+    <string name="custom_icon_drop">Gota de sangre</string>
+    <string name="custom_icon_flask">Matraz</string>
+    <string name="custom_icon_pills">Medicación</string>
+    <string name="custom_icon_leaf">Hoja</string>
+    <string name="custom_icon_bolt">Energía</string>
+    <string name="custom_icon_moon">Luna</string>
+    <string name="custom_icon_sun">Sol</string>
+    <string name="custom_icon_figure">Actividad</string>
+    <string name="custom_icon_scale">Báscula</string>
+    <string name="custom_icon_lungs">Pulmones</string>
+    <string name="custom_icon_brain">Cerebro</string>
+    <string name="custom_icon_fork">Alimentación</string>
+    <string name="custom_icon_water">Agua</string>
+    <string name="custom_icon_thermometer">Temperatura</string>
+    <string name="custom_icon_clock">Hora</string>
+    <string name="custom_icon_star">Estrella</string>
+</resources>

@@ -308,7 +308,7 @@ private enum SyncCopy {
     case .confirm:values=["将记录同步至个人 iCloud？","將記錄同步至個人 iCloud？","Sync records to your private iCloud?","記録を個人の iCloud に同期しますか？","개인 iCloud에 기록을 동기화할까요?","Einträge mit privater iCloud synchronisieren?"]
     case .noSyncTest:values=["模拟测试：不连接 iCloud","模擬測試：不連接 iCloud","Simulated test: no iCloud connection","模擬テスト：iCloud に接続しません","모의 테스트: iCloud 연결 없음","Simulationstest: keine iCloud-Verbindung"]
     }
-    return values[["zh-Hans":0,"zh-Hant":1,"en":2,"ja":3,"ko":4,"de":5][languageTag] ?? 2]
+    return localizedSix(values)
   }
 }
 

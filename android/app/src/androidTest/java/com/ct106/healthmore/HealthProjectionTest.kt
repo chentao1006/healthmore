@@ -361,7 +361,7 @@ class HealthProjectionTest {
         assertEquals(setOf("PT","INR","aPTT","TT","FIB-Clauss","D-Dimer-FEU","D-Dimer-DDU"),supplements.filter{it.groupKey=="Coagulation"}.map{it.id}.toSet())
         assertEquals(setOf("AMY","LIP"),supplements.filter{it.groupKey=="Pancreas"}.map{it.id}.toSet())
         assertTrue(browseMetrics(metrics,2,emptySet(),"D-dimer",false).map{it.id}.containsAll(listOf(feu.id,ddu.id)))
-        for(lang in listOf("zh-Hans","zh-Hant","en","ja","ko","de")){
+        for(lang in listOf("zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it")){
             assertTrue(localizedUnit(feu.unit,lang).contains("FEU"));assertTrue(localizedUnit(ddu.unit,lang).contains("DDU"))
         }
     }

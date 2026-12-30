@@ -971,7 +971,7 @@ private enum HistoryText {
     case .more:map=["zh-Hans":"加载更多","zh-Hant":"載入更多","ja":"さらに読み込む","ko":"더 불러오기","de":"Mehr laden"]
     case .retry:map=["zh-Hans":"读取失败，重试","zh-Hant":"讀取失敗，重試","ja":"読み取りに失敗しました。再試行","ko":"읽기 실패, 다시 시도","de":"Lesefehler. Erneut versuchen"]
     }
-    return map[languageTag] ?? (self == .more ? "Load more":"Could not read. Try again.")
+    return map[languageTag] ?? localizedEnglish(self == .more ? "Load more":"Could not read. Try again.")
   }
 }
 
@@ -1001,7 +1001,7 @@ private struct RecordedHistory:View {
   private var plotUnit:String {metricDisplayUnit(displayUnit,metric:metric)}
   private func displayValue(_ value:Double)->Double {metricConvertedValue(value,metric:metric,unit:displayUnit)}
   private var allRecordedTitle:String {
-    ["zh-Hans":"所有已记录的数据","zh-Hant":"所有已記錄的資料","ja":"すべての記録データ","ko":"기록된 모든 데이터","de":"Alle aufgezeichneten Daten"][languageTag] ?? "All Recorded Data"
+    ["zh-Hans":"所有已记录的数据","zh-Hant":"所有已記錄的資料","ja":"すべての記録データ","ko":"기록된 모든 데이터","de":"Alle aufgezeichneten Daten"][languageTag] ?? localizedEnglish("All Recorded Data")
   }
   private func historyContent(_ r: DisplayReading) -> some View {
     HStack(spacing:8) {

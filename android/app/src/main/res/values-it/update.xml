@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="update_section">Aggiornamenti dell’app</string>
+    <string name="update_check">Verifica aggiornamenti</string>
+    <string name="update_direct_description">Controlla manualmente la disponibilità di una nuova versione sul sito ufficiale.</string>
+    <string name="update_play_description">Apri la scheda Google Play per verificare gli aggiornamenti.</string>
+    <string name="update_checking">Verifica aggiornamenti in corso…</string>
+    <string name="update_current">Hai la versione più recente.</string>
+    <string name="update_available">È disponibile la versione %1$s</string>
+    <string name="update_version_comparison">Installata: %1$s · Disponibile: %2$s</string>
+    <string name="update_browser_hint">L’APK si apre nel browser. L’app non lo scarica né lo installa automaticamente.</string>
+    <string name="update_download">Scarica nel browser</string>
+    <string name="update_cancel">Annulla</string>
+    <string name="update_timeout">La verifica della versione ha impiegato troppo tempo. Riprova.</string>
+    <string name="update_http">Il server di aggiornamento ha restituito HTTP %1$d. Riprova più tardi.</string>
+    <string name="update_invalid">Le informazioni sull’aggiornamento non sono valide o il server ha reindirizzato la richiesta. Nessun download aperto.</string>
+    <string name="update_network">Impossibile collegarsi al server di aggiornamento. Controlla la connessione e riprova.</string>
+    <string name="update_open_failed">Impossibile aprire Google Play o il browser.</string>
+</resources>

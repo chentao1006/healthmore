@@ -29,6 +29,9 @@ internal fun localizedUnit(unit:String,language:String,custom:Boolean=false):Str
         "ja"->mapOf("bpm" to "回/分","/min" to "回/分","min" to "分","h" to "時間","steps" to "歩","count" to "回","floors" to "階","pushes" to "回","strokes" to "回","drinks" to "杯","score" to "点","index" to "指数","rpm" to "回転/分","steps/min" to "歩/分")
         "ko"->mapOf("bpm" to "회/분","/min" to "회/분","min" to "분","h" to "시간","steps" to "걸음","count" to "회","floors" to "층","pushes" to "회","strokes" to "회","drinks" to "잔","score" to "점","index" to "지수","rpm" to "회전/분","steps/min" to "걸음/분")
         "de"->mapOf("bpm" to "/min","/min" to "/min","steps" to "Schritte","count" to "Anzahl","floors" to "Etagen","pushes" to "Schübe","strokes" to "Züge","drinks" to "Gläser","score" to "Punkte","index" to "Index","rpm" to "U/min","steps/min" to "Schritte/min")
+        "fr"->mapOf("bpm" to "bpm","/min" to "/min","steps" to "pas","count" to "nombre","floors" to "étages","pushes" to "poussées","strokes" to "mouvements","drinks" to "verres","score" to "points","index" to "indice","rpm" to "tr/min","steps/min" to "pas/min")
+        "es"->mapOf("bpm" to "lpm","/min" to "/min","steps" to "pasos","count" to "veces","floors" to "pisos","pushes" to "impulsos","strokes" to "brazadas","drinks" to "vasos","score" to "puntos","index" to "índice","rpm" to "rpm","steps/min" to "pasos/min")
+        "it"->mapOf("bpm" to "bpm","/min" to "/min","steps" to "passi","count" to "volte","floors" to "piani","pushes" to "spinte","strokes" to "bracciate","drinks" to "bicchieri","score" to "punti","index" to "indice","rpm" to "giri/min","steps/min" to "passi/min")
         else->emptyMap()
     }
     return localized[unit]?:unit

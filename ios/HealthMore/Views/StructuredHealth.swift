@@ -6,8 +6,7 @@ import Charts
 // Native structured records are not Metric definitions or SwiftData readings.
 // Only user-opened, authorized samples enter the in-memory view.
 func structuredText(_ values:[String])->String {
-  let index=["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:languageTag) ?? 2
-  return values.indices.contains(index) ? values[index]:values[2]
+  return localizedSix(values)
 }
 enum StructuredGroup:String,CaseIterable {
   case activity,sleep,nutrition,heart,hearing,mind,cycle,symptoms,other

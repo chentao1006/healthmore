@@ -255,7 +255,7 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  ReportToggle(label("本地记录","本機記錄","Local records"),cfg.local){update(cfg.copy(local=it))}
  if(connected)ReportToggle(label("系统健康数据","系統健康資料","System health data"),cfg.system){if(it)confirmSystem=true else update(cfg.copy(system=false))}
  header(label("选项","選項","Options"))
- Row(Modifier.horizontalScroll(rememberScrollState())){listOf("" to label("跟随应用","跟隨應用","App language"),"zh-Hans" to "简体中文","zh-Hant" to "繁體中文","en" to "English","ja" to "日本語","ko" to "한국어","de" to "Deutsch").forEach{(locale,title)->FilterChip(cfg.locale==locale,{update(cfg.copy(locale=locale))},{Text(title)})}}
+ Row(Modifier.horizontalScroll(rememberScrollState())){listOf("" to label("跟随应用","跟隨應用","App language"),"zh-Hans" to "简体中文","zh-Hant" to "繁體中文","en" to "English","ja" to "日本語","ko" to "한국어","de" to "Deutsch","fr" to "Français","es" to "Español","it" to "Italiano").forEach{(locale,title)->FilterChip(cfg.locale==locale,{update(cfg.copy(locale=locale))},{Text(title)})}}
  ReportToggle(label("包含备注","包含備註","Include notes"),cfg.notes){update(cfg.copy(notes=it))}
  ReportToggle(label("保留最近文件","保留最近檔案","Keep recent files"),cfg.retain){update(cfg.copy(retain=it))}
  if(cfg.kind==ReportKind.PDF || cfg.kind==ReportKind.PNG){ReportToggle(label("趋势","趨勢","Trends"),cfg.trend){update(cfg.copy(trend=it))}}

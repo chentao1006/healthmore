@@ -9,13 +9,21 @@ let languageTag: String = {
   return normalized.components(separatedBy: "-").first ?? "en"
 }()
 let language: Int = languageTag == "zh-Hans" ? 0 : languageTag == "zh-Hant" ? 1 : 2
-let translations: [String: String] = {
+let translationTables: [String: [String: String]] = {
   guard let url = Bundle.main.url(forResource: "translations", withExtension: "json"),
     let data = try? Data(contentsOf: url),
     let all = try? JSONDecoder().decode([String: [String: String]].self, from: data)
   else { return [:] }
-  return all[languageTag] ?? [:]
+  return all
 }()
+let translations = translationTables[languageTag] ?? [:]
+func localizedEnglish(_ key:String, locale:String = languageTag) -> String {
+  translationTables[locale]?[key] ?? key
+}
+func localizedSix(_ values:[String], locale:String = languageTag) -> String {
+  if let i = ["zh-Hans","zh-Hant","en","ja","ko","de"].firstIndex(of:locale), values.indices.contains(i) { return values[i] }
+  return localizedEnglish(values[2],locale:locale)
+}
 func tr(_ zh: String, _ tw: String, _ en: String) -> String {
   if language < 2 { return [zh, tw][language] }
   return translations[en] ?? en
@@ -61,6 +69,12 @@ func metricDisplayUnit(_ unit: String, metric: Metric? = nil, localeTag: String 
   if localeTag == "zh-Hans" || localeTag == "zh-Hant" {
     return chinese[unit]?[localeTag == "zh-Hans" ? 0 : 1] ?? unit
   }
+  let extended:[String:[String:String]] = [
+    "fr":["bpm":"bpm","/min":"/min","steps":"pas","count":"nombre","floors":"étages","pushes":"poussées","strokes":"mouvements","drinks":"verres","score":"points","index":"indice","rpm":"tr/min","steps/min":"pas/min"],
+    "es":["bpm":"lpm","/min":"/min","steps":"pasos","count":"veces","floors":"pisos","pushes":"impulsos","strokes":"brazadas","drinks":"vasos","score":"puntos","index":"índice","rpm":"rpm","steps/min":"pasos/min"],
+    "it":["bpm":"bpm","/min":"/min","steps":"passi","count":"volte","floors":"piani","pushes":"spinte","strokes":"bracciate","drinks":"bicchieri","score":"punti","index":"indice","rpm":"giri/min","steps/min":"passi/min"],
+  ]
+  if let table=extended[localeTag] { return table[unit] ?? unit }
   let native: [String: [String]] = [
     "bpm":["回/分","회/분","/min"], "/min":["回/分","회/분","/min"],
     "s":["秒","초","s"], "min":["分","분","min"], "h":["時間","시간","h"],

@@ -74,7 +74,7 @@ private enum LockCopy: String {
     }
   }
   var text: String {
-    strings[["zh-Hans":0,"zh-Hant":1,"en":2,"ja":3,"ko":4,"de":5][languageTag] ?? 2]
+    localizedSix(strings)
   }
 }
 

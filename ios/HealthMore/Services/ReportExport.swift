@@ -146,7 +146,7 @@ struct ReportDefinitions:Sendable {
 }
 extension ReportSnapshot {
   @MainActor static func definitions(metrics:[Metric],rule:ReportRule)->ReportDefinitions {
-    let locale = rule.language.isEmpty ? (["zh-Hans","zh-Hant","en","ja","ko","de"].contains(languageTag) ? languageTag:"en") : rule.language
+    let locale = rule.language.isEmpty ? (["zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it"].contains(languageTag) ? languageTag:"en") : rule.language
     return .init(locale:locale,models:metrics.map {
       ReportDefinition(id:$0.id,name:Metric.nativeDisplayTitles[$0.id]?[locale] ?? reportName($0.name,locale:locale),category:$0.categoryKey,canonical_unit:$0.unit,value_type:"decimal",fields:$0.fields,policy:reportAggregationPolicies[$0.id] ?? "latest",category_name:reportName($0.group,locale:locale))
     })
@@ -221,7 +221,7 @@ struct ReportRenderer {
     self.grouped=Dictionary(grouping:snapshot.measurements,by:{$0.metric_id})
   }
   func label(_ zh:String,_ tw:String,_ en:String,_ ja:String,_ ko:String,_ de:String)->String {
-    switch snapshot.locale {case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:en}
+    switch snapshot.locale {case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:localizedEnglish(en,locale:snapshot.locale)}
   }
   var title:String {
     switch rule.template {
@@ -290,6 +290,10 @@ struct ReportRenderer {
       "locale":["语言","語言","言語","언어","Sprache"],"exported_at":["导出时间","匯出時間","書き出し時刻","내보낸 시간","Exportzeit"],"range_start":["起始日期","起始日期","開始日","시작일","Startdatum"],"range_end_exclusive":["结束日期（不含）","結束日期（不含）","終了日（含まない）","종료일(미포함)","Enddatum (exklusiv)"],
       "unavailable_system_metrics":["未完成系统查询","未完成系統查詢","未完了のシステム照会","미완료 시스템 조회","Unvollständige Systemabfragen"],"notes_included":["包含备注","包含備註","メモを含む","메모 포함","Notizen enthalten"],"system_data_included":["包含系统数据","包含系統資料","システムデータを含む","시스템 데이터 포함","Systemdaten enthalten"],"wide_interval":["时间对齐","時間對齊","時間の整列","시간 정렬","Zeitausrichtung"],"period_start":["期间开始","期間開始","期間開始","기간 시작","Periodenbeginn"],"interval":["期间","期間","期間","기간","Zeitraum"]
     ]
+    if ["fr","es","it"].contains(snapshot.locale) {
+      let labels:[String:String]=["record_id":"Record ID","metric_id":"Metric ID","metric_name":"Metric name","name":"Name","category":"Category","measured_at":"Measured at (UTC)","timezone":"Time zone","value_type":"Value type","value":"Value","unit":"Unit","normalized_value":"Normalized value","normalized_unit":"Normalized unit","secondary_value":"Secondary value","secondary_normalized_value":"Normalized secondary value","condition":"Condition","source":"Source","aggregation":"Aggregation","note":"Note","notes":"Notes","canonical_unit":"Normalized unit","components":"Components","count":"Records","latest_date":"Latest date","latest_value":"Latest value","latest_secondary":"Latest secondary value","min":"Minimum","max":"Maximum","mean":"Average","format":"Format","schema_version":"Schema version","locale":"Language","exported_at":"Exported at","range_start":"Start date","range_end_exclusive":"End date (exclusive)","unavailable_system_metrics":"Unavailable system metrics","notes_included":"Notes included","system_data_included":"System data included","wide_interval":"Time alignment","period_start":"Period start","interval":"Period"]
+      if let name=labels[key] { return localizedEnglish(name,locale:snapshot.locale) }
+    }
     guard let i=["zh-Hans","zh-Hant","ja","ko","de"].firstIndex(of:snapshot.locale) else{return key}
     if let text=table[key]?[i]{return text}
     if key.hasSuffix("_secondary"){return String(key.dropLast("_secondary".count))+" · "+sheetLabel("secondary_value")}
@@ -881,7 +885,7 @@ struct ReportRenderer {
     return pages
   }
   func pngPageLabel(_ index:Int,total:Int)->String {
-    label("第 \(index) / \(total) 张","第 \(index) / \(total) 張","Image \(index) of \(total)","\(index) / \(total) 枚","\(index) / \(total)장","Bild \(index) von \(total)")
+    ["fr","es","it"].contains(snapshot.locale) ? localizedEnglish(#"Image \(index) of \(total)"#,locale:snapshot.locale).replacingOccurrences(of:#"\(index)"#,with:String(index)).replacingOccurrences(of:#"\(total)"#,with:String(total)) : label("第 \(index) / \(total) 张","第 \(index) / \(total) 張","Image \(index) of \(total)","\(index) / \(total) 枚","\(index) / \(total)장","Bild \(index) von \(total)")
   }
   func png(_ page:PNGPage,index:Int,total:Int) throws -> Data {
     try Task.checkCancellation()
@@ -1169,7 +1173,7 @@ private extension Data {
         let renderer=ReportRenderer(snapshot:snap,rule:rule,preferred:[:],factors:factor)
         let url=root.appending(path:"fixture."+fmt.rawValue);try? FileManager.default.removeItem(at:url);try renderer.write(to:url)
       }
-      for tag in ["zh-Hans","zh-Hant","en","ja","ko","de"]{
+      for tag in ["zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it"]{
         var localeRule=rule;localeRule.language=tag;localeRule.format = .pdf
         let localized=ReportSnapshot.capture(metrics:metrics,rows:local,health:health,rule:localeRule,start:nil,end:iso.date(from:"2026-12-30T00:00:00Z")!)
         for fmt in [ReportFormat.pdf,.md,.xlsx] {

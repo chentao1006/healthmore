@@ -329,7 +329,7 @@ enum ReminderText {
         case .notificationBody: words=["该记录健康数据了。","該記錄健康資料了。","It's time to record your health data.","健康データを記録する時間です。","건강 데이터를 기록할 시간입니다.","Zeit, Ihre Gesundheitsdaten zu erfassen."]
         case .missingMetric: words=["指标当前不可用","指標目前無法使用","Metric is currently unavailable","この項目は現在利用できません","현재 사용할 수 없는 지표입니다","Messwert derzeit nicht verfügbar"]
         }
-        return words[["zh-Hans":0,"zh-Hant":1,"en":2,"ja":3,"ko":4,"de":5][languageTag] ?? 2]
+        return localizedSix(words)
     }
 }
 

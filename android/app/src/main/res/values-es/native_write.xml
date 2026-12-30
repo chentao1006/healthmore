@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="native_write_destination">Se guarda solo en Health Connect. Esta medición no admite notas.</string>
+    <string name="native_write_unsupported">Esta medición del sistema no se puede introducir aquí.</string>
+    <string name="native_write_denied">Se requiere acceso de lectura y escritura a Health Connect. No se ha guardado ningún registro.</string>
+    <string name="native_write_unavailable">Health Connect no está disponible. No se ha guardado ningún registro.</string>
+    <string name="native_write_failed">No se pudo guardar el registro. Inténtalo de nuevo.</string>
+    <string name="native_invalid_value">Comprueba la medición y su unidad. No se ha guardado nada.</string>
+    <string name="native_source_access">Los recuentos corresponden a los registros cargados. Gestiona los datos del sistema en Health Connect. Aquí solo se pueden editar registros locales.</string>
+    <string name="native_show_all_data">Mostrar todos los datos</string>
+    <string name="native_all_data">Todos los datos registrados</string>
+    <string name="native_history_edit">Editar</string>
+    <string name="native_history_done">OK</string>
+    <string name="native_history_unavailable">Los registros originales no están disponibles para este indicador o no se ha concedido el permiso.</string>
+    <string name="native_history_since">Registros accesibles desde</string>
+    <string name="native_history_error">No se pudieron leer todos los registros del sistema.</string>
+    <string name="native_history_retry">Reintentar</string>
+    <string name="native_history_more">Cargar más</string>
+    <string name="native_history_source">Fuente</string>
+    <string name="native_history_read_only">Registro del sistema · solo lectura. Gestiónalo en Health Connect.</string>
+    <string name="native_interval_start">Hora de inicio</string>
+    <string name="native_interval_sample_start">Hora de muestra / inicio</string>
+    <string name="native_interval_end">Hora de fin</string>
+    <string name="native_interval_choose">Elegir fecha y hora</string>
+    <string name="native_interval_required">Selecciona ambos extremos reales. El fin debe ser posterior al inicio y no puede estar en el futuro.</string>
+</resources>

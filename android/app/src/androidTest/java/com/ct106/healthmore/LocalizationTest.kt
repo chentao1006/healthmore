@@ -16,7 +16,10 @@ class LocalizationTest {
         for ((language,weight,summary) in listOf(
             Triple("ja","体重","概要"),
             Triple("ko","체중","요약"),
-            Triple("de","Gewicht","Zusammenfassung")
+            Triple("de","Gewicht","Zusammenfassung"),
+            Triple("fr","Poids","Résumé"),
+            Triple("es","Peso","Resumen"),
+            Triple("it","Peso","Riepilogo")
         )) {
             val config=Configuration(context.resources.configuration)
             config.setLocales(LocaleList(Locale.forLanguageTag(language)))
@@ -24,14 +27,14 @@ class LocalizationTest {
             assertEquals(249,rows.size)
             assertEquals(100,rows.count { it.supplemental })
             assertTrue(rows.filter { it.supplemental }.all { !metricAbout(it).isNullOrBlank() })
-            assertNull(metricAbout(rows.single { it.id == "weight" }))
+            assertFalse(metricAbout(rows.single { it.id == "weight" }).isNullOrBlank())
             assertEquals(weight,rows.single { it.id=="weight" }.title)
             assertEquals(summary,t("摘要","摘要","Summary"))
             assertTrue(rows.single { it.id=="weight" }.search.contains(weight))
             assertTrue(importedSummary(12,3).contains("12"))
             assertTrue(importedSummary(12,3).contains("3"))
         }
-        for(language in listOf("zh-Hans","zh-Hant","en","ja","ko","de")) {
+        for(language in listOf("zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it")) {
             val config=Configuration(context.resources.configuration)
             config.setLocales(LocaleList(Locale.forLanguageTag(language)))
             val rows=catalog(context.createConfigurationContext(config))

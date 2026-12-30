@@ -37,7 +37,8 @@ for locale in L:
  share=SITE/share_path(locale);share.parent.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory() as tmp:
   crop=Path(tmp)/'crop.png'
-  subprocess.run(['sips','--cropToHeightWidth','614','1170','--cropOffset','940','0',str(SITE/png_path(locale,'ios','08-summary')),'--out',str(crop)],check=True,stdout=subprocess.DEVNULL)
+  w,h=image_size(locale,'ios','08-summary'); ch=round(w*630/1200); offset=min(h-ch,round(h*0.33))
+  subprocess.run(['sips','--cropToHeightWidth',str(ch),str(w),'--cropOffset',str(offset),'0',str(SITE/png_path(locale,'ios','08-summary')),'--out',str(crop)],check=True,stdout=subprocess.DEVNULL)
   subprocess.run(['sips','--resampleHeightWidth','630','1200','--setProperty','format','jpeg','--setProperty','formatOptions','85',str(crop),'--out',str(share)],check=True,stdout=subprocess.DEVNULL)
 
 # Preserve older direct image URLs for cached website/OG cards; the current pages never use these aliases.
@@ -46,7 +47,7 @@ for plat,img in IMAGES:
 for name in ('icon-light.png','icon-dark.png','favicon-light.png','favicon-dark.png'):
  shutil.copy2(ROOT/'docs/branding'/name,SITE/'assets'/name)
 # Root selects first supported browser language; explicit locale pages never redirect.
-JS='''<script>(()=>{try{const a=['zh-Hans','zh-Hant','en','ja','ko','de'];const q=new URLSearchParams(location.search).get('lang');const map=x=>{if(!x)return '';let s=x.toLowerCase();if(s.startsWith('zh'))return /hant|tw|hk|mo/.test(s)?'zh-Hant':'zh-Hans';return a.find(y=>y.toLowerCase()===s||y.toLowerCase()===s.split('-')[0])||''};let l=map(q)||map(localStorage.getItem('healthmore-language'))||map(localStorage.getItem('healthset-language'))||(navigator.languages||[navigator.language]).map(map).find(Boolean)||'en';location.replace('./'+l+'/'+location.hash)}catch(e){}})()</script>'''
+JS='''<script>(()=>{try{const a=['zh-Hans','zh-Hant','en','ja','ko','de','fr','es','it'];const q=new URLSearchParams(location.search).get('lang');const map=x=>{if(!x)return '';let s=x.toLowerCase();if(s.startsWith('zh'))return /hant|tw|hk|mo/.test(s)?'zh-Hant':'zh-Hans';return a.find(y=>y.toLowerCase()===s||y.toLowerCase()===s.split('-')[0])||''};let l=map(q)||map(localStorage.getItem('healthmore-language'))||map(localStorage.getItem('healthset-language'))||(navigator.languages||[navigator.language]).map(map).find(Boolean)||'en';location.replace('./'+l+'/'+location.hash)}catch(e){}})()</script>'''
 WEB_ANALYTICS='''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b5dd93110d1040ba8a8855440dcf1df1"}'></script><!-- End Cloudflare Web Analytics -->'''
 REMEMBER='''<script>document.querySelectorAll('[data-language]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('healthmore-language',a.dataset.language)}catch(e){}}))</script>'''
 def cards(items, cls='cards'):
@@ -68,7 +69,7 @@ def page(locale,i,root=False,alias=False):
   if i in (1,3):content+=f'<p class="context-link"><a href="{href(locale,4)}">{E(LAB[locale]["link"])} →</a></p>'
   content+='</section>'
  share_url=BASE+'/'+share_path(locale); image_alt=LAB[locale]['image_alt']
- og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE'}
+ og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE','fr':'fr_FR','es':'es_ES','it':'it_IT'}
  meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}">'
  website={'@type':'WebSite','@id':BASE+'/#website','name':'HealthMore','alternateName':'健康益','url':BASE+'/'}
  webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':1200,'height':630,'caption':image_alt}}
@@ -99,4 +100,4 @@ for l in L:
   rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+path)}</loc>'+sitemap_alternates(path)+images+'</url>')
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(rows)+'</urlset>')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /ios/\nDisallow: /android/\nDisallow: /shared/\nDisallow: /scripts/\nDisallow: /docs/\nSitemap: {BASE}/sitemap.xml\n')
-print('Generated 32 HTML pages, 24 localized WebP/PNG screenshots, 6 actual-capture share images, sitemap and robots.')
+print(f'Generated {2+len(L)*len(PAGES)} HTML pages, {len(L)*len(IMAGES)} localized WebP/PNG screenshots, {len(L)} actual-capture share images, sitemap and robots.')

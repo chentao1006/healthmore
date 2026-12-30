@@ -63,7 +63,8 @@ private val words=mapOf(
 )
 internal fun reportWord(s:ReportSnapshot,key:String):String {
  val index=when(reportLocaleCode(s)){"zh-Hans"->1;"zh-Hant"->2;"ja"->3;"ko"->4;"de"->5;else->0}
- return words[key]?.get(index)?:key
+ val english=words[key]?.get(0)?:key
+ return if(reportLocaleCode(s) in listOf("fr","es","it"))localizedEnglish(english,reportLocaleCode(s)) else words[key]?.get(index)?:key
 }
 internal fun reportCoverage(s:ReportSnapshot)=if(s.coverage=="System health: permission/provider coverage may be partial.")reportWord(s,"coverage")else s.coverage
 internal fun reportDate(s:ReportSnapshot,date:LocalDate)=date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(s.locale))

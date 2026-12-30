@@ -70,7 +70,7 @@ struct ReportView: View {
     return URL.applicationSupportDirectory.appending(path:"ReportExports",directoryHint:.isDirectory)
   }
   private func loc(_ zh:String,_ tw:String,_ en:String,_ ja:String,_ ko:String,_ de:String)->String {
-    switch languageTag {case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:en}
+    switch languageTag {case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:localizedEnglish(en)}
   }
   var body:some View {
     NavigationStack {
@@ -240,7 +240,7 @@ private struct ReportConfiguration:View {
   @State private var showError=false
   @State private var job:Task<Void,Never>?
   private func l(_ zh:String,_ tw:String,_ en:String,_ ja:String,_ ko:String,_ de:String)->String {
-    switch languageTag{case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:en}
+    switch languageTag{case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:localizedEnglish(en)}
   }
   private var available:[Metric] {
     // Only currently visible metric definitions are supplied to this report
@@ -353,7 +353,7 @@ private struct ReportConfiguration:View {
   }
   @ViewBuilder private var optionsSection: some View {
         Section(l("报告选项","報告選項","Report options","レポート設定","보고서 옵션","Berichtoptionen")){
-          Picker(l("语言","語言","Language","言語","언어","Sprache"),selection:$rule.language){Text(l("跟随系统","跟隨系統","Follow system","システムに従う","시스템 따르기","Systemsprache")).tag("");ForEach(["zh-Hans","zh-Hant","en","ja","ko","de"],id:\.self){tag in Text(Locale(identifier:tag).localizedString(forIdentifier:tag) ?? tag).tag(tag)}}.accessibilityIdentifier("report-language")
+          Picker(l("语言","語言","Language","言語","언어","Sprache"),selection:$rule.language){Text(l("跟随系统","跟隨系統","Follow system","システムに従う","시스템 따르기","Systemsprache")).tag("");ForEach(["zh-Hans","zh-Hant","en","ja","ko","de","fr","es","it"],id:\.self){tag in Text(Locale(identifier:tag).localizedString(forIdentifier:tag) ?? tag).tag(tag)}}.accessibilityIdentifier("report-language")
           if [.pdf,.md,.png].contains(rule.format){
             Picker(l("单位","單位","Units","単位","단위","Einheiten"),selection:$rule.units){
               Text(l("原始单位","原始單位","Original","元の単位","원래 단위","Original")).tag("original")
@@ -475,11 +475,11 @@ private struct ReportConfiguration:View {
     case .healthReadFailed:
       return l("未能读取所选系统健康数据。请检查健康连接和读取权限，或仅导出本地记录。","未能讀取所選系統健康資料。請檢查健康連線和讀取權限，或僅匯出本機記錄。","Unable to read the selected Apple Health data. Check the connection and read permissions, or export local records only.","選択したヘルスケアデータを読み取れません。接続と読み取り権限を確認するか、ローカル記録のみを書き出してください。","선택한 Apple 건강 데이터를 읽을 수 없습니다. 연결 및 읽기 권한을 확인하거나 로컬 기록만 내보내세요.","Die ausgewählten Apple-Health-Daten konnten nicht gelesen werden. Verbindung und Leserechte prüfen oder nur lokale Datensätze exportieren.")
     case .workbookRows(let actual,let limit):
-      return l("工作表有 \(actual) 行（含表头），Excel 最多支持 \(limit) 行。请缩小日期范围，或使用 CSV/JSON。","工作表有 \(actual) 列（含表頭），Excel 最多支援 \(limit) 列。請縮小日期範圍，或使用 CSV/JSON。","The worksheet has \(actual) rows including its header; Excel supports at most \(limit). Narrow the dates or use CSV/JSON.","シートはヘッダーを含め \(actual) 行で、Excel の上限は \(limit) 行です。期間を短くするか CSV/JSON を使用してください。","워크시트에 헤더 포함 \(actual)행이 있으며 Excel은 최대 \(limit)행입니다. 기간을 줄이거나 CSV/JSON을 사용하세요.","Das Blatt hat \(actual) Zeilen einschließlich Überschrift; Excel unterstützt höchstens \(limit). Zeitraum verkleinern oder CSV/JSON verwenden.")
+      return ["fr","es","it"].contains(languageTag) ? localizedEnglish(#"The worksheet has \(actual) rows including its header; Excel supports at most \(limit). Narrow the dates or use CSV/JSON."#).replacingOccurrences(of:#"\(actual)"#,with:String(actual)).replacingOccurrences(of:#"\(limit)"#,with:String(limit)) : l("工作表有 \(actual) 行（含表头），Excel 最多支持 \(limit) 行。请缩小日期范围，或使用 CSV/JSON。","工作表有 \(actual) 列（含表頭），Excel 最多支援 \(limit) 列。請縮小日期範圍，或使用 CSV/JSON。","The worksheet has \(actual) rows including its header; Excel supports at most \(limit). Narrow the dates or use CSV/JSON.","シートはヘッダーを含め \(actual) 行で、Excel の上限は \(limit) 行です。期間を短くするか CSV/JSON を使用してください。","워크시트에 헤더 포함 \(actual)행이 있으며 Excel은 최대 \(limit)행입니다. 기간을 줄이거나 CSV/JSON을 사용하세요.","Das Blatt hat \(actual) Zeilen einschließlich Überschrift; Excel unterstützt höchstens \(limit). Zeitraum verkleinern oder CSV/JSON verwenden.")
     case .workbookColumns(let actual,let limit):
-      return l("工作表有 \(actual) 列，Excel 最多支持 \(limit) 列。请减少指标、改用长表或 CSV/JSON。","工作表有 \(actual) 欄，Excel 最多支援 \(limit) 欄。請減少指標、改用長表或 CSV/JSON。","The worksheet has \(actual) columns; Excel supports at most \(limit). Select fewer metrics, use a long table or CSV/JSON.","シートは \(actual) 列で、Excel の上限は \(limit) 列です。指標を減らすか縦長表、CSV/JSON を使用してください。","워크시트에 \(actual)열이 있으며 Excel은 최대 \(limit)열입니다. 지표를 줄이거나 긴 표 또는 CSV/JSON을 사용하세요.","Das Blatt hat \(actual) Spalten; Excel unterstützt höchstens \(limit). Weniger Messgrößen, eine lange Tabelle oder CSV/JSON verwenden.")
+      return ["fr","es","it"].contains(languageTag) ? localizedEnglish(#"The worksheet has \(actual) columns; Excel supports at most \(limit). Select fewer metrics, use a long table or CSV/JSON."#).replacingOccurrences(of:#"\(actual)"#,with:String(actual)).replacingOccurrences(of:#"\(limit)"#,with:String(limit)) : l("工作表有 \(actual) 列，Excel 最多支持 \(limit) 列。请减少指标、改用长表或 CSV/JSON。","工作表有 \(actual) 欄，Excel 最多支援 \(limit) 欄。請減少指標、改用長表或 CSV/JSON。","The worksheet has \(actual) columns; Excel supports at most \(limit). Select fewer metrics, use a long table or CSV/JSON.","シートは \(actual) 列で、Excel の上限は \(limit) 列です。指標を減らすか縦長表、CSV/JSON を使用してください。","워크시트에 \(actual)열이 있으며 Excel은 최대 \(limit)열입니다. 지표를 줄이거나 긴 표 또는 CSV/JSON을 사용하세요.","Das Blatt hat \(actual) Spalten; Excel unterstützt höchstens \(limit). Weniger Messgrößen, eine lange Tabelle oder CSV/JSON verwenden.")
     case .workbookCell(let actual,let limit):
-      return l("某个单元格包含 \(actual) 个字符，Excel 最多支持 \(limit) 个。请关闭备注导出或改用 CSV/JSON。","某個儲存格包含 \(actual) 個字元，Excel 最多支援 \(limit) 個。請關閉備註匯出或改用 CSV/JSON。","A cell contains \(actual) characters; Excel supports at most \(limit). Exclude notes or use CSV/JSON.","セルに \(actual) 文字あり、Excel の上限は \(limit) 文字です。メモを除外するか CSV/JSON を使用してください。","셀에 \(actual)자가 있으며 Excel은 최대 \(limit)자입니다. 메모를 제외하거나 CSV/JSON을 사용하세요.","Eine Zelle enthält \(actual) Zeichen; Excel unterstützt höchstens \(limit). Notizen ausschließen oder CSV/JSON verwenden.")
+      return ["fr","es","it"].contains(languageTag) ? localizedEnglish(#"A cell contains \(actual) characters; Excel supports at most \(limit). Exclude notes or use CSV/JSON."#).replacingOccurrences(of:#"\(actual)"#,with:String(actual)).replacingOccurrences(of:#"\(limit)"#,with:String(limit)) : l("某个单元格包含 \(actual) 个字符，Excel 最多支持 \(limit) 个。请关闭备注导出或改用 CSV/JSON。","某個儲存格包含 \(actual) 個字元，Excel 最多支援 \(limit) 個。請關閉備註匯出或改用 CSV/JSON。","A cell contains \(actual) characters; Excel supports at most \(limit). Exclude notes or use CSV/JSON.","セルに \(actual) 文字あり、Excel の上限は \(limit) 文字です。メモを除外するか CSV/JSON を使用してください。","셀에 \(actual)자가 있으며 Excel은 최대 \(limit)자입니다. 메모를 제외하거나 CSV/JSON을 사용하세요.","Eine Zelle enthält \(actual) Zeichen; Excel unterstützt höchstens \(limit). Notizen ausschließen oder CSV/JSON verwenden.")
     case .workbookZipLimit:
       return l("工作簿超出当前 XLSX 的 4 GB 文件限制。请分段导出，或改用 CSV/JSON。","活頁簿超出目前 XLSX 的 4 GB 檔案限制。請分段匯出，或改用 CSV/JSON。","The workbook exceeds the current XLSX 4 GB file limit. Export in smaller ranges or use CSV/JSON.","ブックが現在の XLSX の4 GB上限を超えています。期間を分けるか CSV/JSON を使用してください。","통합 문서가 현재 XLSX의 4GB 파일 제한을 초과했습니다. 기간을 나누거나 CSV/JSON을 사용하세요.","Die Arbeitsmappe überschreitet die aktuelle XLSX-Dateigrenze von 4 GB. In kleineren Zeiträumen exportieren oder CSV/JSON verwenden.")
     case .storageFull:

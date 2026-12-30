@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="native_write_destination">Salvato solo in Health Connect. Questa misurazione non supporta le note.</string>
+    <string name="native_write_unsupported">Questa misurazione di sistema non può essere inserita qui.</string>
+    <string name="native_write_denied">È necessario l’accesso in lettura e scrittura a Health Connect. Nessun record salvato.</string>
+    <string name="native_write_unavailable">Health Connect non è disponibile. Nessun record salvato.</string>
+    <string name="native_write_failed">Salvataggio del record non riuscito. Riprova.</string>
+    <string name="native_invalid_value">Verifica la misurazione e la sua unità. Nessun dato salvato.</string>
+    <string name="native_source_access">I conteggi si riferiscono ai record attualmente caricati. Gestisci i record di sistema in Health Connect. Qui puoi modificare solo i record locali.</string>
+    <string name="native_show_all_data">Mostra tutti i dati</string>
+    <string name="native_all_data">Tutti i dati registrati</string>
+    <string name="native_history_edit">Modifica</string>
+    <string name="native_history_done">Fine</string>
+    <string name="native_history_unavailable">I record originali non sono disponibili per questo indicatore o l’accesso non è stato concesso.</string>
+    <string name="native_history_since">Record accessibili dal</string>
+    <string name="native_history_error">Impossibile leggere tutti i record di sistema.</string>
+    <string name="native_history_retry">Riprova</string>
+    <string name="native_history_more">Carica altri</string>
+    <string name="native_history_source">Fonte</string>
+    <string name="native_history_read_only">Record di sistema · sola lettura. Gestiscilo in Health Connect.</string>
+    <string name="native_interval_start">Ora di inizio</string>
+    <string name="native_interval_sample_start">Ora del campione / di inizio</string>
+    <string name="native_interval_end">Ora di fine</string>
+    <string name="native_interval_choose">Scegli data e ora</string>
+    <string name="native_interval_required">Seleziona entrambi gli estremi effettivi. La fine deve essere successiva all’inizio e non può essere nel futuro.</string>
+</resources>

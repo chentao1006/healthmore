@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="meal_context">Contesto del pasto</string>
+    <string name="meal_unspecified">Non specificato</string>
+    <string name="meal_fasting">A digiuno</string>
+    <string name="meal_before">Prima del pasto</string>
+    <string name="meal_after">Dopo il pasto</string>
+</resources>

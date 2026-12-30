@@ -9,7 +9,7 @@ PLAY = "https://play.google.com/store/apps/details?id=com.ct106.healthmore"
 APK = "https://healthmore.ct106.com/download/healthmore.apk"
 # Store URLs are assigned but not publicly available until the stores approve.
 # Localized product display titles for this source checkout; changing these does not update store listing metadata.
-STORE_NAMES = {"zh-Hans": "健康益 - 补充健康指标", "zh-Hant": "健康益 - 補充健康指標"}
+STORE_NAMES = {"zh-Hans": "健康益 - 补全健康记录", "zh-Hant": "健康益 - 補全健康記錄"}
 STORE_STATUS = {
     "zh-Hans": ("免费下载", "App Store 审核中 · Google Play 尚未发布", "下载 Android APK"),
     "zh-Hant": ("免費下載", "App Store 審核中 · Google Play 尚未發布", "下載 Android APK"),
@@ -18,6 +18,11 @@ STORE_STATUS = {
     "ko": ("무료 다운로드", "App Store 심사 중 · Google Play 출시 전", "Android APK 다운로드"),
     "de": ("Kostenloser Download", "App Store in Prüfung · Google Play noch nicht verfügbar", "Android-APK herunterladen"),
 }
+
+from additional_locale_content import ADDITIONAL
+STORE_NAMES.update({"en":"HealthMore - More Health Data","ja":"HealthMore - 健康記録をもっと","ko":"HealthMore - 건강 기록 더하기","de":"HealthMore - Gesundheitswerte"})
+STORE_NAMES.update({language: data["STORE_TITLE"] for language, data in ADDITIONAL.items()})
+STORE_STATUS.update({language: data["STORE_STATUS"] for language, data in ADDITIONAL.items()})
 
 def direct_release():
     """Publish only when the actual release APK and well-formed metadata are present."""

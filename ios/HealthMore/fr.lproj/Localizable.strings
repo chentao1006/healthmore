@@ -1,0 +1,37 @@
+"Widgets and shortcuts" = "Widgets et raccourcis";
+"Show on Home Screen" = "Afficher sur l’écran d’accueil";
+"Edit the widget to choose a metric" = "Touchez et maintenez, puis Modifier le widget";
+"Choose one metric per widget. Others may see local readings. App lock hides them." = "Choisissez un indicateur par widget. D’autres personnes peuvent voir les relevés locaux. Le verrouillage de l’app les masque.";
+"Quick record" = "Saisie rapide";
+"Open metric" = "Ouvrir l’indicateur";
+"Metric" = "Indicateur";
+"Value" = "Valeur";
+"Measurement time" = "Heure de la mesure";
+"Unit code (optional)" = "Code de l’unité (facultatif)";
+"Save measurement" = "Enregistrer la mesure";
+"Latest local measurement" = "Dernière mesure locale";
+"Local measurements between dates" = "Mesures locales entre deux dates";
+"Start date" = "Date de début";
+"End date" = "Date de fin";
+"Check metric, unit, value and dates" = "Vérifiez l’indicateur, l’unité, la valeur et les dates";
+"Open HealthMore. Shortcuts cannot access locked data." = "Ouvrez HealthMore. Raccourcis ne peut pas accéder aux données verrouillées.";
+"No local measurements" = "Aucune mesure locale";
+"Open HealthMore" = "Ouvrir HealthMore";
+"HealthMore" = "HealthMore";
+"Open HealthMore to set up your widget" = "Ouvrez HealthMore pour configurer votre widget";
+"Recent readings and trends" = "Relevés récents et tendances";
+
+"Second value" = "Deuxième valeur";
+
+"Open HealthMore to grant write access to Apple Health before using this shortcut." = "Ouvrez HealthMore pour autoriser l’écriture dans Apple Santé avant d’utiliser ce raccourci.";
+"Record this metric in HealthMore or Apple Health." = "Saisissez cet indicateur dans HealthMore ou Apple Santé.";
+
+"Open HealthMore to view this metric" = "Ouvrez HealthMore pour consulter cet indicateur";
+
+"Widget system metrics" = "Indicateurs système";
+"Widget supplemental metrics" = "Indicateurs complémentaires";
+"Widget custom metrics" = "Indicateurs personnalisés";
+
+"Show record button" = "Afficher le bouton de saisie";
+
+"Widget pinned metrics" = "Favoris";
