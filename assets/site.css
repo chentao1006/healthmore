@@ -30,3 +30,10 @@ body>header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top
 
 /* Contextual SEO guide links remain ordinary accessible links on the existing layout. */
 .context-link{margin:18px 0 0;overflow-wrap:anywhere}.article .context-link{margin-top:24px}.article .lab-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px;margin:24px auto}
+
+/* A recognizable language control with no native disclosure marker (including iOS WebKit). */
+.languages>summary{display:inline-flex;align-items:center;gap:7px;list-style:none;white-space:nowrap;min-height:36px}
+.languages>summary::-webkit-details-marker{display:none}
+.languages>summary::marker{content:""}
+.languages .language-globe{flex:none;color:var(--muted)}
+.languages[open]>summary{background:var(--bg)}
