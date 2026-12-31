@@ -118,6 +118,11 @@ for f in pages:
   assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
   assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
   assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
+  if p.lang.startswith('zh'):
+   code='zh-cn' if p.lang=='zh-Hans' else 'zh-tw'
+   assert any(r.endswith(f'app-store-{code}.svg') for r in p.refs), f
+   assert any(r.endswith(f'google-play-{code}.png') for r in p.refs), f
+
   assert STORE_STATUS[p.lang][1] not in s and 'download-status' not in s,f
   links=[r for r in p.refs if 'download/healthmore.apk' in r]
   assert len(links)==(1 if release else 0),f

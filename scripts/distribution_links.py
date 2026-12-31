@@ -38,9 +38,17 @@ def direct_release():
     assert isinstance(data["releaseNotes"], str)
     return data
 
-def store_badges(prefix):
-    return (f'<a href="{APPLE}"><img src="{prefix}assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> '
-            f'<a href="{PLAY}"><img src="{prefix}assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a>')
+def store_badges(prefix, locale):
+    localized = {"zh-Hans": ("zh-cn", "从 App Store 下载", "去 Google Play 商店下载"),
+                 "zh-Hant": ("zh-tw", "從 App Store 下載", "Google Play 立即下載")}
+    if locale in localized:
+        code, apple_alt, play_alt = localized[locale]
+        apple_asset, play_asset, apple_width = f"app-store-{code}.svg", f"google-play-{code}.png", 109
+    else:
+        apple_asset, play_asset, apple_width = "app-store.png", "google-play.png", 135
+        apple_alt, play_alt = "App Store", "Google Play"
+    return (f'<a href="{APPLE}"><img src="{prefix}assets/badges/{apple_asset}" alt="{apple_alt}" width="{apple_width}" height="40"></a> '
+            f'<a href="{PLAY}"><img src="{prefix}assets/badges/{play_asset}" alt="{play_alt}" width="135" height="40"></a>')
 
 def website_links(locale, prefix):
     title, _, label = STORE_STATUS[locale]
@@ -48,10 +56,10 @@ def website_links(locale, prefix):
     download = (f'<a class="apk-download" href="{prefix}download/healthmore.apk?v={release["versionCode"]}" download>'
                 f'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{escape(label)}</a>') if release else ""
     return (f'<div class="distribution"><p class="download-title">{escape(title)}</p><div class="download-buttons">'
-            f'{store_badges(prefix)}{download}</div></div>')
+            f'{store_badges(prefix, locale)}{download}</div></div>')
 
 def readme_links(locale):
     title, status, label = STORE_STATUS[locale]
     release = direct_release()
     download = f' <a href="{APK}?v={release["versionCode"]}"><img src="assets/badges/android-apk.svg" alt="{escape(label)}" width="135" height="40"></a>' if release else ""
-    return f'<!-- distribution-links:start -->\n**{title}**\n\n{store_badges("")}{download}\n\n{status}\n<!-- distribution-links:end -->\n'
+    return f'<!-- distribution-links:start -->\n**{title}**\n\n{store_badges("", locale)}{download}\n\n{status}\n<!-- distribution-links:end -->\n'
