@@ -118,8 +118,8 @@ for f in pages:
   assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
   assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
   assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
-  if p.lang.startswith('zh'):
-   code='zh-cn' if p.lang=='zh-Hans' else 'zh-tw'
+  if p.lang!='en':
+   code={'zh-Hans':'zh-cn','zh-Hant':'zh-tw'}.get(p.lang,p.lang)
    assert any(r.endswith(f'app-store-{code}.svg') for r in p.refs), f
    assert any(r.endswith(f'google-play-{code}.png') for r in p.refs), f
 
@@ -184,6 +184,10 @@ for l in LOCALES:
  assert 'docs/branding/icon-readme.png' in s and 'docs/branding/icon-dark.png' not in s and 'prefers-color-scheme' not in s.splitlines()[0],f
  assert s.count(APPLE)==1 and s.count(PLAY)==1,f
  assert 'update_android.json' in s and STORE_STATUS[l][1] in s,f
+ if l!='en':
+  code={'zh-Hans':'zh-cn','zh-Hant':'zh-tw'}.get(l,l)
+  assert f'assets/badges/app-store-{code}.svg' in s,f
+  assert f'assets/badges/google-play-{code}.png' in s,f
  assert (APK in s)==bool(release),f
  assert '健康+' not in s,f
  assert str(PUBLIC_SUPPLEMENT_COUNT) in s,f

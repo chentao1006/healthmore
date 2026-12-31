@@ -7,7 +7,7 @@
 <!-- distribution-links:start -->
 **Téléchargement gratuit**
 
-<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store.png" alt="App Store" width="135" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play.png" alt="Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=9"><img src="assets/badges/android-apk.svg" alt="Télécharger l’APK Android" width="135" height="40"></a>
+<a href="https://apps.apple.com/app/id6853467463"><img src="assets/badges/app-store-fr.svg" alt="Télécharger dans l’App Store" width="127" height="40"></a> <a href="https://play.google.com/store/apps/details?id=com.ct106.healthmore"><img src="assets/badges/google-play-fr.png" alt="Disponible sur Google Play" width="135" height="40"></a> <a href="https://healthmore.ct106.com/download/healthmore.apk?v=9"><img src="assets/badges/android-apk.svg" alt="Télécharger l’APK Android" width="135" height="40"></a>
 
 App Store en cours d’examen · Google Play pas encore disponible
 <!-- distribution-links:end -->
