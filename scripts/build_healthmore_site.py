@@ -85,20 +85,40 @@ def page(locale,i,root=False,alias=False):
  share_title=home_title if i==0 else name+' - '+(d['nav'][i] if i<4 else heading)
  share_desc=desc if is_blog else summaries[i]
  og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE','fr':'fr_FR','es':'es_ES','it':'it_IT'}
- meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(share_title)}"><meta property="og:description" content="{E(share_desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:secure_url" content="{share_url}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{SHARE_SIZE}"><meta property="og:image:height" content="{SHARE_SIZE}"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(share_title)}"><meta name="twitter:description" content="{E(share_desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}"><link rel="image_src" href="{share_url}">'
+ meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 or path=="blog/" else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(share_title)}"><meta property="og:description" content="{E(share_desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:secure_url" content="{share_url}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{SHARE_SIZE}"><meta property="og:image:height" content="{SHARE_SIZE}"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(share_title)}"><meta name="twitter:description" content="{E(share_desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}"><link rel="image_src" href="{share_url}">'
+ if is_blog and path!='blog/':
+  post=POSTS[path.split('/')[1]]
+  meta+=f'<meta property="article:published_time" content="{post["date"]}">'
  website={'@type':'WebSite','@id':BASE+'/#website','name':'HealthMore','alternateName':'衡记','url':BASE+'/'}
  webpage={'@type':'WebPage','@id':canon+'#webpage','url':canon,'name':title,'description':desc,'inLanguage':locale,'isPartOf':{'@id':website['@id']},'primaryImageOfPage':{'@type':'ImageObject','url':share_url,'width':SHARE_SIZE,'height':SHARE_SIZE,'caption':image_alt}}
  graph=[website,webpage]
+ if is_blog and path=='blog/':
+  webpage['@type']=['WebPage','CollectionPage']
  if i==0:
   app={'@type':['SoftwareApplication','MobileApplication'],'@id':BASE+'/#app','name':STORE_NAMES.get(locale,'HealthMore'),'alternateName':'HealthMore' if locale.startswith('zh') else '衡记','operatingSystem':['iOS 17 or later','iPadOS 17 or later','Android 10 or later'],'applicationCategory':'HealthApplication','description':desc,'url':canon,'image':share_url,'screenshot':[BASE+'/'+image_path(locale,p,img) for p,img in IMAGES],'inLanguage':list(L),'isAccessibleForFree':True,'featureList':[t for t,_ in d['features']]}
   if direct_release():app.update({'offers':{'@type':'Offer','price':'0','priceCurrency':'USD','url':APK},'downloadUrl':APK})
   webpage['mainEntity']={'@id':app['@id']};graph.append(app)
  else:
-  crumb={'@type':'BreadcrumbList','@id':canon+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':name,'item':BASE+'/'+locale+'/'},{'@type':'ListItem','position':2,'name':heading,'item':canon}]}
+  crumb_items=[{'@type':'ListItem','position':1,'name':name,'item':BASE+'/'+locale+'/'}]
+  if is_blog:
+   crumb_items.append({'@type':'ListItem','position':2,'name':BLOG[locale][0],'item':BASE+'/'+locale+'/blog/'})
+   if path!='blog/':crumb_items.append({'@type':'ListItem','position':3,'name':heading,'item':canon})
+  else:crumb_items.append({'@type':'ListItem','position':2,'name':heading,'item':canon})
+  crumb={'@type':'BreadcrumbList','@id':canon+'#breadcrumb','itemListElement':crumb_items}
   webpage['breadcrumb']={'@id':crumb['@id']};graph.append(crumb)
- if is_blog and path!='blog/':
-  post=POSTS[path.split('/')[1]]
-  graph.append({'@type':'BlogPosting','@id':canon+'#article','headline':heading,'description':desc,'datePublished':post['date'],'inLanguage':locale,'url':canon,'mainEntityOfPage':{'@id':webpage['@id']},'publisher':{'@type':'Organization','name':'HealthMore','url':BASE+'/'},'image':share_url})
+ if is_blog:
+  blog_url=BASE+'/'+locale+'/blog/'
+  # The official product blog is the documented editorial source; no unsupported
+  # attribution to an individual writer or medical practitioner.
+  editorial={'@type':'Organization','@id':BASE+'/#publisher','name':name,'url':BASE+'/','logo':{'@type':'ImageObject','url':share_url,'width':SHARE_SIZE,'height':SHARE_SIZE}}
+  graph.append(editorial)
+  if path=='blog/':
+   blog={'@type':'Blog','@id':blog_url+'#blog','name':name+' '+BLOG[locale][0],'url':blog_url,'description':desc,'inLanguage':locale,'publisher':{'@id':editorial['@id']},'blogPost':[{'@id':blog_url+slug+'/#article','url':blog_url+slug+'/'} for slug,post in sorted(POSTS.items(),key=lambda item:item[1]['date'],reverse=True)]}
+   webpage['mainEntity']={'@id':blog['@id']};graph.append(blog)
+  else:
+   post=POSTS[path.split('/')[1]]
+   article={'@type':'BlogPosting','@id':canon+'#article','headline':heading,'description':desc,'datePublished':post['date'],'inLanguage':locale,'url':canon,'mainEntityOfPage':{'@id':webpage['@id']},'isPartOf':{'@type':'Blog','@id':blog_url+'#blog','url':blog_url,'name':name+' '+BLOG[locale][0]},'author':{'@type':'Organization','@id':editorial['@id'],'name':name,'url':BASE+'/'},'publisher':{'@id':editorial['@id']},'image':{'@type':'ImageObject','url':share_url,'width':SHARE_SIZE,'height':SHARE_SIZE}}
+   webpage['mainEntity']={'@id':article['@id']};graph.append(article)
  structured=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
  return '<!doctype html>\n<html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(title)+'</title><meta name="description" content="'+E(desc)+'"><link rel="canonical" href="'+canon+'">'+alternates+meta+'<link rel="stylesheet" href="'+prefix+'assets/site.css?v='+('20270101-blog-v2' if is_blog else '20261231-language')+'"><link rel="icon" href="'+prefix+'assets/favicon-light.png" type="image/png" sizes="64x64"><link rel="icon" href="'+prefix+'assets/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="'+prefix+'assets/icon-light.png">'+(f'<script type="application/ld+json">{structured}</script>' if structured else '')+'</head><body><header><div class="header"><a class="brand" href="'+href(locale,0)+'"><picture class="brand-icon"><source media="(prefers-color-scheme: dark)" srcset="'+prefix+'assets/icon-dark.png"><img src="'+prefix+'assets/icon-light.png" alt="" width="32" height="32"></picture>'+E(name)+'</a><nav>'+nav+'</nav><details class="languages"><summary>'+GLOBE+'<span>'+E(d['label'])+'</span></summary><div>'+langs+'</div></details></div></header><main'+(' class="blog-main"' if is_blog else '')+'>'+content+'<p class="notice">'+E(d['notice'])+'</p></main><footer><div><a href="https://ct106.com">'+E(d['contact'])+'</a><span>© 2026 HealthMore · Tao Chen</span></div><nav>'+nav+'</nav></footer>'+REMEMBER+(JS if root else '')+WEB_ANALYTICS+'</body></html>\n'
 for l,d in L.items():
@@ -115,7 +135,8 @@ rows=[f'<url><loc>{BASE}/</loc>'+sitemap_alternates('')+sitemap_images(['en'])+'
 for l in L:
  for path in PAGES:
   images=sitemap_images([l]) if not path else (''.join(f'<image:image><image:loc>{BASE}/{image_path(l,"ios",img)}</image:loc></image:image>' for img in ['08-summary','11-detail']) if path=='lab-results/' else '')
-  rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+path)}</loc>'+sitemap_alternates(path)+images+'</url>')
+  lastmod=(max(post['date'] for post in POSTS.values()) if path=='blog/' else POSTS[path.split('/')[1]]['date']) if path.startswith('blog/') else None
+  rows.append(f'<url><loc>{X(BASE+"/"+l+"/"+path)}</loc>'+('<lastmod>'+lastmod+'</lastmod>' if lastmod else '')+sitemap_alternates(path)+images+'</url>')
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(rows)+'</urlset>')
 (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /ios/\nDisallow: /android/\nDisallow: /shared/\nDisallow: /scripts/\nDisallow: /docs/\nSitemap: {BASE}/sitemap.xml\n')
 print(f'Generated {2+len(L)*len(PAGES)} HTML pages, {len(L)*len(IMAGES)} localized WebP/PNG screenshots, one actual native icon for share cards, sitemap and robots.')

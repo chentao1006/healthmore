@@ -104,7 +104,7 @@ for f in pages:
  assert p.meta['og:image:type']=='image/png' and p.meta['og:image:width']=='512' and p.meta['og:image:height']=='512' and p.meta['twitter:card']=='summary'
  assert [x['href'] for x in p.links if x.get('rel')=='image_src']==[share_url],f
  schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s).group(1))
- graph=schema['@graph'];webpage=next(x for x in graph if x['@type']=='WebPage')
+ graph=schema['@graph'];webpage=next(x for x in graph if 'WebPage' in x['@type'])
  assert webpage['url']==canon and webpage['name']==title and webpage['description']==p.meta['description'] and webpage['inLanguage']==p.lang
  assert webpage['primaryImageOfPage']['url']==share_url and webpage['primaryImageOfPage']['width']==webpage['primaryImageOfPage']['height']==512,f
  assert not any(k in s for k in ('"aggregateRating"','"reviewRating"','"ratingValue"')),f
@@ -131,7 +131,13 @@ for f in pages:
   if release:assert links[0].endswith(f'?v={release["versionCode"]}'),f
  else:
   crumb=next(x for x in graph if x['@type']=='BreadcrumbList')
-  assert crumb['itemListElement'][1]['item']==canon and crumb['itemListElement'][0]['item']==BASE+'/'+p.lang+'/'
+  assert crumb['itemListElement'][-1]['item']==canon and crumb['itemListElement'][0]['item']==BASE+'/'+p.lang+'/'
+  if is_blog:
+   assert crumb['itemListElement'][1]['item']==BASE+'/'+p.lang+'/blog/' and crumb['itemListElement'][1]['name']==BLOG[p.lang][0],f
+   assert len(crumb['itemListElement'])==(2 if path=='blog/' else 3),f
+   assert [item['position'] for item in crumb['itemListElement']]==list(range(1,len(crumb['itemListElement'])+1)),f
+   publisher=next(x for x in graph if x['@type']=='Organization')
+   assert publisher['name']==L[p.lang]['name'] and publisher['url']==BASE+'/' and publisher['logo']['url']==share_url,f
   if not (is_blog and path!='blog/'):assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
  if idx in (0,1,3):
   assert BASE+'/'+p.lang+'/lab-results/' in {urljoin(canon,a.get('href','')) for a in p.anchors},f
@@ -144,6 +150,10 @@ for f in pages:
   assert 'class="blog-main"' in s and '20270101-blog-v2' in s,f
  if is_blog and path=='blog/':
   assert 'class="blog-list"' in s and s.count('class="blog-card"')==len(POSTS),f
+  assert p.meta['og:type']=='website' and 'article:published_time' not in p.meta and 'CollectionPage' in webpage['@type'],f
+  blog=next(x for x in graph if x['@type']=='Blog')
+  assert blog['url']==canon and blog['inLanguage']==p.lang and blog['publisher']['@id']==publisher['@id'] and webpage['mainEntity']['@id']==blog['@id'],f
+  assert {x['url'] for x in blog['blogPost']}=={canon+slug+'/' for slug in POSTS},f
   for slug,post in POSTS.items():
    abstract=post['abstracts'][p.lang]
    assert '<p class="blog-excerpt">'+abstract.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')+'</p>' in s,f
@@ -163,6 +173,10 @@ for f in pages:
   assert len(apk)==(1 if release else 0),f
   assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
   assert article['headline']==page_meta[2] and article['datePublished']==POSTS[path.split('/')[1]]['date'],f
+  assert p.meta['og:type']=='article' and p.meta['article:published_time']==article['datePublished'],f
+  assert article['inLanguage']==p.lang and article['url']==canon and article['mainEntityOfPage']['@id']==webpage['@id'] and webpage['mainEntity']['@id']==article['@id'],f
+  assert article['author']['@type']=='Organization' and article['author']['name']==L[p.lang]['name'] and article['author']['@id']==publisher['@id']==article['publisher']['@id'],f
+  assert article['image']['url']==share_url and article['isPartOf']['url']==BASE+'/'+p.lang+'/blog/',f
  for ref in p.refs:
   u=urlsplit(ref)
   if u.scheme or ref.startswith('#'):continue
@@ -189,6 +203,9 @@ assert len(urls)==1+len(PAGES)*len(LOCALES)
 assert {u.find('s:loc',NS).text for u in urls}==set(canonical_pages)
 for node in urls:
  url=node.find('s:loc',NS).text
+ if '/blog/' in url:
+  route=url.split('/blog/',1)[1];expected_date=max(post['date'] for post in POSTS.values()) if not route else POSTS[route.rstrip('/')]['date']
+  assert node.find('s:lastmod',NS).text==expected_date,url
  assert {x.attrib['hreflang']:x.attrib['href'] for x in node.findall('xhtml:link',NS)}==clusters[url]
  for img in node.findall('image:image/image:loc',NS):
   assert (SITE/urlsplit(img.text).path.lstrip('/')).is_file(),img.text

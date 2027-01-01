@@ -64,9 +64,23 @@ POSTS = {
 }
 CORE_PAGES = ['', 'guide/', 'privacy/', 'support/', 'lab-results/']
 PAGES = CORE_PAGES + ['blog/'] + [f'blog/{slug}/' for slug in POSTS]
+# Search descriptions identify the section and its actual editorial subject.
+BLOG_SEO = {
+ 'zh-Hans':'衡记博客，分享化验单整理、健康指标记录、历史数据回顾与补充、自定义指标等实用方法。',
+ 'zh-Hant':'衡記部落格，分享檢驗報告整理、健康指標紀錄、歷史資料回顧，以及補充與自訂指標的實用方法。',
+ 'en':'Read the HealthMore blog for practical guides to organizing lab reports, logging health measurements and reviewing your recorded data.',
+ 'ja':'HealthMoreのブログ。検査報告書の整理、健康指標の記録、補足項目やカスタム項目の使い方、履歴の振り返りを紹介します。',
+ 'ko':'HealthMore 블로그에서 검사 결과 정리, 건강 지표 기록, 보충 및 사용자 지정 지표 활용과 기록 확인 방법을 살펴보세요.',
+ 'de':'Im HealthMore-Blog finden Sie praktische Anleitungen zum Ordnen von Laborbefunden, Erfassen von Gesundheitswerten und Nachschlagen Ihrer Daten.',
+ 'fr':'Retrouvez sur le blog HealthMore des conseils pour organiser vos résultats de laboratoire, saisir vos indicateurs et consulter vos données de santé.',
+ 'es':'En el blog de HealthMore encontrarás guías para organizar resultados de laboratorio, registrar indicadores y consultar tus datos de salud.',
+ 'it':'Nel blog di HealthMore trovi guide pratiche per organizzare i referti di laboratorio, registrare gli indicatori e consultare i tuoi dati di salute.',
+}
 def metadata(locale, path):
     if path == 'blog/':
-        _,title,desc,_,_ = BLOG[locale]
+        label,title,_,_,_ = BLOG[locale]
+        title=label+('：' if locale.startswith('zh') else ' – ')+title
+        desc=BLOG_SEO[locale]
     else:
         title,desc,_ = POSTS[path.split('/')[1]]['locales'][locale]
     return title,desc,title
