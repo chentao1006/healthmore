@@ -1393,6 +1393,42 @@ extension Flows {
 }
 
 extension Flows {
+  func testHealthStyleGlucoseEditorDark() {
+    XCUIDevice.shared.appearance = .dark
+    defer { XCUIDevice.shared.appearance = .light }
+    app.launchArguments = ["-uiTest", "-uiDark", "-uiRecordPreview", "-fixtures", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+    app.launch()
+    tap("open-GLU")
+    tap("add")
+    let value = app.textFields["input"]
+    XCTAssertTrue(value.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["record-metric-title"].exists)
+    XCTAssertFalse(button("save").isEnabled)
+    XCTAssertTrue(app.descendants(matching: .any)["record-date"].firstMatch.exists)
+    XCTAssertFalse(app.descendants(matching: .any)["record-time"].firstMatch.exists) // one combined date/time row
+    XCTAssertTrue(button("meal-context").exists)
+    XCTAssertTrue(button("unit").exists)
+    let label = app.staticTexts["record-value-label"]
+    XCTAssertTrue(label.exists)
+    XCTAssertGreaterThan(label.frame.width, 20)
+    XCTAssertLessThanOrEqual(label.frame.maxX, value.frame.minX + 1)
+    shot("health-style-glucose-editor-dark")
+    value.tap(); value.typeText("5.6")
+    XCTAssertEqual(value.value as? String, "5.6")
+    XCTAssertTrue(label.exists)
+    XCTAssertGreaterThan(label.frame.width, 20)
+    XCTAssertLessThanOrEqual(label.frame.maxX, value.frame.minX + 1)
+    XCTAssertTrue(button("save").isEnabled)
+    value.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3))
+    XCTAssertFalse(button("save").isEnabled)
+    value.typeText("5.6")
+    XCTAssertTrue(button("save").isEnabled)
+    tap("meal-context"); tap("餐后")
+    XCTAssertTrue(button("add-native-note").exists)
+    tap("add-native-note")
+    XCTAssertTrue(app.descendants(matching:.any)["note"].firstMatch.exists)
+    tap("cancel")
+  }
   func testEditorFirstKeyAndDraftFocus() {
     app.launchArguments = ["-uiTest", "-labFixtures", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
     app.launch()
@@ -1400,6 +1436,9 @@ extension Flows {
     tap("add")
     let input = app.textFields["input"]
     XCTAssertTrue(input.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["record-metric-title"].exists)
+    XCTAssertFalse(button("save").isEnabled)
+    // No tap: the recording sheet must focus the primary value automatically.
     XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
     app.typeText("4")
     XCTAssertEqual(input.value as? String, "4")

@@ -132,9 +132,10 @@ struct DesktopView:View {
           let ink = DesktopMetricPalette.color(categoryKey:item.colorKey ?? "",isSupplemental:item.source == "supplement")
           VStack(alignment:.leading,spacing:5) {
             HStack(spacing:5) {
-              if let symbol=item.iconSymbol {
-                Image(systemName:symbol).font(.subheadline).foregroundStyle(ink).accessibilityHidden(true)
-              }
+              let symbol = item.source == "system"
+                ? DesktopMetricIcon.systemSymbol(id:item.id,categoryKey:item.colorKey ?? "")
+                : DesktopMetricIcon.availableSymbol(item.iconSymbol)
+              Image(systemName:symbol).font(.subheadline).foregroundStyle(ink).accessibilityHidden(true)
               ViewThatFits(in:.horizontal) {
                 Text(item.name).font(.headline).fixedSize(horizontal:true,vertical:false)
                 Text(item.name).font(.subheadline.weight(.semibold)).fixedSize(horizontal:true,vertical:false)

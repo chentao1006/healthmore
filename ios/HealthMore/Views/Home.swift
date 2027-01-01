@@ -27,6 +27,10 @@ func primarySectionTitle(_ title: String) -> some View {
 
 extension Metric {
   var symbol: String {
+    if sourceKind == .system {
+      return DesktopMetricIcon.systemSymbol(id: id, categoryKey: categoryKey)
+    }
+    // Supplemental and user-defined metrics retain their existing visual identity.
     switch categoryKey {
     case "Body": return "figure.stand"
     case "Vitals": return "heart.fill"

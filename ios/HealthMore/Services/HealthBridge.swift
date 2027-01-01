@@ -10,7 +10,7 @@ enum HealthMealContext: String, CaseIterable, Sendable {
   case afterMeal = "after_meal"
   var label: String {
     switch self {
-    case .unspecified: return tr("未标记", "未標記", "Not specified")
+    case .unspecified: return tr("未指明", "未指明", "Not specified")
     case .fasting: return tr("空腹", "空腹", "Fasting")
     case .beforeMeal: return tr("餐前", "餐前", "Before meal")
     case .afterMeal: return tr("餐后", "餐後", "After meal")

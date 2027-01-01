@@ -149,6 +149,32 @@ class ReportExportTest {
   }
   File(out,"benchmark.txt").writeText(timings.joinToString("\n"))
  }
+ @Test fun annualMarkdownContainsEveryRecordEvenForLegacyCompactPreset(){
+  val ctx=InstrumentationRegistry.getInstrumentation().targetContext
+  val zone=ZoneId.of("Asia/Shanghai");val first=LocalDate.of(2026,1,1);val last=LocalDate.of(2026,12,31)
+  val start=first.atStartOfDay(zone).toInstant().toEpochMilli();val end=last.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+  val metrics=catalog(ctx);val hr=metrics.first{it.id=="HR"};val ua=metrics.first{it.id=="UA"}
+  // Three high-frequency readings each day exercise the old opt-in summary path,
+  // including legacy Markdown presets carrying compact=true. Unique timestamps
+  // allow every original row to be counted independently.
+  val daily=List(365){i->Reading(metric=ua.id,raw=1.0+i,unit=ua.unit,value=1.0+i,base=ua.unit,time=start+i*86400000L,note="annual-fixture-$i")}
+  val high=List(365*3){i->Reading(metric=hr.id,raw=60.0+i%5,unit=hr.unit,value=60.0+i%5,base=hr.unit,time=start+(i/3)*86400000L+(i%3)*60000L,note="")}
+  val outside=listOf(daily.first().copy(id=java.util.UUID.randomUUID().toString(),time=start-1,note="outside-before"),daily.first().copy(id=java.util.UUID.randomUUID().toString(),time=end,note="outside-after"))
+  val all=daily+high+outside
+  val cfg=ReportConfig(kind=ReportKind.MARKDOWN,from=first,to=last,range="thisYear",compact=true)
+  val snap=reportSnapshot(all,metrics,cfg,zone,Locale.ENGLISH)
+  assertEquals(1460,snap.rows.size)
+  assertEquals(start,snap.rows.first().row.time)
+  assertTrue(snap.rows.last().row.time<end)
+  val f=File(ctx.cacheDir,"full-annual-test.md")
+  try{generateReport(snap,f);assertEquals(snap.rows.size,f.useLines{lines->lines.count{it.startsWith("| 202")}})}finally{f.delete()}
+  val withNotes=snap.copy(config=cfg.copy(notes=true))
+  val content=reportMarkdown(withNotes)
+  assertEquals(365,content.lineSequence().count{it.contains("annual-fixture-")})
+  assertFalse(content.contains("outside-before"));assertFalse(content.contains("outside-after"))
+  val selected=reportSnapshot(all,metrics,cfg.copy(ids=setOf("UA")),zone,Locale.ENGLISH)
+  assertEquals(365,selected.rows.size)
+ }
  @Test fun generateAllFormats(){
   val context=InstrumentationRegistry.getInstrumentation().targetContext
   val ms=catalog(context)

@@ -62,6 +62,87 @@ struct DesktopOpen:AppIntent {
   }
 }
 
+// HealthKit exposes measurement identifiers, not the Health app’s private icon catalog.
+// Use one semantic map of public SF Symbols in both the app and widget, with
+// availability checks and a guaranteed fallback on older supported OS versions.
+enum DesktopMetricIcon {
+  private static let groups: [(String, [String])] = [
+    ("ruler.fill", ["height", "waist", "hip", "walkingStepLength", "runningStrideLength"]),
+    ("scalemass.fill", ["weight", "lean", "boneMass", "bodyWaterMass"]),
+    ("figure.stand", ["BMI", "fat", "standTime", "standHours"]),
+    ("thermometer.variable", ["wristTemp", "basalTemp", "skinTempDelta", "temp", "waterTemp"]),
+    ("hand.raised.fill", ["EDA"]),
+    ("heart.fill", ["HR", "RHR", "walkingHR", "BP", "SBP", "DBP"]),
+    ("drop.fill", ["SpO2", "peripheralPerfusion", "bloodAlcohol", "dietaryWater", "dietaryFat", "dietarySaturatedFat", "dietaryMonoFat", "dietaryPolyFat", "dietaryUnsaturatedFat", "dietaryTransFat"]),
+    ("lungs.fill", ["RR", "FVC", "FEV1", "sleepBreathingDisturbances"]),
+    ("waveform.path.ecg", ["HRV_SDNN", "HRV_RMSSD", "HRRecovery", "AFibBurden"]),
+    ("heart.circle.fill", ["VO2max"]),
+    ("shoeprints.fill", ["steps", "stepsCadence"]),
+    ("figure.walk", ["distance", "walkingSpeed", "sixMinuteWalkDistance", "moveTime"]),
+    ("flame.fill", ["energy", "basalEnergy", "basalMetabolicRate", "totalEnergy", "dietaryEnergy", "dietaryEnergyFromFat"]),
+    ("figure.run", ["exercise", "runningSpeed", "workoutDuration"]),
+    ("stairs", ["floors", "stairAscentSpeed", "stairDescentSpeed"]),
+    ("bicycle", ["cyclingDistance", "cyclingSpeed", "cyclingCadence", "cyclingPower", "cyclingFTP"]),
+    ("figure.pool.swim", ["swimmingDistance", "swimmingStrokes"]),
+    ("figure.roll", ["wheelchairDistance", "wheelchairPushes"]),
+    ("figure.rower", ["rowingDistance", "rowingSpeed"]),
+    ("figure.skiing.crosscountry", ["skiingDistance", "crossCountrySkiingSpeed"]),
+    ("figure.skiing.downhill", ["downhillDistance"]),
+    ("figure.skating", ["skatingDistance"]),
+    ("figure.open.water.swim", ["paddleDistance", "paddleSpeed"]),
+    ("bolt.fill", ["runningPower", "activityPower", "workoutEffort", "estimatedWorkoutEffort", "physicalEffort", "nikeFuel"]),
+    ("speedometer", ["activitySpeed"]),
+    ("mountain.2.fill", ["elevationGain"]),
+    ("figure.walk.motion", ["walkingAsymmetry", "walkingDoubleSupport", "walkingSteadiness", "groundContactTime"]),
+    ("arrow.up.and.down", ["verticalOscillation"]),
+    ("figure.fall", ["fallenCount"]),
+    ("bed.double.fill", ["sleep", "inBed"]),
+    ("moon.zzz.fill", ["deep", "coreSleep"]),
+    ("moon.stars.fill", ["REM"]),
+    ("eyes", ["awakeSleep"]),
+    ("waveform.path.ecg.rectangle.fill", ["FPG", "PPG", "GLU"]),
+    ("syringe.fill", ["insulinDelivery"]),
+    ("wind", ["PEF"]),
+    ("inhaler.fill", ["inhalerUsage"]),
+    ("sun.max.fill", ["daylight", "uvIndex"]),
+    ("ear.fill", ["environmentAudio"]),
+    ("headphones", ["headphoneAudio"]),
+    ("speaker.slash.fill", ["soundReduction"]),
+    ("water.waves", ["underwaterDepth"]),
+    ("brain.head.profile", ["mindfulness"]),
+    ("hands.sparkles.fill", ["handwashingDuration"]),
+    ("mouth.fill", ["toothbrushingDuration"]),
+    ("wineglass.fill", ["alcoholBeverages"]),
+    ("fork.knife", ["dietaryCarbs", "dietaryProtein", "dietaryCholesterol", "dietarySugar"]),
+    ("leaf.fill", ["dietaryFiber"]),
+    ("cup.and.saucer.fill", ["dietaryCaffeine"]),
+    ("carrot.fill", ["dietaryCalcium", "dietaryChloride", "dietaryCopper", "dietaryIron", "dietaryMagnesium", "dietaryManganese", "dietaryPhosphorus", "dietaryPotassium", "dietarySodium", "dietaryZinc", "dietaryBiotin", "dietaryChromium", "dietaryFolate", "dietaryFolicAcid", "dietaryIodine", "dietaryMolybdenum", "dietarySelenium", "dietaryVitaminA", "dietaryVitaminB12", "dietaryVitaminD", "dietaryVitaminK", "dietaryNiacin", "dietaryPantothenicAcid", "dietaryRiboflavin", "dietaryThiamin", "dietaryVitaminB6", "dietaryVitaminC", "dietaryVitaminE"]),
+  ]
+  private static let byID = Dictionary(uniqueKeysWithValues: groups.flatMap { symbol, ids in ids.map { ($0, symbol) } })
+  private static let categoryFallback: [String: String] = [
+    "Body":"figure.stand", "Vitals":"heart.fill", "Glucose":"waveform.path.ecg.rectangle.fill",
+    "Activity":"figure.walk", "Mobility":"figure.walk", "Sleep":"bed.double.fill",
+    "Respiratory":"lungs.fill", "Environment":"sun.max.fill", "Wellbeing":"heart.text.square.fill",
+    "Nutrition":"leaf.fill", "Dietary intake":"carrot.fill", "Cardiovascular":"waveform.path.ecg"
+  ]
+  private static let available = Set((groups.map(\.0) + Array(categoryFallback.values) + ["cross.case.fill", "heart.fill"]).filter {
+    UIImage(systemName: $0) != nil
+  })
+  static func hasMapping(_ id: String) -> Bool { byID[id] != nil }
+  static func preferredSymbol(for id: String) -> String? { byID[id] }
+  static func systemSymbol(id: String, categoryKey: String) -> String {
+    let preferred = byID[id]
+    if let preferred, available.contains(preferred) { return preferred }
+    if let fallback = categoryFallback[categoryKey], available.contains(fallback) { return fallback }
+    return available.contains("cross.case.fill") ? "cross.case.fill" : "heart.fill"
+  }
+  // Legacy widget snapshots may contain a stale or nonexistent symbol.
+  static func availableSymbol(_ name: String?) -> String {
+    if let name, UIImage(systemName: name) != nil { return name }
+    return "cross.case.fill"
+  }
+}
+
 // Shared native metric colors, used by the app and its widget extension.
 enum DesktopMetricPalette {
   private static func adaptive(_ light: (Double, Double, Double), _ dark: (Double, Double, Double)) -> Color {
@@ -101,7 +182,8 @@ enum DesktopMetricPalette {
     case "Body", "Respiratory": return .teal
     case "Sleep", "Custom", "Thyroid": return .indigo
     case "Activity", "Nutrition", "Dietary intake", "Mobility": return .green
-    case "Environment", "Glucose": return .orange
+    case "Environment": return .orange
+    case "Glucose": return .pink
     case "Wellbeing": return .mint
     case "CBC": return .red
     case "Lipids": return adaptive((0.72,0.40,0.04),(1.0,0.72,0.18))

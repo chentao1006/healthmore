@@ -199,7 +199,7 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  header(label("常用模板","常用範本","Presets"))
  val today=LocalDate.now()
  listOf(label("就医报告","就醫報告","Medical report") to ReportConfig(ReportKind.PDF,today.minusMonths(6),today,range="sixMonths"),
- label("AI 分析资料","AI 分析資料","AI analysis notes") to ReportConfig(ReportKind.MARKDOWN,today.minusYears(1),today,compact=true,range="year"),
+ label("AI 分析资料","AI 分析資料","AI analysis notes") to ReportConfig(ReportKind.MARKDOWN,today.minusYears(1),today,range="year"),
  label("年度健康记录","年度健康記錄","Annual health record") to ReportConfig(ReportKind.PDF,today.withDayOfYear(1),today,range="thisYear"),
  label("体检数据比较","體檢資料比較","Checkup comparison") to ReportConfig(ReportKind.XLSX,LocalDate.of(1900,1,1),today,wide=true,range="all")).forEachIndexed{idx,(name,c)-> val icon=when(idx){0->Icons.Default.Favorite to Color(0xffc23838);1->Icons.Default.Star to Color(0xff8153b6);2->Icons.Default.List to Color(0xff278052);else->Icons.Default.List to Color(0xff2376be)};Card(Modifier.fillMaxWidth().clickable{state.openConfig(c)},colors=surfaceColor()){ReportListRow(name,c.kind.ext.uppercase(),icon)}}
  if(state.presets.isNotEmpty()){
@@ -263,9 +263,9 @@ private fun formatIcon(kind:ReportKind):Pair<ImageVector,Color> = when(kind){
  if((cfg.kind==ReportKind.CSV && cfg.wide)||cfg.kind==ReportKind.XLSX){Row(Modifier.horizontalScroll(rememberScrollState())){listOf("exact" to label("精确时间","精確時間","Exact time"),"day" to label("按日","按日","Daily"),"week" to label("按周","按週","Weekly"),"month" to label("按月","按月","Monthly")).forEach{(interval,title)->FilterChip(cfg.wideInterval==interval,{update(cfg.copy(wideInterval=interval))},{Text(title)})}}}
  if(cfg.kind==ReportKind.PDF)Row{listOf("A4","Letter").forEach{paper->FilterChip(cfg.paper==paper,{update(cfg.copy(paper=paper))},{Text(paper)})}}
  if(cfg.kind in listOf(ReportKind.PDF,ReportKind.MARKDOWN,ReportKind.PNG)){Row(Modifier.horizontalScroll(rememberScrollState())){listOf("raw" to label("原始单位","原始單位","Original"),"display" to label("显示单位","顯示單位","Display"),"standard" to label("标准单位","標準單位","Standard")).forEach{(mode,title)->FilterChip(selected=cfg.unitMode==mode,onClick={update(cfg.copy(unitMode=mode))},label={Text(title)})}}}
- if(cfg.kind in listOf(ReportKind.PDF,ReportKind.MARKDOWN))ReportToggle(label("高频数据摘要","高頻資料摘要","High-frequency summaries"),cfg.compact){update(cfg.copy(compact=it))}
+ if(cfg.kind==ReportKind.PDF)ReportToggle(label("高频数据摘要","高頻資料摘要","High-frequency summaries"),cfg.compact){update(cfg.copy(compact=it))}
  if(cfg.kind==ReportKind.PDF){ReportToggle(label("统计","統計","Statistics"),cfg.statistics){update(cfg.copy(statistics=it))}}
- if(cfg.kind==ReportKind.PNG){ReportToggle(label("深色","深色","Dark"),cfg.dark){update(cfg.copy(dark=it))};ReportToggle(label("正方形","正方形","Square"),cfg.square){update(cfg.copy(square=it))}}
+ if(cfg.kind==ReportKind.PNG){Text(label("仅总览和趋势","僅總覽與趨勢","Overview & trends only"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant);ReportToggle(label("深色","深色","Dark"),cfg.dark){update(cfg.copy(dark=it))};ReportToggle(label("正方形","正方形","Square"),cfg.square){update(cfg.copy(square=it))}}
  if(cfg.kind==ReportKind.MARKDOWN){var pf by remember{mutableStateOf(TextFieldValue(cfg.prompt))};OutlinedTextField(pf,{pf=it;update(cfg.copy(prompt=it.text))},label={Text(label("可选分析提示","可選分析提示","Optional analysis prompt"))})}
  val estimate by produceState<Pair<Int,Int>?>(null,cfg,manual,health.rows,connected){value=null;value=withContext(Dispatchers.Default){
  if(cfg.to.isBefore(cfg.from))null else {

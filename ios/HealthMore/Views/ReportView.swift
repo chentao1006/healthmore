@@ -381,6 +381,7 @@ private struct ReportConfiguration:View {
             Toggle(l("仅总览和趋势","僅總覽與趨勢","Overview & trends only","概要と推移のみ","개요 및 추세만","Nur Übersicht & Verlauf"),isOn:$rule.compact)
           }
           if rule.format == .png{
+            Text(l("仅总览和趋势","僅總覽與趨勢","Overview & trends only","概要と推移のみ","개요 및 추세만","Nur Übersicht & Verlauf")).font(.caption).foregroundStyle(.secondary)
             Toggle(l("深色主题","深色主題","Dark theme","ダークテーマ","다크 테마","Dunkles Design"),isOn:$rule.dark)
             Toggle(l("正方形","正方形","Square","正方形","정사각형","Quadratisch"),isOn:$rule.square)
               .accessibilityIdentifier("report-square")

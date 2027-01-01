@@ -175,10 +175,10 @@ private fun writeReportMarkdown(s:ReportSnapshot,target:Appendable)=with(target)
  val header=listOf("measured_at","value","condition","source","aggregation")+if(s.config.notes)listOf("note")else emptyList()
  appendLine(header.joinToString(" | ",prefix="| ",postfix=" |"){reportWord(s,it)})
  appendLine(header.joinToString("|",prefix="|",postfix="|"){"---"})
- val (show,compact)=compactReportRows(rs,s);show.forEach{r->
+ // Markdown is a complete data table even when an older preset carries compact=true.
+ rs.forEach{r->
  val cells=listOf(r.instant(),valText(r,s),r.condition?.let{reportWord(s,it)}.orEmpty(),reportWord(s,r.source),reportWord(s,r.aggregation))+if(s.config.notes)listOf(if(r.row.isHealthReading())""else r.row.note)else emptyList()
  appendLine(cells.joinToString(" | ",prefix="| ",postfix=" |"){md(it)})}
- compact.forEach{appendLine(md(it))}
  }
  appendLine("\n"+reportWord(s,"disclaimer"))
 }
@@ -288,6 +288,7 @@ private fun pdf(s:ReportSnapshot,f:File){
  paragraph("${reportDate(s,s.config.from)} – ${reportDate(s,s.config.to)} · ${s.zone.id}",11f,muted)
  paragraph("${s.metrics.size} "+reportLabel(s,"metrics","项指标","項指標","指標","개 지표","Messwerte")+" · ${s.rows.size} "+reportLabel(s,"measurements","条记录","筆記錄","件の記録","개 기록","Messungen"),12f)
  if(s.coverage.isNotBlank())paragraph(reportCoverage(s),10f,muted)
+ if(s.config.compact)paragraph(reportLabel(s,"High-frequency summaries","高频数据摘要","高頻資料摘要","高頻度データの要約","고빈도 데이터 요약","Häufige Daten zusammenfassen"),10f,muted)
  y+=14
  fun tableHeader(){need(33f);paint.color=Color.rgb(243,245,247);page!!.canvas.drawRect(36f,y-13,559f,y+9,paint)
  text(reportLabel(s,"Metric","指标","指標","指標","지표","Messwert"),42f,y,10f,true);text(reportLabel(s,"Latest","最新","最新","最新値","최근 값","Letzter Wert"),225f,y,10f,true);text(reportLabel(s,"Date","日期","日期","日付","날짜","Datum"),385f,y,10f,true);text("Δ",487f,y,10f,true);text("n",536f,y,10f,true);y+=25}
@@ -392,6 +393,8 @@ private fun png(s:ReportSnapshot,f:File,groups:List<List<ReportRow>>,page:Int=1,
  }
  else if(rs.size==1){p.color=if(s.config.dark)Color.rgb(190,194,199)else Color.rgb(100,107,116);p.textSize=22f;val hint=reportLabel(s,"One measurement","单次记录","單次記錄","1 件の記録","기록 1개","Eine Messung");c.drawText(hint,1120f-p.measureText(hint),y+50,p)}
  p.color=fg}
+ val overview=reportLabel(s,"Overview & trends only","仅总览和趋势","僅總覽與趨勢","概要と推移のみ","개요 및 추세만","Nur Übersicht & Verlauf")
+ p.textSize=20f;p.color=fg;c.drawText(overview,55f,height-35f,p)
  f.outputStream().use{if(!b.compress(Bitmap.CompressFormat.PNG,100,it))throw java.io.IOException("PNG compression failed")}
  }finally{b.recycle()}
 }

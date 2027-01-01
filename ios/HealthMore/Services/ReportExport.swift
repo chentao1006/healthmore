@@ -2,6 +2,9 @@ import Foundation
 import UIKit
 import UniformTypeIdentifiers
 import ImageIO
+#if DEBUG && targetEnvironment(simulator)
+import PDFKit
+#endif
 
 enum ReportFormat: String, CaseIterable, Codable, Identifiable, Sendable {
   case pdf, md, csv, xlsx, json, png
@@ -213,12 +216,16 @@ struct ReportRenderer {
   let preferred: [String:String]
   let factors: [String:[String:Double]]
   let iso:ISO8601DateFormatter = {let f=ISO8601DateFormatter();f.formatOptions=[.withInternetDateTime,.withFractionalSeconds];return f}()
+  private let dateFormatter:DateFormatter
+  private let numberFormatter:NumberFormatter
   let definitions:[String:ReportDefinition]
   let grouped:[String:[ReportMeasurement]]
   init(snapshot:ReportSnapshot,rule:ReportRule,preferred:[String:String],factors:[String:[String:Double]]) {
     self.snapshot=snapshot;self.rule=rule;self.preferred=preferred;self.factors=factors
     self.definitions=Dictionary(uniqueKeysWithValues:snapshot.metrics.map{($0.id,$0)})
     self.grouped=Dictionary(grouping:snapshot.measurements,by:{$0.metric_id})
+    let date=DateFormatter();date.locale=Locale(identifier:snapshot.locale);date.dateStyle = .medium;date.timeStyle = .short;date.timeZone=TimeZone(identifier:snapshot.timezone);dateFormatter=date
+    let number=NumberFormatter();number.locale=Locale(identifier:snapshot.locale);number.numberStyle = .decimal;number.maximumFractionDigits=3;number.minimumFractionDigits=0;number.usesGroupingSeparator=false;numberFormatter=number
   }
   func label(_ zh:String,_ tw:String,_ en:String,_ ja:String,_ ko:String,_ de:String)->String {
     switch snapshot.locale {case "zh-Hans":zh;case "zh-Hant":tw;case "ja":ja;case "ko":ko;case "de":de;default:localizedEnglish(en,locale:snapshot.locale)}
@@ -232,11 +239,10 @@ struct ReportRenderer {
   }
   var disclaimer:String { label("仅供参考，不构成医疗建议。","僅供參考，不構成醫療建議。","For reference only, not medical advice.","参考情報であり、医学的助言ではありません。","참고용이며 의료 조언이 아닙니다.","Nur zur Information, keine medizinische Beratung.") }
   func humanDate(_ date:Date)->String {
-    let f=DateFormatter();f.locale=Locale(identifier:snapshot.locale);f.dateStyle = .medium;f.timeStyle = .short;f.timeZone=TimeZone(identifier:snapshot.timezone);return f.string(from:date)
+    dateFormatter.string(from:date)
   }
   func number(_ n:Double)->String {
-    let f=NumberFormatter();f.locale=Locale(identifier:snapshot.locale);f.numberStyle = .decimal;f.maximumFractionDigits=3;f.minimumFractionDigits=0;f.usesGroupingSeparator=false
-    return f.string(from:NSNumber(value:n)) ?? String(n)
+    numberFormatter.string(from:NSNumber(value:n)) ?? String(n)
   }
   var countLabel:String {label("记录数","記錄數","Records","記録数","기록 수","Messwerte")}
   var latestLabel:String {label("最新","最新","Latest","最新","최근","Zuletzt")}
@@ -257,8 +263,8 @@ struct ReportRenderer {
     default:""
     }
   }
-  func omissionText(_ count:Int)->String {
-    label("共 {n} 条原始记录。此报告已汇总显示，完整记录请导出 CSV、JSON 或 XLSX。","共 {n} 筆原始記錄。此報告已彙總顯示，完整記錄請匯出 CSV、JSON 或 XLSX。","{n} original records. This report is summarized; export CSV, JSON or XLSX for every record.","元の記録は {n} 件です。このレポートは要約されています。全記録は CSV、JSON、XLSX で書き出してください。","원본 기록 {n}건. 이 보고서는 요약되어 있습니다. 전체 기록은 CSV, JSON 또는 XLSX로 내보내세요.","{n} Originalmesswerte. Dieser Bericht ist zusammengefasst; alle Werte sind in CSV, JSON oder XLSX verfügbar.").replacingOccurrences(of:"{n}",with:String(count))
+  var overviewOnlyLabel:String {
+    label("仅总览和趋势","僅總覽與趨勢","Overview & trends only","概要と推移のみ","개요 및 추세만","Nur Übersicht & Verlauf")
   }
   func workbookTitle(_ key:String)->String {
     switch key {
@@ -424,26 +430,28 @@ struct ReportRenderer {
   var metadata:[[Cell]] {
     [["format","healthmore.export"],["schema_version","1"],["locale",snapshot.locale],["timezone",snapshot.timezone],["exported_at",iso.string(from:snapshot.exported_at)],["range_start",snapshot.range_start.map(iso.string(from:)) ?? "all"],["range_end_exclusive",iso.string(from:snapshot.range_end)],["unavailable_system_metrics",String(snapshot.unavailable_system_metrics)],["notes_included",String(snapshot.notes_included)],["system_data_included",String(snapshot.system_data_included)],["wide_interval",rule.wideInterval]].map{$0.map(Cell.text)}
   }
-  func markdown()->String {
+  private func writeMarkdown(_ emit:(String)throws->Void)throws {
+    func lines(_ items:[String])throws{for item in items{try emit(item)}}
     func safe(_ s:String)->String {s.replacingOccurrences(of:"|",with:"\\|").replacingOccurrences(of:"\n",with:"<br>")}
-    var lines=["# "+title,"",reportAppName(locale:snapshot.locale)+" · "+humanDate(snapshot.exported_at),"","- "+label("时区","時區","Timezone","タイムゾーン","시간대","Zeitzone")+": "+snapshot.timezone,"- "+label("范围","範圍","Date range","期間","기간","Zeitraum")+": "+rangeText,"- "+countLabel+": "+String(snapshot.measurements.count),"- "+label("来源","來源","Sources","データソース","출처","Quellen")+": "+Set(snapshot.measurements.map(sourceLabel)).sorted().joined(separator:", "),"",disclaimer,""]
-    if snapshot.system_data_included {lines += ["- "+label("系统健康数据仅限可读取记录，无法判断未授权与无数据。","系統健康資料僅限可讀取記錄，無法判斷未授權與無資料。","System data is limited to readable records; absent data may reflect permissions.","システムデータは読み取り可能な記録のみです。","시스템 데이터는 읽을 수 있는 기록만 포함합니다.","Systemdaten enthalten nur lesbare Datensätze."),""]}
-    if rule.aiPrompt {lines += ["## "+label("分析提示","分析提示","Analysis prompt","分析プロンプト","분석 프롬프트","Analysehinweis"),"",label("请依据以下数据描述趋势与缺失信息，不要诊断或虚构参考范围。","請依據以下資料描述趨勢與缺失資訊，不要診斷或虛構參考範圍。","Describe trends and missing information only from these records. Do not diagnose or invent reference ranges.","記録の傾向と欠落情報のみを説明し、診断や基準値の捏造はしないでください。","기록의 추세와 누락 정보만 설명하고 진단이나 기준 범위를 만들지 마세요.","Beschreibe nur Trends und fehlende Informationen, keine Diagnosen oder erfundenen Referenzbereiche."),""]}
-    if rule.aiPrompt && !rule.prompt.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {lines += [safe(rule.prompt),""]}
+    try lines(["# "+title,"",reportAppName(locale:snapshot.locale)+" · "+humanDate(snapshot.exported_at),"","- "+label("时区","時區","Timezone","タイムゾーン","시간대","Zeitzone")+": "+snapshot.timezone,"- "+label("范围","範圍","Date range","期間","기간","Zeitraum")+": "+rangeText,"- "+countLabel+": "+String(snapshot.measurements.count),"- "+label("来源","來源","Sources","データソース","출처","Quellen")+": "+Set(snapshot.measurements.map(sourceLabel)).sorted().joined(separator:", "),"",disclaimer,""])
+    if snapshot.system_data_included {try lines(["- "+label("系统健康数据仅限可读取记录，无法判断未授权与无数据。","系統健康資料僅限可讀取記錄，無法判斷未授權與無資料。","System data is limited to readable records; absent data may reflect permissions.","システムデータは読み取り可能な記録のみです。","시스템 데이터는 읽을 수 있는 기록만 포함합니다.","Systemdaten enthalten nur lesbare Datensätze."),""])}
+    if rule.aiPrompt {try lines(["## "+label("分析提示","分析提示","Analysis prompt","分析プロンプト","분석 프롬프트","Analysehinweis"),"",label("请依据以下数据描述趋势与缺失信息，不要诊断或虚构参考范围。","請依據以下資料描述趨勢與缺失資訊，不要診斷或虛構參考範圍。","Describe trends and missing information only from these records. Do not diagnose or invent reference ranges.","記録の傾向と欠落情報のみを説明し、診断や基準値の捏造はしないでください。","기록의 추세와 누락 정보만 설명하고 진단이나 기준 범위를 만들지 마세요.","Beschreibe nur Trends und fehlende Informationen, keine Diagnosen oder erfundenen Referenzbereiche."),""])}
+    if rule.aiPrompt && !rule.prompt.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty {try lines([safe(rule.prompt),""])}
     for d in snapshot.metrics {
-      lines += ["## "+safe(d.name),"","| "+label("日期","日期","Date","日付","날짜","Datum")+" | "+label("数值","數值","Value","値","값","Wert")+" | "+label("来源","來源","Source","出典","출처","Quelle")+" | "+label("情境","情境","Context","条件","조건","Kontext")+" |"+(snapshot.notes_included ? " "+label("备注","備註","Note","メモ","메모","Notiz")+" |":""),"|---|---|---|---|"+(snapshot.notes_included ? "---|":"")]
+      try lines(["## "+safe(d.name),"","| "+label("日期","日期","Date","日付","날짜","Datum")+" | "+label("数值","數值","Value","値","값","Wert")+" | "+label("来源","來源","Source","出典","출처","Quelle")+" | "+label("情境","情境","Context","条件","조건","Kontext")+" |"+(snapshot.notes_included ? " "+label("备注","備註","Note","メモ","메모","Notiz")+" |":""),"|---|---|---|---|"+(snapshot.notes_included ? "---|":"")])
       let rows=grouped[d.id] ?? []
-      let shownRows = rows.count > 200 || snapshot.measurements.count > 3000 ? Array(rows.suffix(10)) : rows
-      if shownRows.count < rows.count {
-        lines.insert(omissionText(rows.count),at:max(0,lines.count-2))
+      for r in rows {
+        try Task.checkCancellation()
+        try lines(["| "+safe(humanDate(r.measured_at))+" | "+safe(valueText(r))+" | "+safe(sourceLabel(r))+" | "+safe(conditionLabel(r))+" |"+(snapshot.notes_included ? " "+safe(r.note ?? "")+" |":"")])
       }
-      for r in shownRows {
-        guard !Task.isCancelled else{return ""}
-        lines += ["| "+safe(humanDate(r.measured_at))+" | "+safe(valueText(r))+" | "+safe(sourceLabel(r))+" | "+safe(conditionLabel(r))+" |"+(snapshot.notes_included ? " "+safe(r.note ?? "")+" |":"")]
-      }
-      lines += [""]
+      try lines([""])
     }
-    return lines.joined(separator:"\n")
+
+  }
+  func markdown()throws->String {
+    var output:[String]=[]
+    try writeMarkdown{output.append($0)}
+    return output.joined(separator:"\n")
   }
   var workbookMetadata:[[Cell]] {
     let name=[Cell.text(label("应用","應用程式","App","アプリ","앱","App")),Cell.text(reportAppName(locale:snapshot.locale))]
@@ -479,8 +487,17 @@ struct ReportRenderer {
     guard FileManager.default.createFile(atPath:part.path,contents:nil,attributes:[.protectionKey:FileProtectionType.complete]) else{throw ReportExportError.storageWrite}
     do{
       switch rule.format{
-      case .pdf,.md:
-        try render().write(to:part,options:[.atomic,.completeFileProtection])
+      case .pdf:
+        try UIGraphicsPDFRenderer(bounds:pdfBounds).writePDF(to:part,withActions:drawPDF)
+        try FileManager.default.setAttributes([.protectionKey:FileProtectionType.complete],ofItemAtPath:part.path)
+      case .md:
+        let out=try BufferedReportFile(part);defer{try? out.close()}
+        var first=true
+        try writeMarkdown {line in
+          if !first {try out.append(Data([10]))};first=false
+          try out.append(Data(line.utf8))
+        }
+        try out.close()
       case .json:
         let out=try BufferedReportFile(part);defer{try? out.close()}
         let encoder=jsonEncoder()
@@ -565,10 +582,10 @@ struct ReportRenderer {
       }
       e.outputFormatting=[.prettyPrinted,.sortedKeys,.withoutEscapingSlashes];return try e.encode(snapshot)
     case .csv: return Data(("\u{FEFF}"+table().map{$0.map(Self.csvField).joined(separator:",")}.joined(separator:"\r\n")+"\r\n").utf8)
-    case .md: return Data(markdown().utf8)
+    case .md: return try Data(markdown().utf8)
     case .xlsx:
       return try ReportWorkbook.build(workbookSheets().map{s in (s.name,(0..<s.count).map(s.at))})
-    case .pdf:return pdf()
+    case .pdf:return UIGraphicsPDFRenderer(bounds:pdfBounds).pdfData(actions:drawPDF)
     case .png: return try png()
     }
   }
@@ -749,12 +766,12 @@ struct ReportRenderer {
       for p in series.points {context.fillEllipse(in:CGRect(x:x(p.date)-radius,y:y(p.value(series.policy))-radius,width:radius*2,height:radius*2))}
     }
   }
-  func pdf()->Data {
-    let bounds=CGRect(x:0,y:0,width:rule.paper=="Letter" ? 612:595,height:rule.paper=="Letter" ? 792:842)
+  private var pdfBounds:CGRect{CGRect(x:0,y:0,width:rule.paper=="Letter" ? 612:595,height:rule.paper=="Letter" ? 792:842)}
+  private func drawPDF(_ ctx:UIGraphicsPDFRendererContext) {
+    let bounds=pdfBounds
     let bottom=bounds.height-52
     let orange=UIColor(red:0.83,green:0.32,blue:0.08,alpha:1)
     let gray=UIColor(red:0.30,green:0.32,blue:0.36,alpha:1)
-    return UIGraphicsPDFRenderer(bounds:bounds).pdfData{ ctx in
       var y:CGFloat=38;var pageNo=0
       func page(){
         ctx.beginPage();pageNo += 1;y=38
@@ -773,6 +790,7 @@ struct ReportRenderer {
         y += drawText(s,x:38,y:y,width:519,font:font,color:color)
       }
       page()
+      if rule.compact {line(overviewOnlyLabel,color:gray)}
       line(label("指标总览","指標總覽","Overview","概要","개요","Übersicht"),font:.boldSystemFont(ofSize:17))
       for d in snapshot.metrics {
         guard !Task.isCancelled else{return}
@@ -811,16 +829,16 @@ struct ReportRenderer {
         }
         }
         if !rule.compact {
-          let displayed = rows.count > 100 || snapshot.measurements.count > 1500 ? Array(rows.suffix(5)) : rows
-          if displayed.count < rows.count {line(omissionText(rows.count),color:gray)}
-          for r in displayed {
+          for r in rows {
+          guard !Task.isCancelled else{return}
+          autoreleasepool {
           line(humanDate(r.measured_at)+" · "+valueText(r)+" · "+sourceLabel(r)+(conditionLabel(r).isEmpty ? "":" · "+conditionLabel(r)))
           if let note=r.note,!note.isEmpty {for segment in note.split(separator:"\n",omittingEmptySubsequences:false) {for start in stride(from:0,to:segment.count,by:160){line(String(segment.dropFirst(start).prefix(160)),color:gray)}}}
+          }
         }
         }
         y += 14
       }
-    }
   }
   // Keep the RGBA canvas below 32 MiB (including four-byte pixels), and
   // reject no metric-count purely because of length. Page height is derived
@@ -853,7 +871,7 @@ struct ReportRenderer {
     return ceil(r.height)+5
   }
   var pngHeaderHeight:CGFloat {
-    30+textHeight(reportAppName(locale:snapshot.locale),width:760,font:.boldSystemFont(ofSize:24))+8+textHeight(title,width:990,font:.boldSystemFont(ofSize:39))+6+textHeight(rangeText,width:990,font:.systemFont(ofSize:22))+4+textHeight(countLabel+": "+String(snapshot.measurements.count)+" · "+snapshot.timezone,width:990,font:.systemFont(ofSize:20))+18
+    30+textHeight(reportAppName(locale:snapshot.locale),width:760,font:.boldSystemFont(ofSize:24))+8+textHeight(title,width:990,font:.boldSystemFont(ofSize:39))+6+textHeight(overviewOnlyLabel,width:990,font:.systemFont(ofSize:20))+4+textHeight(rangeText,width:990,font:.systemFont(ofSize:22))+4+textHeight(countLabel+": "+String(snapshot.measurements.count)+" · "+snapshot.timezone,width:990,font:.systemFont(ofSize:20))+18
   }
   var pngFooterHeight:CGFloat {textHeight(disclaimer,width:990,font:.systemFont(ofSize:19))+28}
   var pngCardTitleFont:UIFont{.boldSystemFont(ofSize:rule.square ? 27:29)}
@@ -901,6 +919,7 @@ struct ReportRenderer {
       if total>1 {_=drawText(pngPageLabel(index,total:total),x:795,y:y,width:240,font:.systemFont(ofSize:20),color:gray)}
       y += drawText(reportAppName(locale:snapshot.locale),x:45,y:y,width:760,font:.boldSystemFont(ofSize:24),color:orange)+8
       y += drawText(title,x:45,y:y,width:990,font:.boldSystemFont(ofSize:39),color:foreground)+6
+      y += drawText(overviewOnlyLabel,x:45,y:y,width:990,font:.systemFont(ofSize:20),color:gray)+4
       y += drawText(rangeText,x:45,y:y,width:990,font:.systemFont(ofSize:22),color:gray)+4
       y += drawText(countLabel+": "+String(snapshot.measurements.count)+" · "+snapshot.timezone,x:45,y:y,width:990,font:.systemFont(ofSize:20),color:gray)+18
       for card in page.cards {
@@ -1104,7 +1123,7 @@ private extension Data {
     let root=URL.documentsDirectory.appending(path:"report-export-check",directoryHint:.isDirectory)
     if ProcessInfo.processInfo.arguments.contains("-reportDenseCheck") {
       let metrics=Metric.all.filter{["physicalEffort","HR"].contains($0.id)}
-      let rule=ReportRule(format:.pdf,range:.year,includeSystem:true,language:"zh-Hans")
+      let rule=ReportRule(format:.pdf,range:.year,includeSystem:true,language:"zh-Hans",compact:true)
       let defs=ReportSnapshot.definitions(metrics:metrics,rule:rule)
       let factor=Dictionary(uniqueKeysWithValues:metrics.map{($0.id,$0.factors)})
       Task.detached(priority:.userInitiated){
@@ -1165,6 +1184,27 @@ private extension Data {
       glu.mealContext="before_meal"
       let local=[row("UA",6.2,"mg/dL","2026-12-28T15:59:59Z",1),row("UA",370,"μmol/L","2026-12-28T16:00:00Z",2),row("UA",370,"μmol/L","2026-12-28T16:00:00Z",3),glu,row("BP",125,"mmHg","2026-12-28T17:01:00Z",5,78),row("steps",100,"steps","2026-12-28T18:00:00Z",7)]
       let health=[HealthDatum(id:"system-daily-steps-2026-12-28",key:"steps",unit:"steps",value:1200,date:iso.date(from:"2026-12-28T16:00:00Z")!,daily:true)]
+      // Regress the former implicit Markdown (>200 rows) / PDF (>100 rows)
+      // caps with a full year and exact inclusive/exclusive endpoints. All
+      // identifiers and notes below are synthetic; never read the user store.
+      let yearStart=iso.date(from:"2026-01-01T00:00:00Z")!
+      let yearEnd=iso.date(from:"2027-01-01T00:00:00Z")!
+      let ua=metrics.first{$0.id=="UA"}!
+      let annual=(0..<365).map{i in Reading(ua,Double(i+1),ua.unit,yearStart.addingTimeInterval(Double(i)*86400),String(format:"annual-fixture-%03d",i))}
+      let outside=[Reading(ua,999,ua.unit,yearStart.addingTimeInterval(-1),"outside-annual-before"),Reading(ua,999,ua.unit,yearEnd,"outside-annual-after")]
+      let localRule=ReportRule(format:.md,range:.thisYear,includeSystem:true,notes:true,language:"en",statistics:false,trend:false)
+      let systemRows=[HealthDatum(id:"annual-system-inside",key:"UA",unit:ua.unit,value:123,date:yearEnd.addingTimeInterval(-1)),HealthDatum(id:"annual-system-outside",key:"UA",unit:ua.unit,value:123,date:yearEnd)]
+      let annualSnapshot=ReportSnapshot.capture(metrics:[ua],rows:annual+outside,health:systemRows,rule:localRule,start:yearStart,end:yearEnd)
+      guard annualSnapshot.measurements.count==366,annualSnapshot.measurements.first?.measured_at==yearStart,annualSnapshot.measurements.last?.measured_at==yearEnd.addingTimeInterval(-1) else{throw ReportExportError.failed}
+      for format in [ReportFormat.md,.pdf] {
+        var fullRule=localRule;fullRule.format=format
+        let renderer=ReportRenderer(snapshot:annualSnapshot,rule:fullRule,preferred:[:],factors:factor)
+        let url=root.appending(path:"full-annual."+format.rawValue);try? FileManager.default.removeItem(at:url);try renderer.write(to:url)
+        let exported:String
+        if format == .pdf {guard let document=PDFDocument(url:url),let content=document.string,document.pageCount>1 else{throw ReportExportError.failed};exported=content}
+        else {exported=try String(contentsOf:url,encoding:.utf8);guard exported.split(separator:"\n").filter({$0.hasPrefix("| ")}).count==367 else{throw ReportExportError.failed}}
+        guard (0..<365).allSatisfy({exported.contains(String(format:"annual-fixture-%03d",$0))}),!exported.contains("outside-annual-before"),!exported.contains("outside-annual-after") else{throw ReportExportError.failed}
+      }
       var rule=ReportRule(format:.json,range:.all,includeSystem:true,language:"en")
       let snap=ReportSnapshot.capture(metrics:metrics,rows:local,health:health,rule:rule,start:nil,end:iso.date(from:"2026-12-30T00:00:00Z")!)
       guard snap.measurements.count==7,snap.measurements.filter({$0.note != nil}).isEmpty else{throw ReportExportError.failed}

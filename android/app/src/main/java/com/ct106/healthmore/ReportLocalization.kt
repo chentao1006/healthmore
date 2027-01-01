@@ -70,6 +70,7 @@ private val exportLocalized = mapOf(
  "Keep recent files" to listOf("最近のファイルを保持","최근 파일 보관","Letzte Dateien behalten"),
  "Trends" to listOf("傾向","추세","Verlauf"),
  "Statistics" to listOf("統計","통계","Statistik"),
+ "Overview & trends only" to listOf("概要と推移のみ","개요 및 추세만","Nur Übersicht & Verlauf"),
  "High-frequency summaries" to listOf("高頻度データの要約","고빈도 데이터 요약","Häufige Daten zusammenfassen"),
  "Original" to listOf("元の単位","원래 단위","Originaleinheit"),
  "Display" to listOf("表示単位","표시 단위","Anzeigeeinheit"),

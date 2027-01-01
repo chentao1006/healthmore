@@ -122,6 +122,13 @@ extension EnvironmentValues {
         #if HEALTHMORE_ICLOUD_SYNC
         if args.contains("-cloudSyncCheck") { CloudSyncLocalCheck.run(container); return }
         #endif
+        if args.contains("-metricIconCheck") {
+          let native = Metric.all.filter { $0.sourceKind == .system }
+          let missing = native.filter { !DesktopMetricIcon.hasMapping($0.id) || UIImage(systemName:$0.symbol) == nil }
+          let unavailable = native.filter { DesktopMetricIcon.preferredSymbol(for:$0.id) != $0.symbol }
+          let result = "native=\(native.count); missing=\(missing.map(\.id)); fallback=\(unavailable.map(\.id)); BP=\(native.first{$0.id == "BP"}?.symbol ?? "missing"); GLU=\(native.first{$0.id == "GLU"}?.symbol ?? "missing")"
+          try! result.write(to:URL.documentsDirectory.appending(path:"metric-icon-check.txt"),atomically:true,encoding:.utf8)
+        }
         if ProcessInfo.processInfo.arguments.contains("-reportExportCheck") {
           ReportExportCheck.run()
         } else if ProcessInfo.processInfo.arguments.contains("-exchangeCheck") {
