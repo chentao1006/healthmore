@@ -8,7 +8,7 @@ from distribution_links import website_links, STORE_NAMES, APK, direct_release
 from seo_content import SEO, LAB, SOCIAL
 ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT; BASE=os.environ.get('HEALTHMORE_SITE_URL','https://healthmore.ct106.com').rstrip('/')
-PAGES=['','guide/','privacy/','support/','lab-results/']
+from blog_content import BLOG, POSTS, PAGES, CORE_PAGES, metadata
 IMAGES=[('ios','08-summary'),('ios','11-detail'),('android','13-browse'),('android','34-backup')]
 (SITE/'assets').mkdir(exist_ok=True)
 def image_path(locale,plat,img):
@@ -54,14 +54,26 @@ GLOBE='<svg class="language-globe" aria-hidden="true" width="18" height="18" vie
 def cards(items, cls='cards'):
  return '<div class="'+cls+'">'+''.join(f'<article><h3>{E(t)}</h3><p>{E(b)}</p></article>' for t,b in items)+'</div>'
 def page(locale,i,root=False,alias=False):
- d=L[locale]; name=d['name']; suffix,desc,heading=SEO[locale][i]; title=name+' | '+suffix; prefix='../' if root else ('../' if i==0 or alias else '../../'); prefix='' if root or alias else prefix
+ d=L[locale]; name=d['name']; is_blog=i>=len(CORE_PAGES); path=PAGES[i]; suffix,desc,heading=metadata(locale,path) if is_blog else SEO[locale][i]; title=name+' | '+suffix; prefix='' if root or alias else '../'*(1+path.count('/'))
  href=lambda lang,j: prefix+lang+'/'+PAGES[j]
  canon=BASE+'/' if root else BASE+'/'+locale+'/'+PAGES[i]
  alternates=''.join(f'<link rel="alternate" hreflang="{x}" href="{BASE}/{x}/{PAGES[i]}">' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{BASE}/{"" if i==0 else "en/"+PAGES[i]}">'
  nav=''.join(f'<a href="{href(locale,j)}"'+(' aria-current="page"' if j==i else '')+'>'+E(n)+'</a>' for j,n in enumerate(d['nav']))
+ nav+=f'<a href="{href(locale,len(CORE_PAGES))}"'+(' aria-current="page"' if is_blog else '')+'>'+E(BLOG[locale][0])+'</a>'
  langs=''.join(f'<a data-language="{l}" href="{href(l,i)}" lang="{l}"'+(' aria-current="true"' if l==locale else '')+'>'+E(x['label'])+'</a>' for l,x in L.items())
  if i==0:
   content=f'<section class="hero"><div><p class="eyebrow">{E(d["status"])}</p><h1>{E(heading)}</h1><p class="intro">{E(d["intro"])}</p><div class="privacy-promise"><span class="shield" aria-hidden="true">✓</span><div><strong>{E(d["hero_privacy"][0])}</strong><p>{E(d["hero_privacy"][1])}</p></div></div>{website_links(locale,prefix)}<a class="button" href="{href(locale,1)}">{E(d["cta"])}</a></div><figure class="hero-product"><div class="product-stack"><div class="product-panel summary-panel"><div class="panel-label">{E(d["hero_privacy"][2])}</div><div class="product-crop">{screenshot(locale,"ios","08-summary",prefix,LAB[locale]["alt"][0])}</div></div><div class="product-panel trend-panel"><div class="panel-label">{E(d["hero_privacy"][3])}</div><div class="product-crop">{screenshot(locale,"ios","11-detail",prefix,LAB[locale]["alt"][1])}</div></div></div><figcaption>{E(d["gallerynote"])}</figcaption></figure></section><section><h2>{E(d["feature_title"])}</h2>{cards(d["features"])}<p class="context-link"><a href="{href(locale,4)}">{E(LAB[locale]["link"])} →</a></p></section><section><h2>{E(d["gallery"])}</h2><div class="gallery">'+''.join(f'<figure>{screenshot(locale,p,s,prefix,LAB[locale]["alt"][n],lazy=True)}<figcaption>{E(d["captions"][n])}</figcaption></figure>' for n,(p,s) in enumerate(IMAGES))+'</div><p class="muted">'+E(d['gallerynote'])+'</p></section>'
+ elif is_blog:
+  label,blog_heading,blog_intro,read,back=BLOG[locale]
+  if path=='blog/':
+   content=f'<section class="article"><p class="eyebrow">{E(name)}</p><h1>{E(blog_heading)}</h1><p class="intro">{E(blog_intro)}</p>'
+   for slug,post in sorted(POSTS.items(),key=lambda item:item[1]['date'],reverse=True):
+    t,excerpt,_=post['locales'][locale]; link=href(locale,PAGES.index(f'blog/{slug}/'))
+    content+=f'<article><p class="muted"><time datetime="{post["date"]}">{post["date"]}</time></p><h2><a href="{link}">{E(t)}</a></h2><p>{E(excerpt)}</p><p class="context-link"><a href="{link}">{E(read)} →</a></p></article>'
+   content+='</section>'
+  else:
+   post=POSTS[path.split('/')[1]];t,lead,items=post['locales'][locale]
+   content=f'<section class="article"><p class="eyebrow"><a href="{href(locale,len(CORE_PAGES))}">{E(label)}</a> · <time datetime="{post["date"]}">{post["date"]}</time></p><h1>{E(t)}</h1><p class="intro">{E(lead)}</p>'+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in items)+f'<p class="context-link"><a href="{href(locale,1)}">{E(d["nav"][1])} →</a> · <a href="{href(locale,len(CORE_PAGES))}">{E(back)}</a></p></section>'
  elif i==4:
   lab=LAB[locale]
   content=f'<section class="article"><p class="eyebrow">{E(name)}</p><h1>{E(heading)}</h1><p class="intro">{E(lab["lead"])}</p>'+''.join(f'<article><h2>{E(t)}</h2><p>{E(b)}</p></article>' for t,b in lab['sections'])+f'<div class="gallery lab-gallery"><figure>{screenshot(locale,"ios","08-summary",prefix,lab["alt"][0],lazy=True)}<figcaption>{E(d["captions"][0])}</figcaption></figure><figure>{screenshot(locale,"ios","11-detail",prefix,lab["alt"][1],lazy=True)}<figcaption>{E(d["captions"][1])}</figcaption></figure></div><p class="muted">{E(d["gallerynote"])}</p><p class="context-link"><a href="{href(locale,1)}">{E(SEO[locale][1][2])} →</a> · <a href="{href(locale,0)}">{E(name)}</a> · <a href="{href(locale,2)}">{E(d["nav"][2])}</a></p></section>'
@@ -71,7 +83,7 @@ def page(locale,i,root=False,alias=False):
   content+='</section>'
  share_url=BASE+'/'+SHARE_PATH; home_title,icon_label,summaries=SOCIAL[locale]; image_alt=name+' '+icon_label
  share_title=home_title if i==0 else name+' - '+(d['nav'][i] if i<4 else heading)
- share_desc=summaries[i]
+ share_desc=desc if is_blog else summaries[i]
  og_locale={'zh-Hans':'zh_CN','zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','de':'de_DE','fr':'fr_FR','es':'es_ES','it':'it_IT'}
  meta=f'<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="{"website" if i==0 else "article"}"><meta property="og:site_name" content="HealthMore"><meta property="og:locale" content="{og_locale[locale]}">'+''.join(f'<meta property="og:locale:alternate" content="{og_locale[l]}">' for l in L if l!=locale)+f'<meta property="og:title" content="{E(share_title)}"><meta property="og:description" content="{E(share_desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{share_url}"><meta property="og:image:secure_url" content="{share_url}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{SHARE_SIZE}"><meta property="og:image:height" content="{SHARE_SIZE}"><meta property="og:image:alt" content="{E(image_alt)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{E(share_title)}"><meta name="twitter:description" content="{E(share_desc)}"><meta name="twitter:image" content="{share_url}"><meta name="twitter:image:alt" content="{E(image_alt)}"><link rel="image_src" href="{share_url}">'
  website={'@type':'WebSite','@id':BASE+'/#website','name':'HealthMore','alternateName':'衡记','url':BASE+'/'}
@@ -84,6 +96,9 @@ def page(locale,i,root=False,alias=False):
  else:
   crumb={'@type':'BreadcrumbList','@id':canon+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':name,'item':BASE+'/'+locale+'/'},{'@type':'ListItem','position':2,'name':heading,'item':canon}]}
   webpage['breadcrumb']={'@id':crumb['@id']};graph.append(crumb)
+ if is_blog and path!='blog/':
+  post=POSTS[path.split('/')[1]]
+  graph.append({'@type':'BlogPosting','@id':canon+'#article','headline':heading,'description':desc,'datePublished':post['date'],'inLanguage':locale,'url':canon,'mainEntityOfPage':{'@id':webpage['@id']},'publisher':{'@type':'Organization','name':'HealthMore','url':BASE+'/'},'image':share_url})
  structured=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')
  return '<!doctype html>\n<html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+E(title)+'</title><meta name="description" content="'+E(desc)+'"><link rel="canonical" href="'+canon+'">'+alternates+meta+'<link rel="stylesheet" href="'+prefix+'assets/site.css?v=20261231-language"><link rel="icon" href="'+prefix+'assets/favicon-light.png" type="image/png" sizes="64x64"><link rel="icon" href="'+prefix+'assets/favicon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="'+prefix+'assets/icon-light.png">'+(f'<script type="application/ld+json">{structured}</script>' if structured else '')+'</head><body><header><div class="header"><a class="brand" href="'+href(locale,0)+'"><picture class="brand-icon"><source media="(prefers-color-scheme: dark)" srcset="'+prefix+'assets/icon-dark.png"><img src="'+prefix+'assets/icon-light.png" alt="" width="32" height="32"></picture>'+E(name)+'</a><nav>'+nav+'</nav><details class="languages"><summary>'+GLOBE+'<span>'+E(d['label'])+'</span></summary><div>'+langs+'</div></details></div></header><main>'+content+'<p class="notice">'+E(d['notice'])+'</p></main><footer><div><a href="https://ct106.com">'+E(d['contact'])+'</a><span>© 2026 HealthMore · Tao Chen</span></div><nav>'+nav+'</nav></footer>'+REMEMBER+(JS if root else '')+WEB_ANALYTICS+'</body></html>\n'
 for l,d in L.items():

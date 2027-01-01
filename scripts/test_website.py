@@ -14,7 +14,8 @@ ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT
 BASE='https://healthmore.ct106.com'
 LOCALES=list(L)
-ROUTES=['','guide','privacy','support','lab-results']
+from blog_content import BLOG, POSTS, PAGES, CORE_PAGES, metadata
+ROUTES=[x.rstrip('/') for x in PAGES]
 IMAGES=['ios-08-summary','ios-11-detail','android-13-browse','android-34-backup']
 NS={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','xhtml':'http://www.w3.org/1999/xhtml','image':'http://www.google.com/schemas/sitemap-image/1.1'}
 class Parser(HTMLParser):
@@ -46,18 +47,19 @@ for f in pages:
  p=Parser();s=f.read_text();p.feed(s)
  assert p.h1==1 and p.lang in LOCALES,f
  root=f==SITE/'index.html'; alias=f==SITE/'privacy.html'
- route='' if root or f.parent.name in LOCALES else ('privacy' if alias else f.parent.name)
+ route='' if root else ('privacy' if alias else '/'.join(f.relative_to(SITE).parts[1:-1]))
  idx=ROUTES.index(route); path=(route+'/' if route else '')
+ is_blog=idx>=len(CORE_PAGES); page_meta=metadata(p.lang,path) if is_blog else SEO[p.lang][idx]
  title=unescape(re.search(r'<title>([^<]*)</title>',s).group(1))
- assert title==L[p.lang]['name']+' | '+SEO[p.lang][idx][0],(f,title)
- assert p.meta['description']==SEO[p.lang][idx][1],f
+ assert title==L[p.lang]['name']+' | '+page_meta[0],(f,title)
+ assert p.meta['description']==page_meta[1],f
  home_title,icon_label,summaries=SOCIAL[p.lang]
- expected_share_title=home_title if idx==0 else L[p.lang]['name']+' - '+(L[p.lang]['nav'][idx] if idx<4 else SEO[p.lang][idx][2])
+ expected_share_title=home_title if idx==0 else L[p.lang]['name']+' - '+(L[p.lang]['nav'][idx] if idx<4 else page_meta[2])
  assert p.meta['og:title']==p.meta['twitter:title']==expected_share_title,f
- assert p.meta['og:description']==p.meta['twitter:description']==summaries[idx],f
- assert len(summaries[idx])<=160,f
+ assert p.meta['og:description']==p.meta['twitter:description']==(page_meta[1] if is_blog else summaries[idx]),f
+ assert len(page_meta[1] if is_blog else summaries[idx])<=160,f
  assert 'index,follow' in p.meta['robots'],f
- assert '<h1>'+SEO[p.lang][idx][2]+'</h1>' in s,f
+ assert '<h1>'+page_meta[2]+'</h1>' in s,f
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
  canon_links=[l['href'] for l in p.links if l.get('rel')=='canonical']
  assert canon_links==[BASE+'/' if root else BASE+'/'+p.lang+'/'+path],(f,canon_links)
@@ -137,6 +139,13 @@ for f in pages:
   for section_title,body in LAB[p.lang]['sections']:
    assert section_title in s and len(body)>50,f
   assert BASE+'/'+p.lang+'/guide/' in {urljoin(canon,a.get('href','')) for a in p.anchors}
+ assert BASE+'/'+p.lang+'/blog/' in {urljoin(BASE+'/privacy.html' if alias else canon,a.get('href','')) for a in p.anchors},f
+ if is_blog and path=='blog/':
+  for slug,post in POSTS.items():
+   assert BASE+'/'+p.lang+'/blog/'+slug+'/' in {urljoin(canon,a.get('href','')) for a in p.anchors},f
+ elif is_blog:
+  article=next(x for x in graph if x['@type']=='BlogPosting')
+  assert article['headline']==page_meta[2] and article['datePublished']==POSTS[path.split('/')[1]]['date'],f
  for ref in p.refs:
   u=urlsplit(ref)
   if u.scheme or ref.startswith('#'):continue
@@ -153,13 +162,13 @@ for f in pages:
  assert sum(a.get('loading')=='lazy' for a in imgs)==(4 if idx==0 else (2 if idx==4 else 0)),f
  assert sum(a.get('fetchpriority')=='high' for a in imgs)==(2 if idx==0 else 0),f
 
-assert len(pages)==2+5*len(LOCALES) and len(canonical_pages)==1+5*len(LOCALES)
+assert len(pages)==2+len(PAGES)*len(LOCALES) and len(canonical_pages)==1+len(PAGES)*len(LOCALES)
 for url,cluster in clusters.items():
  for alternate in cluster.values():
   assert alternate in clusters,(url,alternate)
   assert clusters[alternate]==cluster,(url,alternate)
 urls=ET.parse(SITE/'sitemap.xml').findall('s:url',NS)
-assert len(urls)==1+5*len(LOCALES)
+assert len(urls)==1+len(PAGES)*len(LOCALES)
 assert {u.find('s:loc',NS).text for u in urls}==set(canonical_pages)
 for node in urls:
  url=node.find('s:loc',NS).text
