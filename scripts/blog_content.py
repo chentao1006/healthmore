@@ -85,13 +85,13 @@ POSTS['organize-lab-results']['abstracts'] = {
  'it': 'I risultati dei controlli periodici, delle visite e degli esami di monitoraggio finiscono spesso in cartelle cartacee, documenti scaricati e portali sanitari diversi. Per ritrovare un valore a distanza di tempo può essere necessario riaprire più documenti e verificare singolarmente date, nomi e unità. Questo articolo propone un metodo pratico per organizzare i risultati senza perdere il contesto del referto originale. Annota insieme il nome esatto dell’esame, la data, il valore e l’unità. Conserva il referto con le informazioni sul metodo di misurazione e sull’intervallo di riferimento, quando presenti. Crea quindi uno storico distinto per ogni indicatore: nomi simili non identificano sempre lo stesso esame e valori ottenuti con unità o metodi diversi non andrebbero riuniti in un andamento direttamente confrontabile. Grazie agli indicatori aggiuntivi e personalizzati di HealthMore puoi registrare soltanto i risultati effettivamente disponibili e consultarne lo storico. Non occorre compilare tutti i campi: inizia da pochi esami ricorrenti. Grafici e registrazioni facilitano la consultazione, ma non sostituiscono i referti originali o la valutazione di un professionista sanitario.',
 }
 DOWNLOAD_CTA = {
- 'zh-Hans': '想把自己的健康记录整理得更清楚？选择适合你的下载方式，开始使用衡记。',
- 'zh-Hant': '想把自己的健康紀錄整理得更清楚？選擇適合你的下載方式，開始使用衡記。',
- 'en': 'Ready to organize your own health records? Choose the download option for your device and get started with HealthMore.',
- 'ja': '健康記録を整理してみませんか？お使いの端末に合ったダウンロード方法を選び、HealthMoreを始めましょう。',
- 'ko': '건강 기록을 정리해 보세요. 기기에 맞는 다운로드 방법을 선택하고 HealthMore를 시작하세요.',
- 'de': 'Möchten Sie Ihre eigenen Gesundheitsdaten besser organisieren? Wählen Sie den passenden Download für Ihr Gerät und starten Sie mit HealthMore.',
- 'fr': 'Envie de mieux organiser vos données de santé ? Choisissez le téléchargement adapté à votre appareil pour commencer avec HealthMore.',
- 'es': '¿Quieres organizar mejor tus registros de salud? Elige la opción de descarga para tu dispositivo y empieza a usar HealthMore.',
- 'it': 'Vuoi organizzare meglio i tuoi dati di salute? Scegli il download adatto al tuo dispositivo e inizia a usare HealthMore.',
+ 'zh-Hans': '想把自己的健康记录整理得更清楚？选择适合你设备的下载方式。Android 用户也可以直接下载 APK。',
+ 'zh-Hant': '想把自己的健康紀錄整理得更清楚？選擇適合你裝置的下載方式。Android 使用者亦可直接下載 APK。',
+ 'en': 'Ready to organize your own health records? Choose the download option for your device. Android users can also download the APK directly.',
+ 'ja': '健康記録を整理してみませんか？お使いの端末に合ったダウンロード方法を選んでください。Androidでは APK も直接ダウンロードできます。',
+ 'ko': '건강 기록을 정리해 보세요. 기기에 맞는 다운로드 방법을 선택하세요. Android에서는 APK를 직접 다운로드할 수도 있습니다.',
+ 'de': 'Möchten Sie Ihre eigenen Gesundheitsdaten besser organisieren? Wählen Sie den passenden Download für Ihr Gerät. Unter Android können Sie die APK auch direkt herunterladen.',
+ 'fr': 'Envie de mieux organiser vos données de santé ? Choisissez le téléchargement adapté à votre appareil. Sur Android, vous pouvez aussi télécharger directement l’APK.',
+ 'es': '¿Quieres organizar mejor tus registros de salud? Elige la opción de descarga para tu dispositivo. En Android también puedes descargar directamente el APK.',
+ 'it': 'Vuoi organizzare meglio i tuoi dati di salute? Scegli il download adatto al tuo dispositivo. Su Android puoi anche scaricare direttamente l’APK.',
 }

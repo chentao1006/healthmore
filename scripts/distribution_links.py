@@ -60,12 +60,13 @@ def store_badges(prefix, locale):
     return (f'<a href="{APPLE}"><img src="{prefix}assets/badges/{apple_asset}" alt="{apple_alt}" width="{apple_width}" height="40"></a> '
             f'<a href="{PLAY}"><img src="{prefix}assets/badges/{play_asset}" alt="{play_alt}" width="135" height="40"></a>')
 
-def website_links(locale, prefix):
+def website_links(locale, prefix, intro=None):
     title, _, label = STORE_STATUS[locale]
     release = direct_release()
     download = (f'<a class="apk-download" href="{prefix}download/healthmore.apk?v={release["versionCode"]}" download>'
                 f'<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{escape(label)}</a>') if release else ""
-    return (f'<div class="distribution"><p class="download-title">{escape(title)}</p><div class="download-buttons">'
+    heading = (f'<h2 class="download-title">{escape(title)}</h2><p class="blog-download-copy">{escape(intro)}</p>' if intro is not None else f'<p class="download-title">{escape(title)}</p>')
+    return (f'<div class="distribution">{heading}<div class="download-buttons">'
             f'{store_badges(prefix, locale)}{download}</div></div>')
 
 def readme_links(locale):

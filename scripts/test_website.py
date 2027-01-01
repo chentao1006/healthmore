@@ -59,7 +59,7 @@ for f in pages:
  assert p.meta['og:description']==p.meta['twitter:description']==(page_meta[1] if is_blog else summaries[idx]),f
  assert len(page_meta[1] if is_blog else summaries[idx])<=160,f
  assert 'index,follow' in p.meta['robots'],f
- assert '<h1>'+page_meta[2]+'</h1>' in s,f
+ assert '<h1>'+(BLOG[p.lang][0] if path=='blog/' else page_meta[2])+'</h1>' in s,f
  assert 'assets/icon-light.png' in s and 'assets/icon-dark.png' in s and 'assets/favicon-light.png' in s and 'assets/favicon-dark.png' in s,f
  canon_links=[l['href'] for l in p.links if l.get('rel')=='canonical']
  assert canon_links==[BASE+'/' if root else BASE+'/'+p.lang+'/'+path],(f,canon_links)
@@ -140,7 +140,10 @@ for f in pages:
    assert section_title in s and len(body)>50,f
   assert BASE+'/'+p.lang+'/guide/' in {urljoin(canon,a.get('href','')) for a in p.anchors}
  assert BASE+'/'+p.lang+'/blog/' in {urljoin(BASE+'/privacy.html' if alias else canon,a.get('href','')) for a in p.anchors},f
+ if is_blog:
+  assert 'class="blog-main"' in s and '20270101-blog-v2' in s,f
  if is_blog and path=='blog/':
+  assert 'class="blog-list"' in s and s.count('class="blog-card"')==len(POSTS),f
   for slug,post in POSTS.items():
    abstract=post['abstracts'][p.lang]
    assert '<p class="blog-excerpt">'+abstract.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')+'</p>' in s,f
@@ -153,7 +156,7 @@ for f in pages:
  elif is_blog:
   article=next(x for x in graph if x['@type']=='BlogPosting')
   from distribution_links import website_links
-  assert '<div class="blog-download"><p>'+DOWNLOAD_CTA[p.lang]+'</p>'+website_links(p.lang,'../../../')+'</div></section>' in s,f
+  assert '<div class="blog-download" id="download">'+website_links(p.lang,'../../../',DOWNLOAD_CTA[p.lang])+'</div></section>' in s,f
   assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
   assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
   apk=[r for r in p.refs if 'download/healthmore.apk' in r]

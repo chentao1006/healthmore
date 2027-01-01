@@ -38,8 +38,37 @@ body>header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top
 .languages .language-globe{flex:none;color:var(--muted)}
 .languages[open]>summary{background:var(--bg)}
 
-/* Blog lists use a complete reading abstract; article download links share the
-   homepage's official badges and responsive, wrapping distribution row. */
-.blog-excerpt{overflow-wrap:anywhere}
-.blog-download{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
-.blog-download>p{margin:0 0 16px}
+/* Common blog layout: single column, full-width editorial cards, responsive
+   article reading measure and the homepage's official distribution badges. */
+.blog-main{max-width:none;padding:48px 20px 56px}
+.blog-list{max-width:880px;width:100%;margin:0 auto 36px}
+.blog-list h1{font-size:clamp(2rem,3.5vw,2.75rem);line-height:1.2;margin:0 0 8px}
+.blog-list-intro{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.65}
+.blog-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.blog-card{min-width:0;display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.blog-date{display:block;white-space:nowrap;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 8px}
+.blog-card h2{display:block;width:100%;text-wrap:balance;letter-spacing:-.015em;font-size:22px;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}
+.blog-card h2 a{color:var(--text);text-decoration:none}
+.blog-card h2 a:hover{text-decoration:underline;color:var(--accent)}
+.blog-excerpt{display:block;width:100%;font-size:16px;line-height:1.75;color:var(--text);margin:0;overflow-wrap:anywhere}
+.blog-read{display:block;margin:14px 0 0;font-size:15px;font-weight:600;line-height:1.6}
+.blog-post{width:100%;max-width:740px;margin:0 auto 36px;padding:0;min-width:0;overflow-wrap:anywhere}
+.blog-breadcrumb{margin:0 0 14px;font-size:15px;font-weight:600}
+.blog-post h1{text-wrap:balance;font-size:clamp(2rem,3.7vw,2.75rem);line-height:1.22;margin:10px 0 16px}
+.blog-lead{font-size:18px;color:var(--muted);line-height:1.7;margin:0 0 28px}
+.blog-post article{display:block;margin:0 0 28px}
+.blog-post article h2{font-size:22px;line-height:1.4;margin:0 0 8px}
+.blog-post article p{font-size:16px;line-height:1.75;margin:0}
+.blog-download{scroll-margin-top:116px;padding:24px;margin:28px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.blog-download .distribution{margin:0}
+.blog-download .download-title{font-size:20px;line-height:1.35;margin:0 0 8px;color:var(--text)}
+.blog-download-copy{font-size:16px;line-height:1.75;margin:0 0 16px;color:var(--muted)}
+.blog-main>.notice{max-width:880px;margin:0 auto}
+.blog-main:has(.blog-post)>.notice{max-width:740px}
+@media(max-width:680px){
+ .blog-main{padding:28px 20px 36px}
+ .blog-card,.blog-download{padding:16px}
+ .blog-card h2,.blog-post article h2{font-size:20px}
+ .blog-list-intro{margin-bottom:20px}
+ .blog-post h1{font-size:30px}
+}
