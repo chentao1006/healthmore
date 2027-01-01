@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parent.parent
 SITE=ROOT
 BASE='https://healthmore.ct106.com'
 LOCALES=list(L)
-from blog_content import BLOG, POSTS, PAGES, CORE_PAGES, metadata
+from blog_content import BLOG, POSTS, PAGES, CORE_PAGES, DOWNLOAD_CTA, metadata
 ROUTES=[x.rstrip('/') for x in PAGES]
 IMAGES=['ios-08-summary','ios-11-detail','android-13-browse','android-34-backup']
 NS={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','xhtml':'http://www.w3.org/1999/xhtml','image':'http://www.google.com/schemas/sitemap-image/1.1'}
@@ -132,7 +132,7 @@ for f in pages:
  else:
   crumb=next(x for x in graph if x['@type']=='BreadcrumbList')
   assert crumb['itemListElement'][1]['item']==canon and crumb['itemListElement'][0]['item']==BASE+'/'+p.lang+'/'
-  assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
+  if not (is_blog and path!='blog/'):assert not re.search(r'apps\.apple\.com|play\.google\.com',s),f
  if idx in (0,1,3):
   assert BASE+'/'+p.lang+'/lab-results/' in {urljoin(canon,a.get('href','')) for a in p.anchors},f
  if idx==4:
@@ -142,9 +142,23 @@ for f in pages:
  assert BASE+'/'+p.lang+'/blog/' in {urljoin(BASE+'/privacy.html' if alias else canon,a.get('href','')) for a in p.anchors},f
  if is_blog and path=='blog/':
   for slug,post in POSTS.items():
+   abstract=post['abstracts'][p.lang]
+   assert '<p class="blog-excerpt">'+abstract.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')+'</p>' in s,f
+   if p.lang in ('zh-Hans','zh-Hant'):
+    assert len(re.findall(r'[\u3400-\u9fff]',abstract))>=200,(f,'Chinese summary below 200 characters')
+   elif p.lang=='ja':assert len(abstract)>=350,f
+   elif p.lang=='ko':assert len(abstract)>=350,f
+   else:assert len(abstract.split())>=150,(f,len(abstract.split()))
    assert BASE+'/'+p.lang+'/blog/'+slug+'/' in {urljoin(canon,a.get('href','')) for a in p.anchors},f
  elif is_blog:
   article=next(x for x in graph if x['@type']=='BlogPosting')
+  from distribution_links import website_links
+  assert '<div class="blog-download"><p>'+DOWNLOAD_CTA[p.lang]+'</p>'+website_links(p.lang,'../../../')+'</div></section>' in s,f
+  assert [r for r in p.refs if 'apps.apple.com' in r]==[APPLE],f
+  assert [r for r in p.refs if 'play.google.com' in r]==[PLAY],f
+  apk=[r for r in p.refs if 'download/healthmore.apk' in r]
+  assert len(apk)==(1 if release else 0),f
+  assert len([r for r in p.refs if 'assets/badges/' in r])==2,f
   assert article['headline']==page_meta[2] and article['datePublished']==POSTS[path.split('/')[1]]['date'],f
  for ref in p.refs:
   u=urlsplit(ref)

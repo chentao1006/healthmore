@@ -37,3 +37,9 @@ body>header{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top
 .languages>summary::marker{content:""}
 .languages .language-globe{flex:none;color:var(--muted)}
 .languages[open]>summary{background:var(--bg)}
+
+/* Blog lists use a complete reading abstract; article download links share the
+   homepage's official badges and responsive, wrapping distribution row. */
+.blog-excerpt{overflow-wrap:anywhere}
+.blog-download{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+.blog-download>p{margin:0 0 16px}
